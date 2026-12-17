@@ -1,0 +1,351 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-17T20:36:23.658Z",
+  "title": "Design System: Hungry Frames",
+  "extensions": {
+    "colorMeta": {
+      "cherry": {
+        "role": "primary",
+        "displayName": "Cherry",
+        "canonical": "#9e1018",
+        "tonalRamp": [
+          "#210000",
+          "#4c0003",
+          "#81000c",
+          "#b02928",
+          "#d7564f",
+          "#ed8c82",
+          "#f8bdb6",
+          "#fee9e6"
+        ]
+      },
+      "cherry-deep": {
+        "role": "primary",
+        "displayName": "Deep Cherry",
+        "canonical": "#7f0b13",
+        "tonalRamp": [
+          "#200000",
+          "#4c0004",
+          "#7f0a13",
+          "#a73835",
+          "#cd6059",
+          "#e59189",
+          "#f2c0ba",
+          "#fde9e7"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Ground",
+        "canonical": "#f6f7f8",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#232425",
+          "#424243",
+          "#626364",
+          "#858687",
+          "#aaabab",
+          "#cdcece",
+          "#eeeeee"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#0e1012",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#222426",
+          "#404345",
+          "#616366",
+          "#848689",
+          "#a9abad",
+          "#cdcecf",
+          "#eeeeef"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "#565c63",
+        "tonalRamp": [
+          "#090b0e",
+          "#202429",
+          "#3d434a",
+          "#5e646b",
+          "#81878e",
+          "#a7abb1",
+          "#cbced1",
+          "#edeef0"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "#d8dce0",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#222427",
+          "#3f4346",
+          "#606467",
+          "#83878a",
+          "#a8abae",
+          "#cccecf",
+          "#eeeeef"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#434343",
+          "#636363",
+          "#868686",
+          "#ababab",
+          "#cecece",
+          "#eeeeee"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The tagline. Phone size; larger screens use a fitted formula."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings."
+      },
+      "statement": {
+        "displayName": "Statement",
+        "purpose": "The package contents in one sentence."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Monthly step names."
+      },
+      "large": {
+        "displayName": "Large",
+        "purpose": "Supporting paragraphs and text links."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Navigation, buttons and supporting copy."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Captions, film control, placeholder tag and footer."
+      }
+    },
+    "shadows": [
+      {
+        "name": "on-film",
+        "value": "drop-shadow(0 0 3px rgb(20 6 4 / 0.75)) drop-shadow(0 0 12px rgb(20 6 4 / 0.9))",
+        "purpose": "CSS filter, not a box-shadow. On the tagline and offer over film, phones only."
+      },
+      {
+        "name": "frame-parting",
+        "value": "0 0 0 var(--gap) var(--ground)",
+        "purpose": "Solid page-colour margin around passing frames, from 700px."
+      }
+    ],
+    "motion": [
+      {
+        "name": "button-colour",
+        "value": "0.2s",
+        "purpose": "Button background and text colour."
+      },
+      {
+        "name": "dock-slide",
+        "value": "0.45s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Phone WhatsApp button arriving and leaving."
+      },
+      {
+        "name": "frame-slide",
+        "value": "n < 0.5 ? 4n^3 : 1 - (2 - 2n)^3 / 2",
+        "purpose": "Cubic ease in and out for frames sliding out in both rows, driven by scroll."
+      },
+      {
+        "name": "first-row-slide",
+        "value": "prawns 30% to 90%, cocktails 38% to 95%",
+        "purpose": "Progress through the lead frame hold. Shared bottom line."
+      },
+      {
+        "name": "second-row-slide",
+        "value": "cherry 8% to 58%, steamer 20% to 68%",
+        "purpose": "Rise of the row top from the foot (0%) to the top (100%) of the screen. Shared top line, from behind the gold frame."
+      },
+      {
+        "name": "lead-cut",
+        "value": "10% of the hold",
+        "purpose": "Hard cut from the hero film to the steak film."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "wide",
+        "value": "700px"
+      },
+      {
+        "name": "tablet-end",
+        "value": "959px"
+      },
+      {
+        "name": "dense",
+        "value": "(min-width: 700px) and (min-resolution: 1.5dppx)"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main WhatsApp action on the page ground or over film.",
+      "html": "<a class=\"ds-btn\" href=\"#\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3.6 20.4 4.9 16A8.6 8.6 0 1 1 8.2 19.200z\" /><path d=\"M9.300 8.500c-.9 3.100 3.100 7.100 6.200 6.200l.5-1.700-1.900-1-.9.900a5.200 5.200 0 0 1-2.100-2.100l.9-.9-1-1.900z\" /></svg>WhatsApp us</a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;box-sizing:border-box;min-height:60px;padding:0 28px 0 24px;background:var(--cherry,#9e1018);color:#fff;font:400 1.125rem/1.45 'Special Gothic','Helvetica Neue',Arial,sans-serif;text-decoration:none;transition:background-color .2s,color .2s;}.ds-btn svg{flex:none}.ds-btn:hover{background:var(--cherry-deep,#7f0b13);color:#fff}.ds-btn:focus-visible{outline:2px solid #fff;outline-offset:-7px}.ds-btn:active{background:var(--ink,#0e1012);color:#fff}"
+    },
+    {
+      "name": "Light Button",
+      "kind": "button",
+      "refersTo": "button-light",
+      "description": "The WhatsApp action on the cherry contact field.",
+      "html": "<div class=\"ds-field\"><a class=\"ds-btn-light\" href=\"#\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3.6 20.4 4.9 16A8.6 8.6 0 1 1 8.2 19.200z\" /><path d=\"M9.300 8.500c-.9 3.100 3.100 7.100 6.200 6.200l.5-1.700-1.900-1-.9.900a5.200 5.200 0 0 1-2.100-2.100l.9-.9-1-1.900z\" /></svg>WhatsApp us</a></div>",
+      "css": ".ds-field{padding:24px;background:var(--cherry,#9e1018)}.ds-btn-light{display:inline-flex;align-items:center;justify-content:center;gap:12px;box-sizing:border-box;min-height:60px;padding:0 28px 0 24px;background:#fff;color:var(--cherry,#9e1018);font:400 1.125rem/1.45 'Special Gothic','Helvetica Neue',Arial,sans-serif;text-decoration:none;transition:background-color .2s,color .2s;}.ds-btn-light svg{flex:none}.ds-btn-light:hover{background:var(--ink,#0e1012);color:#fff}.ds-btn-light:focus-visible{outline:2px solid #fff;outline-offset:4px}.ds-btn-light:active{background:var(--ink,#0e1012);color:#fff}"
+    },
+    {
+      "name": "Line Button",
+      "kind": "button",
+      "refersTo": "button-line",
+      "description": "The call action on the cherry contact field.",
+      "html": "<div class=\"ds-field\"><a class=\"ds-btn-line\" href=\"#\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5.200 3.800h3.300l1.600 4.100-2 1.500a12.200 12.200 0 0 0 6.500 6.500l1.500-2 4.100 1.600v3.300a1.600 1.600 0 0 1-1.700 1.600C10.900 19.900 4.100 13.100 3.600 5.500a1.600 1.600 0 0 1 1.600-1.700z\" /></svg>Call us</a></div>",
+      "css": ".ds-field{padding:24px;background:var(--cherry,#9e1018)}.ds-btn-line{display:inline-flex;align-items:center;justify-content:center;gap:12px;box-sizing:border-box;min-height:60px;padding:0 28px 0 24px;background:none;color:#fff;font:400 1.125rem/1.45 'Special Gothic','Helvetica Neue',Arial,sans-serif;text-decoration:none;transition:background-color .2s,color .2s;box-shadow:inset 0 0 0 1px #fff;}.ds-btn-line svg{flex:none}.ds-btn-line:hover{background:var(--ink,#0e1012);color:#fff}.ds-btn-line:focus-visible{outline:2px solid #fff;outline-offset:-7px}.ds-btn-line:active{background:var(--ink,#0e1012);color:#fff}"
+    },
+    {
+      "name": "Text Link",
+      "kind": "custom",
+      "refersTo": "text-link",
+      "description": "A secondary action, such as the pricing message.",
+      "html": "<a class=\"ds-link\" href=\"#\">Message us for pricing</a>",
+      "css": ".ds-link{display:inline-block;padding-block:10px;font:400 1.125rem/1.45 'Special Gothic','Helvetica Neue',Arial,sans-serif;font-size:var(--large,clamp(1.375rem,2vw,1.875rem));letter-spacing:-.012em;color:var(--cherry,#9e1018);text-decoration:underline 1px;text-underline-offset:.2em}.ds-link:hover{color:var(--cherry-deep,#7f0b13);text-decoration-thickness:2px}.ds-link:focus-visible{outline:2px solid var(--cherry,#9e1018);outline-offset:4px}.ds-link:active{color:var(--cherry-deep,#7f0b13)}"
+    },
+    {
+      "name": "Header",
+      "kind": "nav",
+      "description": "Solid fixed header, shown as it appears from 700px.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Main\"><a class=\"ds-nav-name\" href=\"#\">Hungry Frames</a><a href=\"#\">Work</a><a href=\"#\">Package</a><a href=\"#\">How it works</a><a href=\"#\">Contact</a><button class=\"ds-nav-films\" type=\"button\">Pause films</button></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:32px;height:72px;padding-inline:28px;background:var(--ground,#f6f7f8);color:var(--ink,#0e1012);font:400 1.125rem/1.45 'Special Gothic','Helvetica Neue',Arial,sans-serif;}.ds-nav a{color:inherit;text-decoration:none}.ds-nav .ds-nav-name{margin-right:auto;font-size:1.25rem;letter-spacing:-.02em}.ds-nav-films{min-height:44px;padding:0;border:0;background:none;color:var(--ink-soft,#565c63);font:inherit;font-size:.9375rem;cursor:pointer}.ds-nav a:not(.ds-nav-name):hover,.ds-nav-films:hover{text-decoration:underline;text-underline-offset:.2em}.ds-nav :focus-visible{outline:2px solid var(--cherry,#9e1018);outline-offset:4px}"
+    },
+    {
+      "name": "Phone Header Plates",
+      "kind": "nav",
+      "description": "Wordmark and film control on solid plates over the opening film, below 700px. The dark field stands in for the film.",
+      "html": "<div class=\"ds-plates\"><a class=\"ds-plate-name\" href=\"#\">Hungry Frames</a><button class=\"ds-plate-films\" type=\"button\" aria-label=\"Pause films\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8.500 5v14M15.500 5v14\" /></svg></button></div>",
+      "css": ".ds-plates{display:flex;align-items:center;justify-content:space-between;height:64px;padding-inline:20px;background:var(--ink,#0e1012)}.ds-plate-name{padding:10px 12px 9px;background:var(--ground,#f6f7f8);color:var(--ink,#0e1012);font:400 1.125rem/1.45 'Special Gothic','Helvetica Neue',Arial,sans-serif;font-size:1.25rem;line-height:1.25;letter-spacing:-.02em;text-decoration:none}.ds-plate-films{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:var(--ground,#f6f7f8);color:var(--ink,#0e1012);cursor:pointer}.ds-plates :focus-visible{outline:2px solid var(--cherry,#9e1018);outline-offset:-4px}"
+    },
+    {
+      "name": "Film Frame",
+      "kind": "custom",
+      "refersTo": "film-frame",
+      "description": "A square-cornered 9:16 or 4:5 film with a caption about the food. Shown empty, before the poster loads.",
+      "html": "<figure class=\"ds-film\"><div class=\"ds-film-frame\"></div><figcaption class=\"ds-film-caption\">Chilli prawns with fresh coriander</figcaption></figure>",
+      "css": ".ds-film{width:240px;margin:0}.ds-film-frame{aspect-ratio:4/5;background:var(--rule,#d8dce0)}.ds-film-caption{padding-top:14px;font:400 1.125rem/1.45 'Special Gothic','Helvetica Neue',Arial,sans-serif;font-size:.9375rem;line-height:1.35;color:var(--ink-soft,#565c63)}"
+    },
+    {
+      "name": "Step",
+      "kind": "custom",
+      "description": "One step of the month, under a hairline.",
+      "html": "<div class=\"ds-step\"><h3 class=\"ds-step-name\">We visit</h3><p class=\"ds-step-text\">Once a month, we come to your restaurant.</p></div>",
+      "css": ".ds-step{display:grid;grid-template-columns:1fr 1fr;align-items:baseline;gap:24px;padding-block:22px 30px;border-top:1px solid var(--rule,#d8dce0);font:400 1.125rem/1.45 'Special Gothic','Helvetica Neue',Arial,sans-serif;color:var(--ink,#0e1012)}.ds-step-name{margin:0;font-weight:400;font-size:clamp(2.25rem,3.4vw,3.5rem);line-height:1;letter-spacing:-.035em}.ds-step-text{max-width:30ch;margin:0;color:var(--ink-soft,#565c63)}"
+    },
+    {
+      "name": "Phone WhatsApp Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Fixed to the foot of the screen below 700px. Shown in place here.",
+      "html": "<a class=\"ds-dock\" href=\"#\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3.6 20.4 4.9 16A8.6 8.6 0 1 1 8.2 19.200z\" /><path d=\"M9.300 8.500c-.9 3.100 3.100 7.100 6.200 6.200l.5-1.700-1.900-1-.9.900a5.200 5.200 0 0 1-2.100-2.100l.9-.9-1-1.900z\" /></svg>WhatsApp us</a>",
+      "css": ".ds-dock{display:inline-flex;align-items:center;justify-content:center;gap:12px;box-sizing:border-box;min-height:60px;padding:0 28px 0 24px;background:var(--cherry,#9e1018);color:#fff;font:400 1.125rem/1.45 'Special Gothic','Helvetica Neue',Arial,sans-serif;text-decoration:none;transition:background-color .2s,color .2s;width:100%;min-height:64px;}.ds-dock svg{flex:none}.ds-dock:hover{background:var(--cherry-deep,#7f0b13);color:#fff}.ds-dock:focus-visible{outline:2px solid #fff;outline-offset:-7px}.ds-dock:active{background:var(--ink,#0e1012);color:#fff}"
+    },
+    {
+      "name": "Placeholder Tag",
+      "kind": "chip",
+      "refersTo": "placeholder-tag",
+      "description": "Marks an unconfirmed phone number on the cherry field.",
+      "html": "<div class=\"ds-field\"><em class=\"ds-tag\">Placeholder number</em></div>",
+      "css": ".ds-field{padding:24px;background:var(--cherry,#9e1018)}.ds-tag{display:inline-block;padding:5px 8px 3px;background:#fff;color:var(--cherry,#9e1018);font:400 1.125rem/1.45 'Special Gothic','Helvetica Neue',Arial,sans-serif;font-size:.9375rem;line-height:1.1;font-style:normal}"
+    }
+  ],
+  "narrative": {
+    "northStar": "One Frame Becomes a Month",
+    "overview": "Modern quiet luxury: minimal, precise and restrained. A cool near-white page holds near-black type in one weight, and tall, square-cornered films of real food. The food brings the colour. The interface adds one, a cherry red taken from the footage.\n\nThe film frame is the main object. On wide landscape screens it stands at the right margin beside the tagline, holds still as the page scrolls, cuts to the first piece of work, and two more frames slide out from behind it. The second row repeats the move as it rises: its right-hand frame arrives whole, and two more slide out from behind it. On phones the film fills the screen and the work follows as a normal page.\n\nSize and empty space do the work that decoration would do elsewhere.",
+    "keyCharacteristics": [
+      "Cool near-white ground, near-black type, one cherry accent",
+      "One typeface in Regular weight; hierarchy comes from size alone",
+      "Square-cornered films in their own 9:16 or 4:5 shape",
+      "Flat surfaces, with hairlines only between the steps of a list",
+      "One signature move, made twice: frames slide out from behind a frame. Otherwise the page stays still and the films move"
+    ],
+    "rules": [
+      {
+        "name": "The One Cherry Rule",
+        "body": "Cherry marks an action or fills the closing contact field. It is never decoration, and no second accent joins it.",
+        "section": "colors"
+      },
+      {
+        "name": "The Food Brings the Colour Rule",
+        "body": "Cream and gold are banned from the interface palette. They are welcome inside the footage, where they belong to the food.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Weight Rule",
+        "body": "Everything is Regular. If something needs more emphasis, change its size or the space around it.",
+        "section": "typography"
+      },
+      {
+        "name": "The Plain Type Rule",
+        "body": "Type is never curved, outlined or chunky.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sharp Frame Rule",
+        "body": "Never enlarge a clip past the size where it stays sharp. The lead frame stops at 900px tall, or 800px on screens of 1.5x density and up, because its film is 720px wide. The contact film stops at 720px tall and the month film at 420px wide from 700px. On screens of 1.5x density and up, no main film is stretched beyond 1.25x its own pixels.",
+        "section": "layout"
+      },
+      {
+        "name": "The One Line Rule",
+        "body": "On wide landscape screens, the lead frame and the first row of work share one bottom edge, and the second row shares one top edge, during the movement and at rest.",
+        "section": "layout"
+      },
+      {
+        "name": "The Square Corner Rule",
+        "body": "No rounded corners on any surface.",
+        "section": "shapes"
+      },
+      {
+        "name": "The No Box Rule",
+        "body": "Content sits directly on the page. No cards, and never a card inside a card. The header plates on phones are the one exception, because they sit over moving film.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** use only footage and stills from `public/clips`. Make WebPs with `npm run posters` and `npm run stills`, which write the source clip into each file's EXIF.",
+      "**Do** keep cherry (#9e1018) for actions and the closing contact field.",
+      "**Do** set all type in Special Gothic Regular and build hierarchy with size and space.",
+      "**Do** play films only while they are on screen, and show stills for reduced motion.",
+      "**Do** write captions that describe the food only.",
+      "**Do** keep placeholder numbers visibly labelled until the real ones are in `src/data/site.ts`."
+    ],
+    "donts": [
+      "**Don't** use cream or gold as interface colours, or gradients anywhere.",
+      "**Don't** use retro poster styling, or curved, outlined or chunky text.",
+      "**Don't** nest cards, or put content in boxes to separate it. Phone header plates over film are the only exception.",
+      "**Don't** show fake food. Every image is a frame of real footage.",
+      "**Don't** enlarge a clip past the size where it stays sharp.",
+      "**Don't** name a restaurant in a caption.",
+      "**Don't** round corners or add drop shadows to surfaces."
+    ]
+  }
+}

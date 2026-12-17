@@ -56,6 +56,7 @@ The service runs on a monthly cycle:
 - Phone and WhatsApp number(s) to publish
 - Whether ads or brand films are also sold as separate productions
 - Domain name
+- Which clips Hungry Frames filmed itself, so copy credits the work correctly
 - Permission to name Cinnabon or Rose Bakery & Bistro, and to use clips showing their signage or logo
 
 ## Brand Commitments
@@ -67,11 +68,13 @@ These are the only confirmed brand assets. There is no confirmed logo, brand gui
 
 ## Evidence on Hand
 
-**Available:** ten finished food video clips, filmed by the Hungry Frames team, with permission to publish.
+**Available:** ten finished food video clips, all cleared to publish. Use all ten, including the grill clip.
 
 - Format: two wide (16:9), six vertical (9:16), two portrait (4:5).
 - Subjects include a flaming grill, a red wine pour, a Cinnabon shop, a Christmas cake, and celebration and Valentine's cakes for Rose Bakery & Bistro.
-- Files are not in the repo yet. Until they arrive, use clearly marked placeholders sized for these clips.
+- They include videos by CircleMotion Studio, a separate name and not part of Hungry Frames. Hungry Frames has permission to use them. This is settled: do not ask again.
+- Prefer moments where the CircleMotion logo is not on screen. Never blur or paint it out.
+- Originals live in `_clips/`, which is ignored by Git. Web loops and posters live in `public/clips/`.
 
 **Not confirmed:** photos, testimonials, results or performance numbers, client names, client logos, and a Hungry Frames logo.
 

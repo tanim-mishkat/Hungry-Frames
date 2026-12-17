@@ -1,0 +1,970 @@
+@font-face {
+  font-family: 'Special Gothic';
+  src: url('../assets/fonts/special-gothic-latin.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --ground: #f6f7f8;
+  --ink: #0e1012;
+  --ink-soft: #565c63;
+  --rule: #d8dce0;
+  --cherry: #9e1018;
+  --cherry-deep: #7f0b13;
+
+  --margin: 20px;
+  --gap: 12px;
+  --header: 64px;
+  --max: 1560px;
+  --section: clamp(112px, 15vw, 232px);
+
+  --title: clamp(2.75rem, 7vw, 7rem);
+  --large: clamp(1.375rem, 2vw, 1.875rem);
+  --small: 0.9375rem;
+
+  /* Keeps white type readable over bright flames without dimming the film. */
+  --on-film: drop-shadow(0 0 3px rgb(20 6 4 / 0.75)) drop-shadow(0 0 12px rgb(20 6 4 / 0.9));
+}
+
+@media (min-width: 700px) {
+  :root {
+    --margin: clamp(28px, 2.8vw, 48px);
+    --gap: clamp(14px, 1.7vw, 24px);
+    --header: 72px;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  scroll-padding-top: calc(var(--header) + 24px);
+  scrollbar-color: var(--ink) var(--ground);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--ground);
+  color: var(--ink);
+  font: 400 1.125rem/1.45 'Special Gothic', 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: var(--title);
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+::selection {
+  background: var(--cherry);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cherry);
+  outline-offset: 4px;
+}
+
+/* Over film, the ring sits inside the control, where its contrast is certain. */
+.button:not(.light):focus-visible {
+  outline-color: #fff;
+  outline-offset: -7px;
+}
+
+.wordmark:focus-visible,
+.films-toggle:focus-visible {
+  outline-offset: -4px;
+}
+
+.large {
+  font-size: var(--large);
+  line-height: 1.3;
+  letter-spacing: -0.012em;
+}
+
+.skip {
+  position: fixed;
+  z-index: 20;
+  top: 12px;
+  left: 12px;
+  padding: 12px 16px;
+  background: var(--ink);
+  color: #fff;
+}
+
+.skip:not(:focus) {
+  clip-path: inset(50%);
+}
+
+/* Buttons */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 0 28px 0 24px;
+  background: var(--cherry);
+  color: #fff;
+  font-size: 1.125rem;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.button:hover {
+  background: var(--cherry-deep);
+}
+
+.button:active {
+  background: var(--ink);
+}
+
+.button .icon {
+  flex: none;
+}
+
+.text-link {
+  color: var(--cherry);
+  font-size: var(--large);
+  letter-spacing: -0.012em;
+}
+
+.text-link:hover {
+  color: var(--cherry-deep);
+  text-decoration-thickness: 2px;
+}
+
+/* Header */
+
+.header {
+  position: absolute;
+  z-index: 10;
+  inset: 0 0 auto;
+  opacity: calc(1 - var(--draws-in, 0) * 1.6);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  height: var(--header);
+  max-width: calc(var(--max) + var(--margin) * 2);
+  margin-inline: auto;
+  padding-inline: var(--margin);
+}
+
+.wordmark {
+  margin-right: auto;
+  padding: 10px 12px 9px;
+  background: var(--ground);
+  font-size: 1.25rem;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.header nav {
+  display: none;
+}
+
+.header nav a {
+  text-decoration: none;
+}
+
+.header nav a:hover {
+  text-decoration: underline;
+}
+
+.films-toggle {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: var(--ground);
+  color: inherit;
+  font: inherit;
+  font-size: var(--small);
+  cursor: pointer;
+}
+
+.films-toggle[hidden],
+.films-toggle .icon-play,
+.films-toggle.is-paused .icon-pause {
+  display: none;
+}
+
+.films-toggle.is-paused .icon-play {
+  display: block;
+}
+
+.films-toggle span {
+  position: absolute;
+  clip-path: inset(50%);
+}
+
+.films-toggle:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Film frames */
+
+.film {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: var(--ratio);
+  background: var(--rule);
+}
+
+.film img,
+.film video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.film video {
+  opacity: 0;
+}
+
+.film.is-playing {
+  background: none;
+}
+
+.film.is-playing video {
+  opacity: 1;
+}
+
+/* Once the film runs, a still underneath would show through a sub-pixel edge. */
+.film.is-playing img {
+  opacity: 0;
+  transition: opacity 0s 0.3s;
+}
+
+figcaption {
+  position: relative;
+  padding-top: 14px;
+  font-size: var(--small);
+  line-height: 1.35;
+  color: var(--ink-soft);
+}
+
+/* Opening and wall, phone first */
+
+.stage {
+  position: relative;
+  display: grid;
+  max-width: calc(var(--max) + var(--margin) * 2);
+  margin-inline: auto;
+  padding-inline: var(--margin);
+}
+
+.hero {
+  z-index: 2;
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 24px;
+  height: 100svh;
+  padding-bottom: calc(24px + env(safe-area-inset-bottom));
+  color: #fff;
+  opacity: calc(1 - var(--draws-in, 0) * 1.6);
+}
+
+/* A filter shades each block as one, so no line's shadow greys the line above. */
+.hero h1,
+.hero-offer p {
+  filter: var(--on-film);
+}
+
+.hero h1 {
+  font-size: min(25.5vw, 17svh);
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+}
+
+/* Round letters and the A carry different side bearings; line their edges up by eye. */
+.hero h1 span {
+  margin-left: -0.055em;
+}
+
+.hero h1 span:last-child {
+  margin-left: -0.015em;
+}
+
+.hero h1 span,
+.hero-offer p span {
+  display: block;
+}
+
+.hero-offer {
+  display: grid;
+  gap: 24px;
+}
+
+.hero-offer p {
+  font-size: 1.5rem;
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+}
+
+.rail {
+  grid-area: 1 / 1;
+  margin-inline: calc(var(--margin) * -1);
+}
+
+.lead-frame {
+  position: relative;
+  height: 100svh;
+  clip-path: inset(0 calc(var(--draws-in, 0) * var(--margin)));
+}
+
+.lead-frame .film {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+}
+
+.lead-work,
+.lead figcaption {
+  display: none;
+}
+
+.work {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px var(--gap);
+  padding-top: 88px;
+}
+
+.wall {
+  display: contents;
+}
+
+.work-anchor {
+  position: absolute;
+  top: 88px;
+}
+
+.wall h2,
+.steak-phone,
+.prawns {
+  grid-column: 1 / -1;
+}
+
+.wall h2 {
+  margin-bottom: -4px;
+}
+
+.prawns,
+.steamer,
+.gold {
+  order: 1;
+}
+
+/* Sections */
+
+.section {
+  max-width: calc(var(--max) + var(--margin) * 2);
+  margin-inline: auto;
+  padding: var(--section) var(--margin) 0;
+}
+
+.package {
+  padding-top: var(--section);
+}
+
+.package > h2,
+.package-terms {
+  max-width: calc(var(--max) + var(--margin) * 2);
+  margin-inline: auto;
+  padding-inline: var(--margin);
+}
+
+.strip {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  margin-top: 48px;
+}
+
+.strip img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.package-terms {
+  display: grid;
+  gap: 40px;
+  margin-top: 40px;
+}
+
+.statement {
+  font-size: clamp(2rem, 4.1vw, 4.25rem);
+  line-height: 1.06;
+  letter-spacing: -0.032em;
+  text-wrap: balance;
+}
+
+.package-more p {
+  max-width: 34ch;
+  color: var(--ink-soft);
+}
+
+.package-more .text-link {
+  display: inline-block;
+  margin-top: 16px;
+  padding-block: 10px;
+}
+
+.month {
+  display: grid;
+  gap: 56px;
+}
+
+.month ol {
+  margin-top: 56px;
+  padding: 0;
+  list-style: none;
+}
+
+.month li {
+  padding-block: 28px;
+  border-top: 1px solid var(--rule);
+}
+
+.month h3 {
+  font-size: clamp(2.25rem, 3.4vw, 3.5rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.month li p {
+  max-width: 30ch;
+  margin-top: 12px;
+  color: var(--ink-soft);
+}
+
+.why .large {
+  max-width: 32ch;
+  margin-top: 32px;
+  color: var(--ink-soft);
+}
+
+/* Contact */
+
+.contact {
+  margin-top: var(--section);
+  background: var(--cherry);
+  color: #fff;
+}
+
+.contact ::selection {
+  background: #fff;
+  color: var(--cherry);
+}
+
+.contact :focus-visible {
+  outline-color: #fff;
+}
+
+.contact-inner,
+.contact footer {
+  max-width: calc(var(--max) + var(--margin) * 2);
+  margin-inline: auto;
+  padding-inline: var(--margin);
+}
+
+.contact-inner {
+  padding-block: 96px 88px;
+}
+
+.contact h2 {
+  font-size: clamp(3.75rem, 11vw, 11rem);
+  line-height: 0.9;
+}
+
+.contact-actions {
+  display: grid;
+  gap: 28px;
+  margin-top: 56px;
+}
+
+.contact-actions .button {
+  width: 100%;
+}
+
+.contact-actions p {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.contact-actions em {
+  padding: 5px 8px 3px;
+  background: #fff;
+  color: var(--cherry);
+  font-size: var(--small);
+  line-height: 1.1;
+  font-style: normal;
+}
+
+.button.light {
+  background: #fff;
+  color: var(--cherry);
+}
+
+.button.line {
+  background: none;
+  box-shadow: inset 0 0 0 1px #fff;
+}
+
+.button.light:hover,
+.button.line:hover {
+  background: var(--ink);
+  color: #fff;
+}
+
+.contact-film {
+  display: none;
+}
+
+.contact footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 32px;
+  padding-block: 24px calc(28px + env(safe-area-inset-bottom));
+  font-size: var(--small);
+}
+
+.contact footer p:first-child {
+  margin-right: auto;
+}
+
+/* WhatsApp within thumb reach on phones */
+
+.dock {
+  position: fixed;
+  z-index: 9;
+  inset: auto 0 0;
+  min-height: calc(64px + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.45s;
+}
+
+.dock[inert] {
+  visibility: hidden;
+  transform: translateY(100%);
+}
+
+/* Desktop and tablet */
+
+@media (min-width: 700px) {
+  .dock,
+  .steak-phone {
+    display: none;
+  }
+
+  .header {
+    position: fixed;
+    background: var(--ground);
+    color: var(--ink);
+  }
+
+  .header nav {
+    display: flex;
+    gap: 32px;
+  }
+
+  .wordmark {
+    padding: 0;
+    background: none;
+  }
+
+  .wordmark:focus-visible,
+  .films-toggle:focus-visible {
+    outline-offset: 4px;
+  }
+
+  .films-toggle {
+    place-items: center end;
+    width: 6em;
+    background: none;
+    color: var(--ink-soft);
+  }
+
+  .films-toggle .icon {
+    display: none !important;
+  }
+
+  .films-toggle span {
+    position: static;
+    clip-path: none;
+  }
+
+  .stage {
+    --top: calc(var(--header) + 8px);
+    --row-gap: clamp(56px, 6vw, 96px);
+    --lead-h: min(100svh - var(--header) - 40px, var(--lead-max, 900px), 38vw * 16 / 9);
+    --lead-w: calc(var(--lead-h) * 9 / 16);
+    --left: calc(min(100vw, var(--max) + var(--margin) * 2) - var(--margin) * 2 - var(--lead-w) - var(--gap));
+    grid-template-columns: minmax(0, 1fr) var(--lead-w);
+    column-gap: var(--gap);
+  }
+
+  .hero h1,
+  .hero-offer p {
+    filter: none;
+  }
+
+  .hero {
+    z-index: 0;
+    grid-area: 1 / 1;
+    gap: clamp(24px, 4.4svh, 48px);
+    height: var(--lead-h);
+    margin-top: var(--top);
+    padding: 0;
+    color: inherit;
+    opacity: 1;
+  }
+
+  .hero h1 {
+    font-size: min(25svh, (var(--lead-h) - 112px) / 2.64, var(--left) / 3.3, 15.5rem);
+  }
+
+  .hero-offer {
+    grid-template-columns: auto auto;
+    justify-content: start;
+    align-items: center;
+    gap: clamp(32px, 4vw, 64px);
+  }
+
+  .hero-offer p {
+    font-size: clamp(1.375rem, 2.1vw, 2rem);
+  }
+
+  .rail {
+    z-index: 2;
+    grid-area: 1 / 2 / 3 / 3;
+    margin: var(--top) 0 0;
+  }
+
+  .lead {
+    position: sticky;
+    top: var(--top);
+  }
+
+  .lead-frame {
+    height: var(--lead-h);
+    clip-path: none;
+  }
+
+  .lead-work,
+  .lead figcaption {
+    display: block;
+  }
+
+  :root:not(.is-work) .lead-work,
+  .is-work .lead-hero {
+    visibility: hidden;
+  }
+
+  :root:not(.is-work) .lead figcaption {
+    visibility: hidden;
+  }
+
+  .wall-a h2,
+  .wall-a figcaption,
+  .lead figcaption {
+    opacity: var(--landed, 1);
+  }
+
+  .hero-offer {
+    opacity: calc(1 - var(--clears, 0));
+  }
+
+  /* A margin of page colour, so frames part cleanly as they slide past each other. */
+  .lead-frame,
+  .wall .film {
+    box-shadow: 0 0 0 var(--gap) var(--ground);
+  }
+
+  .work {
+    display: contents;
+  }
+
+  .wall {
+    display: grid;
+    gap: var(--gap);
+  }
+
+  .wall .piece {
+    order: 0;
+  }
+
+  .wall-a {
+    position: relative;
+    z-index: 1;
+    grid-area: 2 / 1;
+    grid-template-columns: 34fr 63fr;
+    align-items: end;
+    margin-top: clamp(96px, 11vw, 176px);
+  }
+
+  /* Lands the Work link at the moment the wall has opened. */
+  .work-anchor {
+    top: auto;
+    bottom: 0;
+    height: calc(var(--lead-h) + 14px + 1.35 * var(--small));
+    scroll-margin-top: -16px;
+  }
+
+  .wall-a h2 {
+    position: absolute;
+    grid-area: 1 / 1 / 2 / 2;
+    align-self: start;
+    margin: 0;
+    font-size: clamp(2rem, 3.6vw, 3.5rem);
+  }
+
+  .wall .cocktails {
+    grid-area: 1 / 1;
+  }
+
+  .wall .prawns {
+    grid-area: 1 / 2;
+  }
+
+  .prawns .film {
+    width: 100%;
+    max-height: calc(var(--lead-h) * 0.92);
+  }
+
+  .cocktails .film {
+    width: 100%;
+    max-height: calc(var(--lead-h) * 0.78);
+  }
+
+  .wall-b {
+    z-index: 0;
+    grid-area: 3 / 1 / 4 / 3;
+    grid-template-columns: 31fr 33fr 29fr;
+    align-items: start;
+    margin-top: var(--row-gap);
+  }
+
+  .wall-b .cherry {
+    z-index: 1;
+  }
+
+  .wall-b .gold {
+    z-index: 2;
+  }
+
+  .wall-b [data-fan] figcaption {
+    opacity: var(--open, 1);
+  }
+
+  .wall-b .piece {
+    grid-column: auto;
+    justify-self: stretch;
+    width: auto;
+  }
+
+  .strip {
+    grid-template-columns: repeat(10, 1fr);
+    margin-top: clamp(56px, 6vw, 96px);
+  }
+
+  .package-terms {
+    grid-template-columns: 7fr 4fr;
+    justify-content: space-between;
+    gap: 64px;
+    margin-top: clamp(48px, 4.5vw, 72px);
+  }
+
+  .month {
+    grid-template-columns: min(30vw, 420px) 1fr;
+    gap: clamp(32px, 6vw, 96px);
+  }
+
+  .month-film {
+    order: -1;
+    align-self: start;
+  }
+
+  .month-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 48px;
+  }
+
+  .month ol {
+    margin: 0;
+  }
+
+  .month li {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: baseline;
+    gap: 24px;
+    padding-block: 22px 30px;
+  }
+
+  .month li p {
+    margin: 0;
+  }
+
+  .why h2 {
+    font-size: clamp(4rem, 9.2vw, 9.25rem);
+    max-width: 12ch;
+  }
+
+  .why .large {
+    margin-left: auto;
+    margin-top: 48px;
+    width: calc((100% - 48px) * 6 / 11);
+    max-width: none;
+    padding-right: 10%;
+  }
+
+  .contact-inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 48px;
+    padding-block: 96px;
+  }
+
+  .contact-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 64px;
+  }
+
+  .contact-film {
+    display: block;
+    height: min(72svh, 720px, 60vw);
+    width: auto;
+  }
+
+  .contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+    margin: 0;
+  }
+
+
+  .contact-actions p {
+    justify-content: flex-start;
+  }
+}
+
+@media (min-width: 700px) and (max-width: 959px) {
+  .wall-a h2 {
+    position: static;
+    grid-area: 1 / 1 / 2 / 3;
+    margin-bottom: 12px;
+  }
+
+  .wall .cocktails {
+    grid-area: 2 / 1;
+  }
+
+  .wall .prawns {
+    grid-area: 2 / 2;
+  }
+
+  /* Narrow columns can wrap a caption, so every one reserves two lines. */
+  .wall-a figcaption,
+  .lead figcaption {
+    min-height: calc(14px + 2.7 * var(--small));
+  }
+
+  .work-anchor {
+    height: calc(var(--lead-h) + 14px + 2.7 * var(--small));
+  }
+
+  .month li {
+    display: block;
+  }
+
+  .month li p {
+    margin-top: 12px;
+  }
+
+  .contact-actions p {
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 700px) and (max-width: 959px) and (orientation: portrait) {
+  .hero-offer {
+    grid-template-columns: auto;
+    justify-content: start;
+  }
+
+  .hero-offer .button {
+    justify-self: start;
+  }
+}
+
+/* Most films are 720px wide, so dense screens get smaller frames to keep them crisp. */
+@media (min-width: 700px) and (min-resolution: 1.5dppx) {
+  :root {
+    --max: 1320px;
+  }
+
+  .stage {
+    --lead-max: 800px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

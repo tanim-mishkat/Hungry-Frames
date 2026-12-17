@@ -1,0 +1,23 @@
+// Makes small WebP posters from the JPEGs in public/clips. Run after replacing a poster.
+import { mkdir, readdir } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import sharp from 'sharp';
+
+const source = new URL('../public/clips/', import.meta.url);
+const target = new URL('posters/', source);
+const widths = [480, 720, 1080];
+
+await mkdir(target, { recursive: true });
+const posters = (await readdir(source)).filter((file) => file.endsWith('.jpg'));
+
+for (const file of posters) {
+  const image = sharp(fileURLToPath(new URL(file, source)));
+  const { width } = await image.metadata();
+  const exif = { IFD0: { ImageDescription: `Frame from ${file.replace('.jpg', '.mp4')}` } };
+  for (const w of widths.filter((w) => w <= width)) {
+    const name = file.replace('.jpg', `-${w}.webp`);
+    const output = fileURLToPath(new URL(name, target));
+    const { size } = await image.clone().resize(w).webp({ quality: 78 }).withExif(exif).toFile(output);
+    console.log(name, `${Math.round(size / 1024)} KB`);
+  }
+}

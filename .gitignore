@@ -1,0 +1,7 @@
+# Original footage, never committed
+/_clips/
+
+# Build output and dependencies
+node_modules/
+dist/
+.astro/
