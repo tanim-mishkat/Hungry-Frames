@@ -17,7 +17,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)');
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
 const ease = (n: number) => (n < 0.5 ? 4 * n ** 3 : 1 - (2 - 2 * n) ** 3 / 2);
 const span = (n: number, from: number, to: number) => clamp((n - from) / (to - from));
-const shift = (x: number, y: number) => (x || y ? `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)` : '');
+const shift = (x: number, y: number) => (x || y ? `translate3d(${x.toFixed(1)}px, ${y.toFixed(2)}px, 0)` : '');
 
 function offsetIn(element: HTMLElement, ancestor: HTMLElement) {
   let x = 0;
@@ -42,7 +42,7 @@ if (stage && rail && lead && leadFrame) {
     const film = figure.querySelector<HTMLElement>('[data-film]')!;
     const first = !figure.closest('.wall-b');
     film.style.transformOrigin = first ? 'bottom' : 'top';
-    return { figure, film, first, from, to, left: 0, width: 0, dx: 0, drop: 0, scale: 1 };
+    return { figure, film, first, from, to, dx: 0, scale: 1 };
   });
 
   let dock = 1;
@@ -52,9 +52,11 @@ if (stage && rail && lead && leadFrame) {
   function measure() {
     const railAt = offsetIn(rail!, stage!);
     const width = leadFrame!.offsetWidth;
-    const height = leadFrame!.offsetHeight;
+    const height = leadFrame!.getBoundingClientRect().height;
     const top = wide.matches ? parseFloat(getComputedStyle(lead!).top) || 0 : 0;
-    dock = wide.matches ? railAt.y + rail!.offsetHeight - lead!.offsetHeight - top : innerHeight * 0.5;
+    // Exact heights, not rounded ones, or the row sits a pixel off the lead as it travels.
+    const railEnd = rail!.getBoundingClientRect().bottom - stage!.getBoundingClientRect().top;
+    dock = wide.matches ? railEnd - lead!.getBoundingClientRect().height - top : innerHeight * 0.5;
     const anchorAt = offsetIn(anchor, stage!);
     secondTop = anchorAt.y;
 
@@ -62,12 +64,10 @@ if (stage && rail && lead && leadFrame) {
       const at = offsetIn(piece.film, stage!);
       const w = piece.film.offsetWidth;
       const h = piece.film.offsetHeight;
-      ({ left: piece.left, width: piece.width } = piece.figure.getBoundingClientRect());
       const source = piece.first
         ? { x: railAt.x + rail!.offsetWidth - width, w: width, h: height }
         : { x: anchorAt.x, w: anchor.offsetWidth, h: anchor.offsetHeight };
       piece.dx = source.x + source.w / 2 - (at.x + w / 2);
-      piece.drop = piece.first ? dock + top + height - (at.y + h) : 0;
       piece.scale = Math.min(1, (source.w * 0.96) / w, (source.h * 0.96) / h);
     }
     update();
@@ -96,20 +96,12 @@ if (stage && rail && lead && leadFrame) {
 
     // The second row opens as it rises: 0 at the foot of the screen, 1 at the top.
     const risen = 1 - (secondTop - y) / innerHeight;
-    for (const { figure, film, first, from, to, left, width, dx, drop, scale } of pieces) {
+    for (const { figure, film, first, from, to, dx, scale } of pieces) {
       const open = moves ? ease(span(first ? progress : risen, from, to)) : 1;
       const back = 1 - open;
-      figure.style.transform = first ? shift(0, lift + drop * back) : '';
+      figure.style.transform = first ? shift(0, lift) : '';
       figure.style.setProperty('--open', span(open, 0.97, 1).toFixed(2));
-      if (back) {
-        // Keep the leading edge on a whole pixel, or the frame behind shows as a hairline.
-        const size = 1 - back * (1 - scale);
-        const inset = left + (width * (1 - size)) / 2;
-        const x = Math.round(inset + dx * back) - inset;
-        film.style.transform = `translate3d(${x.toFixed(3)}px, 0, 0) scale(${size.toFixed(5)})`;
-      } else {
-        film.style.transform = '';
-      }
+      film.style.transform = back ? `${shift(dx * back, 0)} scale(${(1 - back * (1 - scale)).toFixed(4)})` : '';
       hold(film, open === 0);
     }
   }

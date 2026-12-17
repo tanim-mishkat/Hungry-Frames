@@ -199,7 +199,7 @@ Flat. There are no drop shadows on surfaces. Depth comes from frames passing in 
 ### Shadow Vocabulary
 
 - **Type on film** (`filter: drop-shadow(0 0 3px rgb(20 6 4 / 0.75)) drop-shadow(0 0 12px rgb(20 6 4 / 0.9))`): phones only, on the tagline and the offer. It keeps white type readable over bright flames without dimming the film. It is a filter on each whole block, so one line's shadow never greys the line above.
-- **Frame parting** (`box-shadow: 0 0 0 var(--gap) var(--ground)`): a solid margin of page colour from 700px, so frames separate cleanly as they pass. It is spacing, not a shadow.
+- **Frame parting:** a solid margin of page colour from 700px, so frames separate cleanly as they pass. The lead frame uses `box-shadow: 0 0 0 var(--gap) var(--ground)`. Sliding frames sit on one sheet of page colour (`.wall .film::before`), so no hairline shows at their edges. It is spacing, not a shadow.
 
 The film itself is never tinted or dimmed. Small controls over it sit on solid ground-coloured plates instead.
 

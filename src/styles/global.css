@@ -717,9 +717,27 @@ figcaption {
   }
 
   /* A margin of page colour, so frames part cleanly as they slide past each other. */
-  .lead-frame,
-  .wall .film {
+  .lead-frame {
     box-shadow: 0 0 0 var(--gap) var(--ground);
+  }
+
+  /* One sheet under the whole frame: a shadow would leave a hairline at its edge. */
+  .wall .film {
+    isolation: isolate;
+    overflow: visible;
+    background: none;
+  }
+
+  .wall .film::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: calc(var(--gap) * -1);
+    background: var(--ground);
+  }
+
+  .wall .film img {
+    background: var(--rule);
   }
 
   .work {
