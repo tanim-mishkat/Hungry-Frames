@@ -48,7 +48,6 @@ if (button && sheet) {
     if (next) lenis?.stop();
     else lenis?.start();
     root.classList.toggle('menu-open', next);
-    document.dispatchEvent(new Event('menuchange'));
 
     if (next) {
       sheet.hidden = false;

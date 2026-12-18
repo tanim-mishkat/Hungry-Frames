@@ -1,0 +1,23 @@
+---
+// The ad radius: a restaurant in the middle, and the people around it lighting up as each ring passes.
+// Decorative. Places come from a fixed golden-angle spiral, so every build draws the same picture.
+const size = 600;
+const centre = size / 2;
+const reach = 270;
+const people = Array.from({ length: 64 }, (_, i) => {
+  const share = Math.sqrt((i + 3.5) / 68);
+  const angle = i * 2.39996 + Math.sin(i * 7.3) * 0.35;
+  return {
+    x: (centre + Math.cos(angle) * reach * share).toFixed(1),
+    y: (centre + Math.sin(angle) * reach * share).toFixed(1),
+    delay: `${(share * 2.6).toFixed(2)}s`,
+  };
+});
+---
+
+<svg class="radius" viewBox={`0 0 ${size} ${size}`} aria-hidden="true" data-radius>
+  {[1, 2 / 3, 1 / 3].map((share) => <circle class="radius-ring" cx={centre} cy={centre} r={reach * share} />)}
+  <circle class="radius-wave" cx={centre} cy={centre} r={reach} />
+  {people.map(({ x, y, delay }) => <circle class="radius-person" cx={x} cy={y} r="4" style={`--d: ${delay}`} />)}
+  <circle class="radius-centre" cx={centre} cy={centre} r="11" />
+</svg>

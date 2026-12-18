@@ -7,7 +7,7 @@ import Film from '../components/Film.astro';
 import Icon from '../components/Icon.astro';
 import Mark from '../components/Mark.astro';
 import Viewer from '../components/Viewer.astro';
-import { contact, copy, hero, messages, shots, whatsappLink } from '../data/site';
+import { contact, copy, hero, messages, soundUrl, whatsappLink } from '../data/site';
 
 interface Props {
   title?: string;
@@ -15,15 +15,14 @@ interface Props {
 }
 
 const {
-  title = 'Hungry Frames | Food films and photos for London restaurants',
-  description = 'One shoot a month. A full month of content. Around 20 short videos and around 12 photos for restaurants, cafes and hospitality in London, posted for you.',
+  title = 'Hungry Frames | Social media content and Meta ads for London restaurants',
+  description = 'A social media agency for London restaurants. 10 videos, 10 photos and Meta ads in your 20-mile radius, every month.',
 } = Astro.props;
 
 // nav: the data-nav value of the sections each link covers.
 const links = [
+  { href: '#services', label: 'Services', nav: 'services' },
   { href: '#work', label: 'Work', nav: 'work' },
-  { href: '#package', label: 'Services', nav: 'services' },
-  { href: '#studio', label: 'Studio', nav: 'studio' },
 ];
 const allLinks = [...links, { href: '#contact', label: 'Contact', nav: 'contact' }];
 const whatsapp = whatsappLink(messages.general);
@@ -53,10 +52,15 @@ const tel = `tel:${contact.phone.number}`;
       <nav aria-label="Main">
         {links.map(({ href, label, nav }) => <a href={href} data-nav-link={nav}>{label}</a>)}
       </nav>
-      <a class="talk" href="#contact">Let’s talk<Icon name="arrow-out" /></a>
-      <button class="menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu" data-menu-button hidden>
-        <span></span><span></span>
-      </button>
+      <div class="header-end">
+        <button class="icon-button" type="button" aria-label="Sound" aria-pressed="false" data-sound data-sound-track={soundUrl('page')} hidden>
+          <Icon name="sound-off" /><Icon name="sound" />
+        </button>
+        <a class="talk" href="#contact">Let’s talk</a>
+        <button class="menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu" data-menu-button hidden>
+          <span></span><span></span>
+        </button>
+      </div>
     </header>
 
     <div class="menu" id="menu" data-menu data-lenis-prevent hidden>
@@ -65,30 +69,18 @@ const tel = `tel:${contact.phone.number}`;
       </nav>
       <div class="menu-foot">
         <a class="button" href={whatsapp}>Message us on WhatsApp<Icon name="arrow-out" /></a>
-        <a class="link" href={tel}>Call {contact.phone.label}</a>
-        <p class="menu-line">{copy.footerLine}</p>
+        <a class="link" href={tel}>{contact.phone.label}</a>
       </div>
     </div>
 
     <main id="main">
-      <section class="hero" aria-labelledby="tagline" data-hero data-tone="film">
+      <section class="hero" aria-labelledby="tagline" data-tone="film">
         <Film clip={hero.wide} portrait={hero.tall} class="hero-film" sizes="100vw" priority />
-        <div class="hero-body">
+        <div class="hero-body" data-hero-body>
           <h1 id="tagline"><span>Salt,</span> <span>Camera,</span> <em>Action.</em></h1>
-          <div class="hero-foot">
-            <div class="hero-copy">
-              <p>{copy.offer}</p>
-              <div class="hero-actions" data-enquire>
-                <a class="button" href={whatsapp}>Message us on WhatsApp<Icon name="arrow-out" /></a>
-                <button class="link" type="button" data-play-all hidden>Watch the films</button>
-              </div>
-            </div>
-            <div class="hero-meta meta">
-              <p data-shots={JSON.stringify(shots)} aria-hidden="true" hidden><span data-shot-count></span><span data-shot-label></span></p>
-              <button type="button" class="films-toggle" data-films-toggle hidden>
-                <Icon name="pause" /><Icon name="play" /><span data-films-label>Pause films</span>
-              </button>
-            </div>
+          <div class="hero-copy">
+            <p>{copy.intro}</p>
+            <a class="button" href={whatsapp}>Message us on WhatsApp<Icon name="arrow-out" /></a>
           </div>
         </div>
       </section>
@@ -97,37 +89,14 @@ const tel = `tel:${contact.phone.number}`;
     </main>
 
     <footer class="footer" data-footer data-tone="ink">
-      <div class="wrap">
-        <div class="footer-columns">
-          <div>
-            <p class="footer-head">Hungry Frames</p>
-            <p>{copy.footerLine}</p>
-          </div>
-          <nav aria-label="Footer">
-            <p class="footer-head">Explore</p>
-            {allLinks.map(({ href, label }) => <a class="link" href={href}>{label}</a>)}
-          </nav>
-          <div data-enquire>
-            <p class="footer-head">Connect</p>
-            <a class="link" href={whatsapp}>WhatsApp</a>
-            <a class="link" href={tel}>{contact.phone.label}</a>
-          </div>
-        </div>
-        <p class="footer-word" aria-hidden="true"><Mark />Hungry Frames</p>
-        <div class="footer-end">
-          <p>© {new Date().getFullYear()} Hungry Frames</p>
-          <a class="link" href="#main">Back to top<Icon name="up" /></a>
-        </div>
-      </div>
+      <p class="wrap">© {new Date().getFullYear()} Hungry Frames</p>
     </footer>
-
-    <a class="button dock" href={whatsapp} data-dock inert>Message us<Icon name="arrow-out" /></a>
 
     <Viewer />
 
     <script>
       import '../scripts/films';
-      import '../scripts/hero';
+      import '../scripts/sound';
       import '../scripts/viewer';
       import '../scripts/chrome';
       import '../scripts/menu';

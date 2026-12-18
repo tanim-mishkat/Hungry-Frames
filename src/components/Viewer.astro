@@ -1,37 +1,25 @@
 ---
-// The cinematic viewer: one portfolio film at a time, full screen. viewer.ts fills and drives it.
-import { catalogue, clipUrl, work } from '../data/site';
+// The viewer: one portfolio film at a time, full screen. viewer.ts fills and drives it.
+import { clipUrl, soundUrl, work } from '../data/site';
 import Icon from './Icon.astro';
 
-const films = work.map(({ file, ...film }, i) => ({
-  ...film, number: catalogue(i), src: clipUrl(`${file}.mp4`), poster: clipUrl(`${file}.jpg`),
+const films = work.map(({ file, width, height, title, alt, sound }) => ({
+  width, height, title, alt, src: clipUrl(`${file}.mp4`), poster: clipUrl(`${file}.jpg`), sound: soundUrl(sound),
 }));
 ---
 
-<dialog class="viewer" data-viewer aria-labelledby="viewer-title" data-lenis-prevent>
-  <div class="viewer-top">
-    <p class="meta" data-viewer-count></p>
-    <button type="button" class="viewer-button" data-viewer-close aria-label="Close"><Icon name="close" /></button>
+<dialog class="viewer" data-viewer aria-label="Our films" data-lenis-prevent>
+  <div class="viewer-bar">
+    <button type="button" class="icon-button" data-sound aria-label="Sound" aria-pressed="false"><Icon name="sound-off" /><Icon name="sound" /></button>
+    <button type="button" class="icon-button" data-viewer-close aria-label="Close"><Icon name="close" /></button>
   </div>
-  <div class="viewer-stage" data-viewer-stage>
-    <video data-viewer-video playsinline disablepictureinpicture preload="auto"></video>
+  <div class="viewer-stage" data-viewer-stage tabindex="-1">
+    <video data-viewer-video muted loop playsinline disablepictureinpicture preload="auto"></video>
   </div>
   <div class="viewer-bar">
-    <div class="viewer-caption" aria-live="polite">
-      <p class="viewer-title" id="viewer-title" data-viewer-title></p>
-      <p class="viewer-detail" data-viewer-detail></p>
-    </div>
-    <div class="viewer-progress">
-      <input type="range" min="0" max="1" step="any" value="0" aria-label="Position in film" data-viewer-seek />
-      <span class="meta" data-viewer-time></span>
-    </div>
-    <div class="viewer-controls">
-      <button type="button" class="viewer-button" data-viewer-prev aria-label="Previous film"><Icon name="prev" /></button>
-      <button type="button" class="viewer-button" data-viewer-play aria-label="Pause"><Icon name="play" /><Icon name="pause" /></button>
-      <button type="button" class="viewer-button" data-viewer-next aria-label="Next film"><Icon name="next" /></button>
-      <button type="button" class="viewer-button" data-viewer-sound aria-label="Sound" aria-pressed="false"><Icon name="sound-off" /><Icon name="sound" /></button>
-      <button type="button" class="viewer-button" data-viewer-full aria-label="Full screen"><Icon name="expand" /></button>
-    </div>
+    <button type="button" class="icon-button" data-viewer-prev aria-label="Previous film"><Icon name="prev" /></button>
+    <p aria-live="polite" aria-atomic="true"><span data-viewer-count></span> <span class="unseen" data-viewer-title></span></p>
+    <button type="button" class="icon-button" data-viewer-next aria-label="Next film"><Icon name="next" /></button>
   </div>
   <script type="application/json" data-viewer-films set:html={JSON.stringify(films)} />
 </dialog>

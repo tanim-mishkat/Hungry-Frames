@@ -1,6 +1,6 @@
 # Hungry Frames
 
-The one-page site for **Hungry Frames**, a food photo and video studio for London restaurants, cafes and hospitality businesses.
+The one-page site for **Hungry Frames**, a social media and content agency for London restaurants, cafes and hospitality businesses.
 
 - **Live:** https://hungry-frames.vercel.app
 - **Stack:** Astro 7 (static), vanilla TypeScript, plain CSS, GSAP (ScrollTrigger, SplitText) and Lenis for the scroll motion. Hosted on Vercel, and every push to `main` deploys.
@@ -28,4 +28,4 @@ npm run dev       # http://localhost:4321
 npm run build     # static output in dist/
 ```
 
-The original footage is not in this repo. The web films, posters and photos in `public/` are all the build needs.
+The original footage is not in this repo. The web films, posters, photos and sound in `public/` are all the build needs.

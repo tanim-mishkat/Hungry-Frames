@@ -2,7 +2,7 @@
 
 This is the entry point for every AI agent and every person working on this repo. It holds the rules. The other documents hold the state, the history and the detail, and they link back here.
 
-**Hungry Frames** is a food photo and video studio for London restaurants, cafes and hospitality businesses. This repo is its one-page marketing site.
+**Hungry Frames** is a social media and content agency for London restaurants, cafes and hospitality businesses. It makes the videos and photos, posts them, and runs the Meta ads. This repo is its one-page marketing site. **The page must read as an agency, never as a cafe or a food business** (D-37).
 - Live: https://hungry-frames.vercel.app (no custom domain yet)
 - Source: https://github.com/tanim-mishkat/Hungry-Frames (**public**)
 - Stack: Astro 7 (static output), vanilla TypeScript, plain CSS, `sharp`.
@@ -25,25 +25,26 @@ This is the entry point for every AI agent and every person working on this repo
 The owner set these. They hold even when a task seems to need otherwise. If one blocks you, stop and ask the owner.
 
 ### Content and brand
-- British English only. Clear, confident, no hype. Few words.
+- British English only. Clear, confident, no hype.
+- **Minimal text** (D-40): no captions, no labels, no text that explains how to use the page. Do not assume the visitor needs guiding.
 - **Never invent** clients, results, reviews, testimonials, numbers or logos. Use only what PRODUCT.md confirms.
 - **Never name** the businesses whose food appears in the films, and never show their logos or signage. Captions describe the food.
 - **Never call anyone a client** until the owner confirms it in PRODUCT.md.
 - **Pricing is never shown.** The only route to pricing is the "Message us for pricing" WhatsApp link.
 - Enquiries go by **WhatsApp or phone only**: one number for both, 07305 769100 (+44 7305 769100). No forms and no email route.
-- Ads and marketing are an optional add-on and are **never** described as part of the monthly package.
-- "Around 20 short videos" and "Around 12 photos" are working figures. Always keep the word "Around".
+- **The offer, every month** (D-37): 10 videos, 10 photos, and Meta ads in the restaurant's 20-mile radius to drive traffic. Keep all three prominent.
+- PRODUCT.md still gives the earlier offer (around 20 videos, around 12 photos, ads as an add-on). On those points D-37 is newer and wins, until the owner has PRODUCT.md updated (T-20).
 
 ### Footage and images
 - **No repetitions (binding).** Each moment of footage and each dish appears **once** on the page. Stills come only from moments that are not used as video. Check the ledger in docs/FOOTAGE.md before adding or moving any media.
 - **Never upscale.** Never encode a film, poster or photo larger than its source crop.
-- Real footage only. No AI-generated or stock imagery.
+- **The portfolio is our own footage only.** Free stock is allowed for process and agency imagery: cameras, screens, phones (D-39). Record its source and licence in docs/FOOTAGE.md. No AI-generated imagery.
 - **CircleMotion Studio** is a separate name, not part of Hungry Frames, and the owner allows its clips. Prefer moments without its mark. Never blur, clone or paint it out; framing a crop so the mark falls outside is the accepted method.
 - The original footage lives in `_clips/`. It is **never** committed or uploaded: `_clips/` is excluded by both `.gitignore` and `.vercelignore`. Never change that.
 - Web media is cut **only** by `scripts/cut.mjs`, whose recipes are the source of truth, and by `scripts/posters.mjs`. No hand-made exports.
-- **One film plays at a time**, and only while on screen (D-32). Respect `prefers-reduced-motion` and data saver. Keep the hero's "Pause films" button, tap-to-pause on the non-Work films, the Work films' sound buttons and the viewer working.
+- **One film plays at a time**, and only while on screen (D-32). Respect `prefers-reduced-motion` and data saver. There is no pause control on the page (D-38); in the viewer, a press or Space pauses.
 - **No place names on films.** At least one original was not shot in London.
-- **Sound:** films autoplay muted. Only the eight Work films carry sound, and only one film may play sound at a time (D-25).
+- **Sound is on by default, and one button mutes it** (D-38). The films are silent files; one `<audio>` plays one soundtrack at a time. Browsers refuse sound until the visitor's first press, so it starts there.
 
 ### Git, deploys and secrets
 - **Never push to `main` without the owner's explicit go-ahead for that push.** A push to `main` deploys to production. An approval for one push does not cover the next.
@@ -56,29 +57,30 @@ The owner set these. They hold even when a task seems to need otherwise. If one 
 ## Project map
 
 ```
-src/layouts/Base.astro       Head, header (with the phone menu), hero, footer, dock, viewer.
-src/pages/index.astro        The sections below the hero: Work, statement, photographs, package, process, studio, questions, contact.
-src/styles/global.css        Tokens in :root; base, header, films, hero, menu, viewer, footer, dock.
+src/layouts/Base.astro       Head, header (with the sound button and phone menu), hero, footer, viewer.
+src/pages/index.astro        The sections below the hero: offer, ads, Work, process, contact.
+src/styles/global.css        Tokens in :root; base, header, films, hero, menu, viewer, footer.
 src/styles/home.css          The sections below the hero.
-src/data/site.ts             All content: contact, WhatsApp messages, hero shots, films, photos, steps, terms, questions, copy.
+src/data/site.ts             All content: contact, WhatsApp messages, hero and Work films, steps, offer, copy.
 src/components/Film.astro    A film: responsive poster <picture> plus a lazy <video data-src>.
-src/components/Tile.astro    A portfolio film with its caption and film number.
 src/components/Photo.astro   A responsive photo from public/photos.
+src/components/Radius.astro  The 20-mile radius drawing in the ads section.
 src/components/Viewer.astro  The full-screen film viewer (a native dialog).
 src/components/Icon.astro    Inline SVG line icons, for controls and links only.
 src/components/Mark.astro    The logo: a viewfinder with a bitten corner and a recording light (D-28). public/favicon.svg repeats it.
-src/scripts/films.ts         Plays one film at a time; tap-to-pause; the pause button; one-at-a-time sound.
-src/scripts/hero.ts          The hero's live shot count and label.
-src/scripts/viewer.ts        The viewer: open, play through, keys, swipe, seek, full screen.
+src/scripts/films.ts         Plays one film at a time; films in the Work wall take turns.
+src/scripts/sound.ts         The soundtrack: on by default, the sound buttons, the remembered choice.
+src/scripts/viewer.ts        The viewer: open, keys, swipe, pause, each film's own soundtrack.
 src/scripts/motion.ts        GSAP (ScrollTrigger, SplitText) and Lenis smooth scroll, shared.
 src/scripts/home.ts          The scroll motion of the sections below the hero.
 src/scripts/menu.ts          The phone menu: open and close animation, focus, Escape, scroll lock.
-src/scripts/chrome.ts        Header tone, hiding and current link; when the phone WhatsApp button shows.
-src/assets/fonts/            Instrument Serif, Manrope and IBM Plex Mono (latin), self-hosted.
-scripts/cut.mjs              Cuts films, posters and photos from _clips/ originals (needs ffmpeg).
+src/scripts/chrome.ts        Header tone and current link.
+src/assets/fonts/            Instrument Serif and Manrope (latin), self-hosted.
+scripts/cut.mjs              Cuts films, posters, photos and sound from _clips/ originals (needs ffmpeg).
 scripts/posters.mjs          Makes responsive WebP posters from public/clips/*.jpg.
 public/clips/                Web films (.mp4) and poster frames (.jpg). The WebP posters are in posters/.
-public/photos/               Stills (WebP, 360 px and full width).
+public/photos/               The four process photos (WebP, 480 px and full width).
+public/sound/                Soundtracks (.m4a).
 PRODUCT.md / DESIGN.md       Product truth and the design system.
 .impeccable/                 Impeccable design-skill state. Its mocks/ and review/ subfolders are ignored by Git.
 .claude/                     Claude Code skill (impeccable) and subagents, shared with the repo.
@@ -95,8 +97,8 @@ npm ci                 # install (Node 22; Astro 7 needs >= 22)
 npm run dev            # dev server at http://localhost:4321
 npm run build          # static build to dist/; must finish with no errors
 npm run preview        # serve dist/ at http://localhost:4321
-npm run cut            # re-cut ALL films, posters and photos (needs _clips/ and ffmpeg)
-node scripts/cut.mjs torch scallops   # re-cut only the named films or photos
+npm run cut            # re-cut ALL films, posters, photos and sound (needs _clips/ and ffmpeg)
+node scripts/cut.mjs torch film page   # re-cut only the named films, photos or sounds
 npm run posters        # rebuild the WebP posters from public/clips/*.jpg
 ```
 

@@ -1,19 +1,15 @@
 ---
-export type IconName = 'arrow-out' | 'up' | 'prev' | 'next' | 'play' | 'pause' | 'sound' | 'sound-off' | 'expand' | 'close';
+export type IconName = 'arrow-out' | 'prev' | 'next' | 'sound' | 'sound-off' | 'close';
 
 interface Props { name: IconName }
 const { name } = Astro.props;
 
 const paths: Record<IconName, string> = {
   'arrow-out': 'M7 17 17 7M8.5 7H17v8.5',
-  up: 'M12 19V5M6 11l6-6 6 6',
   prev: 'M14.5 5.5 8 12l6.5 6.5',
   next: 'M9.5 5.5 16 12l-6.5 6.5',
-  play: 'M8 5.5v13L18.5 12z',
-  pause: 'M8.5 5.5v13M15.5 5.5v13',
   sound: 'M4 9.5h3l4.5-3.8v12.6L7 14.5H4zM15 9.2a4 4 0 0 1 0 5.6M17.7 6.5a7.8 7.8 0 0 1 0 11',
   'sound-off': 'M4 9.5h3l4.5-3.8v12.6L7 14.5H4zM15.5 9.8l4.5 4.5M20 9.8l-4.5 4.5',
-  expand: 'M4.5 9V4.5H9M15 4.5h4.5V9M19.5 15v4.5H15M9 19.5H4.5V15',
   close: 'M6 6l12 12M18 6 6 18',
 };
 ---
