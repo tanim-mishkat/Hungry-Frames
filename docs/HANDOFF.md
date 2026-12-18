@@ -6,7 +6,7 @@ Where the project stands, what changed last and what to do next. Read [AGENTS.md
 
 - **Live:** https://hungry-frames.vercel.app serves the newest commit on `main`. `git log origin/main` shows which. No custom domain yet.
 - **Branches:** start new work on a fresh branch from `main`. `feat/sound-on-less-text` was fast-forward merged and is finished. `feat/motion-variants` on GitHub is stale (T-16).
-- **Waiting on the owner:** T-12 (music rights, now urgent), T-20 (PRODUCT.md), T-18 (facts and footage), T-13 (real phones), T-14 (logo), and decisions T-07 to T-09.
+- **Waiting on the owner:** T-18 (facts and footage), T-13 (real phones), T-14 (logo), and decisions T-07 to T-09.
 
 ### The page, top to bottom
 
@@ -35,18 +35,17 @@ The owner reviewed the live redesign and asked for less: no text per video in th
 1. **The page was cut down and turned round.** The offer (10 videos, 10 photos, Meta ads in a 20-mile radius) comes straight after the hero. Photographs, studio, statement, questions, captions, the dock and the footer columns are gone.
 2. **New media.** Both heroes open on a phone filming food and show an edit in progress. Four stock process photos. Seven soundtracks in `public/sound/`.
 3. **New sound.** `src/scripts/sound.ts` plays one soundtrack at a time. The film files are silent.
-4. **Checked** at 320, 390, 768, 1024, 1440, 1920 and 2560 px, with driven tests under Chrome's real autoplay policy, a contrast sweep of the whole hero loop, and a 4 Mb/s phone line. Not checked on a real phone (T-13). Nobody has listened to the music (T-12).
+4. **Checked** at 320, 390, 768, 1024, 1440, 1920 and 2560 px, with driven tests under Chrome's real autoplay policy, a contrast sweep of the whole hero loop, and a 4 Mb/s phone line. Not checked on a real phone (T-13).
 5. **Code review applied.** Among its findings: the process photo always jumped to the last step under the mouse, the dim sum poster was soft, and a soundtrack that failed to load left the sound button dead.
 6. **Pushed to `main`** with the owner's go-ahead ("push it once the review is done").
+7. **Afterwards:** the owner confirmed the music permission, and PRODUCT.md was brought up to date (D-41). Documentation only.
 
 ## Next steps (in order)
 
-1. **T-12, owner:** confirm the music may be used on a website.
-2. **T-20, owner:** say yes to updating PRODUCT.md.
-3. **T-18, owner:** footage of the team at work, client names, real ad results, social handles.
-4. **T-13:** check on a real iPhone (Safari) and an Android phone.
-5. **T-14, owner:** approve the logo, or ask for another round.
-6. Decisions T-07 to T-09 and T-16.
+1. **T-18, owner:** footage of the team at work, client names, real ad results, social handles.
+2. **T-13:** check on a real iPhone (Safari) and an Android phone.
+3. **T-14, owner:** approve the logo, or ask for another round.
+4. Decisions T-07 to T-09 and T-16.
 
 ## Environment
 

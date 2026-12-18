@@ -85,7 +85,7 @@ Mixkit's pages say its free licence covers commercial use without attribution. R
 - `page` (07, 0–80.4 s) plays under the whole page, and with `frosting` in the viewer. The other films use their original's soundtrack there: `steakhouse` (06, stops at 35 s, before a voice), `plates` (02), `dumplings` (03), `cherry`, `chef` (05) and `restaurant` (01).
 - Cut to −24 LUFS, quiet enough to play at full volume: iPhones ignore a volume set in script.
 - A local transcription found music only: no business names.
-- **Rights are not confirmed, and nobody has listened to it yet (T-12).** The originals look like Instagram downloads. Music licensed inside a social app is not licensed for a website.
+- **Rights:** the owner has permission to use this music on the website (D-41).
 
 ## Dishes already on the page
 

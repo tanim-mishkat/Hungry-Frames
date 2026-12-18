@@ -12,19 +12,19 @@ Astro, hosted on Vercel and deployed from GitHub.
 
 ## Users
 
-Primary: owners of restaurants and cafes in London, UK, who need better visuals to bring in customers. They visit the site to judge whether Hungry Frames is right for their business and to get in touch.
+Primary: owners of restaurants and cafes in London, UK, who want more customers through better content and local ads. They visit the site to judge whether Hungry Frames is right for their business and to get in touch.
 
 Also served: other hospitality businesses.
 
 ## Product Purpose
 
-Hungry Frames is a food photo and video studio that keeps a restaurant's social media supplied with content. The site exists to explain the monthly package and show the work.
+Hungry Frames is a social media and content agency for restaurants. It makes the videos and photos, posts them, and runs the Meta ads. **It is not a cafe or a food business, and the site must never look like one.** The site exists to show what a month includes and what the work looks like.
 
 Success: a restaurant or cafe owner gets in touch by phone or WhatsApp.
 
 ## Positioning
 
-One monthly shoot gives a restaurant a full month of content. Hungry Frames works only with restaurants, cafes and hospitality businesses.
+Content and ads from one team, every month. Hungry Frames works only with restaurants, cafes and hospitality businesses.
 
 ## Operating Context
 
@@ -32,19 +32,25 @@ The service runs on a monthly cycle:
 
 1. Hungry Frames visits the restaurant once a month.
 2. The team films and photographs on site.
-3. It delivers the month's short videos and photos.
-4. Hungry Frames uses them for the restaurant's social media posts.
+3. It edits the month's videos and photos.
+4. It posts them on the restaurant's social media.
+5. It runs Meta ads in the restaurant's 20-mile radius to drive traffic.
 
 ## Capabilities and Constraints
 
-**Core offer:** a monthly package, not one-off shoots. Each month includes one on-site visit, around 20 short videos, around 12 photos, and use of that content in the restaurant's social media posts.
+**The offer:** a monthly package, not one-off shoots. Each month includes:
 
-**Optional add-on:** running the restaurant's social media ads and marketing. It is not part of the core package.
+- 10 videos
+- 10 photos
+- Meta ads in the restaurant's 20-mile radius, to drive traffic
+
+The content comes from one on-site visit a month, and Hungry Frames posts it.
 
 **Constraints**
 
-- The 20 and 12 figures are a working package, not final. Do not present them as a fixed guarantee until confirmed.
-- Do not describe ads or marketing as included in the monthly package.
+- Keep the three parts of the offer prominent on the site.
+- The counts are 10 and 10. Earlier figures (around 20 and around 12) are out of date.
+- Never promise results from the ads: no figures for traffic, reach or sales until the owner confirms them.
 - All site copy is in British English. No other languages.
 - Enquiries come through phone call and WhatsApp only. No enquiry form or email route.
 - Pricing is not shown on the site. Use "Message us for pricing".
@@ -52,9 +58,9 @@ The service runs on a monthly cycle:
 
 **Open decisions**
 
-- Final video and photo counts
+- Whether the restaurant's ad spend is included in the price or paid separately
 - Contract length and cancellation terms
-- Whether ads or brand films are also sold as separate productions
+- Whether brand films or ad films are also sold as separate productions
 - Domain name
 - Permission to name Cinnabon or Rose Bakery & Bistro, and to use clips showing their signage or logo
 
@@ -63,24 +69,29 @@ The service runs on a monthly cycle:
 - Name: Hungry Frames
 - Tagline: "Salt, Camera, Action."
 
-These are the only confirmed brand assets. There is no confirmed logo, brand guide or voice.
+These are the only confirmed brand assets. A logo is in use on the site and waits for the owner's approval. There is no brand guide.
 
-**Look (owner's choice, December 2026):** the category standard, played straight. A full-screen dark film sits behind a centred headline, followed by a grid of work. Finish it to the level of London film studios (Somesuch, Pulse Films) and London restaurant sites (Hawksmoor, Dishoom). The owner scrapped the earlier quiet near-white design and asked for more colour, modern, minimal, and video- and image-led.
+**Look (owner's choice, December 2026):** editorial and cinematic, from the owner's design audit, then cut back hard.
 
+- Read as an agency: show the making, the phone, the screen and the ads, as well as the food.
+- Minimal text. No captions, no guiding text, no visual or textual clutter. Do not assume the visitor needs help.
+- Sound is on by default, with one button to mute it. No pause control.
+- Copyright-free stock is allowed where it is relevant, such as cameras, screens and phones. The portfolio shows only our own work.
 - No repetitions: each moment of footage appears once on the page. Stills come from moments that are not used as video.
 
 ## Evidence on Hand
 
-**Available:** ten finished food video clips, all cleared to publish. Use all ten, including the grill clip.
+**Available:** ten finished food video clips, all cleared to publish, including the grill clip. The site uses eight of them; two cake clips are free.
 
 - Format: two wide (16:9), six vertical (9:16), two portrait (4:5).
 - Subjects include a flaming grill, a red wine pour, a Cinnabon shop, a Christmas cake, and celebration and Valentine's cakes for Rose Bakery & Bistro.
 - Hungry Frames filmed all of the clips, so the site may say the work is its own.
+- The owner has permission to use the clips' music on the website.
 - Some clips show the CircleMotion Studio logo. CircleMotion Studio is a separate name and not part of Hungry Frames. Using these clips is settled: do not ask again.
 - Prefer moments where the CircleMotion logo is not on screen. Never blur or paint it out.
-- Originals live in `_clips/`, which is ignored by Git. Web loops and posters live in `public/clips/`.
+- Originals live in `_clips/`, which is ignored by Git. Web loops and posters live in `public/clips/`, and the music in `public/sound/`.
 
-**Not confirmed:** photos, testimonials, results or performance numbers, client names, client logos, and a Hungry Frames logo.
+**Not confirmed:** testimonials, results or performance numbers, client names and client logos.
 
 - Do not call any business a client or show its logo until the owner of Hungry Frames confirms it. This includes the businesses named above.
 - Do not name Cinnabon or Rose Bakery & Bistro in captions until confirmed. Describe the food instead.
@@ -89,8 +100,8 @@ These are the only confirmed brand assets. There is no confirmed logo, brand gui
 
 ## Product Principles
 
-1. **Lead with the month, not the shoot.** The value is a steady supply of content from one visit, not a single photo session.
+1. **Lead with the month.** The value is steady content and local ads, not a single photo session.
 2. **Make the cycle concrete.** An owner should quickly understand what happens, how often, and what they receive.
-3. **Let real work carry the proof.** The ten finished clips are the only evidence available today, so claims stay within what they show.
-4. **Keep core and add-on separate.** Owners should never be unsure what the monthly package includes.
+3. **Let real work carry the proof.** The finished clips are the only evidence available today, so claims stay within what they show.
+4. **Say exactly what a month includes.** 10 videos, 10 photos, and Meta ads in a 20-mile radius.
 5. **Speak only to hospitality.** The exclusive focus is part of the offer, so do not dilute it for other industries.
