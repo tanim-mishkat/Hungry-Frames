@@ -19,14 +19,14 @@ The work queue. **A claim is the lock.** Before you start, put your name or agen
 | T-14 | **Owner: approve the logo** (D-28), or ask for another round. | owner | open | — | `src/components/Mark.astro` and `public/favicon.svg`. Codex's round files were not kept, so a new round starts from the D-28 description. |
 | T-16 | **Owner:** delete or keep the stale `feat/motion-variants` branch on GitHub. It sits at `1915e81`, and its Vercel preview still serves the old `/a`, `/b` and `/c`. | owner | open | — | The work is merged in `main` (`7d71b6c`). Deleting a remote branch needs the owner's go-ahead. |
 | T-07 | Domain name, then social sharing: OG image, `og:` and `twitter:` meta, canonical URL. | owner, then ui | open | | No domain yet (PRODUCT.md open decision). The OG image must be a real frame from a moment **not** already on the page, or the owner must approve reusing one. That is a `media` task. The logo (`Mark.astro`) could also make an icon set (apple-touch-icon) at that point. |
-| T-08 | PRODUCT.md "Evidence on Hand" names two businesses next to descriptions of their footage. AGENTS.md says never to commit a business's name beside its footage. | owner | open | | The owner decides whether to reword PRODUCT.md. Agents must not edit PRODUCT.md without the owner. |
-| T-09 | Open product decisions: whether ad spend is included in the price, contract length and cancellation, separate productions, permission to name businesses. | owner | open | | From PRODUCT.md. The counts are settled: 10 and 10 (D-37). |
+| T-09 | Open product decisions: contract length and cancellation, separate productions, permission to name businesses. | owner | open | | From PRODUCT.md. The package and the ad spend are settled (D-37, D-45). |
 
 ## Done
 
 | ID | Task | Done by · date | Result |
 |---|---|---|---|
-| T-22 | Sixteen stills in their own section, a silent hero, better process photos, and a photo behind contact and footer (D-42 to D-44). `media` | Claude Code · 2026-12-18 | Branch `feat/work-photos`. Waits for the owner's go-ahead to push. |
+| T-22 | Sixteen stills in their own section, a silent hero, better process photos, and a photo behind contact and footer (D-42 to D-44). `media` | Claude Code · 2026-12-18 | Branch `feat/work-photos`, merged and pushed to `main` with the owner's go-ahead. Code review applied. |
+| T-08 | Business names beside footage in PRODUCT.md. | Claude Code · 2026-12-18 | Removed with the owner's go-ahead (D-45). They remain in the public Git history, which is never rewritten. |
 | T-12 | Music rights for the website. | Owner · 2026-12-18 | The owner has permission to use it (D-41). |
 | T-20 | Bring PRODUCT.md in line with the agency offer and look. | Claude Code · 2026-12-18 | Done with the owner's go-ahead. |
 | T-21 | Agency repositioning: new offer, sound on by default, less text, no pause control (D-37 to D-40). | Claude Code · 2026-12-18 | Branch `feat/sound-on-less-text`, merged and pushed to `main` with the owner's go-ahead. Code review applied. |

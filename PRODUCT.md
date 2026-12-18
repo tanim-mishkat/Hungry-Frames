@@ -38,17 +38,19 @@ The service runs on a monthly cycle:
 
 ## Capabilities and Constraints
 
-**The offer:** a monthly package, not one-off shoots. Each month includes:
+**The offer:** one monthly package, not one-off shoots. Everything below is included:
 
 - 10 videos
 - 10 photos
+- Social media management
 - Meta ads in the restaurant's 20-mile radius, to drive traffic
 
 The content comes from one on-site visit a month, and Hungry Frames posts it.
 
 **Constraints**
 
-- Keep the three parts of the offer prominent on the site.
+- Keep the videos, the photos and the ads prominent on the site. Social media management shows there as "We post."
+- The restaurant pays its own ad spend. **Never mention ad spend on the site.**
 - The counts are 10 and 10. Earlier figures (around 20 and around 12) are out of date.
 - Never promise results from the ads: no figures for traffic, reach or sales until the owner confirms them.
 - All site copy is in British English. No other languages.
@@ -58,11 +60,10 @@ The content comes from one on-site visit a month, and Hungry Frames posts it.
 
 **Open decisions**
 
-- Whether the restaurant's ad spend is included in the price or paid separately
 - Contract length and cancellation terms
 - Whether brand films or ad films are also sold as separate productions
 - Domain name
-- Permission to name Cinnabon or Rose Bakery & Bistro, and to use clips showing their signage or logo
+- Permission to name the businesses in the clips, and to show their signage or logos
 
 ## Brand Commitments
 
@@ -84,7 +85,7 @@ These are the only confirmed brand assets. A logo is in use on the site and wait
 **Available:** ten finished food video clips, all cleared to publish, including the grill clip. The site uses all ten.
 
 - Format: two wide (16:9), six vertical (9:16), two portrait (4:5).
-- Subjects include a flaming grill, a red wine pour, a Cinnabon shop, a Christmas cake, and celebration and Valentine's cakes for Rose Bakery & Bistro.
+- Subjects include a flaming grill, a red wine pour, cinnamon rolls, a Christmas cake, and celebration and Valentine's cakes.
 - Hungry Frames filmed all of the clips, so the site may say the work is its own.
 - The owner has permission to use the clips' music on the website.
 - Some clips show the CircleMotion Studio logo. CircleMotion Studio is a separate name and not part of Hungry Frames. Using these clips is settled: do not ask again.
@@ -93,9 +94,9 @@ These are the only confirmed brand assets. A logo is in use on the site and wait
 
 **Not confirmed:** testimonials, results or performance numbers, client names and client logos.
 
-- Do not call any business a client or show its logo until the owner of Hungry Frames confirms it. This includes the businesses named above.
-- Do not name Cinnabon or Rose Bakery & Bistro in captions until confirmed. Describe the food instead.
-- The faint "ROSE" reflection on the cherry cake glaze is accepted as it is.
+- Do not call any business a client or show its logo until the owner of Hungry Frames confirms it. This includes the businesses in the clips.
+- Do not name the businesses in the clips anywhere, this file included. Describe the food instead.
+- The faint reflection on the cherry cake glaze is accepted as it is.
 - Do not fabricate anything on the unconfirmed list. Placeholders must never look like real work or real proof.
 
 ## Product Principles
@@ -103,5 +104,5 @@ These are the only confirmed brand assets. A logo is in use on the site and wait
 1. **Lead with the month.** The value is steady content and local ads, not a single photo session.
 2. **Make the cycle concrete.** An owner should quickly understand what happens, how often, and what they receive.
 3. **Let real work carry the proof.** The finished clips are the only evidence available today, so claims stay within what they show.
-4. **Say exactly what a month includes.** 10 videos, 10 photos, and Meta ads in a 20-mile radius.
+4. **Say exactly what a month includes.** 10 videos, 10 photos, social media management, and Meta ads in a 20-mile radius.
 5. **Speak only to hospitality.** The exclusive focus is part of the offer, so do not dilute it for other industries.

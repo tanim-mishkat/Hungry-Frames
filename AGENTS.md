@@ -32,7 +32,8 @@ The owner set these. They hold even when a task seems to need otherwise. If one 
 - **Never call anyone a client** until the owner confirms it in PRODUCT.md.
 - **Pricing is never shown.** The only route to pricing is the "Message us for pricing" WhatsApp link.
 - Enquiries go by **WhatsApp or phone only**: one number for both, 07305 769100 (+44 7305 769100). No forms and no email route.
-- **The offer, every month** (D-37): 10 videos, 10 photos, and Meta ads in the restaurant's 20-mile radius to drive traffic. Keep all three prominent.
+- **The offer, every month** (D-37): 10 videos, 10 photos, social media management, and Meta ads in the restaurant's 20-mile radius to drive traffic, all in one package (D-45). Keep the videos, the photos and the ads prominent.
+- **Never mention ad spend on the site** (D-45).
 
 ### Footage and images
 - **No repetitions (binding).** Each moment of footage and each dish appears **once** on the page. Stills come only from moments that are not used as video. Check the ledger in docs/FOOTAGE.md before adding or moving any media.

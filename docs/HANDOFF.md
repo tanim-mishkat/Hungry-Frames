@@ -5,8 +5,8 @@ Where the project stands, what changed last and what to do next. Read [AGENTS.md
 ## State (2026-12-18, photos section and silent hero)
 
 - **Live:** https://hungry-frames.vercel.app serves the newest commit on `main`. `git log origin/main` shows which. No custom domain yet.
-- **Branches:** `feat/work-photos` holds the work below and is **not pushed**: it needs the owner's go-ahead. It also carries `b310df2` (PRODUCT.md), which is not live either. Start new work from it, or from `main` once it is merged. `feat/motion-variants` on GitHub is stale (T-16).
-- **Waiting on the owner:** the push, T-18 (facts and footage), T-13 (real phones), T-14 (logo), and decisions T-07 to T-09.
+- **Branches:** start new work on a fresh branch from `main`. `feat/work-photos` was fast-forward merged and is finished. `feat/motion-variants` on GitHub is stale (T-16).
+- **Waiting on the owner:** T-18 (facts and footage), T-13 (real phones), T-14 (logo), and decisions T-07 and T-09.
 
 ### The page, top to bottom
 
@@ -29,7 +29,7 @@ Every film, photo and source moment is listed in [FOOTAGE.md](FOOTAGE.md).
 
 ## Last session
 
-**2026-12-18 · Claude Code (Opus 5.5, with a reviewer agent) · `feat/work-photos`, not pushed**
+**2026-12-18 · Claude Code (Opus 5.5, with a reviewer agent) · `feat/work-photos` → `main`**
 
 The owner asked for four things (D-42 to D-44): sixteen premium stills in a section of their own, no music and no sound button in the hero, better images in "From kitchen to screen", and a photo under a dark overlay behind the footer.
 
@@ -40,15 +40,17 @@ The owner asked for four things (D-42 to D-44): sixteen premium stills in a sect
 5. **Code review applied.** It found the last two large stills collapsed to slivers from 700 px, a brewery's name in a stock photo, a producer's crest on the wine bottle, and the film's cherry cake repeated in a still. All four are fixed.
 6. **Checked** at 320, 390, 768, 1024, 1440, 1920 and 2560 px: scroll-step captures, paint and shape checks of every photo, driven sound tests on desktop and phone under Chrome's real autoplay policy, contrast over the footer photo, a 4 Mb/s phone line. **Not checked:** Safari and real phones (T-13). Safari's start of sound after the hero is written from its documented rules, not tested.
 
+7. **Afterwards:** the owner settled the package and the ad spend, and the business names came out of PRODUCT.md (D-45). Documentation only.
+8. **Pushed to `main`** with the owner's go-ahead ("push").
+
 **Before that, the same day:** the agency repositioning (D-37 to D-41) went live as `15984f3`.
 
 ## Next steps (in order)
 
-1. **Owner:** approve the push of `feat/work-photos`. Then check the live site (VERIFY.md §7).
-2. **T-18, owner:** footage of the team at work, client names, real ad results, social handles.
-3. **T-13:** check on a real iPhone (Safari) and an Android phone.
-4. **T-14, owner:** approve the logo, or ask for another round.
-5. Decisions T-07 to T-09 and T-16.
+1. **T-18, owner:** footage of the team at work, client names, real ad results, social handles.
+2. **T-13:** check on a real iPhone (Safari) and an Android phone.
+3. **T-14, owner:** approve the logo, or ask for another round.
+4. Decisions T-07, T-09 and T-16.
 
 ## Environment
 
