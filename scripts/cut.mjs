@@ -30,11 +30,11 @@ const films = [
     parts: [[18.64, 19.2], [19.28, 20.04], [22.2, 23.04], [23.12, 24.12], [25.48, 26.4]] },
   { name: 'cocktails', from: 'steakhouse', size: [720, 1280], poster: 0.7,
     parts: [[1.0, 2.08], [2.16, 2.8], [10.12, 11.08]] },
-  { name: 'dim-sum', from: 'restaurant', size: [720, 900], crop: [864, 1080, 528, 0], poster: 2.2,
+  { name: 'dim-sum', from: 'restaurant', size: [864, 1080], crop: [864, 1080, 528, 0], poster: 2.2,
     parts: [[40.9, 42.35], [42.42, 43.55]] },
   { name: 'cherry-lift', from: 'cherry', size: [720, 1280], speed: 0.8, poster: 2.6,
     parts: [[10.0, 13.25]] },
-  { name: 'chilli-prawns', from: 'plates', size: [720, 900], poster: 0.9,
+  { name: 'chilli-prawns', from: 'plates', size: [1080, 1350], poster: 0.9,
     parts: [[5.8, 7.64], [7.75, 10.15]] },
   { name: 'gold-dumplings', from: 'dumplings', size: [720, 900], poster: 1.0,
     parts: [[0.3, 2.4], [12.4, 16.5]] },
@@ -44,7 +44,7 @@ const films = [
     parts: [[5.3, 6.38], [6.5, 7.6]] },
   { name: 'dining-room', from: 'restaurant', size: [1920, 1080], crf: 28, poster: 0.4,
     parts: [[18.6, 20.74], [20.8, 21.78], [21.84, 22.83]] },
-  { name: 'bao', from: 'plates', size: [720, 900], poster: 1.0,
+  { name: 'bao', from: 'plates', size: [1080, 1350], poster: 1.0,
     parts: [[10.28, 12.88]] },
 ];
 

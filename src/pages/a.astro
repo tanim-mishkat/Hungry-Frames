@@ -1,0 +1,22 @@
+---
+// Design version A: Zoom grid. Preview only; see docs/VARIANTS.md.
+import Base from '../layouts/Base.astro';
+import '../styles/v-a.css';
+import Film from '../components/Film.astro';
+import Icon from '../components/Icon.astro';
+import { contact, contactFilm, copy, diningRoom, messages, photos, whatsappLink, work } from '../data/site';
+---
+
+<Base variant="a" title="Hungry Frames | Version A: Zoom grid">
+  <section id="work" aria-labelledby="work-title"><h2 id="work-title">{copy.workTitle}</h2></section>
+  <section id="package" aria-labelledby="package-title"><h2 id="package-title">{copy.packageTitle}</h2></section>
+  <section id="month" aria-labelledby="month-title"><h2 id="month-title">{copy.monthTitle}</h2></section>
+  <section id="contact" aria-labelledby="contact-title">
+    <h2 id="contact-title">{copy.contactTitle}</h2>
+    <div data-contact-actions><a class="button primary" href={whatsappLink(messages.general)}><Icon name="whatsapp" />Message us on WhatsApp</a></div>
+  </section>
+</Base>
+
+<script>
+  import '../scripts/v-a';
+</script>

@@ -3,9 +3,11 @@ const header = document.querySelector<HTMLElement>('[data-header]');
 const hero = document.querySelector('[data-hero]');
 
 if (header && hero) {
+  // One pixel past the header: a jump to #work leaves the hero's edge exactly on the header's,
+  // and an edge-touching intersection still counts as intersecting.
   new IntersectionObserver(
     ([entry]) => header.classList.toggle('is-solid', !entry.isIntersecting),
-    { rootMargin: `-${header.offsetHeight}px 0px 0px 0px` },
+    { rootMargin: `-${header.offsetHeight + 1}px 0px 0px 0px` },
   ).observe(hero);
 }
 

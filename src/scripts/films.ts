@@ -1,21 +1,27 @@
-// Plays only the films on screen. Posters stay put for reduced motion and data saver.
+// Plays only the films on screen. Tapping a film pauses or plays it; a keyboard-only
+// toggle does the same for every film. Reduced motion and data saver start with posters.
 const films = [...document.querySelectorAll<HTMLElement>('[data-film]')];
 const toggle = document.querySelector<HTMLButtonElement>('[data-films-toggle]');
 const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
 const portrait = matchMedia('(orientation: portrait)');
 
 const onScreen = new Set<HTMLElement>();
+// A tap overrides the page default for that film: true plays, false holds.
+const choice = new Map<HTMLElement, boolean>();
 let paused = matchMedia('(prefers-reduced-motion: reduce)').matches || Boolean(connection?.saveData);
 
 // The hero carries a second, tall film for portrait screens.
 const sourceFor = (video: HTMLVideoElement) =>
   (portrait.matches && video.dataset.srcPortrait) || video.dataset.src || '';
 
+const wantsPlay = (film: HTMLElement) => choice.get(film) ?? !paused;
+
 function sync(film: HTMLElement) {
   const video = film.querySelector('video');
   if (!video) return;
 
-  if (paused || !onScreen.has(film)) {
+  film.classList.toggle('is-held', choice.get(film) === false);
+  if (!wantsPlay(film) || !onScreen.has(film)) {
     video.pause();
     return;
   }
@@ -43,15 +49,23 @@ const observer = new IntersectionObserver(
 
 function label() {
   if (!toggle) return;
-  toggle.querySelector('span')!.textContent = paused ? 'Play films' : 'Pause films';
+  toggle.textContent = paused ? 'Play films' : 'Pause films';
   toggle.setAttribute('aria-pressed', String(paused));
 }
 
 toggle?.addEventListener('click', () => {
   paused = !paused;
+  choice.clear();
   label();
   films.forEach(sync);
 });
+
+for (const film of films) {
+  film.addEventListener('click', () => {
+    choice.set(film, !wantsPlay(film));
+    sync(film);
+  });
+}
 
 portrait.addEventListener('change', () => films.forEach(sync));
 
