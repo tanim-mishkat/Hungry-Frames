@@ -1,422 +1,445 @@
 ---
 name: Hungry Frames
-description: Food video and photos for London restaurants, with the footage filling a dark screen.
+description: Cinematic editorial minimalism. Food films and photographs laid out like a magazine, on ivory, black and one oxblood chapter.
 colors:
-  ground: "#0b0b0c"
-  band: "#151517"
-  ink: "#ffffff"
-  ink-soft: "rgb(255 255 255 / 0.72)"
-  rule: "rgb(255 255 255 / 0.12)"
-  rose: "#e11d48"
-  rose-deep: "#be123c"
-  scrim: "rgb(8 8 10 / 0.52)"
-  chip: "rgb(8 8 10 / 0.55)"
-  tag: "rgb(11 11 12 / 0.72)"
-  thumb: "#3a3a3e"
+  ink: "#10100e"
+  charcoal: "#1b1a17"
+  ivory: "#f5f1e8"
+  cream: "#fcf9f2"
+  oxblood: "#74251f"
+  chilli: "#b83226"
+  chilli-deep: "#9c281d"
+  soft-on-dark: "#a6a198"
+  soft-on-paper: "#5f5a50"
+  line-on-dark: "rgb(252 249 242 / 0.18)"
+  line-on-paper: "rgb(16 16 14 / 0.18)"
+  hover-wash: "rgb(252 249 242 / 0.12)"
+  dock-shadow: "rgb(16 16 14 / 0.3)"
 typography:
   display:
-    fontFamily: "Inter, system-ui, sans-serif"
-    fontSize: "clamp(3.25rem, 7.4vw, 6rem)"
-    fontWeight: 800
-    lineHeight: 0.96
-    letterSpacing: "-0.035em"
-  headline-work:
-    fontFamily: "Inter, system-ui, sans-serif"
-    fontSize: "clamp(3.25rem, 6.4vw, 6rem)"
-    fontWeight: 800
-    lineHeight: 0.9
-    letterSpacing: "-0.035em"
-  headline-work-phone:
-    fontFamily: "Inter, system-ui, sans-serif"
-    fontSize: "clamp(3.25rem, 16vw, 4.5rem)"
-    fontWeight: 800
-    lineHeight: 0.9
-    letterSpacing: "-0.035em"
+    fontFamily: "Instrument Serif, Times New Roman, serif"
+    fontSize: "clamp(6rem, 10.6vw, 9.5rem)"
+    fontWeight: 400
+    lineHeight: 0.86
+    letterSpacing: "-0.025em"
+  display-phone:
+    fontFamily: "Instrument Serif, Times New Roman, serif"
+    fontSize: "clamp(4.75rem, 23vw, 7.5rem)"
+    fontWeight: 400
+    lineHeight: 0.86
+    letterSpacing: "-0.025em"
   headline-contact:
-    fontFamily: "Inter, system-ui, sans-serif"
-    fontSize: "clamp(3rem, 8.5vw, 6rem)"
-    fontWeight: 800
-    lineHeight: 0.95
-    letterSpacing: "-0.04em"
-  headline-why:
-    fontFamily: "Inter, system-ui, sans-serif"
-    fontSize: "clamp(2.5rem, 5.6vw, 5.5rem)"
-    fontWeight: 800
-    lineHeight: 0.98
-    letterSpacing: "-0.035em"
-  headline:
-    fontFamily: "Inter, system-ui, sans-serif"
-    fontSize: "clamp(2.25rem, 4.6vw, 4rem)"
-    fontWeight: 800
-    lineHeight: 1.02
-    letterSpacing: "-0.035em"
-  footer-word:
-    fontFamily: "Inter, system-ui, sans-serif"
-    fontSize: "clamp(2rem, 10vw, 6rem)"
-    fontWeight: 800
-    lineHeight: 1
-    letterSpacing: "-0.035em"
-  step:
-    fontFamily: "Inter, system-ui, sans-serif"
-    fontSize: "clamp(2.75rem, 13vw, 12rem)"
-    fontWeight: 800
-    lineHeight: 0.92
-    letterSpacing: "-0.035em"
-  step-phone:
-    fontFamily: "Inter, system-ui, sans-serif"
-    fontSize: "clamp(2.5rem, 12vw, 4rem)"
-    fontWeight: 800
-    lineHeight: 0.92
-    letterSpacing: "-0.035em"
-  step-scene:
-    fontFamily: "Inter, system-ui, sans-serif"
-    fontSize: "min(16.5vw, 30svh, 15rem)"
-    fontWeight: 800
-    lineHeight: 0.92
-    letterSpacing: "-0.035em"
-  menu-link:
-    fontFamily: "Inter, system-ui, sans-serif"
-    fontSize: "clamp(2.5rem, 11vw, 3.25rem)"
-    fontWeight: 800
-    lineHeight: 1.05
-    letterSpacing: "-0.035em"
-  title:
-    fontFamily: "Inter, system-ui, sans-serif"
-    fontSize: "clamp(1.375rem, 2.2vw, 1.875rem)"
-    fontWeight: 600
-    lineHeight: 1.2
+    fontFamily: "Instrument Serif, Times New Roman, serif"
+    fontSize: "clamp(4rem, 8.6vw, 8rem)"
+    fontWeight: 400
+    lineHeight: 0.9
     letterSpacing: "-0.02em"
-  note:
-    fontFamily: "Inter, system-ui, sans-serif"
-    fontSize: "clamp(1.25rem, 2vw, 1.75rem)"
-    fontWeight: 600
-    lineHeight: 1.55
-    letterSpacing: "-0.015em"
-  lede:
-    fontFamily: "Inter, system-ui, sans-serif"
-    fontSize: "clamp(1.1875rem, 1.9vw, 1.5rem)"
-    fontWeight: 600
-    lineHeight: 1.55
+  headline-studio:
+    fontFamily: "Instrument Serif, Times New Roman, serif"
+    fontSize: "clamp(3.25rem, 8vw, 7.5rem)"
+    fontWeight: 400
+    lineHeight: 0.92
+    letterSpacing: "-0.02em"
+  statement:
+    fontFamily: "Instrument Serif, Times New Roman, serif"
+    fontSize: "clamp(3rem, 8vw, 7.5rem)"
+    fontWeight: 400
+    lineHeight: 0.98
+    letterSpacing: "-0.02em"
+  headline:
+    fontFamily: "Instrument Serif, Times New Roman, serif"
+    fontSize: "clamp(2.875rem, 6.1vw, 5.5rem)"
+    fontWeight: 400
+    lineHeight: 0.98
+    letterSpacing: "-0.02em"
+  numeral:
+    fontFamily: "Instrument Serif, Times New Roman, serif"
+    fontSize: "clamp(4.5rem, 8.6vw, 7.75rem)"
+    fontWeight: 400
+    lineHeight: 0.82
+    letterSpacing: "-0.03em"
+  numeral-prefix:
+    fontFamily: "Instrument Serif, Times New Roman, serif"
+    fontSize: "1.375rem"
+    fontWeight: 400
+    lineHeight: 1
+    letterSpacing: "0"
+  menu-link:
+    fontFamily: "Instrument Serif, Times New Roman, serif"
+    fontSize: "clamp(3.5rem, 18vw, 5rem)"
+    fontWeight: 400
+    lineHeight: 1
+    letterSpacing: "-0.02em"
+  footer-word:
+    fontFamily: "Instrument Serif, Times New Roman, serif"
+    fontSize: "calc(min(100vw - 2 * var(--pad), var(--max)) / 5.68)"
+    fontWeight: 400
+    lineHeight: 0.9
+    letterSpacing: "-0.025em"
+  story-title:
+    fontFamily: "Instrument Serif, Times New Roman, serif"
+    fontSize: "clamp(2rem, 3.4vw, 3rem)"
+    fontWeight: 400
+    lineHeight: 1.1
+    letterSpacing: "-0.01em"
+  step-title:
+    fontFamily: "Instrument Serif, Times New Roman, serif"
+    fontSize: "clamp(1.875rem, 3.2vw, 2.75rem)"
+    fontWeight: 400
+    lineHeight: 1.1
+    letterSpacing: "-0.01em"
+  link-large:
+    fontFamily: "Instrument Serif, Times New Roman, serif"
+    fontSize: "clamp(1.75rem, 3vw, 2.75rem)"
+    fontWeight: 400
+    lineHeight: 1.2
+  title:
+    fontFamily: "Instrument Serif, Times New Roman, serif"
+    fontSize: "clamp(1.625rem, 2.3vw, 2.125rem)"
+    fontWeight: 400
+    lineHeight: 1.1
+    letterSpacing: "-0.01em"
+  question:
+    fontFamily: "Instrument Serif, Times New Roman, serif"
+    fontSize: "clamp(1.5rem, 2.3vw, 2rem)"
+    fontWeight: 400
+    lineHeight: 1.15
+  viewer-title:
+    fontFamily: "Instrument Serif, Times New Roman, serif"
+    fontSize: "1.75rem"
+    fontWeight: 400
+    lineHeight: 1.1
+  film-title:
+    fontFamily: "Instrument Serif, Times New Roman, serif"
+    fontSize: "1.625rem"
+    fontWeight: 400
+    lineHeight: 1.15
     letterSpacing: "-0.01em"
   wordmark:
-    fontFamily: "Inter, system-ui, sans-serif"
-    fontSize: "1.25rem"
-    fontWeight: 800
-    lineHeight: 1.55
-    letterSpacing: "-0.03em"
-  body-large:
-    fontFamily: "Inter, system-ui, sans-serif"
-    fontSize: "clamp(1.0625rem, 1.5vw, 1.25rem)"
+    fontFamily: "Instrument Serif, Times New Roman, serif"
+    fontSize: "1.625rem"
     fontWeight: 400
-    lineHeight: 1.55
-  intro:
-    fontFamily: "Inter, system-ui, sans-serif"
-    fontSize: "clamp(1rem, 1.2vw, 1.125rem)"
+    lineHeight: 1
+    letterSpacing: "-0.01em"
+  footer-head:
+    fontFamily: "Instrument Serif, Times New Roman, serif"
+    fontSize: "1.375rem"
     fontWeight: 400
-    lineHeight: 1.55
-  body:
-    fontFamily: "Inter, system-ui, sans-serif"
-    fontSize: "1.0625rem"
-    fontWeight: 400
-    lineHeight: 1.55
-    fontFeature: "'cv11', 'ss01'"
-  button:
-    fontFamily: "Inter, system-ui, sans-serif"
-    fontSize: "1.0625rem"
-    fontWeight: 600
-    lineHeight: 1.55
-  control:
-    fontFamily: "Inter, system-ui, sans-serif"
-    fontSize: "1rem"
-    fontWeight: 600
     lineHeight: 1.2
-  label:
-    fontFamily: "Inter, system-ui, sans-serif"
+  offer:
+    fontFamily: "Manrope, system-ui, sans-serif"
+    fontSize: "clamp(1.0625rem, 1.35vw, 1.1875rem)"
+    fontWeight: 400
+    lineHeight: 1.5
+  lede:
+    fontFamily: "Manrope, system-ui, sans-serif"
+    fontSize: "clamp(1.0625rem, 1.3vw, 1.1875rem)"
+    fontWeight: 400
+    lineHeight: 1.6
+  body:
+    fontFamily: "Manrope, system-ui, sans-serif"
+    fontSize: "1.0625rem"
+    fontWeight: 400
+    lineHeight: 1.6
+  button:
+    fontFamily: "Manrope, system-ui, sans-serif"
     fontSize: "0.9375rem"
     fontWeight: 600
-    lineHeight: 1.55
-  step-number:
-    fontFamily: "Inter, system-ui, sans-serif"
-    fontSize: "clamp(0.875rem, 1.2vw, 1.125rem)"
-    fontWeight: 600
-    lineHeight: 1.55
+    lineHeight: 1.6
+  link:
+    fontFamily: "Manrope, system-ui, sans-serif"
+    fontSize: "0.9375rem"
+    fontWeight: 500
+    lineHeight: 1.6
+  detail:
+    fontFamily: "Manrope, system-ui, sans-serif"
+    fontSize: "0.9375rem"
+    fontWeight: 400
+    lineHeight: 1.6
   small:
-    fontFamily: "Inter, system-ui, sans-serif"
+    fontFamily: "Manrope, system-ui, sans-serif"
     fontSize: "0.875rem"
     fontWeight: 400
-    lineHeight: 1.55
-  index:
-    fontFamily: "Inter, system-ui, sans-serif"
-    fontSize: "0.8125rem"
-    fontWeight: 600
-    lineHeight: 1.55
-    letterSpacing: "0"
-  tag:
-    fontFamily: "Inter, system-ui, sans-serif"
+    lineHeight: 1.6
+  meta:
+    fontFamily: "IBM Plex Mono, ui-monospace, monospace"
     fontSize: "0.75rem"
-    fontWeight: 600
-    lineHeight: 1
+    fontWeight: 400
+    lineHeight: 1.4
+    fontFeature: "tnum"
 rounded:
   none: "0"
-  hairline: "1px"
-  focus: "4px"
-  control: "8px"
-  chip-face: "18px"
-  chip: "22px"
-  pill: "999px"
+  control: "2px"
   round: "50%"
 spacing:
-  gutter: "clamp(20px, 4vw, 56px)"
-  section: "clamp(88px, 11vw, 168px)"
-  container: "1320px"
-  header: "72px"
-  header-wide: "88px"
-  column-gap: "24px"
-  bento-gap: "clamp(10px, 1.2vw, 16px)"
-  photo-gap: "clamp(12px, 2vw, 24px)"
-  split-gap: "clamp(56px, 8vw, 96px)"
-  footer-top: "clamp(64px, 9vw, 128px)"
+  pad: "clamp(20px, 6vw, 96px)"
+  max: "1400px"
+  gap: "clamp(12px, 1.8vw, 28px)"
+  header: "64px"
+  header-wide: "72px"
+  space: "clamp(76px, 9.5vw, 152px)"
 components:
   button-primary:
-    backgroundColor: "{colors.rose}"
-    textColor: "{colors.ink}"
+    backgroundColor: "{colors.chilli}"
+    textColor: "{colors.cream}"
     typography: "{typography.button}"
     rounded: "{rounded.control}"
-    padding: "0 28px"
-    height: "56px"
+    padding: "0 18px 0 22px"
+    height: "48px"
   button-primary-hover:
-    backgroundColor: "{colors.rose-deep}"
-  button-outline:
+    backgroundColor: "{colors.chilli-deep}"
+  link:
+    backgroundColor: "transparent"
+    typography: "{typography.link}"
+    height: "44px"
+    padding: "0"
+  link-large:
     backgroundColor: "transparent"
     textColor: "{colors.ink}"
-    typography: "{typography.button}"
-    rounded: "{rounded.control}"
-    padding: "0 28px"
-    height: "56px"
-  button-outline-hover:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.ground}"
-  button-round:
+    typography: "{typography.link-large}"
+  header-film:
     backgroundColor: "transparent"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.round}"
-    size: "44px"
-  button-round-primary:
-    backgroundColor: "{colors.rose}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.round}"
-    size: "44px"
-  keyboard-control:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.ground}"
-    typography: "{typography.control}"
-    rounded: "{rounded.control}"
-    padding: "12px 18px"
-  sound-button:
-    backgroundColor: "{colors.chip}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.chip-face}"
-    height: "36px"
-    padding: "0 9px"
-  paused-tag:
-    backgroundColor: "{colors.tag}"
-    textColor: "{colors.ink}"
-    typography: "{typography.tag}"
-    rounded: "{rounded.pill}"
-    padding: "7px 11px"
-  header-solid:
-    backgroundColor: "{colors.ground}"
-    textColor: "{colors.ink}"
+    textColor: "{colors.cream}"
     height: "{spacing.header}"
-  menu-sheet:
-    backgroundColor: "{colors.ground}"
+  header-ink:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.cream}"
+  header-oxblood:
+    backgroundColor: "{colors.oxblood}"
+    textColor: "{colors.cream}"
+  header-paper:
+    backgroundColor: "{colors.ivory}"
     textColor: "{colors.ink}"
-    typography: "{typography.menu-link}"
-  film-frame:
-    backgroundColor: "{colors.band}"
+  film-tile:
+    backgroundColor: "{colors.charcoal}"
     rounded: "{rounded.none}"
+  sound-button:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.cream}"
+    rounded: "{rounded.none}"
+    size: "44px"
+    padding: "4px"
+  sound-button-on:
+    backgroundColor: "{colors.chilli}"
+  viewer:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.cream}"
+  viewer-button:
+    backgroundColor: "transparent"
+    textColor: "{colors.cream}"
+    rounded: "{rounded.control}"
+    size: "44px"
+  viewer-button-hover:
+    backgroundColor: "{colors.hover-wash}"
+  phone-menu:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.cream}"
+    typography: "{typography.menu-link}"
+  skip-link:
+    backgroundColor: "{colors.cream}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.none}"
+    padding: "12px 18px"
 ---
 
 # Design System: Hungry Frames
 
 ## Overview
 
-**Creative North Star: "The Screening Room"**
+**Creative North Star: "The Culinary Magazine"**
 
-The lights are down and the food is on the screen. Every surface is near-black so that colour comes only from the footage: steak fire, cocktail amber, cherry glaze, teal bowls. The type is one family, Inter, used loud and short: 800-weight headlines with tight tracking, 600-weight supporting lines, nothing longer than it needs to be. The brand is a viewfinder: four white corner brackets, one with a bite out of it, and a rose-red recording light. The page earns its place through finish and motion, not decoration: posters that are already beautiful before the video plays, films that only run while on screen, scroll scenes that move the footage rather than ornament it, and one rose-red button that is always the next step.
+The name is a working label for this file, not an owner decision. The direction itself is the owner's: their design audit named it "cinematic editorial minimalism" (D-30 in docs/DECISIONS.md).
 
-Structure is a single scroll. A full-bleed hero film under a scrim; Work, where the lead film zooms back into a bento of eight films; the monthly package on the lifted band, with sticky terms beside a photo masonry; How a month works, one giant word at a time; Only restaurants, a dining-room film that opens from a card to full bleed; Contact; and a footer built around the mark. Bands alternate between the ground and a barely lighter band colour; hairline white rules and line icons do the rest. There are no cards, no panels and no decoration.
+The page reads like a food magazine whose pictures move. Chapters change ground as they scroll: film, ivory, one field of oxblood, ivory, black. Large, light serif headings sit off-centre on a 12-column grid, next to real films and photographs with plain captions and numbers.
 
-The build rejects the half-finished version of this genre: murky stock reels, long copy, and grids of the same clip repeated.
+The footage is the spectacle, so the interface stays quiet. One film plays at a time, images have square corners, and chapters are separated by ground and space, not boxes. Colour from the interface is rare: chilli marks what to press and what is recording.
 
 **Key Characteristics:**
-- Near-black ground; all colour comes from the food, plus one rose-red.
-- One typeface (Inter) at three weights: 400, 600, 800.
-- A code-drawn viewfinder mark with a rose recording light.
-- Full-bleed films and square-cornered frames; no cards.
-- Scroll-driven motion (GSAP and Lenis) that reverses on the way back and switches off under reduced motion.
-- Real footage only, each moment once, never upscaled.
+- Ivory and black chapters, with a single oxblood one.
+- Instrument Serif at one weight; a heading's one turn is in italic.
+- An asymmetric 12-column layout, with films and photos at different sizes and heights.
+- The logo's viewfinder comes back as film corners and a recording light.
+- One film plays at a time; the others show their posters.
+- Two scroll scenes on wide screens, and little other motion.
 
 ## Colors
 
-A screening-room palette: two near-blacks, white type at full and reduced strength, and one rose-red for action and the recording light.
+Warm black and warm ivory carry the page, with oxblood used once and chilli used sparingly.
 
 ### Primary
-- **Rose** (#e11d48): The WhatsApp action (hero, contact, menu sheet, phone dock, the round footer button), the mark's recording light, and the text selection colour. White text on it passes AA (about 4.7:1).
-- **Rose Deep** (#be123c): Hover state of the primary and round primary buttons. Never used on its own.
+- **Chilli** (#b83226): the solid button, the recording light in the logo, navigation and film corners, the sound button while sound is on, the viewer's slider thumb, and selected text.
+- **Deep Chilli** (#9c281d): the solid button on hover.
+
+### Secondary
+- **Oxblood** (#74251f): the ground of the statement chapter, and of the header while it passes over it.
 
 ### Neutral
-- **Ground** (#0b0b0c): Page background, the solid header, the menu sheet, the favicon tile, behind each package photo, the text on the keyboard controls, and the browser `theme-color`.
-- **Band** (#151517): The package section's background and the placeholder behind every film before its poster paints. The only tonal step on the page.
-- **Ink** (#ffffff): Headlines, body, the mark's brackets, focus rings, the keyboard controls' fill and the hover fill of outline and round buttons. Hero lede and Why copy sit at 90% white; the scroll cue at 86%.
-- **Ink Soft** (white at 72%): Secondary lines: the Work intro, the add-on note, the month note and step numbers, menu numbers, arrows and line, footer links and footer line.
-- **Rule** (white at 12%): 1px hairlines between package terms, between menu links, under the solid header, above the footer and its line, and the track of the month ticks. Outline and round buttons use white at 40% for their border.
-- **Scrim** (rgb 8 8 10 at 52%): Laid over the hero and dining-room films so white type reads on any frame. The dining room adds a bottom gradient from rgb 8 8 10 at 50% to clear at 65%.
-- **Chip** (rgb 8 8 10 at 55%): The dark face of the sound button.
-- **Tag** (Ground at 72%): The "Paused" tag on a held film.
-- **Thumb** (#3a3a3e): The scrollbar thumb, on a Ground track.
+- **Ink** (#10100e): the page's base ground, the header, menu and viewer grounds, and text on ivory.
+- **Charcoal** (#1b1a17): what shows behind a film before its poster loads.
+- **Ivory** (#f5f1e8): the ground of the paper chapters.
+- **Cream** (#fcf9f2): text on ink, oxblood, chilli and film; the film corners and the played part of the viewer's slider.
+- **Soft on Dark** (#a6a198): secondary text on ink.
+- **Soft on Paper** (#5f5a50): secondary text on ivory, and the page scrollbar thumb.
+- **Line on Dark** (rgb(252 249 242 / 0.18)) and **Line on Paper** (rgb(16 16 14 / 0.18)): hairline rules.
+- **Hover Wash** (rgb(252 249 242 / 0.12)): viewer buttons on hover.
+- **Dock Shadow** (rgb(16 16 14 / 0.3)): the shadow under the phone enquiry button.
+
+Text contrast on flat grounds: cream on ink 18.11:1, cream on oxblood 9.85:1, cream on chilli 5.67:1, ink on ivory 16.90:1, soft on ink 7.41:1, soft on ivory 6.08:1.
 
 ### Named Rules
-**The Food Brings the Colour Rule.** The interface is ground, band, white and one rose-red. Any other colour on the page must come from the footage or photos.
 
-**The One Red Rule.** Rose is spent on the WhatsApp action and the mark's recording light, and nothing else: no red headings, links, icons or rules.
+**The Three Roles Rule.** Components ask for a role, not a colour: `--fg` for text, `--soft` for secondary text, `--line` for rules. The values on `:root` are for dark ground, and `.paper` swaps all three and sets ivory. A dark block inside a paper section sets `--fg` and `--soft` back, as the full-width film does.
+
+**The Chilli Rule.** Chilli is for actions, the recording light, a control that is on, and selection. It is never a section ground or a text colour.
+
+**The One Chapter Rule.** Oxblood is the ground of one section only: the statement.
 
 ## Typography
 
-**Display, Body and Label Font:** Inter variable (self-hosted from `src/assets/fonts/inter-latin.woff2`, preloaded, `font-display: swap`), falling back to `system-ui, sans-serif`. Stylistic sets `cv11` and `ss01` are on throughout. One family carries everything; hierarchy comes from weight and size, never from a second face. The detector's overused-font warning for Inter is an intentional, recorded suppression in `.impeccable/config.json`.
+**Display Font:** Instrument Serif (with Times New Roman, serif)
+**Body Font:** Manrope (with system-ui, sans-serif)
+**Label/Mono Font:** IBM Plex Mono (with ui-monospace, monospace)
+
+All three are self-hosted Latin files. Instrument Serif has one weight (400) and an italic. Manrope is a variable font, used at 400, 500 and 600. The serif is set large, tight and light; Manrope stays small and plain beside it.
 
 ### Hierarchy
-- **Display** (800, 52px to 96px, line-height 0.96, -0.035em): The hero tagline only.
-- **Headline Work** (800, 52px to 96px, line-height 0.9): The Work title. On phones it runs 52px to 72px (Headline Work Phone).
-- **Headline Contact** (800, 48px to 96px, line-height 0.95, -0.04em): The contact heading, held to 9ch.
-- **Headline Why** (800, 40px to 88px, line-height 0.98): The Only restaurants heading over film, held to 13ch.
-- **Headline** (800, 36px to 64px, line-height 1.02, -0.035em): The default `h2`: The monthly package and How a month works. All headings use `text-wrap: balance`.
-- **Footer Word** (800, 32px to 96px, line-height 1): The footer wordmark.
-- **Step** (800, line-height 0.92, no wrapping): The four verbs of How a month works. As a list, 44px to 192px (40px to 64px on phones); in the pinned scene, `min(16.5vw, 30svh, 15rem)` so "We deliver" stays inside the column.
-- **Menu Link** (800, 40px to 52px, line-height 1.05): The phone menu's four links.
-- **Title** (600, 22px to 30px, line-height 1.2, -0.02em): The package terms.
-- **Note** (600, 20px to 28px, -0.015em): The month note, in Ink Soft.
-- **Lede** (600, 19px to 24px, -0.01em): The hero offer line, at 90% white; each sentence is kept whole on narrow screens.
-- **Wordmark** (800, 20px, -0.03em): The header wordmark.
-- **Body Large** (400, 17px to 20px): The Why line, 44ch, at 90% white.
-- **Intro** (400, 16px to 18px): The Work intro, 30ch (34ch on tablets), in Ink Soft.
-- **Body** (400, 17px, line-height 1.55): Running copy, such as the add-on note at 44ch. Buttons use 600 at the same size.
-- **Control** (600, 16px, line-height 1.2): The skip link and the keyboard-only films control.
-- **Label** (600, 15px): Header nav, footer nav and the scroll cue.
-- **Step Number** (600, 14px to 18px, tabular figures): The 01 to 04 beside each step, in Ink Soft.
-- **Small** (400, 14px): The footer line.
-- **Index** (600, 13px, tabular figures, no tracking): The menu's 01 to 04, in Ink Soft. The menu line under the buttons uses 400 at 13px.
-- **Tag** (600, 12px, line-height 1): The "Paused" tag.
+- **Display** (400, clamp(6rem, 10.6vw, 9.5rem), line height 0.86): the hero tagline, on two lines and also held to 24svh. Under 700px it is Display Phone (clamp(4.75rem, 23vw, 7.5rem)), on three lines and held to 15svh.
+- **Headline Contact** (400, clamp(4rem, 8.6vw, 8rem), 0.9), **Headline Studio** (400, clamp(3.25rem, 8vw, 7.5rem), 0.92) and **Statement** (400, clamp(3rem, 8vw, 7.5rem), 0.98): the three loud moments below the hero.
+- **Headline** (400, clamp(2.875rem, 6.1vw, 5.5rem), 0.98): every other section heading, with balanced line breaks.
+- **Numeral** (400, clamp(4.5rem, 8.6vw, 7.75rem), 0.82): package quantities. "Around" sits above its number in italic at 1.375rem.
+- **Story Title** (clamp(2rem, 3.4vw, 3rem), italic), **Step Title** (clamp(1.875rem, 3.2vw, 2.75rem)), **Large Link** (clamp(1.75rem, 3vw, 2.75rem)), **Title** (clamp(1.625rem, 2.3vw, 2.125rem)) and **Question** (clamp(1.5rem, 2.3vw, 2rem)): third-level text, all in the serif at 400.
+- **Viewer Title** (1.75rem), **Film Title** and **Wordmark** (1.625rem), **Footer Head** (1.375rem): small serif names.
+- **Menu Link** (clamp(3.5rem, 18vw, 5rem), 1): the phone menu. A pressed link turns italic.
+- **Footer Word** (the column width divided by 5.68): the logo and name, sized so the pair spans the column at every width.
+- **Offer** (400, clamp(1.0625rem, 1.35vw, 1.1875rem), 1.5) and **Lede** (400, clamp(1.0625rem, 1.3vw, 1.1875rem), 1.6): the hero paragraph (25.5rem wide at most) and the paragraph after a heading (30rem at most).
+- **Body** (400, 1.0625rem, 1.6): running text. Measures stop at 36rem or less.
+- **Button** (600), **Link** (500) and **Detail** (400), all 0.9375rem: actions, navigation, captions and notes.
+- **Small** (400, 0.875rem): the footer's last line and the line under the phone menu.
+- **Meta** (400, 0.75rem, 1.4, tabular figures): IBM Plex Mono.
+
+### Named Rules
+
+**The One Turn Rule.** Italic marks the turn in a heading: "Action.", "A month of content.", "them hungry." It is the second half of the thought, on its own line. The statement turns the same way. Away from headings, italic is used for photo story titles, the "Around" prefix, the step being read and a pressed menu link. Size and italic give emphasis; the serif has no bold.
+
+**The Mono Is for Counting Rule.** IBM Plex Mono is for film, figure and step numbers, shot counts and times. The hero's live line and its "Pause films" control share that style because they sit in one row.
+
+**The No Labels Rule.** Headings stand alone. There is no small label above a section heading and no tracked capitals.
 
 ## Layout
 
-A single scroll in one centred container (`min(100% - 2 × gutter, 1320px)`), with a fluid gutter (20px to 56px) and fluid section padding (88px to 168px). The header is fixed, 72px tall (88px from 1024px), and the page scroll-pads by the same height. Package and contact use a 12-column grid with 24px column gaps from 1024px.
+Content sits in one column (`.wrap`) up to 1400px wide, inside side padding of clamp(20px, 6vw, 96px). The grid has 12 columns at every width, with a gap of clamp(12px, 1.8vw, 28px). Phones already stagger films and photos on it; the full arrangement starts at 1024px. Sections take clamp(76px, 9.5vw, 152px) above and below.
 
-- **Hero:** 100svh (min 560px), content centred in a grid; the scroll cue sits 28px from the foot.
-- **Work:** a stage at least the screen height below the header. A bento of two bands with gaps of 10px to 16px: band one holds the heading and intro, grill, the lead chilli prawns film and gold dumplings; band two holds five films. Every frame in a band shares one height, and each cell grows by its film's width over height, so every film keeps its own shape. Captions are screen-reader text only. Tablets (700px to 1023px) give the heading its own row and wrap band two after three films. Phones make one two-column grid, with the lead film and cherry lift full width.
-- **Package:** on the band. From 1024px, copy spans 5 columns and photos 7, with 56px to 96px between them when stacked. The photos are a two-column masonry of 4:5 stills (gaps 12px to 24px), the second column dropped 64px to 180px. From 1024px wide and 760px tall the copy is sticky (header + 48px).
-- **How a month works:** a list of steps (number, line icon, word). With motion on a screen at least 700px wide and 560px tall it becomes a pinned 100svh scene: the title, one step at a time in one cell, then four progress ticks (2px, 8px apart) and the note.
-- **Only restaurants:** full-bleed film, `min(100svh, 1080px)` tall, min 560px, the media never wider than 1920px. Copy is anchored bottom-left in the container.
-- **Contact:** heading and buttons stack above the bao film; from 1024px the copy takes columns 1 to 6 and the film columns 8 to 12, right-aligned. The film is never wider than its own pixels at the 1.15 reveal scale, and never taller than the screen.
-- **Footer:** the mark and wordmark, then a wrapping row (nav left; WhatsApp, Call and Back to top right), then the footer line above a rule. Top padding 64px to 128px; the bottom clears the safe area.
+The layout is off-centre on purpose: films start and end on different columns and drop by different amounts (48px to 220px), and a photo spread runs off the right edge. From 1024px, copy and its detail split left and right with a free column between them: package and questions put copy in columns 1 to 5 and the list from column 7.
 
-Breakpoints are 480px (contact buttons go full width below), 700px (header nav replaces the menu button; dock disappears; footer nav leaves its 2×2 grid; the footer line stays on one line; Work leaves its phone grid), 1024px (88px header, 12-column package and contact, wider nav gaps), and height queries of 760px (with 1024px: sticky package copy) and 560px (with 700px: the pinned month scene).
+Breakpoints are 700px (header navigation, two-line hero, three-column footer), 900px (viewer bar in one row) and 1024px (the full layout). The scroll scenes also need a window at least 600px tall.
 
-**The Phone Menu Rule.** Under 700px the header holds the mark, the wordmark and a menu button, and the four links live in a full-screen sheet with WhatsApp and Call. The fixed WhatsApp dock still carries the main action while the menu is shut.
+The hero is one screen tall (100svh, at least 600px). Jump links land on the section's edge, because each section brings its own top space and the header hides on the way down.
+
+### Named Rules
+
+**The Own Pixels Rule.** Below the hero, films and photos are never shown wider than their own pixels. Limits in the CSS are 1920px for full-width films, 1920 by 1080 for the studio film, 720px for story photos, 1080px for the opening film in its scroll scene, and the film's own size in the viewer. The hero is the exception: it always fills the screen, so a window wider than 1920px or taller than 1080px stretches it.
 
 ## Elevation & Depth
 
-The system is flat; depth comes from film, scrims and one tonal band, not from shadows.
+The page is flat. Depth comes from the change of ground, from gradients over film, and from type crossing the edge of a film in the contact section.
 
-**Shadow Vocabulary:**
-- **Dock lift** (`0 8px 28px rgb(0 0 0 / 0.45)`): The phone WhatsApp dock only, so it separates from footage scrolling beneath it.
-- **Text over film** (`0 2px 28px rgb(0 0 0 / 0.35)` on hero copy, `0 2px 24px rgb(0 0 0 / 0.35)` on Why copy, `0 1px 12px rgb(0 0 0 / 0.35)` on the transparent header, `0 1px 12px rgb(0 0 0 / 0.5)` on the scroll cue): Soft legibility halos for white type over moving footage. Removed once the header turns solid, and from buttons.
-- **Mark and menu halo** (`drop-shadow(0 1px 10px rgb(0 0 0 / 0.35))` on the header mark, `0 1px 10px rgb(0 0 0 / 0.35)` on the menu button's lines): The same halo for the non-text header pieces, only while the header is transparent.
+### Shadow Vocabulary
+- **Dock** (`box-shadow: 0 6px 20px rgb(16 16 14 / 0.3)`): the phone enquiry button, the only thing that floats over moving content.
 
-**The Scrim Not Shadow Rule.** Type over film reads because of the 52% scrim and a soft halo, never because of a panel, card or blur behind it. The only dark faces on film are the small controls that sit on a frame: the sound button and the "Paused" tag.
+### Film Gradients
+- **Hero, 700px and wider:** up from the bottom in ink at 0.86, 0.7 (20%), 0.26 (46%) and clear at 66%, plus a radial from the lower left at 0.56, 0.5 (70%) and clear.
+- **Hero, under 700px:** up from the bottom at 0.88, 0.74 (30%), 0.62 (52%), 0.46 (68%) and clear at 92%.
+- **Behind the header, over the hero:** down from the top at 0.7, 0.58 (56px) and clear at 168px.
+- **Studio film:** down from the top at 0.55 to clear at 130px, and up from the bottom at 0.9, 0.66 (34%), 0.2 (70%) and 0.1.
+
+### Named Rules
+
+**The Dark Only Behind Type Rule.** The hero gradient covers the type and the header and leaves the food clear. Judge it on the worst frame of the whole film: 3:1 for display type and 4.5:1 for small text. At 1440px the headline passes narrowly, at 3.08:1, so the gradient must not get lighter. Measure with docs/VERIFY.md, section 4.
 
 ## Shapes
 
-Films and photos are square-cornered rectangles: full-bleed in the hero and Why section, each film's own shape in the Work bento and contact, 4:5 for the package photos. Text buttons and the keyboard controls use an 8px radius; the focus ring uses 4px. Icon-only buttons are 44px circles. Controls on film are rounded: the sound button's 44px target (22px radius) around a 36px dark face (18px radius), and the fully rounded "Paused" tag. The equaliser bars and menu lines carry a 1px radius. Borders are 1px only: Rule-coloured hairlines between content, white at 40% on outline and round buttons.
+Films, photos and large surfaces have square corners (0). The solid button, the viewer's buttons and the focus outline are barely softened (2px). Full circles (50%) are for the recording light and the slider thumb.
 
-The mark is drawn in a 64-unit square: four filled corner brackets with 4-unit outer corners, the top-right one bitten by three scallops, and a 6.5-unit recording light at top left. The favicon is the mark at 87.5% on a Ground square with a 14-unit radius.
+Lists are ruled with 1px lines in `--line`, above each row and below the last. Icons are drawn as outlines on a 24-unit grid with a 1.5 stroke and round ends.
+
+**The viewfinder.** The logo is four corner brackets with a bite out of the top-right one and a recording light inside. It repeats in two places: 26px by 2px cream corners that close around a portfolio film on hover or keyboard focus, with a 9px light in the top left; and a 6px light beside the navigation link for the section being read.
 
 ## Components
 
-### Mark and wordmark
-A viewfinder, drawn in code (`Mark.astro`): brackets in `currentColor`, the dot in Rose.
-- **Header lockup:** the mark at 1.3em beside the wordmark, 10px apart.
-- **Footer lockup:** the mark at the wordmark's own size (32px to 96px), 12px to 28px before it.
-- **Footer motion:** the brackets close in from 8 units out as they fade up (0.9s), the dot pops in at 0.55s (`back.out`), and the wordmark rises from its mask; the row and line lift after.
-
 ### Buttons
-Large, plain and certain. 56px tall, 0 28px padding, 8px radius, Inter 600 at 17px, an optional 20px stroke icon with a 10px gap, no wrapping.
-- **Primary:** Rose fill, white text; hover Rose Deep. Used for "Message us on WhatsApp" only.
-- **Outline:** transparent with a 1px border at 40% white; hover fills white with Ground text. Used for pricing and the call button.
-- **Round:** a 44px circle with the same outline and hover, for icon-only footer actions (Call, Back to top). The primary round button is Rose with a Rose border, hovering to Rose Deep.
-- **States:** colour transitions at 0.2s; active nudges down 1px; focus shows the global 2px white outline at 3px offset.
+One solid button, small and plain.
+- **Shape:** 48px tall, corners barely softened (2px), padding 0 18px 0 22px, with a 10px gap before its 18px arrow.
+- **Primary:** cream on chilli, Manrope 600.
+- **Hover / Active / Focus:** the ground turns deep chilli over 0.22s and the arrow moves 2px up and out. Pressed, the button drops 1px. Focus is a 2px outline in `--fg`, 4px away.
+- **Dock:** the same button, fixed to the lower right on phones. It appears once the portfolio has been passed, when scrolling up, and only while no other enquiry button is in view.
 
-### Header and navigation
-Fixed, transparent over the hero with a soft halo; takes the solid Ground with a Rule hairline as the hero's last line, "See the work", reaches it (0.35s), so no hero text slides under the clear wordmark. Mark and wordmark left; from 700px four links at Label size, each with a 44px-tall target, 24px apart (32px from 1024px), hovering to 70% opacity.
+### Links
+Text with a 1px underline, in a target at least 44px tall.
+- **Hover:** the underline leaves to the right and redraws from the left over 0.6s.
+- **Large Link:** the same link in the serif, for "Watch all eight films".
+- **Footer links:** no underline until hover.
 
-### Phone menu (signature component)
-Under 700px a 44px menu button shows two 22px lines, 6px apart, that turn into an X (0.5s). It opens a full-screen Ground sheet under the header.
-- **Links:** numbered 01 to 04 in Index type, each Menu Link word on its own Rule hairline (14px top and bottom, a closing rule under the last) with a 24px arrow in Ink Soft that turns white and moves 5px on hover or press.
-- **Foot:** WhatsApp and Call as full-width buttons 12px apart, then the footer line in 13px Ink Soft, centred.
-- **Open:** a circle grows from the button (0.75s, `expo.inOut`), the words rise from masks (0.9s, 0.06s stagger), the numbers and arrows fade in, the buttons lift 24px. Close plays the same timeline backwards at 1.8× speed. Reduced motion gets a 0.15s fade.
-- **Behaviour:** focus moves to the first link; Escape or any same-page link closes it and focus returns to the button; the page behind is inert and does not scroll; it closes at once if the screen grows past 700px.
+### Navigation
+- **Header:** 64px tall, 72px from 1024px. It is clear over film and takes the ground of the section under it elsewhere (ink, oxblood or ivory). It hides on the way down and returns on the way up, or when something in it has keyboard focus. On oxblood its recording lights turn cream, because chilli disappears there.
+- **Links:** Manrope 500 at 0.9375rem, 40px apart and centred, with the wordmark on the left and "Let's talk" on the right. Hover draws a 1px underline from the left.
+- **Phone menu (under 700px):** two 1.5px lines meet in an X and an ink sheet opens as a circle from the button. Four serif links rise from masks, then the actions follow. Escape, the button or any link closes it.
 
-### Film (signature component)
-A poster first, video second. Each film is a Band-coloured frame holding a `<picture>` poster (WebP srcset at 480, 720, 1080 and 1920, never above the source width) with a muted, looping, inline `<video>` above it at zero opacity. The video source is only attached when the film is at least 15% on screen, and it fades in over 0.6s once it is actually playing. Off-screen films pause. Reduced motion and data saver start with posters. The hero swaps to its tall film on portrait screens. Posters are lazy except the hero's, which is eager and high priority.
-- **Tap to pause:** tapping or clicking a film holds or plays it; a held film shows the "Paused" tag 12px from its bottom-right corner.
-- **Keyboard control:** a "Pause films" / "Play films" button with `aria-pressed`, shown only on focus at the top-left with the skip link (white fill, Ground text, 12px 18px padding). There is no visible films toggle.
+### Film Tile
+A portfolio film with its caption underneath.
+- **Film:** square corners on charcoal. The poster shows until the video is playing, then the video fades in over 0.5s.
+- **Caption:** serif title, soft detail line under it, and the catalogue number in mono ("HF 001") on the right. On phones the number goes under the narrow pair.
+- **Hover:** the viewfinder closes in and the picture scales to 1.03 over 1s.
+- **Press:** the whole film opens the viewer. Films outside the portfolio pause or play instead.
+- **Sound:** a 36px ink square in a 44px target, lower right. It turns chilli while sound is on.
 
-### Sound button
-On the eight Work films only, 6px from the bottom-left corner. Films autoplay muted; pressing the button plays that film with sound and mutes every other video first, so only one film is ever heard. A film falls silent when it leaves the screen, is paused, or the tab is hidden.
-- **Shape:** a 44px target around a 36px Chip face with 18px icons; while sound is on, three 2px equaliser bars (10px tall) appear beside the icon and pulse (0.6s to 1s); they stay still under reduced motion.
-- **Label and state:** a fixed label, "Sound: <caption>", with `aria-pressed` carrying on or off.
-- **Hover screens:** 60% opacity until the film is hovered, the button focused, or sound is on (0.3s). Touch screens always show it in full.
+### Film Playback
+One film plays at a time: the one with sound on, then the one under the pointer, then the one nearest the middle of the screen. A film counts as on screen at 35% visible, or when it fills half the window's height. Films start muted. Reduced motion and data saver begin on posters. The hero carries a visible "Pause films" control (an icon on phones) and a live line with the shot number and what is on screen.
 
-### Package terms
-Four Title-size lines, each led by a 1.1em line icon (calendar, film, camera, share), 20px top and bottom, between Rule hairlines with a closing rule. With motion, each rule draws across from the left, its icon draws in and its line rises.
+### Viewer
+A full-screen dialog on ink: number and close button on top, the film in the middle, then title, detail, slider and controls.
+- **Buttons:** 44px targets, 22px icons, corners 2px, hover wash on hover.
+- **Slider:** a 2px track with a 12px chilli thumb.
+- **Behaviour:** opened from a tile it loops that film; opened by "Watch the films" it plays all of them in order. Arrow keys or a sideways swipe change film, Space pauses and Escape closes. Sound starts off.
+
+### Photographs
+Three stories of two photos at different sizes, then one wide spread (4:3 on phones, 2:1 from 700px). Captions are "Fig. 1" in mono and a short soft line about the food.
+
+### Package Terms
+Ruled rows with a large serif numeral on the left and a title with one soft line on the right. From 1024px the copy beside them stays in view while the rows scroll.
 
 ### Steps
-Four 800-weight verbs, each with its number and a line icon (pin, video, download, send) at 0.5em (0.42em on phones). In the pinned scene (2.8 screen heights), the pin is split into equal shares, one per step. Crossing a share plays the change in full, 0.9s: one wipe edge sweeps left to right, revealing the next step (number, icon and word) behind it as the last one leaves, the icon draws and the tick fills white. Crossing back plays it the other way. Any scroll stop rests on one whole step, never mid-wipe. "Then we do it again next month." rises on the last step. On phones and in the list, each step wipes in from the left as it arrives.
+Four ruled rows, each with a number, a serif title and one line. On smaller screens each row has its own square photo. From 1024px all four share one frame on the left, and the step being read, or pointed at, shows its photo and turns its title italic.
 
-### Phone dock
-A full-width primary button fixed 12px from the sides and the safe-area bottom, under 700px only. It is inert, faded and moved off-screen whenever the hero, contact or footer WhatsApp buttons are visible or the menu is open, and slides back in (0.45s) otherwise. No transition under reduced motion.
+### Questions
+Ruled rows in the serif that open one at a time. The plus sign turns into a minus, and the answer opens to its height over 0.4s where the browser supports it.
 
-### Scroll motion
-GSAP (ScrollTrigger, SplitText) and Lenis smooth scrolling share one ticker, set up through `gsap.matchMedia`, once the font has loaded. CSS holds the final, readable layout; the script only adds start states.
-- **Reveals:** headings rise line by line from masks (1.1s, `expo.out`, 0.09s stagger; 0.05s word by word); copy and buttons lift 28px as they fade in (1s). Every reveal uses `toggleActions: play none none reverse`, so it reverses when you scroll back above it.
-- **Work:** pinned; the lead film starts filling the screen height (never wider than 1080px) and pulls back into its slot while the films in view fly in from beyond the edges, nearest first, with a slight turn. The rest arrive as they scroll in. Off-stage cells stay inert until their film arrives.
-- **Package:** photo columns drift at different speeds; each photo settles from 1.08 as it fades in.
-- **Only restaurants:** pinned for one screen height (0.6 on phones) and scrubbed. The film opens from a centred card (inset 24% / 30%, 24% / 8% on phones) to full bleed; as it finishes, the heading rises word by word and its line settles. All three are on the same scrubbed timeline, so the text never shows before the frame opens.
-- **Contact:** a curtain opens the bao film from below while its footage settles from 1.15 to 1.1 and drifts slower than its frame.
-- **Reduced motion:** no Lenis, no pins, no scroll motion: the static layout, with posters instead of playing films.
+### Motion
+- **Easing:** `cubic-bezier(0.22, 1, 0.36, 1)` for interface changes; expo out for reveals.
+- **Scroll scenes:** two, from 1024px wide and 600px tall. The first portfolio film fills the screen's height and pulls back into the layout; the studio film opens from a card to the whole screen. Only the film follows the scroll. The copy plays in whole once its point is passed.
+- **Statement:** its lines rise once from masks (0.9s, 0.08s apart).
+- **Reveals:** films and photos rise 28px and fade in once (0.8s).
+- **Hero:** the headline and the row under it rise 24px on load (0.9s).
+
+**The Finished Page Rule.** The CSS layout is the finished page, and scripts only add start states. With reduced motion, everything below the hero is in place, smooth scrolling is off, animations are removed and transitions are instant.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** keep the interface to Ground (#0b0b0c), Band (#151517), white, white at 72% and white-at-12% rules, and let the footage bring every other colour.
-- **Do** reserve Rose (#e11d48) for the WhatsApp action and the mark's recording light, with Rose Deep (#be123c) on hover.
-- **Do** set everything in Inter at 400, 600 or 800, with 800 headlines tracked to -0.035em.
-- **Do** keep films and photos square-cornered, text buttons 56px with an 8px radius, and icon-only buttons 44px circles.
-- **Do** show a poster first and play a film only while it is on screen; respect reduced motion, data saver, tap-to-pause and the keyboard "Pause films" control.
-- **Do** start every film muted, and let only one Work film play sound at a time.
-- **Do** make every scroll reveal reverse when scrolling back, and give reduced motion the static layout with no pins.
-- **Do** use real footage only, cut from the cleared originals by `scripts/cut.mjs`, and encode no size above the source.
-- **Do** use each moment of footage and each dish once on the page, and take stills from moments not used as video.
-- **Do** frame crops to exclude the CircleMotion mark.
+- **Do** use `--fg`, `--soft` and `--line` for text and rules, and add `.paper` for an ivory section.
+- **Do** give each new section a `data-tone` (film, ink, oxblood or paper), so the header can take its ground.
+- **Do** keep every press target at least 44px tall.
+- **Do** place films and photos off-centre on the 12 columns, at different sizes.
+- **Do** caption the food only, and number films "HF 001" and photos "Fig. 1".
+- **Do** re-run the whole-film contrast check after any change to the hero or studio film, its gradient or its type.
+- **Do** set hidden start states in scripts, so content still shows without them.
 
 ### Don't:
-- **Don't** add cards, panels or a second accent colour; keep rounded faces to the small controls that sit on film.
-- **Don't** add a second typeface or use weights outside 400, 600 and 800.
-- **Don't** use 01 to 04 numbering outside a real ordered sequence (the menu and the steps), and never as a label above a heading.
-- **Don't** upscale any film, poster or photo.
-- **Don't** repeat a clip, a moment or a dish anywhere on the page.
-- **Don't** name the businesses filmed or show their logos.
-- **Don't** blur or paint out the CircleMotion mark.
-- **Don't** put type over film without the scrim.
-- **Don't** bring back a visible films toggle; tap-to-pause and the keyboard control replace it.
-- **Don't** show the header links under 700px; the menu sheet carries them and the dock carries the action.
+- **Don't** make the hero gradient lighter. The headline passes at 3.08:1 at 1440px and needs 3:1.
+- **Don't** put a label above a heading, and don't set text in tracked capitals.
+- **Don't** set Instrument Serif in bold. It has one weight.
+- **Don't** use IBM Plex Mono for sentences or headings.
+- **Don't** round the corners of films or photos.
+- **Don't** use chilli as a section ground or for text, or oxblood for a second section.
+- **Don't** play two films at once, or start one with sound on.
+- **Don't** show a film or photo below the hero wider than its own pixels.
+- **Don't** add shadows to content. The phone enquiry button has the only one.

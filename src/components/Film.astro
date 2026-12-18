@@ -1,5 +1,5 @@
 ---
-import type { Clip } from '../data/site';
+import { clipUrl, type Clip, type WorkFilm } from '../data/site';
 import Icon from './Icon.astro';
 
 interface Props {
@@ -8,16 +8,17 @@ interface Props {
   // Shown instead of clip on portrait screens.
   portrait?: Clip;
   priority?: boolean;
-  // Adds a sound button. Only for films cut with an audio track.
-  sound?: boolean;
+  // Position in the portfolio. Adds the viewer link, the viewfinder corners and the sound button.
+  index?: number;
   class?: string;
 }
 
-const { clip, sizes, portrait, priority = false, sound = false, class: className } = Astro.props;
+const { clip, sizes, portrait, priority = false, index, class: className } = Astro.props;
+const title = index === undefined ? '' : (clip as WorkFilm).title;
 const srcset = (c: Clip) =>
   [480, 720, 1080, 1920]
     .filter((w) => w <= c.width)
-    .map((w) => `/clips/posters/${c.file}-${w}.webp ${w}w`)
+    .map((w) => `${clipUrl(`posters/${c.file}-${w}.webp`)} ${w}w`)
     .join(', ');
 ---
 
@@ -25,7 +26,7 @@ const srcset = (c: Clip) =>
   <picture>
     {portrait && <source media="(orientation: portrait)" srcset={srcset(portrait)} sizes={sizes} />}
     <img
-      src={`/clips/${clip.file}.jpg`}
+      src={clipUrl(`${clip.file}.jpg`)}
       srcset={srcset(clip)}
       sizes={sizes}
       width={clip.width}
@@ -37,8 +38,8 @@ const srcset = (c: Clip) =>
     />
   </picture>
   <video
-    data-src={`/clips/${clip.file}.mp4`}
-    data-src-portrait={portrait && `/clips/${portrait.file}.mp4`}
+    data-src={clipUrl(`${clip.file}.mp4`)}
+    data-src-portrait={portrait && clipUrl(`${portrait.file}.mp4`)}
     muted
     loop
     playsinline
@@ -47,13 +48,13 @@ const srcset = (c: Clip) =>
     tabindex="-1"
     aria-hidden="true"
   ></video>
-  {sound && (
-    <button type="button" class="film-sound" data-sound aria-pressed="false" aria-label={clip.caption ? `Sound: ${clip.caption}` : 'Sound'} hidden>
-      <span class="film-sound-face">
-        <Icon name="sound-off" class="film-sound-off" />
-        <Icon name="sound" class="film-sound-on" />
-        <span class="film-eq" aria-hidden="true"><span></span><span></span><span></span></span>
-      </span>
-    </button>
+  {index !== undefined && (
+    <>
+      <button type="button" class="film-open" data-open={index} aria-label={`Watch ${title}`} hidden></button>
+      <span class="corners" aria-hidden="true"></span>
+      <button type="button" class="film-sound" data-sound aria-pressed="false" aria-label={`Sound: ${title}`} hidden>
+        <Icon name="sound-off" /><Icon name="sound" />
+      </button>
+    </>
   )}
 </div>

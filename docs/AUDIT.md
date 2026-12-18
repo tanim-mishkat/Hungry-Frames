@@ -10,6 +10,7 @@
   - T-05 (DESIGN.md drift) is done.
   - T-01 and T-03 (hero contrast) are still open: the hero did not change.
   - Re-audit the shipped page before the next large change.
+- **Overtaken:** the page was then redesigned whole (D-30), so everything below describes a site that no longer exists. Kept until the next audit replaces it.
 
 ## Audit Health Score
 

@@ -3,164 +3,152 @@ import Base from '../layouts/Base.astro';
 import '../styles/home.css';
 import Film from '../components/Film.astro';
 import Icon from '../components/Icon.astro';
-import { contact, contactFilm, copy, diningRoom, messages, photos, whatsappLink, work, type Clip } from '../data/site';
+import Photo from '../components/Photo.astro';
+import Tile from '../components/Tile.astro';
+import { contact, contactFilm, copy, diningRoom, laidTable, messages, questions, steps, stories, terms, whatsappLink, work } from '../data/site';
 
-// Work bento. Cells in a band share one frame height, so each width follows its film's shape.
-// order: position on phones, where both bands become one two-column grid. wide: full width on phones.
-interface Cell {
-  clip: Clip;
-  sizes: string;
-  order: number;
-  wide?: boolean;
-  lead?: boolean;
-}
-
-const unplaced = new Map(work.map((clip) => [clip.file, clip]));
-const cell = (file: string, order: number, sizes: string, extra: Partial<Cell> = {}): Cell => {
-  const clip = unplaced.get(file);
-  if (!clip) throw new Error(`Film missing or placed twice: ${file}`);
-  unplaced.delete(file);
-  return { clip, order, sizes, ...extra };
-};
-
-const bands: Cell[][] = [
-  [
-    cell('grill', 2, '(min-width: 1024px) min(20vw, 260px), (min-width: 700px) 25vw, 46vw'),
-    // Starts filling the screen height, never wider than 1080 px.
-    cell('chilli-prawns', 1, 'min(1080px, 100vw)', { wide: true, lead: true }),
-    cell('gold-dumplings', 5, '(min-width: 1024px) min(27vw, 370px), (min-width: 700px) 35vw, 46vw'),
-  ],
-  [
-    cell('cocktails', 3, '(min-width: 1024px) min(15vw, 205px), (min-width: 700px) 30vw, 46vw'),
-    cell('dim-sum', 4, '(min-width: 1024px) min(22vw, 290px), (min-width: 700px) 42vw, 46vw'),
-    cell('cherry-lift', 6, '(min-width: 1024px) min(15vw, 205px), (min-width: 700px) 30vw, 92vw', { wide: true }),
-    cell('torch', 7, '(min-width: 1024px) min(22vw, 290px), (min-width: 700px) 48vw, 46vw'),
-    cell('frosting', 8, '(min-width: 1024px) min(22vw, 290px), (min-width: 700px) 48vw, 46vw'),
-  ],
-];
-if (unplaced.size) throw new Error(`Films not placed: ${[...unplaced.keys()].join(', ')}`);
-
-const shape = ({ clip, order }: Cell) =>
-  `--ar: ${clip.width} / ${clip.height}; --g: ${(clip.width / clip.height).toFixed(4)}; --po: ${order}`;
+const numberWords = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 const pad = (n: number) => String(n).padStart(2, '0');
-
-const termIcons = ['calendar', 'film', 'camera', 'share'] as const;
-const stepIcons = ['pin', 'video', 'download', 'send'] as const;
-// Photo masonry: two columns that move at different speeds.
-const columns = [0, 1].map((col) => photos.filter((_, i) => i % 2 === col));
+const photoSizes = ['(min-width: 1024px) min(37vw, 570px), 82vw', '(min-width: 1024px) min(37vw, 570px), 60vw'];
 ---
 
 <Base>
-  <section class="work" id="work" aria-labelledby="work-title">
-    <div class="work-stage" data-work-stage>
-      <div class="work-bento wrap">
-        {bands.map((band, i) => (
-          <div class:list={['work-band', `work-band-${i + 1}`]}>
-            {i === 0 && (
-              <div class="work-head">
-                <h2 id="work-title">{copy.workTitle}</h2>
-                <p>{copy.workIntro}</p>
-              </div>
-            )}
-            <ul class="work-list" role="list">
-              {band.map((c) => (
-                <li class:list={['work-cell', { 'work-wide': c.wide }]} style={shape(c)} data-work-lead={c.lead ? '' : undefined}>
-                  <figure>
-                    <Film clip={c.clip} class="work-frame" sizes={c.sizes} sound />
-                    <figcaption class="sr-only">{c.clip.caption}</figcaption>
-                  </figure>
-                </li>
-              ))}
-            </ul>
+  <section class="work paper" aria-labelledby="work-title" data-nav="work" data-tone="paper">
+    <div class="work-scene" data-work-scene>
+      <span class="anchor" id="work"></span>
+      <div class="work-stage">
+        <div class="wrap grid">
+          <div class="work-head" data-work-head>
+            <h2 id="work-title">Selected work.</h2>
+            <p>{copy.workIntro}</p>
           </div>
-        ))}
+          <Tile index={0} lead class="tile-lead" sizes="(min-width: 1024px) min(1080px, 100vw), 92vw" />
+        </div>
       </div>
+    </div>
+
+    <div class="wrap grid work-pair">
+      <Tile index={1} class="tile-a" sizes="(min-width: 1024px) min(38vw, 570px), 72vw" />
+      <Tile index={2} class="tile-b" sizes="(min-width: 1024px) min(30vw, 450px), 58vw" />
+    </div>
+
+    <div class="work-wide" data-tone="ink">
+      <Tile index={3} sizes="(max-width: 699px) 222vw, min(100vw, 1920px)" />
+    </div>
+
+    <div class="wrap grid work-trio">
+      <Tile index={4} class="tile-c" sizes="(min-width: 1024px) min(30vw, 450px), 88vw" />
+      <Tile index={5} class="tile-d" sizes="(min-width: 1024px) min(30vw, 450px), 43vw" />
+      <Tile index={6} class="tile-e" sizes="(min-width: 1024px) min(30vw, 450px), 43vw" />
+    </div>
+
+    <div class="wrap work-all">
+      <button type="button" class="link link-large" data-play-all hidden>Watch all {numberWords[work.length]} films<Icon name="arrow-out" /></button>
     </div>
   </section>
 
-  <section class="pkg" id="package" aria-labelledby="package-title">
-    <div class="pkg-grid wrap">
+  <section class="statement" aria-label="Our view" data-nav="work" data-tone="oxblood">
+    <p class="wrap" data-statement>{copy.statement[0]} <em>{copy.statement[1]}</em></p>
+  </section>
+
+  <section class="photos paper" aria-labelledby="photos-title" data-nav="work" data-tone="paper">
+    <div class="wrap grid photos-head">
+      <h2 id="photos-title">Still hungry?</h2>
+      <p>{copy.photoIntro}</p>
+    </div>
+    {stories.map(({ title, photos }, s) => (
+      <div class:list={['wrap', 'grid', 'story', `story-${s + 1}`]}>
+        <h3>{title}</h3>
+        {photos.map((photo, i) => (
+          <figure data-reveal>
+            <Photo photo={photo} sizes={photoSizes[i]} />
+            <figcaption><span class="meta">Fig. {s * 2 + i + 1}</span> {photo.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    ))}
+    <figure class="photos-wide" data-reveal>
+      <Photo photo={laidTable} sizes="min(94vw, 1920px)" />
+      <figcaption><span class="meta">Fig. {stories.length * 2 + 1}</span> {laidTable.caption}</figcaption>
+    </figure>
+  </section>
+
+  <section class="pkg paper" id="package" aria-labelledby="package-title" data-nav="services" data-tone="paper">
+    <div class="wrap grid">
       <div class="pkg-copy">
-        <h2 id="package-title">{copy.packageTitle}</h2>
-        <ul class="pkg-terms" role="list">
-          {copy.packageTerms.map((line, i) => (
+        <h2 id="package-title">One shoot. <em>A month of content.</em></h2>
+        <p>{copy.packageIntro}</p>
+        <a class="button" href={whatsappLink(messages.pricing)} data-enquire>{copy.pricing}<Icon name="arrow-out" /></a>
+      </div>
+      <div class="pkg-terms">
+        <ul role="list">
+          {terms.map(({ prefix, quantity, title, text }) => (
             <li>
-              <span class="rule" aria-hidden="true"></span>
-              {i === copy.packageTerms.length - 1 && <span class="rule rule-end" aria-hidden="true"></span>}
-              <Icon name={termIcons[i]} draw class="pkg-icon" />
-              <span class="mask"><span>{line}</span></span>
+              <p class="pkg-quantity">{prefix && <span>{prefix}</span>} {quantity}</p>
+              <div><h3>{title}</h3><p>{text}</p></div>
             </li>
           ))}
         </ul>
-        <div class="pkg-more">
-          <p>{copy.addOn}</p>
-          <a class="button outline" href={whatsappLink(messages.pricing)}>{copy.pricing}</a>
-        </div>
-      </div>
-      <div class="pkg-photos" role="group" aria-label="Photos">
-        {columns.map((column) => (
-          <ul class="pkg-photo-col" role="list">
-            {column.map(({ file, width, alt }) => (
-              <li>
-                <img
-                  src={`/photos/${file}-360.webp`}
-                  srcset={`/photos/${file}-360.webp 360w, /photos/${file}-${width}.webp ${width}w`}
-                  sizes="(min-width: 1024px) min(26vw, 368px), 46vw"
-                  width="360"
-                  height="450"
-                  alt={alt}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </li>
-            ))}
-          </ul>
-        ))}
+        <p class="pkg-extra">{copy.addOn}</p>
       </div>
     </div>
   </section>
 
-  <section class="month" id="month" aria-labelledby="month-title">
-    <div class="month-stage wrap">
-      <h2 id="month-title">{copy.monthTitle}</h2>
-      <ol class="month-steps" role="list">
-        {copy.steps.map((step, i) => (
-          <li class="month-step">
-            <span class="month-num" aria-hidden="true">{pad(i + 1)}</span>
-            <Icon name={stepIcons[i]} draw class="month-icon" />
-            <span class="month-word">{step}</span>
+  <section class="process" id="month" aria-labelledby="process-title" data-nav="services" data-tone="ink">
+    <div class="wrap">
+      <h2 id="process-title">From kitchen to screen.</h2>
+      <ol role="list" data-steps>
+        {steps.map(({ title, text, photo }, i) => (
+          <li class:list={{ 'is-active': i === 0 }}>
+            <Photo photo={photo} sizes="(min-width: 1024px) min(37vw, 570px), 30vw" />
+            <span class="meta" aria-hidden="true">{pad(i + 1)}</span>
+            <div><h3>{title}</h3><p>{text}</p></div>
           </li>
         ))}
       </ol>
-      <div class="month-foot">
-        <div class="month-ticks" aria-hidden="true">
-          {copy.steps.map(() => <span><span class="month-tick" /></span>)}
+    </div>
+  </section>
+
+  <section class="studio" aria-labelledby="studio-title" data-nav="studio" data-tone="film" data-studio-scene>
+    <span class="anchor" id="studio"></span>
+    <div class="studio-stage">
+      <div class="studio-media" data-studio-media>
+        <Film clip={diningRoom} class="studio-film" sizes="max(100vw, min(178vh, 1920px))" />
+      </div>
+      <div class="studio-copy wrap" data-studio-copy>
+        <h2 id="studio-title"><span>The people.</span> <span>The plates.</span> <span>The place.</span></h2>
+        <p>{copy.studio}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq paper" aria-labelledby="faq-title" data-nav="studio" data-tone="paper">
+    <div class="wrap grid">
+      <h2 id="faq-title">Before you ask.</h2>
+      <div class="faq-list">
+        {questions.map(({ q, a }) => (
+          <details name="faq">
+            <summary>{q}<span class="faq-sign" aria-hidden="true"></span></summary>
+            <p>{a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-title" data-nav="contact" data-tone="ink">
+    <div class="wrap grid">
+      <div class="contact-copy">
+        <h2 id="contact-title">Let’s make <em>them hungry.</em></h2>
+        <p>{copy.contactText}</p>
+        <div class="contact-actions" data-enquire>
+          <a class="button" href={whatsappLink(messages.general)}>Message us on WhatsApp<Icon name="arrow-out" /></a>
+          <a class="link" href={`tel:${contact.phone.number}`}>Or call {contact.phone.label}</a>
         </div>
-        <p class="month-note">{copy.monthNote}</p>
       </div>
-    </div>
-  </section>
-
-  <section class="why" aria-labelledby="why-title">
-    <div class="why-media">
-      <Film clip={diningRoom} class="why-film" sizes="max(100vw, min(178vh, 1920px))" />
-    </div>
-    <div class="why-copy wrap">
-      <h2 id="why-title">{copy.whyTitle}</h2>
-      <p>{copy.whyText}</p>
-    </div>
-  </section>
-
-  <section class="contact wrap" id="contact" aria-labelledby="contact-title">
-    <div class="contact-copy">
-      <h2 id="contact-title">{copy.contactTitle}</h2>
-      <div class="contact-actions" data-contact-actions>
-        <a class="button primary" href={whatsappLink(messages.general)}><Icon name="whatsapp" />Message us on WhatsApp</a>
-        <a class="button outline" href={`tel:${contact.phone.number}`}><Icon name="phone" />Call {contact.phone.label}</a>
+      <div class="contact-media" data-reveal>
+        <Film clip={contactFilm} class="contact-film" sizes="(min-width: 1024px) min(47vw, 690px), 92vw" />
       </div>
-    </div>
-    <div class="contact-media" style={`--w: ${contactFilm.width}; --h: ${contactFilm.height}`}>
-      <Film clip={contactFilm} class="contact-film" sizes="(min-width: 1024px) min(38vw, 536px), min(92vw, 939px)" />
     </div>
   </section>
 </Base>

@@ -1,35 +1,66 @@
-// The header takes a solid ground as the hero's last line, "See the work", reaches it, so nothing
-// from the hero slides under the clear header's wordmark.
-const header = document.querySelector<HTMLElement>('[data-header]');
-const cue = document.querySelector('.scroll-cue');
+export {};
 
-if (header && cue) {
-  // Solid while the cue is even partly behind or above the header; a cue below the fold does not count.
-  new IntersectionObserver(
-    ([entry]) => {
-      const top = entry.rootBounds?.top ?? 0;
-      header.classList.toggle('is-solid', entry.intersectionRatio < 1 && entry.boundingClientRect.top < top + 1);
-    },
-    { rootMargin: `-${header.offsetHeight}px 0px 0px 0px`, threshold: 1 },
-  ).observe(cue);
+// Header: takes the ground of the section under it, marks the section being read, hides on the way
+// down and returns on the way up. Phones: the enquiry button follows the same direction.
+const header = document.querySelector<HTMLElement>('[data-header]');
+const dock = document.querySelector<HTMLElement>('[data-dock]');
+const root = document.documentElement;
+const toned = [...document.querySelectorAll<HTMLElement>('[data-tone]')].filter((el) => el !== header);
+const sections = [...document.querySelectorAll<HTMLElement>('[data-nav]')];
+const links = [...document.querySelectorAll<HTMLElement>('[data-nav-link]')];
+
+// The last match wins, so a block inside a section overrides it.
+const at = (list: HTMLElement[], y: number) =>
+  list.filter((el) => {
+    const { top, bottom } = el.getBoundingClientRect();
+    return top <= y && bottom > y;
+  }).pop();
+
+// The dock stays away until the portfolio has been seen, and wherever another enquiry button is in view.
+const portfolio = document.querySelector('.work');
+const enquiries = new Set<Element>();
+const pastPortfolio = () => (portfolio?.getBoundingClientRect().bottom ?? 0) < innerHeight;
+
+let last = scrollY;
+let down = false;
+
+function update() {
+  if (Math.abs(scrollY - last) > 6) {
+    down = scrollY > last;
+    last = scrollY;
+  }
+  if (header) {
+    header.dataset.tone = at(toned, header.offsetHeight / 2)?.dataset.tone ?? 'ink';
+    header.classList.toggle('is-hidden', down && scrollY > header.offsetHeight);
+  }
+  const current = at(sections, innerHeight / 2)?.dataset.nav;
+  for (const link of links) {
+    if (link.dataset.navLink === current) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+  }
+  if (dock) dock.inert = down || enquiries.size > 0 || !pastPortfolio() || root.classList.contains('menu-open');
 }
 
-// Phones: the WhatsApp button follows along whenever no other one is in view and the menu is shut.
-const dock = document.querySelector<HTMLElement>('[data-dock]');
-const others = document.querySelectorAll('[data-hero-action], [data-contact-actions], [data-footer-actions]');
-
-if (dock) {
-  const visible = new Set<Element>();
-  const update = () => {
-    dock.inert = visible.size > 0 || document.documentElement.classList.contains('menu-open');
-  };
-  const observer = new IntersectionObserver((entries) => {
-    for (const { target, isIntersecting } of entries) {
-      if (isIntersecting) visible.add(target);
-      else visible.delete(target);
-    }
+let queued = false;
+const schedule = () => {
+  if (queued) return;
+  queued = true;
+  requestAnimationFrame(() => {
+    queued = false;
     update();
   });
-  others.forEach((element) => observer.observe(element));
-  document.addEventListener('menuchange', update);
-}
+};
+
+const watch = new IntersectionObserver((entries) => {
+  for (const { target, isIntersecting } of entries) {
+    if (isIntersecting) enquiries.add(target);
+    else enquiries.delete(target);
+  }
+  schedule();
+});
+document.querySelectorAll('[data-enquire]').forEach((el) => watch.observe(el));
+
+addEventListener('scroll', schedule, { passive: true });
+addEventListener('resize', schedule);
+document.addEventListener('menuchange', update);
+update();

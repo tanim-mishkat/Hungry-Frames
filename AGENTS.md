@@ -41,7 +41,8 @@ The owner set these. They hold even when a task seems to need otherwise. If one 
 - **CircleMotion Studio** is a separate name, not part of Hungry Frames, and the owner allows its clips. Prefer moments without its mark. Never blur, clone or paint it out; framing a crop so the mark falls outside is the accepted method.
 - The original footage lives in `_clips/`. It is **never** committed or uploaded: `_clips/` is excluded by both `.gitignore` and `.vercelignore`. Never change that.
 - Web media is cut **only** by `scripts/cut.mjs`, whose recipes are the source of truth, and by `scripts/posters.mjs`. No hand-made exports.
-- Films play only while on screen. Respect `prefers-reduced-motion` and data saver. Keep tap-to-pause, the keyboard-only "Pause films" control and the Work films' sound buttons working.
+- **One film plays at a time**, and only while on screen (D-32). Respect `prefers-reduced-motion` and data saver. Keep the hero's "Pause films" button, tap-to-pause on the non-Work films, the Work films' sound buttons and the viewer working.
+- **No place names on films.** At least one original was not shot in London.
 - **Sound:** films autoplay muted. Only the eight Work films carry sound, and only one film may play sound at a time (D-25).
 
 ### Git, deploys and secrets
@@ -55,20 +56,25 @@ The owner set these. They hold even when a task seems to need otherwise. If one 
 ## Project map
 
 ```
-src/layouts/Base.astro       Head, header (with the phone menu), hero, footer, dock. The hero is the owner's favourite: leave it.
-src/pages/index.astro        The sections below the hero: Work, Package, How a month works, Only restaurants, Contact.
-src/styles/global.css        Tokens in :root; base, header, menu, hero, footer, dock.
+src/layouts/Base.astro       Head, header (with the phone menu), hero, footer, dock, viewer.
+src/pages/index.astro        The sections below the hero: Work, statement, photographs, package, process, studio, questions, contact.
+src/styles/global.css        Tokens in :root; base, header, films, hero, menu, viewer, footer, dock.
 src/styles/home.css          The sections below the hero.
-src/data/site.ts             Content data: contact, WhatsApp messages, hero, work grid, photos.
+src/data/site.ts             All content: contact, WhatsApp messages, hero shots, films, photos, steps, terms, questions, copy.
 src/components/Film.astro    A film: responsive poster <picture> plus a lazy <video data-src>.
-src/components/Icon.astro    Inline SVG line icons; the `draw` prop lets them draw in.
+src/components/Tile.astro    A portfolio film with its caption and film number.
+src/components/Photo.astro   A responsive photo from public/photos.
+src/components/Viewer.astro  The full-screen film viewer (a native dialog).
+src/components/Icon.astro    Inline SVG line icons, for controls and links only.
 src/components/Mark.astro    The logo: a viewfinder with a bitten corner and a recording light (D-28). public/favicon.svg repeats it.
-src/scripts/films.ts         Plays films only on screen; tap-to-pause; the keyboard pause control; one-at-a-time sound.
+src/scripts/films.ts         Plays one film at a time; tap-to-pause; the pause button; one-at-a-time sound.
+src/scripts/hero.ts          The hero's live shot count and label.
+src/scripts/viewer.ts        The viewer: open, play through, keys, swipe, seek, full screen.
 src/scripts/motion.ts        GSAP (ScrollTrigger, SplitText) and Lenis smooth scroll, shared.
 src/scripts/home.ts          The scroll motion of the sections below the hero.
 src/scripts/menu.ts          The phone menu: open and close animation, focus, Escape, scroll lock.
-src/scripts/chrome.ts        Header turns solid after the hero; the phone WhatsApp dock hides while another WhatsApp button is visible.
-src/assets/fonts/            Inter variable (latin), self-hosted.
+src/scripts/chrome.ts        Header tone, hiding and current link; when the phone WhatsApp button shows.
+src/assets/fonts/            Instrument Serif, Manrope and IBM Plex Mono (latin), self-hosted.
 scripts/cut.mjs              Cuts films, posters and photos from _clips/ originals (needs ffmpeg).
 scripts/posters.mjs          Makes responsive WebP posters from public/clips/*.jpg.
 public/clips/                Web films (.mp4) and poster frames (.jpg). The WebP posters are in posters/.

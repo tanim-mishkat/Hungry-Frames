@@ -1,0 +1,18 @@
+---
+// A portfolio film with its caption. index is its place in the catalogue.
+import { catalogue, work } from '../data/site';
+import Film from './Film.astro';
+
+interface Props { index: number; sizes: string; class?: string; lead?: boolean }
+const { index, sizes, class: className, lead = false } = Astro.props;
+const clip = work[index];
+---
+
+<figure class:list={['tile', className]} style={`--ar: ${clip.width} / ${clip.height}`} data-reveal={lead ? undefined : ''}>
+  <Film clip={clip} index={index} sizes={sizes} />
+  <figcaption>
+    <span class="tile-title">{clip.title}</span>
+    <span class="tile-detail">{clip.detail}</span>
+    <span class="meta">{catalogue(index)}</span>
+  </figcaption>
+</figure>

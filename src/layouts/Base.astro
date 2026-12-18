@@ -1,10 +1,13 @@
 ---
 import '../styles/global.css';
-import fontUrl from '../assets/fonts/inter-latin.woff2?url';
+import serifUrl from '../assets/fonts/instrument-serif-400-latin.woff2?url';
+import italicUrl from '../assets/fonts/instrument-serif-400-italic-latin.woff2?url';
+import sansUrl from '../assets/fonts/manrope-latin.woff2?url';
 import Film from '../components/Film.astro';
 import Icon from '../components/Icon.astro';
 import Mark from '../components/Mark.astro';
-import { contact, copy, hero, messages, whatsappLink } from '../data/site';
+import Viewer from '../components/Viewer.astro';
+import { contact, copy, hero, messages, shots, whatsappLink } from '../data/site';
 
 interface Props {
   title?: string;
@@ -12,19 +15,19 @@ interface Props {
 }
 
 const {
-  title = 'Hungry Frames | Food video and photos for London restaurants',
-  description = 'One shoot a month. A full month of content. Around 20 short videos and 12 photos for restaurants, cafes and hospitality in London, posted for you.',
+  title = 'Hungry Frames | Food films and photos for London restaurants',
+  description = 'One shoot a month. A full month of content. Around 20 short videos and around 12 photos for restaurants, cafes and hospitality in London, posted for you.',
 } = Astro.props;
 
+// nav: the data-nav value of the sections each link covers.
 const links = [
-  ['#work', 'Work'],
-  ['#package', 'Package'],
-  ['#month', 'How it works'],
-  ['#contact', 'Contact'],
-] as const;
+  { href: '#work', label: 'Work', nav: 'work' },
+  { href: '#package', label: 'Services', nav: 'services' },
+  { href: '#studio', label: 'Studio', nav: 'studio' },
+];
+const allLinks = [...links, { href: '#contact', label: 'Contact', nav: 'contact' }];
 const whatsapp = whatsappLink(messages.general);
 const tel = `tel:${contact.phone.number}`;
-const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
 <!doctype html>
@@ -34,24 +37,23 @@ const pad = (n: number) => String(n).padStart(2, '0');
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#0b0b0c" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#10100e" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_GB" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
+    {[serifUrl, italicUrl, sansUrl].map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <button class="films-toggle" type="button" data-films-toggle aria-pressed="false" hidden>Pause films</button>
 
-    <header class="header" data-header>
+    <header class="header" data-header data-tone="film">
       <a class="wordmark" href="#main"><Mark />Hungry Frames</a>
       <nav aria-label="Main">
-        {links.map(([href, label]) => <a href={href}>{label}</a>)}
+        {links.map(({ href, label, nav }) => <a href={href} data-nav-link={nav}>{label}</a>)}
       </nav>
+      <a class="talk" href="#contact">Let’s talk<Icon name="arrow-out" /></a>
       <button class="menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu" data-menu-button hidden>
         <span></span><span></span>
       </button>
@@ -59,67 +61,74 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
     <div class="menu" id="menu" data-menu data-lenis-prevent hidden>
       <nav class="menu-nav" aria-label="Menu">
-        {links.map(([href, label], i) => (
-          <a href={href}>
-            <span class="menu-index" aria-hidden="true">{pad(i + 1)}</span>
-            <span class="mask"><span>{label}</span></span>
-            <Icon name="arrow" class="menu-arrow" />
-          </a>
-        ))}
+        {allLinks.map(({ href, label }) => <a href={href}><span class="mask"><span>{label}</span></span></a>)}
       </nav>
       <div class="menu-foot">
-        <div class="menu-actions">
-          <a class="button primary" href={whatsapp}><Icon name="whatsapp" />Message us on WhatsApp</a>
-          <a class="button outline" href={tel}><Icon name="phone" />Call {contact.phone.label}</a>
-        </div>
+        <a class="button" href={whatsapp}>Message us on WhatsApp<Icon name="arrow-out" /></a>
+        <a class="link" href={tel}>Call {contact.phone.label}</a>
         <p class="menu-line">{copy.footerLine}</p>
       </div>
     </div>
 
     <main id="main">
-      <section class="hero" aria-labelledby="tagline" data-hero>
+      <section class="hero" aria-labelledby="tagline" data-hero data-tone="film">
         <Film clip={hero.wide} portrait={hero.tall} class="hero-film" sizes="100vw" priority />
-        <div class="hero-copy">
-          <h1 id="tagline">Salt, Camera, Action.</h1>
-          <p><span>One shoot a month.</span> <span>A full month of content.</span></p>
-          <a class="button primary" href={whatsapp} data-hero-action>
-            <Icon name="whatsapp" />Message us on WhatsApp
-          </a>
+        <div class="hero-body">
+          <h1 id="tagline"><span>Salt,</span> <span>Camera,</span> <em>Action.</em></h1>
+          <div class="hero-foot">
+            <div class="hero-copy">
+              <p>{copy.offer}</p>
+              <div class="hero-actions" data-enquire>
+                <a class="button" href={whatsapp}>Message us on WhatsApp<Icon name="arrow-out" /></a>
+                <button class="link" type="button" data-play-all hidden>Watch the films</button>
+              </div>
+            </div>
+            <div class="hero-meta meta">
+              <p data-shots={JSON.stringify(shots)} aria-hidden="true" hidden><span data-shot-count></span><span data-shot-label></span></p>
+              <button type="button" class="films-toggle" data-films-toggle hidden>
+                <Icon name="pause" /><Icon name="play" /><span data-films-label>Pause films</span>
+              </button>
+            </div>
+          </div>
         </div>
-        <a class="scroll-cue" href="#work"><Icon name="down" />See the work</a>
       </section>
 
       <slot />
     </main>
 
-    <footer class="footer" data-footer>
+    <footer class="footer" data-footer data-tone="ink">
       <div class="wrap">
-        <div class="footer-mark">
-          <Mark class="footer-logo" />
-          <p class="footer-word mask"><span>Hungry Frames</span></p>
-        </div>
-        <div class="footer-row">
-          <nav class="footer-nav" aria-label="Footer">
-            {links.map(([href, label]) => <a href={href}>{label}</a>)}
+        <div class="footer-columns">
+          <div>
+            <p class="footer-head">Hungry Frames</p>
+            <p>{copy.footerLine}</p>
+          </div>
+          <nav aria-label="Footer">
+            <p class="footer-head">Explore</p>
+            {allLinks.map(({ href, label }) => <a class="link" href={href}>{label}</a>)}
           </nav>
-          <div class="footer-actions">
-            <div class="footer-contact" data-footer-actions>
-              <a class="round primary" href={whatsapp} aria-label="Message us on WhatsApp"><Icon name="whatsapp" /></a>
-              <a class="round" href={tel} aria-label={`Call ${contact.phone.label}`}><Icon name="phone" /></a>
-            </div>
-            <a class="round" href="#main" aria-label="Back to top"><Icon name="up" /></a>
+          <div data-enquire>
+            <p class="footer-head">Connect</p>
+            <a class="link" href={whatsapp}>WhatsApp</a>
+            <a class="link" href={tel}>{contact.phone.label}</a>
           </div>
         </div>
-        <p class="footer-line">{copy.footerLine}<span class="footer-sep" aria-hidden="true"> · </span><span>© {new Date().getFullYear()}</span></p>
+        <p class="footer-word" aria-hidden="true"><Mark />Hungry Frames</p>
+        <div class="footer-end">
+          <p>© {new Date().getFullYear()} Hungry Frames</p>
+          <a class="link" href="#main">Back to top<Icon name="up" /></a>
+        </div>
       </div>
     </footer>
 
-    <a class="button primary dock" href={whatsapp} data-dock inert>
-      <Icon name="whatsapp" />Message us on WhatsApp
-    </a>
+    <a class="button dock" href={whatsapp} data-dock inert>Message us<Icon name="arrow-out" /></a>
+
+    <Viewer />
 
     <script>
       import '../scripts/films';
+      import '../scripts/hero';
+      import '../scripts/viewer';
       import '../scripts/chrome';
       import '../scripts/menu';
     </script>

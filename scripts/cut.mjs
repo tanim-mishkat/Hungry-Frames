@@ -23,15 +23,16 @@ const src = {
 // audio: keep the original sound (the Work films, which play it only when a visitor turns it on).
 // Crops on 'chef' stop above the logo at the foot of its frames; on 'hearts' they sit between its text and logo.
 const films = [
+  // The hero's shot list in src/data/site.ts follows these parts: change both together.
   { name: 'hero-wide', from: 'restaurant', size: [1920, 1080], crf: 27, poster: 0.5,
-    parts: [[37.97, 39.5], [39.58, 40.85], [52.1, 53.55], [36.0, 37.9]] },
-  { name: 'hero-tall', from: 'valentine', size: [1080, 1920], crf: 27, poster: 1.5,
-    parts: [[10.85, 15.2]] },
+    parts: [[37.97, 39.5], [39.58, 40.85], [36.0, 37.9], [54.7, 55.8], [52.1, 53.55]] },
+  { name: 'hero-tall', from: 'valentine', size: [1080, 1920], crf: 27, poster: 1.0,
+    parts: [[7.5, 10.4], [15.9, 19.0], [10.85, 13.6]] },
   { name: 'grill', from: 'steakhouse', audio: true, size: [720, 1280], poster: 0.9,
     parts: [[18.64, 19.2], [19.28, 20.04], [22.2, 23.04], [23.12, 24.12], [25.48, 26.4]] },
   { name: 'cocktails', from: 'steakhouse', audio: true, size: [720, 1280], poster: 0.7,
     parts: [[1.0, 2.08], [2.16, 2.8], [10.12, 11.08]] },
-  { name: 'dim-sum', from: 'restaurant', audio: true, size: [864, 1080], crop: [864, 1080, 528, 0], poster: 2.2,
+  { name: 'dim-sum', from: 'restaurant', audio: true, size: [1920, 1080], crf: 27, poster: 2.2,
     parts: [[40.9, 42.35], [42.42, 43.55]] },
   { name: 'cherry-lift', from: 'cherry', audio: true, size: [720, 1280], speed: 0.8, poster: 2.6,
     parts: [[10.0, 13.25]] },
@@ -41,13 +42,13 @@ const films = [
     parts: [[0.3, 2.4], [12.4, 16.5]] },
   // Skips 18.0–19.0, where a maker's name engraved on the palette knife can be read.
   { name: 'frosting', from: 'bakery', audio: true, size: [576, 720], crop: [576, 720, 352, 0], poster: 0.6,
-    parts: [[14.3, 15.5], [16.0, 17.25], [19.5, 20.64]] },
+    parts: [[14.44, 15.5], [16.0, 17.25], [19.5, 20.64]] },
   { name: 'torch', from: 'chef', audio: true, size: [720, 900], crop: [720, 900, 0, 140], poster: 1.6,
     parts: [[5.3, 6.38], [6.5, 7.6]] },
   { name: 'dining-room', from: 'restaurant', size: [1920, 1080], crf: 28, poster: 0.4,
     parts: [[18.6, 20.74], [20.8, 21.78], [21.84, 22.83]] },
   { name: 'bao', from: 'plates', size: [1080, 1350], poster: 1.0,
-    parts: [[10.28, 12.88]] },
+    parts: [[10.36, 12.88]] },
 ];
 
 const photos = [
@@ -57,6 +58,12 @@ const photos = [
   { name: 'heart-cake', from: 'hearts', at: 4.55, crop: [576, 720, 72, 420] },
   { name: 'espresso', from: 'bakery', at: 45.9, crop: [576, 720, 400, 0] },
   { name: 'prep-line', from: 'restaurant', at: 48.6, crop: [864, 1080, 528, 0] },
+  { name: 'laid-table', from: 'restaurant', at: 25.0, crop: [1920, 1080, 0, 0], widths: [720, 1280, 1920] },
+  // "From kitchen to screen", one per step.
+  { name: 'bar', from: 'steakhouse', at: 8.2, crop: [720, 900, 0, 190] },
+  { name: 'salt', from: 'chef', at: 0.2, crop: [720, 900, 0, 140] },
+  { name: 'flower-plate', from: 'steakhouse', at: 21.2, crop: [720, 900, 0, 300] },
+  { name: 'lamp', from: 'steakhouse', at: 32.4, crop: [720, 900, 0, 300] },
 ];
 
 // Pass names to cut only those, e.g. `node scripts/cut.mjs torch scallops`.
@@ -93,11 +100,11 @@ for (const { name, from, size: [w, h], crop, parts, speed = 1, crf = 26, poster,
   console.log(`clips/${name}.mp4`);
 }
 
-for (const { name, from, at, crop } of photos.filter(wanted)) {
+for (const { name, from, at, crop, widths = [360, Math.min(720, crop[0])] } of photos.filter(wanted)) {
   const frame = ff(['-ss', String(at), '-i', `${root}${src[from]}`, '-frames:v', '1',
     '-vf', `${cropFilter(crop)}format=rgb24`, '-c:v', 'png', '-f', 'image2pipe', '-'], { maxBuffer: 64 * 1024 * 1024 });
   const exif = { IFD0: { ImageDescription: `Frame from ${src[from].slice(7)} at ${at}s, filmed by Hungry Frames` } };
-  for (const width of [360, Math.min(720, crop[0])]) {
+  for (const width of widths) {
     await sharp(frame).resize(width).webp({ quality: 80 }).withExif(exif).toFile(out(`photos/${name}-${width}.webp`));
   }
   console.log(`photos/${name}`);

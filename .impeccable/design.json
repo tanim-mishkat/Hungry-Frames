@@ -1,416 +1,401 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-18T13:24:05.820Z",
+  "generatedAt": "2026-12-18T15:14:26.538Z",
   "title": "Design System: Hungry Frames",
   "extensions": {
     "colorMeta": {
-      "ground": {
-        "role": "neutral",
-        "displayName": "Ground",
-        "canonical": "#0b0b0c",
-        "tonalRamp": [
-          "#0b0b0c",
-          "#262628",
-          "#454547",
-          "#666668",
-          "#89898b",
-          "#adadb0",
-          "#d1d1d3",
-          "#eeeef0"
-        ]
-      },
-      "band": {
-        "role": "neutral",
-        "displayName": "Band",
-        "canonical": "#151517",
-        "tonalRamp": [
-          "#0b0b0c",
-          "#262628",
-          "#454547",
-          "#666668",
-          "#89898b",
-          "#adadb0",
-          "#d1d1d3",
-          "#eeeef0"
-        ]
-      },
       "ink": {
         "role": "neutral",
         "displayName": "Ink",
-        "canonical": "#ffffff",
+        "canonical": "#10100e",
         "tonalRamp": [
-          "#0b0b0b",
-          "#262626",
-          "#454545",
-          "#666666",
-          "#898989",
-          "#aeaeae",
-          "#d1d1d1",
-          "#eeeeee"
+          "#0b0b0a",
+          "#262625",
+          "#454543",
+          "#636361",
+          "#868684",
+          "#ababa8",
+          "#cececc",
+          "#eeeeed"
         ]
       },
-      "ink-soft": {
+      "charcoal": {
         "role": "neutral",
-        "displayName": "Ink Soft",
-        "canonical": "rgb(255 255 255 / 0.72)",
+        "displayName": "Charcoal",
+        "canonical": "#1b1a17",
         "tonalRamp": [
-          "#0b0b0b",
-          "#262626",
-          "#454545",
-          "#666666",
-          "#898989",
-          "#aeaeae",
-          "#d1d1d1",
-          "#eeeeee"
+          "#0b0b0a",
+          "#272624",
+          "#464541",
+          "#64635f",
+          "#878682",
+          "#acaba7",
+          "#cfcecb",
+          "#efeeed"
         ]
       },
-      "rule": {
+      "ivory": {
         "role": "neutral",
-        "displayName": "Rule",
-        "canonical": "rgb(255 255 255 / 0.12)",
+        "displayName": "Ivory",
+        "canonical": "#f5f1e8",
         "tonalRamp": [
-          "#0b0b0b",
-          "#262626",
-          "#454545",
-          "#666666",
-          "#898989",
-          "#aeaeae",
-          "#d1d1d1",
-          "#eeeeee"
+          "#0c0b09",
+          "#282622",
+          "#48453d",
+          "#66635b",
+          "#89867e",
+          "#aeaaa2",
+          "#d0cdc7",
+          "#f0eeeb"
         ]
       },
-      "rose": {
+      "cream": {
+        "role": "neutral",
+        "displayName": "Cream",
+        "canonical": "#fcf9f2",
+        "tonalRamp": [
+          "#0c0b09",
+          "#282623",
+          "#47453f",
+          "#66635d",
+          "#898680",
+          "#adaaa4",
+          "#cfcdc9",
+          "#efeeeb"
+        ]
+      },
+      "oxblood": {
+        "role": "secondary",
+        "displayName": "Oxblood",
+        "canonical": "#74251f",
+        "tonalRamp": [
+          "#1a0303",
+          "#45130f",
+          "#762720",
+          "#99473e",
+          "#c16a60",
+          "#e98f83",
+          "#fdbbb1",
+          "#ffe9e5"
+        ]
+      },
+      "chilli": {
         "role": "primary",
-        "displayName": "Rose",
-        "canonical": "#e11d48",
+        "displayName": "Chilli",
+        "canonical": "#b83226",
         "tonalRamp": [
-          "#280000",
-          "#5f0002",
-          "#9a0010",
-          "#c50033",
-          "#f13455",
-          "#ff6278",
-          "#ffa0a8",
-          "#ffd4d6"
+          "#200000",
+          "#500000",
+          "#860100",
+          "#b02a1f",
+          "#da5344",
+          "#fc8271",
+          "#febbaf",
+          "#ffe9e5"
         ]
       },
-      "rose-deep": {
+      "chilli-deep": {
         "role": "primary",
-        "displayName": "Rose Deep",
-        "canonical": "#be123c",
+        "displayName": "Deep Chilli",
+        "canonical": "#9c281d",
         "tonalRamp": [
-          "#260001",
-          "#5a0008",
-          "#92001a",
-          "#bc0f3b",
-          "#e8455d",
-          "#ff6f80",
-          "#ffa7ae",
-          "#ffd7d9"
+          "#1f0000",
+          "#4f0201",
+          "#840904",
+          "#a93529",
+          "#d35b4c",
+          "#fd8170",
+          "#febaaf",
+          "#ffe9e5"
         ]
       },
-      "scrim": {
+      "soft-on-dark": {
         "role": "neutral",
-        "displayName": "Scrim",
-        "canonical": "rgb(8 8 10 / 0.52)",
+        "displayName": "Soft On Dark",
+        "canonical": "#a6a198",
         "tonalRamp": [
-          "#0b0b0c",
-          "#262628",
-          "#454547",
-          "#666668",
-          "#89898b",
-          "#adadb0",
-          "#d1d1d3",
-          "#eeeef0"
+          "#0c0b09",
+          "#292621",
+          "#49443d",
+          "#67635a",
+          "#8a867d",
+          "#afaaa1",
+          "#d1cdc7",
+          "#f0eeea"
         ]
       },
-      "chip": {
+      "soft-on-paper": {
         "role": "neutral",
-        "displayName": "Chip",
-        "canonical": "rgb(8 8 10 / 0.55)",
+        "displayName": "Soft On Paper",
+        "canonical": "#5f5a50",
         "tonalRamp": [
-          "#0b0b0c",
-          "#262628",
-          "#454547",
-          "#666668",
-          "#89898b",
-          "#adadb0",
-          "#d1d1d3",
-          "#eeeef0"
+          "#0c0b08",
+          "#292620",
+          "#49443b",
+          "#686358",
+          "#8b867b",
+          "#b0aa9f",
+          "#d1cdc5",
+          "#f0eee9"
         ]
       },
-      "tag": {
+      "line-on-dark": {
         "role": "neutral",
-        "displayName": "Tag",
-        "canonical": "rgb(11 11 12 / 0.72)",
+        "displayName": "Line On Dark",
+        "canonical": "rgb(252 249 242 / 0.18)",
         "tonalRamp": [
-          "#0b0b0c",
-          "#262628",
-          "#454547",
-          "#666668",
-          "#89898b",
-          "#adadb0",
-          "#d1d1d3",
-          "#eeeef0"
+          "#0c0b09",
+          "#282623",
+          "#47453f",
+          "#66635d",
+          "#898680",
+          "#adaaa4",
+          "#cfcdc9",
+          "#efeeeb"
         ]
       },
-      "thumb": {
+      "line-on-paper": {
         "role": "neutral",
-        "displayName": "Thumb",
-        "canonical": "#3a3a3e",
+        "displayName": "Line On Paper",
+        "canonical": "rgb(16 16 14 / 0.18)",
         "tonalRamp": [
-          "#0b0b0c",
-          "#262628",
-          "#454547",
-          "#666668",
-          "#89898b",
-          "#adadb0",
-          "#d1d1d3",
-          "#eeeef0"
+          "#0b0b0a",
+          "#262625",
+          "#454543",
+          "#636361",
+          "#868684",
+          "#ababa8",
+          "#cececc",
+          "#eeeeed"
+        ]
+      },
+      "hover-wash": {
+        "role": "neutral",
+        "displayName": "Hover Wash",
+        "canonical": "rgb(252 249 242 / 0.12)",
+        "tonalRamp": [
+          "#0c0b09",
+          "#282623",
+          "#47453f",
+          "#66635d",
+          "#898680",
+          "#adaaa4",
+          "#cfcdc9",
+          "#efeeeb"
+        ]
+      },
+      "dock-shadow": {
+        "role": "neutral",
+        "displayName": "Dock Shadow",
+        "canonical": "rgb(16 16 14 / 0.3)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#262625",
+          "#454543",
+          "#636361",
+          "#868684",
+          "#ababa8",
+          "#cececc",
+          "#eeeeed"
         ]
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "The hero tagline only."
+        "purpose": "The hero tagline from 700px; also held to 24svh."
       },
-      "headline-work": {
-        "displayName": "Headline Work",
-        "purpose": "The Work title."
-      },
-      "headline-work-phone": {
-        "displayName": "Headline Work Phone",
-        "purpose": "The Work title on phones."
+      "display-phone": {
+        "displayName": "Display Phone",
+        "purpose": "The hero tagline under 700px; also held to 15svh."
       },
       "headline-contact": {
         "displayName": "Headline Contact",
-        "purpose": "The contact heading, 9ch."
+        "purpose": "The contact heading."
       },
-      "headline-why": {
-        "displayName": "Headline Why",
-        "purpose": "The Only restaurants heading over film, 13ch."
+      "headline-studio": {
+        "displayName": "Headline Studio",
+        "purpose": "The studio heading over film."
+      },
+      "statement": {
+        "displayName": "Statement",
+        "purpose": "The oxblood statement."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Default h2: package and month titles."
+        "purpose": "Every other section heading."
       },
-      "footer-word": {
-        "displayName": "Footer Word",
-        "purpose": "The footer wordmark."
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "Package quantities."
       },
-      "step": {
-        "displayName": "Step",
-        "purpose": "The four verbs as a list."
-      },
-      "step-phone": {
-        "displayName": "Step Phone",
-        "purpose": "The four verbs on phones."
-      },
-      "step-scene": {
-        "displayName": "Step Scene",
-        "purpose": "The four verbs in the pinned month scene."
+      "numeral-prefix": {
+        "displayName": "Numeral Prefix",
+        "purpose": "\"Around\", in italic above its number."
       },
       "menu-link": {
         "displayName": "Menu Link",
-        "purpose": "The phone menu links."
+        "purpose": "Phone menu links."
+      },
+      "footer-word": {
+        "displayName": "Footer Word",
+        "purpose": "The logo and name across the footer."
+      },
+      "story-title": {
+        "displayName": "Story Title",
+        "purpose": "Photo story titles, in italic."
+      },
+      "step-title": {
+        "displayName": "Step Title",
+        "purpose": "The four steps."
+      },
+      "link-large": {
+        "displayName": "Link Large",
+        "purpose": "\"Watch all eight films\"."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Package terms."
+        "purpose": "Package term titles."
       },
-      "note": {
-        "displayName": "Note",
-        "purpose": "The month note, Ink Soft."
+      "question": {
+        "displayName": "Question",
+        "purpose": "Questions."
       },
-      "lede": {
-        "displayName": "Lede",
-        "purpose": "The hero offer line."
+      "viewer-title": {
+        "displayName": "Viewer Title",
+        "purpose": "The film name in the viewer."
+      },
+      "film-title": {
+        "displayName": "Film Title",
+        "purpose": "Film names under tiles."
       },
       "wordmark": {
         "displayName": "Wordmark",
-        "purpose": "The header wordmark."
+        "purpose": "The name in the header."
       },
-      "body-large": {
-        "displayName": "Body Large",
-        "purpose": "The Why line."
+      "footer-head": {
+        "displayName": "Footer Head",
+        "purpose": "Footer column heads."
       },
-      "intro": {
-        "displayName": "Intro",
-        "purpose": "The Work intro."
+      "offer": {
+        "displayName": "Offer",
+        "purpose": "The hero paragraph."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "The paragraph after a heading."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Running copy."
+        "purpose": "Running text."
       },
       "button": {
         "displayName": "Button",
-        "purpose": "Text buttons."
+        "purpose": "The solid button."
       },
-      "control": {
-        "displayName": "Control",
-        "purpose": "Skip link and keyboard films control."
+      "link": {
+        "displayName": "Link",
+        "purpose": "Text links and navigation."
       },
-      "label": {
-        "displayName": "Label",
-        "purpose": "Header nav, footer nav, scroll cue."
-      },
-      "step-number": {
-        "displayName": "Step Number",
-        "purpose": "The 01 to 04 beside each step."
+      "detail": {
+        "displayName": "Detail",
+        "purpose": "Captions, film details and notes."
       },
       "small": {
         "displayName": "Small",
-        "purpose": "The footer line."
+        "purpose": "The footer's last line and the line under the phone menu."
       },
-      "index": {
-        "displayName": "Index",
-        "purpose": "The menu numbers; the menu line at 400."
-      },
-      "tag": {
-        "displayName": "Tag",
-        "purpose": "The Paused tag."
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Film, figure and step numbers, shot counts and times."
       }
     },
     "shadows": [
       {
-        "name": "dock-lift",
-        "value": "0 8px 28px rgb(0 0 0 / 0.45)",
-        "purpose": "Phone WhatsApp dock only."
-      },
-      {
-        "name": "text-hero",
-        "value": "0 2px 28px rgb(0 0 0 / 0.35)",
-        "purpose": "Hero copy halo."
-      },
-      {
-        "name": "text-why",
-        "value": "0 2px 24px rgb(0 0 0 / 0.35)",
-        "purpose": "Only restaurants copy halo."
-      },
-      {
-        "name": "text-header",
-        "value": "0 1px 12px rgb(0 0 0 / 0.35)",
-        "purpose": "Transparent header over the hero; removed when solid."
-      },
-      {
-        "name": "text-cue",
-        "value": "0 1px 12px rgb(0 0 0 / 0.5)",
-        "purpose": "Scroll cue."
-      },
-      {
-        "name": "header-halo",
-        "value": "0 1px 10px rgb(0 0 0 / 0.35)",
-        "purpose": "Header mark (as drop-shadow) and menu button lines while the header is transparent."
+        "name": "dock",
+        "value": "0 6px 20px rgb(16 16 14 / 0.3)",
+        "purpose": "The phone enquiry button, the only shadow."
       }
     ],
     "motion": [
       {
         "name": "ease",
-        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "CSS: hero rise, dock slide, menu lines and arrow."
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Every interface transition."
       },
       {
-        "name": "ease-scroll",
-        "value": "expo.out",
-        "purpose": "GSAP default for reveals, lifts, wipes and fly-ins."
+        "name": "button-ground",
+        "value": "0.22s",
+        "purpose": "Solid button hover."
       },
       {
-        "name": "hero-rise",
-        "value": "rise 1s var(--ease) both; stagger 0.12s",
-        "purpose": "Hero copy rises 18px and fades in; scroll cue fades at 0.6s. Motion allowed only."
+        "name": "link-redraw",
+        "value": "0.6s ease",
+        "purpose": "A link underline redraws on hover."
       },
       {
-        "name": "reveal-lines",
-        "value": "yPercent 115, 1.1s expo.out, stagger 0.09s (words 0.05s)",
-        "purpose": "Headings rise from SplitText masks; toggleActions play none none reverse."
-      },
-      {
-        "name": "lift",
-        "value": "y 28, opacity 0, 1s expo.out, stagger 0.1s",
-        "purpose": "Copy and buttons settle into place; reverses on scroll back."
-      },
-      {
-        "name": "icon-draw",
-        "value": "stroke-dashoffset 1.01 to 0, 1.2s power3.out",
-        "purpose": "Line icons with pathLength 1 draw in."
-      },
-      {
-        "name": "work-zoom",
-        "value": "pin, scrub 0.6, 1.1 viewport (0.5 on phones)",
-        "purpose": "Lead film pulls back into the bento; others fly in from the edges."
-      },
-      {
-        "name": "month-scene",
-        "value": "pin, scrub 1, +=260%, power3.inOut",
-        "purpose": "One step at a time, wiped left to right; ticks fill."
-      },
-      {
-        "name": "why-open",
-        "value": "pin, scrub 0.6, 0.8 viewport (0.45 on phones), power2.inOut",
-        "purpose": "Dining room opens from a card to full bleed."
-      },
-      {
-        "name": "contact-curtain",
-        "value": "clip-path from inset(100% 0 0 0), 1.6s; footage 1.15 to 1.1 over 2.2s",
-        "purpose": "Bao film reveal, with a scrubbed drift of 4.5% (2.5% below 1024px)."
-      },
-      {
-        "name": "menu-open",
-        "value": "circle clip 0.75s expo.inOut; words 0.9s expo.out stagger 0.06s; close reversed at 1.8x",
-        "purpose": "Phone menu; reduced motion gets a 0.15s fade."
-      },
-      {
-        "name": "footer-mark",
-        "value": "brackets 0.9s expo.out from 8 units out; dot scale 0 at 0.55s back.out(2.2)",
-        "purpose": "Footer mark closes in and its light comes on."
+        "name": "header",
+        "value": "0.5s ease (move), 0.35s (ground)",
+        "purpose": "The header hides, returns and changes ground."
       },
       {
         "name": "film-fade",
-        "value": "opacity 0.6s",
-        "purpose": "Video fades up over its poster once playing."
+        "value": "0.5s",
+        "purpose": "A video fades in over its poster."
       },
       {
-        "name": "header-solid",
-        "value": "background-color 0.35s, border-color 0.35s",
-        "purpose": "Header takes the ground after the hero."
+        "name": "corners",
+        "value": "0.25s fade, 0.5s ease from scale 1.05",
+        "purpose": "The viewfinder closes around a film."
       },
       {
-        "name": "dock-slide",
-        "value": "transform 0.45s var(--ease), opacity 0.3s",
-        "purpose": "Dock leaves when another WhatsApp button is visible or the menu is open; none under reduced motion."
+        "name": "viewer",
+        "value": "0.4s ease",
+        "purpose": "The viewer fades in and out."
       },
       {
-        "name": "control",
-        "value": "0.2s",
-        "purpose": "Button, link and colour changes."
+        "name": "hero-rise",
+        "value": "0.9s ease, 24px, second row 0.12s later",
+        "purpose": "The hero text on load."
+      },
+      {
+        "name": "reveal",
+        "value": "0.8s expo.out, 28px, stagger 0.08s, once",
+        "purpose": "Films and photos below the hero."
+      },
+      {
+        "name": "statement",
+        "value": "0.9s expo.out, yPercent 105, stagger 0.08s, once",
+        "purpose": "The statement lines rise from masks."
+      },
+      {
+        "name": "menu",
+        "value": "0.75s expo.inOut circle; closes at 1.8 times the speed",
+        "purpose": "The phone menu."
+      },
+      {
+        "name": "work-scene",
+        "value": "sticky, 160svh, scrubbed, power2.inOut",
+        "purpose": "The first film pulls back into the layout; copy plays whole at 0.5."
+      },
+      {
+        "name": "studio-scene",
+        "value": "sticky, 170svh, scrubbed, power2.inOut",
+        "purpose": "The studio film opens to the whole screen; copy plays whole at 0.6."
       }
     ],
     "breakpoints": [
       {
-        "name": "xs",
-        "value": "480px",
-        "note": "Contact buttons full width below."
+        "name": "tablet",
+        "value": "700px"
       },
       {
-        "name": "md",
-        "value": "700px",
-        "note": "Header nav replaces the menu button; dock hides; footer nav leaves its 2x2 grid; Work leaves its phone grid."
+        "name": "viewer-row",
+        "value": "900px"
       },
       {
-        "name": "lg",
-        "value": "1024px",
-        "note": "88px header, 12-column package and contact."
-      },
-      {
-        "name": "tall",
-        "value": "(min-height: 760px)",
-        "note": "With lg: sticky package copy."
-      },
-      {
-        "name": "scene",
-        "value": "(min-width: 700px) and (min-height: 560px)",
-        "note": "Pinned month scene, with motion allowed."
+        "name": "desktop",
+        "value": "1024px"
       }
     ]
   },
@@ -419,129 +404,152 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "The WhatsApp action.",
-      "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3.6 20.4 4.9 16A8.6 8.6 0 1 1 8.2 19.2z\"/><path d=\"M9.3 8.5c-.9 3.1 3.1 7.1 6.2 6.2l.5-1.7-1.9-1-.9.9a5.2 5.2 0 0 1-2.1-2.1l.9-.9-1-1.9z\"/></svg>Message us on WhatsApp</a>",
-      "css": ":host { --bg: #0b0b0c; --band: #151517; --ink: #fff; --soft: rgb(255 255 255 / 0.72); --rule: rgb(255 255 255 / 0.12); --accent: #e11d48; --accent-deep: #be123c; --scrim: rgb(8 8 10 / 0.52); --ease: cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn { height: 56px; padding: 0 28px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; border-radius: 8px; border: 0; font-family: Inter, system-ui, sans-serif; font-weight: 600; font-size: 1.0625rem; white-space: nowrap; text-decoration: none; cursor: pointer; transition: background-color 0.2s, color 0.2s, border-color 0.2s; } .ds-btn:active { transform: translateY(1px); } .ds-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; } .ds-btn svg { width: 20px; height: 20px; } .ds-btn-primary { background: var(--accent); color: #fff; } .ds-btn-primary:hover { background: var(--accent-deep); }"
+      "description": "The one solid button: WhatsApp and pricing.",
+      "html": "<a class=\"ds-button\" href=\"#\">Message us on WhatsApp<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 17 17 7M8.5 7H17v8.5\"/></svg></a>",
+      "css": ".ds-button{box-sizing:border-box;height:48px;padding:0 18px 0 22px;display:inline-flex;align-items:center;gap:10px;border-radius:2px;background:#b83226;color:#fcf9f2;font-family:'Manrope',system-ui,sans-serif;font-weight:600;font-size:.9375rem;text-decoration:none;white-space:nowrap;transition:background-color .22s}.ds-button svg{transition:transform .3s cubic-bezier(0.22,1,0.36,1)}.ds-button:hover{background:#9c281d}.ds-button:hover svg{transform:translate(2px,-2px)}.ds-button:active{transform:translateY(1px)}.ds-button:focus-visible{outline:2px solid #b83226;outline-offset:4px;border-radius:2px;}"
     },
     {
-      "name": "Outline Button",
+      "name": "Text Link",
       "kind": "button",
-      "refersTo": "button-outline",
-      "description": "Secondary actions: pricing and call.",
-      "html": "<a class=\"ds-btn ds-btn-outline\" href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5.2 3.8h3.3l1.6 4.1-2 1.5a12.2 12.2 0 0 0 6.5 6.5l1.5-2 4.1 1.6v3.3a1.6 1.6 0 0 1-1.7 1.6C10.9 19.9 4.1 13.1 3.6 5.5a1.6 1.6 0 0 1 1.6-1.7z\"/></svg>Call 07305 769100</a>",
-      "css": ":host { --bg: #0b0b0c; --band: #151517; --ink: #fff; --soft: rgb(255 255 255 / 0.72); --rule: rgb(255 255 255 / 0.12); --accent: #e11d48; --accent-deep: #be123c; --scrim: rgb(8 8 10 / 0.52); --ease: cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn { height: 56px; padding: 0 28px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; border-radius: 8px; border: 0; font-family: Inter, system-ui, sans-serif; font-weight: 600; font-size: 1.0625rem; white-space: nowrap; text-decoration: none; cursor: pointer; transition: background-color 0.2s, color 0.2s, border-color 0.2s; } .ds-btn:active { transform: translateY(1px); } .ds-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; } .ds-btn svg { width: 20px; height: 20px; } .ds-btn-outline { background: transparent; color: #fff; border: 1px solid rgb(255 255 255 / 0.4); } .ds-btn-outline:hover { background: #fff; border-color: #fff; color: var(--bg); }"
-    },
-    {
-      "name": "Round Buttons",
-      "kind": "button",
-      "refersTo": "button-round",
-      "description": "Icon-only footer actions: WhatsApp, Call, Back to top.",
-      "html": "<div class=\"ds-row\"><a class=\"ds-round ds-primary\" href=\"#\" aria-label=\"Message us on WhatsApp\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3.6 20.4 4.9 16A8.6 8.6 0 1 1 8.2 19.2z\"/><path d=\"M9.3 8.5c-.9 3.1 3.1 7.1 6.2 6.2l.5-1.7-1.9-1-.9.9a5.2 5.2 0 0 1-2.1-2.1l.9-.9-1-1.9z\"/></svg></a><a class=\"ds-round\" href=\"#\" aria-label=\"Call\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5.2 3.8h3.3l1.6 4.1-2 1.5a12.2 12.2 0 0 0 6.5 6.5l1.5-2 4.1 1.6v3.3a1.6 1.6 0 0 1-1.7 1.6C10.9 19.9 4.1 13.1 3.6 5.5a1.6 1.6 0 0 1 1.6-1.7z\"/></svg></a><a class=\"ds-round\" href=\"#\" aria-label=\"Back to top\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 19V5\"/><path d=\"M6 11l6-6 6 6\"/></svg></a></div>",
-      "css": ":host { --bg: #0b0b0c; --band: #151517; --ink: #fff; --soft: rgb(255 255 255 / 0.72); --rule: rgb(255 255 255 / 0.12); --accent: #e11d48; --accent-deep: #be123c; --scrim: rgb(8 8 10 / 0.52); --ease: cubic-bezier(0.16, 1, 0.3, 1); } .ds-row { display: flex; gap: 12px; padding: 16px; background: var(--bg); } .ds-round { width: 44px; height: 44px; display: inline-grid; place-items: center; border: 1px solid rgb(255 255 255 / 0.4); border-radius: 50%; color: #fff; text-decoration: none; transition: background-color 0.2s, color 0.2s, border-color 0.2s; } .ds-round svg { width: 20px; height: 20px; } .ds-round:hover { background: #fff; border-color: #fff; color: var(--bg); } .ds-round:focus-visible { outline: 2px solid #fff; outline-offset: 3px; } .ds-round:active { transform: translateY(1px); } .ds-round.ds-primary { background: var(--accent); border-color: var(--accent); } .ds-round.ds-primary:hover { background: var(--accent-deep); border-color: var(--accent-deep); color: #fff; }"
+      "refersTo": "link",
+      "description": "A secondary action; its underline redraws on hover.",
+      "html": "<a class=\"ds-link\" href=\"#\">Watch the films</a>",
+      "css": ".ds-link{min-height:44px;display:inline-flex;align-items:center;gap:6px;color:inherit;background:linear-gradient(currentColor 0 0) 0 calc(50% + .75em)/100% 1px no-repeat;font-family:'Manrope',system-ui,sans-serif;font-weight:500;font-size:.9375rem;text-decoration:none;cursor:pointer}@media (hover:hover) and (prefers-reduced-motion:no-preference){.ds-link:hover{animation:ds-redraw .6s cubic-bezier(0.22,1,0.36,1)}}.ds-link:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:2px;}@keyframes ds-redraw{0%{background-size:100% 1px;background-position-x:100%}45%{background-size:0 1px;background-position-x:100%}46%{background-size:0 1px;background-position-x:0}100%{background-size:100% 1px;background-position-x:0}}"
     },
     {
       "name": "Header",
       "kind": "nav",
-      "refersTo": "header-solid",
-      "description": "Fixed header with the mark lockup; solid ground after the hero.",
-      "html": "<header class=\"ds-header\"><a class=\"ds-wordmark\" href=\"#\"><svg class=\"ds-mark\" viewBox=\"0 0 64 64\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M4 27.5V8A4 4 0 0 1 8 4H27.5V13H15A2 2 0 0 0 13 15V27.5Z\"/><path d=\"M36.5 4H50.5A2.5 2.5 0 0 0 52 8.5A2.5 2.5 0 0 0 55.5 12A2.5 2.5 0 0 0 60 13.5V27.5H51V15A2 2 0 0 0 49 13H36.5Z\"/><path d=\"M60 36.5V56A4 4 0 0 1 56 60H36.5V51H49A2 2 0 0 0 51 49V36.5Z\"/><path d=\"M27.5 60H8A4 4 0 0 1 4 56V36.5H13V49A2 2 0 0 0 15 51H27.5Z\"/><circle cx=\"23.5\" cy=\"23.5\" r=\"6.5\" fill=\"#e11d48\"/></svg>Hungry Frames</a><nav class=\"ds-nav\"><a href=\"#\">Work</a><a href=\"#\">Package</a><a href=\"#\">How it works</a><a href=\"#\">Contact</a></nav></header>",
-      "css": ":host { --bg: #0b0b0c; --band: #151517; --ink: #fff; --soft: rgb(255 255 255 / 0.72); --rule: rgb(255 255 255 / 0.12); --accent: #e11d48; --accent-deep: #be123c; --scrim: rgb(8 8 10 / 0.52); --ease: cubic-bezier(0.16, 1, 0.3, 1); } .ds-header { height: 72px; padding-inline: 24px; display: flex; align-items: center; gap: 36px; background: var(--bg); border-bottom: 1px solid var(--rule); color: #fff; font-family: Inter, system-ui, sans-serif; } .ds-wordmark { margin-right: auto; display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.25rem; letter-spacing: -0.03em; color: inherit; text-decoration: none; } .ds-mark { width: 1.3em; height: 1.3em; flex: none; } .ds-nav { display: flex; gap: 24px; } .ds-nav a { font-weight: 600; font-size: 0.9375rem; color: inherit; text-decoration: none; transition: opacity 0.2s; } .ds-nav a:hover { opacity: 0.7; } .ds-nav a:active { opacity: 0.6; } .ds-nav a:focus-visible, .ds-wordmark:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 4px; }"
+      "refersTo": "header-paper",
+      "description": "Takes the ground of the section under it; a recording light marks the current link.",
+      "html": "<header class=\"ds-header\"><a class=\"ds-wordmark\" href=\"#\"><svg class=\"ds-mark\" viewBox=\"0 0 64 64\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M4 27.5V8A4 4 0 0 1 8 4H27.5V13H15A2 2 0 0 0 13 15V27.5Z\"/><path d=\"M36.5 4H50.5A2.5 2.5 0 0 0 52 8.5A2.5 2.5 0 0 0 55.5 12A2.5 2.5 0 0 0 60 13.5V27.5H51V15A2 2 0 0 0 49 13H36.5Z\"/><path d=\"M60 36.5V56A4 4 0 0 1 56 60H36.5V51H49A2 2 0 0 0 51 49V36.5Z\"/><path d=\"M27.5 60H8A4 4 0 0 1 4 56V36.5H13V49A2 2 0 0 0 15 51H27.5Z\"/><circle cx=\"23.5\" cy=\"23.5\" r=\"6.5\" fill=\"#b83226\"/></svg>Hungry Frames</a><nav><a href=\"#\" aria-current=\"true\">Work</a><a href=\"#\">Services</a><a href=\"#\">Studio</a></nav></header>",
+      "css": ".ds-header{height:72px;padding-inline:24px;display:flex;align-items:center;justify-content:space-between;gap:40px;background:#f5f1e8;color:#10100e}.ds-header a{color:inherit;text-decoration:none}.ds-wordmark{min-height:44px;display:inline-flex;align-items:center;gap:10px;font-family:'Instrument Serif','Times New Roman',serif;font-weight:400;font-size:1.625rem;line-height:1;letter-spacing:-.01em;white-space:nowrap}.ds-mark{width:.92em;height:.92em}.ds-header nav{display:flex;gap:40px}.ds-header nav a{position:relative;min-height:44px;display:inline-flex;align-items:center;font-family:'Manrope',system-ui,sans-serif;font-weight:500;font-size:.9375rem}.ds-header nav a::before{content:'';position:absolute;left:-13px;width:6px;height:6px;border-radius:50%;background:#b83226;scale:0;transition:scale .3s cubic-bezier(0.22,1,0.36,1)}.ds-header nav a[aria-current]::before{scale:1}.ds-header nav a::after{content:'';position:absolute;inset:auto 0 10px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .3s cubic-bezier(0.22,1,0.36,1)}.ds-header nav a:hover::after{transform:scaleX(1);transform-origin:left}.ds-header a:focus-visible{outline:2px solid #10100e;outline-offset:4px;border-radius:2px;}"
     },
     {
-      "name": "Phone Menu",
-      "kind": "nav",
-      "refersTo": "menu-sheet",
-      "description": "Full-screen sheet under 700px: numbered links on hairlines, then WhatsApp and Call.",
-      "html": "<div class=\"ds-menu\"><nav class=\"ds-menu-nav\"><a href=\"#\"><span class=\"ds-i\">01</span><span>Work</span><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"M13 6l6 6-6 6\"/></svg></a><a href=\"#\"><span class=\"ds-i\">02</span><span>Package</span><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"M13 6l6 6-6 6\"/></svg></a><a href=\"#\"><span class=\"ds-i\">03</span><span>How it works</span><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"M13 6l6 6-6 6\"/></svg></a><a href=\"#\"><span class=\"ds-i\">04</span><span>Contact</span><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"M13 6l6 6-6 6\"/></svg></a></nav><a class=\"ds-btn ds-btn-primary\" href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3.6 20.4 4.9 16A8.6 8.6 0 1 1 8.2 19.2z\"/><path d=\"M9.3 8.5c-.9 3.1 3.1 7.1 6.2 6.2l.5-1.7-1.9-1-.9.9a5.2 5.2 0 0 1-2.1-2.1l.9-.9-1-1.9z\"/></svg>Message us on WhatsApp</a></div>",
-      "css": ":host { --bg: #0b0b0c; --band: #151517; --ink: #fff; --soft: rgb(255 255 255 / 0.72); --rule: rgb(255 255 255 / 0.12); --accent: #e11d48; --accent-deep: #be123c; --scrim: rgb(8 8 10 / 0.52); --ease: cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn { height: 56px; padding: 0 28px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; border-radius: 8px; border: 0; font-family: Inter, system-ui, sans-serif; font-weight: 600; font-size: 1.0625rem; white-space: nowrap; text-decoration: none; cursor: pointer; transition: background-color 0.2s, color 0.2s, border-color 0.2s; } .ds-btn:active { transform: translateY(1px); } .ds-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; } .ds-btn svg { width: 20px; height: 20px; } .ds-btn-primary { background: var(--accent); color: #fff; } .ds-btn-primary:hover { background: var(--accent-deep); } .ds-menu { width: 360px; padding: 24px 20px; display: grid; gap: 40px; background: var(--bg); color: #fff; font-family: Inter, system-ui, sans-serif; } .ds-menu-nav a { padding-block: 14px; display: grid; grid-template-columns: 2.25rem minmax(0, 1fr) auto; align-items: center; border-top: 1px solid var(--rule); font-weight: 800; font-size: 2.5rem; line-height: 1.05; letter-spacing: -0.035em; color: inherit; text-decoration: none; } .ds-menu-nav a:last-child { border-bottom: 1px solid var(--rule); } .ds-i { font-weight: 600; font-size: 0.8125rem; letter-spacing: 0; color: var(--soft); font-variant-numeric: tabular-nums; } .ds-menu-nav svg { width: 24px; height: 24px; color: var(--soft); transition: transform 0.3s var(--ease), color 0.2s; } .ds-menu-nav a:hover svg, .ds-menu-nav a:active svg { color: #fff; transform: translateX(5px); } .ds-menu-nav a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 4px; }"
+      "name": "Film Tile",
+      "kind": "card",
+      "refersTo": "film-tile",
+      "description": "A portfolio film; the viewfinder closes around it on hover or focus.",
+      "html": "<figure class=\"ds-tile\"><div class=\"ds-film\"><button class=\"ds-open\" type=\"button\" aria-label=\"Watch Dim sum\"></button><span class=\"ds-corners\"></span></div><figcaption><span class=\"ds-tile-title\">Dim sum</span><span class=\"ds-tile-detail\">Set down, opened, still steaming</span><span class=\"ds-meta\">HF 004</span></figcaption></figure>",
+      "css": ".ds-tile{margin:0;width:320px;color:#10100e}.ds-film{position:relative;aspect-ratio:4/5;overflow:hidden;background:#1b1a17}.ds-open{position:absolute;inset:0;z-index:1;width:100%;border:0;background:none;cursor:pointer}.ds-open:focus-visible{outline:2px solid #fcf9f2;outline-offset:-4px;border-radius:2px;}.ds-corners{--c:linear-gradient(#fcf9f2 0 0);position:absolute;inset:16px;background:var(--c) 0 0/26px 2px,var(--c) 0 0/2px 26px,var(--c) 100% 0/26px 2px,var(--c) 100% 0/2px 26px,var(--c) 0 100%/26px 2px,var(--c) 0 100%/2px 26px,var(--c) 100% 100%/26px 2px,var(--c) 100% 100%/2px 26px;background-repeat:no-repeat;opacity:0;transform:scale(1.05);transition:opacity .25s,transform .5s cubic-bezier(0.22,1,0.36,1);pointer-events:none}.ds-corners::after{content:'';position:absolute;top:14px;left:14px;width:9px;height:9px;border-radius:50%;background:#b83226}.ds-film:hover .ds-corners,.ds-open:focus-visible+.ds-corners{opacity:1;transform:none}.ds-tile figcaption{margin-top:14px;display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:2px 16px}.ds-tile-title{font-family:'Instrument Serif','Times New Roman',serif;font-weight:400;font-size:1.625rem;line-height:1.15;letter-spacing:-.01em}.ds-tile-detail{grid-row:2;font-family:'Manrope',system-ui,sans-serif;font-size:.9375rem;line-height:1.6;color:#5f5a50}.ds-meta{font:400 .75rem/1.4 'IBM Plex Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums;color:#5f5a50}"
     },
     {
-      "name": "Film With Sound",
-      "kind": "custom",
-      "refersTo": "film-frame",
-      "description": "A Work film: band frame, sound button bottom-left, Paused tag bottom-right while held.",
-      "html": "<div class=\"ds-film\"><button class=\"ds-sound\" type=\"button\" aria-pressed=\"true\" aria-label=\"Sound: Dim sum from the steamer\"><span class=\"ds-face\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3.5 9.5h3.2l4.8-4v13l-4.8-4H3.5z\"/><path d=\"M15 9a4.2 4.2 0 0 1 0 6\"/><path d=\"M17.8 6.3a8 8 0 0 1 0 11.4\"/></svg><span class=\"ds-eq\"><span></span><span></span><span></span></span></span></button><span class=\"ds-tag\">Paused</span></div>",
-      "css": ":host { --bg: #0b0b0c; --band: #151517; --ink: #fff; --soft: rgb(255 255 255 / 0.72); --rule: rgb(255 255 255 / 0.12); --accent: #e11d48; --accent-deep: #be123c; --scrim: rgb(8 8 10 / 0.52); --ease: cubic-bezier(0.16, 1, 0.3, 1); } .ds-film { position: relative; width: 240px; aspect-ratio: 4 / 5; overflow: hidden; background: linear-gradient(160deg, #3a2a1a, var(--band) 70%); color: #fff; font-family: Inter, system-ui, sans-serif; } .ds-sound { position: absolute; left: 6px; bottom: 6px; min-width: 44px; height: 44px; padding: 4px; display: flex; align-items: center; border: 0; border-radius: 22px; background: none; color: #fff; cursor: pointer; } .ds-sound:focus-visible { outline: 2px solid #fff; outline-offset: 0; } .ds-face { height: 36px; min-width: 36px; padding-inline: 9px; display: inline-flex; align-items: center; gap: 6px; border-radius: 18px; background: rgb(8 8 10 / 0.55); } .ds-face svg { width: 18px; height: 18px; } .ds-eq { height: 10px; display: inline-flex; align-items: flex-end; gap: 2px; } .ds-eq span { width: 2px; height: 100%; border-radius: 1px; background: currentColor; transform-origin: bottom; animation: ds-eq 0.8s ease-in-out infinite alternate; } .ds-eq span:nth-child(2) { animation-duration: 0.6s; } .ds-eq span:nth-child(3) { animation-duration: 1s; } @keyframes ds-eq { from { transform: scaleY(0.25); } to { transform: scaleY(1); } } .ds-tag { position: absolute; right: 12px; bottom: 12px; padding: 7px 11px; border-radius: 999px; background: rgb(11 11 12 / 0.72); font-size: 0.75rem; font-weight: 600; line-height: 1; }"
-    },
-    {
-      "name": "Keyboard Control",
+      "name": "Sound Button",
       "kind": "button",
-      "refersTo": "keyboard-control",
-      "description": "Skip link and Pause films: shown only on keyboard focus.",
-      "html": "<button class=\"ds-kb\" type=\"button\" aria-pressed=\"false\">Pause films</button>",
-      "css": ":host { --bg: #0b0b0c; --band: #151517; --ink: #fff; --soft: rgb(255 255 255 / 0.72); --rule: rgb(255 255 255 / 0.12); --accent: #e11d48; --accent-deep: #be123c; --scrim: rgb(8 8 10 / 0.52); --ease: cubic-bezier(0.16, 1, 0.3, 1); } .ds-kb { padding: 12px 18px; border: 0; border-radius: 8px; background: #fff; color: var(--bg); font: 600 1rem/1.2 Inter, system-ui, sans-serif; cursor: pointer; } .ds-kb:focus-visible { outline: 2px solid #fff; outline-offset: 3px; } .ds-kb:active { transform: translateY(1px); }"
+      "refersTo": "sound-button",
+      "description": "In the lower right of every portfolio film; chilli while sound is on.",
+      "html": "<button class=\"ds-sound\" type=\"button\" aria-pressed=\"false\" aria-label=\"Sound\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 9.5h3l4.5-3.8v12.6L7 14.5H4zM15.5 9.8l4.5 4.5M20 9.8l-4.5 4.5\"/></svg></button>",
+      "css": ".ds-sound{box-sizing:border-box;width:44px;height:44px;padding:4px;border:0;background:#10100e content-box;color:#fcf9f2;display:grid;place-items:center;cursor:pointer}.ds-sound[aria-pressed='true']{background-color:#b83226}.ds-sound:focus-visible{outline:2px solid #fcf9f2;outline-offset:-2px;border-radius:2px;}"
     },
     {
-      "name": "Package Terms",
+      "name": "Viewer Controls",
       "kind": "custom",
-      "description": "Title-size lines led by line icons, between hairline rules.",
-      "html": "<ul class=\"ds-terms\"><li><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 5h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z\"/><path d=\"M4 10h16\"/><path d=\"M8.5 3v4\"/><path d=\"M15.5 3v4\"/></svg>One visit to your restaurant</li><li><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z\"/><path d=\"M10 8.8v6.4l5.2-3.2z\"/></svg>Around 20 short videos</li></ul>",
-      "css": ":host { --bg: #0b0b0c; --band: #151517; --ink: #fff; --soft: rgb(255 255 255 / 0.72); --rule: rgb(255 255 255 / 0.12); --accent: #e11d48; --accent-deep: #be123c; --scrim: rgb(8 8 10 / 0.52); --ease: cubic-bezier(0.16, 1, 0.3, 1); } .ds-terms { margin: 0; padding: 24px; list-style: none; background: var(--band); color: #fff; font-family: Inter, system-ui, sans-serif; } .ds-terms li { padding-block: 20px; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 18px; border-top: 1px solid var(--rule); font-weight: 600; font-size: 1.75rem; line-height: 1.2; letter-spacing: -0.02em; } .ds-terms li:last-child { border-bottom: 1px solid var(--rule); } .ds-terms svg { width: 1.1em; height: 1.1em; }"
+      "refersTo": "viewer-button",
+      "description": "The slider and buttons under a film in the full-screen viewer.",
+      "html": "<div class=\"ds-viewer\"><input type=\"range\" min=\"0\" max=\"1\" step=\"any\" value=\"0.4\" aria-label=\"Position in film\"><span class=\"ds-time\">0:03 / 0:08</span><button type=\"button\" aria-label=\"Previous film\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14.5 5.5 8 12l6.5 6.5\"/></svg></button><button type=\"button\" aria-label=\"Pause\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8.5 5.5v13M15.5 5.5v13\"/></svg></button><button type=\"button\" aria-label=\"Next film\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9.5 5.5 16 12l-6.5 6.5\"/></svg></button></div>",
+      "css": ".ds-viewer{display:flex;align-items:center;gap:4px;padding:8px 20px;background:#10100e;color:#fcf9f2}.ds-viewer input{flex:1;min-width:120px;height:44px;margin:0;appearance:none;background:linear-gradient(#fcf9f2 0 0) 0/40% 2px no-repeat,linear-gradient(rgb(252 249 242/.18) 0 0) 0/100% 2px no-repeat;cursor:pointer}.ds-viewer input::-webkit-slider-thumb{appearance:none;width:12px;height:12px;border-radius:50%;background:#b83226}.ds-viewer input::-moz-range-thumb{width:12px;height:12px;border:0;border-radius:50%;background:#b83226}.ds-time{margin-inline:12px;font:400 .75rem/1.4 'IBM Plex Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums;color:#a6a198}.ds-viewer button{width:44px;height:44px;padding:0;display:grid;place-items:center;border:0;border-radius:2px;background:none;color:inherit;cursor:pointer;transition:background-color .2s}.ds-viewer button:hover{background:rgb(252 249 242/.12)}.ds-viewer :focus-visible{outline:2px solid #fcf9f2;outline-offset:-2px;border-radius:2px;}"
+    },
+    {
+      "name": "Package Term",
+      "kind": "custom",
+      "refersTo": "numeral",
+      "description": "A ruled row with a large serif quantity.",
+      "html": "<div class=\"ds-term\"><p class=\"ds-quantity\"><span>Around</span> 20</p><div><h3>Short videos</h3><p>Cut for your social media</p></div></div>",
+      "css": ".ds-term{padding-block:18px 20px;display:grid;grid-template-columns:minmax(7.5rem,2fr) 3fr;align-items:end;gap:24px;border-block:1px solid rgb(16 16 14/.18);background:#f5f1e8;color:#10100e}.ds-term p,.ds-term h3{margin:0}.ds-quantity{font-family:'Instrument Serif','Times New Roman',serif;font-weight:400;font-size:clamp(4.5rem,8.6vw,7.75rem);line-height:.82;letter-spacing:-.03em}.ds-quantity span{display:block;margin-bottom:10px;font-style:italic;font-size:1.375rem;line-height:1;letter-spacing:0}.ds-term h3{font-family:'Instrument Serif','Times New Roman',serif;font-weight:400;font-size:clamp(1.625rem,2.3vw,2.125rem);line-height:1.1;letter-spacing:-.01em}.ds-term div p{margin-top:4px;font-family:'Manrope',system-ui,sans-serif;font-size:1.0625rem;line-height:1.6;color:#5f5a50}"
+    },
+    {
+      "name": "Question",
+      "kind": "custom",
+      "refersTo": "question",
+      "description": "A ruled row that opens; its plus turns into a minus.",
+      "html": "<details class=\"ds-faq\"><summary>Who posts the content?<span></span></summary><p>We do. The month’s videos and photos go out on your restaurant’s social media.</p></details>",
+      "css": ".ds-faq{border-block:1px solid rgb(16 16 14/.18);background:#f5f1e8;color:#10100e}.ds-faq summary{padding-block:22px;display:flex;align-items:center;justify-content:space-between;gap:24px;font-family:'Instrument Serif','Times New Roman',serif;font-weight:400;font-size:clamp(1.5rem,2.3vw,2rem);line-height:1.15;list-style:none;cursor:pointer}.ds-faq summary::-webkit-details-marker{display:none}.ds-faq summary:focus-visible{outline:2px solid #10100e;outline-offset:4px;border-radius:2px;}.ds-faq span{position:relative;flex:none;width:18px;height:18px}.ds-faq span::before,.ds-faq span::after{content:'';position:absolute;inset:8.25px 0;background:currentColor;transition:transform .4s cubic-bezier(0.22,1,0.36,1)}.ds-faq span::after{transform:rotate(90deg)}.ds-faq[open] span::after{transform:none}.ds-faq p{margin:0;max-width:36rem;padding-bottom:26px;font-family:'Manrope',system-ui,sans-serif;font-size:1.0625rem;line-height:1.6;color:#5f5a50}"
     },
     {
       "name": "Footer Lockup",
       "kind": "custom",
-      "description": "The mark at the wordmark size, followed by the wordmark.",
-      "html": "<div class=\"ds-foot\"><svg class=\"ds-logo\" viewBox=\"0 0 64 64\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M4 27.5V8A4 4 0 0 1 8 4H27.5V13H15A2 2 0 0 0 13 15V27.5Z\"/><path d=\"M36.5 4H50.5A2.5 2.5 0 0 0 52 8.5A2.5 2.5 0 0 0 55.5 12A2.5 2.5 0 0 0 60 13.5V27.5H51V15A2 2 0 0 0 49 13H36.5Z\"/><path d=\"M60 36.5V56A4 4 0 0 1 56 60H36.5V51H49A2 2 0 0 0 51 49V36.5Z\"/><path d=\"M27.5 60H8A4 4 0 0 1 4 56V36.5H13V49A2 2 0 0 0 15 51H27.5Z\"/><circle cx=\"23.5\" cy=\"23.5\" r=\"6.5\" fill=\"#e11d48\"/></svg><p>Hungry Frames</p></div>",
-      "css": ":host { --bg: #0b0b0c; --band: #151517; --ink: #fff; --soft: rgb(255 255 255 / 0.72); --rule: rgb(255 255 255 / 0.12); --accent: #e11d48; --accent-deep: #be123c; --scrim: rgb(8 8 10 / 0.52); --ease: cubic-bezier(0.16, 1, 0.3, 1); } .ds-foot { padding: 32px 24px; display: flex; align-items: center; gap: 20px; background: var(--bg); color: #fff; font-family: Inter, system-ui, sans-serif; } .ds-logo { width: 4rem; height: 4rem; flex: none; } .ds-foot p { margin: 0; font-weight: 800; font-size: 4rem; line-height: 1; letter-spacing: -0.035em; }"
+      "refersTo": "footer-word",
+      "description": "The logo and name across the column.",
+      "html": "<p class=\"ds-footer-word\"><svg class=\"ds-mark\" viewBox=\"0 0 64 64\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M4 27.5V8A4 4 0 0 1 8 4H27.5V13H15A2 2 0 0 0 13 15V27.5Z\"/><path d=\"M36.5 4H50.5A2.5 2.5 0 0 0 52 8.5A2.5 2.5 0 0 0 55.5 12A2.5 2.5 0 0 0 60 13.5V27.5H51V15A2 2 0 0 0 49 13H36.5Z\"/><path d=\"M60 36.5V56A4 4 0 0 1 56 60H36.5V51H49A2 2 0 0 0 51 49V36.5Z\"/><path d=\"M27.5 60H8A4 4 0 0 1 4 56V36.5H13V49A2 2 0 0 0 15 51H27.5Z\"/><circle cx=\"23.5\" cy=\"23.5\" r=\"6.5\" fill=\"#b83226\"/></svg>Hungry Frames</p>",
+      "css": ".ds-footer-word{margin:0;padding:24px;display:flex;align-items:center;gap:.12em;background:#10100e;color:#fcf9f2;font-family:'Instrument Serif','Times New Roman',serif;font-weight:400;font-size:clamp(3rem,12vw,8rem);line-height:.9;letter-spacing:-.025em;white-space:nowrap}.ds-footer-word .ds-mark{width:.68em;height:.68em;flex:none}"
     }
   ],
   "narrative": {
-    "northStar": "The Screening Room",
-    "overview": "The lights are down and the food is on the screen. Every surface is near-black so that colour comes only from the footage: steak fire, cocktail amber, cherry glaze, teal bowls. The type is one family, Inter, used loud and short: 800-weight headlines with tight tracking, 600-weight supporting lines, nothing longer than it needs to be. The brand is a viewfinder: four white corner brackets, one with a bite out of it, and a rose-red recording light. The page earns its place through finish and motion, not decoration: posters that are already beautiful before the video plays, films that only run while on screen, scroll scenes that move the footage rather than ornament it, and one rose-red button that is always the next step.\n\nStructure is a single scroll. A full-bleed hero film under a scrim; Work, where the lead film zooms back into a bento of eight films; the monthly package on the lifted band, with sticky terms beside a photo masonry; How a month works, one giant word at a time; Only restaurants, a dining-room film that opens from a card to full bleed; Contact; and a footer built around the mark. Bands alternate between the ground and a barely lighter band colour; hairline white rules and line icons do the rest. There are no cards, no panels and no decoration.\n\nThe build rejects the half-finished version of this genre: murky stock reels, long copy, and grids of the same clip repeated.",
+    "northStar": "The Culinary Magazine",
+    "overview": "The name is a working label for this file, not an owner decision. The direction itself is the owner's: their design audit named it \"cinematic editorial minimalism\" (D-30 in docs/DECISIONS.md).\n\nThe page reads like a food magazine whose pictures move. Chapters change ground as they scroll: film, ivory, one field of oxblood, ivory, black. Large, light serif headings sit off-centre on a 12-column grid, next to real films and photographs with plain captions and numbers.\n\nThe footage is the spectacle, so the interface stays quiet. One film plays at a time, images have square corners, and chapters are separated by ground and space, not boxes. Colour from the interface is rare: chilli marks what to press and what is recording.",
     "keyCharacteristics": [
-      "Near-black ground; all colour comes from the food, plus one rose-red.",
-      "One typeface (Inter) at three weights: 400, 600, 800.",
-      "A code-drawn viewfinder mark with a rose recording light.",
-      "Full-bleed films and square-cornered frames; no cards.",
-      "Scroll-driven motion (GSAP and Lenis) that reverses on the way back and switches off under reduced motion.",
-      "Real footage only, each moment once, never upscaled."
+      "Ivory and black chapters, with a single oxblood one.",
+      "Instrument Serif at one weight; a heading's one turn is in italic.",
+      "An asymmetric 12-column layout, with films and photos at different sizes and heights.",
+      "The logo's viewfinder comes back as film corners and a recording light.",
+      "One film plays at a time; the others show their posters.",
+      "Two scroll scenes on wide screens, and little other motion."
     ],
     "rules": [
       {
-        "name": "The Food Brings the Colour Rule",
-        "body": "The interface is ground, band, white and one rose-red. Any other colour on the page must come from the footage or photos.",
+        "name": "The Three Roles Rule",
+        "body": "Components ask for a role, not a colour: `--fg` for text, `--soft` for secondary text, `--line` for rules. The values on `:root` are for dark ground, and `.paper` swaps all three and sets ivory. A dark block inside a paper section sets `--fg` and `--soft` back, as the full-width film does.",
         "section": "colors"
       },
       {
-        "name": "The One Red Rule",
-        "body": "Rose is spent on the WhatsApp action and the mark's recording light, and nothing else: no red headings, links, icons or rules.",
+        "name": "The Chilli Rule",
+        "body": "Chilli is for actions, the recording light, a control that is on, and selection. It is never a section ground or a text colour.",
         "section": "colors"
       },
       {
-        "name": "The Phone Menu Rule",
-        "body": "Under 700px the header holds the wordmark and a menu button, and the four links live in a full-screen sheet with WhatsApp and Call. The fixed WhatsApp dock still carries the main action while the menu is shut.",
+        "name": "The One Chapter Rule",
+        "body": "Oxblood is the ground of one section only: the statement.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Turn Rule",
+        "body": "Italic marks the turn in a heading: \"Action.\", \"A month of content.\", \"them hungry.\" It is the second half of the thought, on its own line. The statement turns the same way. Away from headings, italic is used for photo story titles, the \"Around\" prefix, the step being read and a pressed menu link. Size and italic give emphasis; the serif has no bold.",
+        "section": "typography"
+      },
+      {
+        "name": "The Mono Is for Counting Rule",
+        "body": "IBM Plex Mono is for film, figure and step numbers, shot counts and times. The hero's live line and its \"Pause films\" control share that style because they sit in one row.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Labels Rule",
+        "body": "Headings stand alone. There is no small label above a section heading and no tracked capitals.",
+        "section": "typography"
+      },
+      {
+        "name": "The Own Pixels Rule",
+        "body": "Below the hero, films and photos are never shown wider than their own pixels. Limits in the CSS are 1920px for full-width films, 1920 by 1080 for the studio film, 720px for story photos, 1080px for the opening film in its scroll scene, and the film's own size in the viewer. The hero is the exception: it always fills the screen, so a window wider than 1920px or taller than 1080px stretches it.",
         "section": "layout"
       },
       {
-        "name": "The Scrim Not Shadow Rule",
-        "body": "Type over film reads because of the 52% scrim and a soft halo, never because of a panel, card or blur behind it. The only dark faces on film are the small controls that sit on a frame: the sound button and the \"Paused\" tag.",
+        "name": "The Dark Only Behind Type Rule",
+        "body": "The hero gradient covers the type and the header and leaves the food clear. Judge it on the worst frame of the whole film: 3:1 for display type and 4.5:1 for small text. At 1440px the headline passes narrowly, at 3.08:1, so the gradient must not get lighter. Measure with docs/VERIFY.md, section 4.",
         "section": "elevation"
+      },
+      {
+        "name": "The Finished Page Rule",
+        "body": "The CSS layout is the finished page, and scripts only add start states. With reduced motion, everything below the hero is in place, smooth scrolling is off, animations are removed and transitions are instant.",
+        "section": "components"
       }
     ],
     "dos": [
-      "Do keep the interface to Ground (#0b0b0c), Band (#151517), white, white at 72% and white-at-12% rules, and let the footage bring every other colour.",
-      "Do reserve Rose (#e11d48) for the WhatsApp action and the mark's recording light, with Rose Deep (#be123c) on hover.",
-      "Do set everything in Inter at 400, 600 or 800, with 800 headlines tracked to -0.035em.",
-      "Do keep films and photos square-cornered, text buttons 56px with an 8px radius, and icon-only buttons 44px circles.",
-      "Do show a poster first and play a film only while it is on screen; respect reduced motion, data saver, tap-to-pause and the keyboard \"Pause films\" control.",
-      "Do start every film muted, and let only one Work film play sound at a time.",
-      "Do make every scroll reveal reverse when scrolling back, and give reduced motion the static layout with no pins.",
-      "Do use real footage only, cut from the cleared originals by `scripts/cut.mjs`, and encode no size above the source.",
-      "Do use each moment of footage and each dish once on the page, and take stills from moments not used as video.",
-      "Do frame crops to exclude the CircleMotion mark."
+      "Do use `--fg`, `--soft` and `--line` for text and rules, and add `.paper` for an ivory section.",
+      "Do give each new section a `data-tone` (film, ink, oxblood or paper), so the header can take its ground.",
+      "Do keep every press target at least 44px tall.",
+      "Do place films and photos off-centre on the 12 columns, at different sizes.",
+      "Do caption the food only, and number films \"HF 001\" and photos \"Fig. 1\".",
+      "Do re-run the whole-film contrast check after any change to the hero or studio film, its gradient or its type.",
+      "Do set hidden start states in scripts, so content still shows without them."
     ],
     "donts": [
-      "Don't add cards, panels or a second accent colour; keep rounded faces to the small controls that sit on film.",
-      "Don't add a second typeface or use weights outside 400, 600 and 800.",
-      "Don't use 01 to 04 numbering outside a real ordered sequence (the menu and the steps), and never as a label above a heading.",
-      "Don't upscale any film, poster or photo.",
-      "Don't repeat a clip, a moment or a dish anywhere on the page.",
-      "Don't name the businesses filmed or show their logos.",
-      "Don't blur or paint out the CircleMotion mark.",
-      "Don't put type over film without the scrim.",
-      "Don't bring back a visible films toggle; tap-to-pause and the keyboard control replace it.",
-      "Don't show the header links under 700px; the menu sheet carries them and the dock carries the action."
+      "Don't make the hero gradient lighter. The headline passes at 3.08:1 at 1440px and needs 3:1.",
+      "Don't put a label above a heading, and don't set text in tracked capitals.",
+      "Don't set Instrument Serif in bold. It has one weight.",
+      "Don't use IBM Plex Mono for sentences or headings.",
+      "Don't round the corners of films or photos.",
+      "Don't use chilli as a section ground or for text, or oxblood for a second section.",
+      "Don't play two films at once, or start one with sound on.",
+      "Don't show a film or photo below the hero wider than its own pixels.",
+      "Don't add shadows to content. The phone enquiry button has the only one."
     ]
   }
 }

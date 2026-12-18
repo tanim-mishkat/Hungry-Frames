@@ -1,135 +1,173 @@
-// Plays only the films on screen. Tapping a film pauses or plays it; a keyboard-only
-// toggle does the same for every film. Reduced motion and data saver start with posters.
-// Work films carry a sound button. Only one film is ever heard, and only after a press.
+export {};
+
+// One film plays at a time. Of the films on screen it is the one with sound on, else the one under the
+// pointer, else the one nearest the middle; the rest show their posters. Reduced motion and data saver
+// start on posters. Portfolio films open the viewer; tapping any other film pauses or plays it.
 const films = [...document.querySelectorAll<HTMLElement>('[data-film]')];
 const toggle = document.querySelector<HTMLButtonElement>('[data-films-toggle]');
+const toggleLabel = document.querySelector('[data-films-label]');
+const root = document.documentElement;
 const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
 const portrait = matchMedia('(orientation: portrait)');
 
 const onScreen = new Set<HTMLElement>();
-// A tap overrides the page default for that film: true plays, false holds.
+// A press overrides the page default for that film: true plays, false holds.
 const choice = new Map<HTMLElement, boolean>();
 let paused = matchMedia('(prefers-reduced-motion: reduce)').matches || Boolean(connection?.saveData);
-let soundFilm: HTMLElement | null = null;
+let active: HTMLElement | null = null;
+let hovered: HTMLElement | null = null;
+let heard: HTMLElement | null = null;
 
-// The hero carries a second, tall film for portrait screens.
-const sourceFor = (video: HTMLVideoElement) =>
-  (portrait.matches && video.dataset.srcPortrait) || video.dataset.src || '';
-
+const videoOf = (film: HTMLElement) => film.querySelector('video')!;
 const wantsPlay = (film: HTMLElement) => choice.get(film) ?? !paused;
 
-const setSoundButton = (film: HTMLElement, on: boolean) =>
-  film.querySelector('[data-sound]')?.setAttribute('aria-pressed', String(on));
-
-// Mutes every video on the page except keep (none when null) and resets their sound buttons.
-function muteAllExcept(keep: HTMLVideoElement | null) {
-  for (const video of document.querySelectorAll('video')) {
-    if (video === keep) continue;
-    video.muted = true;
-    const film = video.closest<HTMLElement>('[data-film]');
-    if (film) setSoundButton(film, false);
-    if (film === soundFilm) soundFilm = null;
-  }
-}
-
-function load(film: HTMLElement, video: HTMLVideoElement) {
-  const src = sourceFor(video);
+// The hero carries a second, tall film for portrait screens.
+function load(film: HTMLElement, preload: 'metadata' | 'auto') {
+  const video = videoOf(film);
+  const src = (portrait.matches && video.dataset.srcPortrait) || video.dataset.src || '';
+  video.preload = preload;
   if (video.getAttribute('src') === src) return;
   film.classList.remove('is-playing');
   video.src = src;
-  video.addEventListener('playing', () => film.classList.add('is-playing'), { once: true });
 }
 
-function sync(film: HTMLElement) {
-  const video = film.querySelector('video');
-  if (!video) return;
+function silence() {
+  if (!heard) return;
+  videoOf(heard).muted = true;
+  heard.querySelector('[data-sound]')?.setAttribute('aria-pressed', 'false');
+  choice.delete(heard);
+  heard = null;
+}
 
-  film.classList.toggle('is-held', choice.get(film) === false);
-  if (!wantsPlay(film) || !onScreen.has(film)) {
-    video.pause();
-    // A paused or off-screen film falls silent, so its sound never comes back on its own.
-    if (film === soundFilm) muteAllExcept(null);
-    return;
-  }
-  load(film, video);
+function play(film: HTMLElement) {
+  load(film, 'auto');
   // Rejected in low power mode: the poster is already showing.
-  video.play().catch(() => {});
+  videoOf(film).play().catch(() => film === heard && silence());
 }
 
-// Sound on: everything else is muted first, then this film plays unmuted inside the press itself.
-// A press is an explicit request to play, so it also lifts a hold or a paused start.
-function toggleSound(film: HTMLElement) {
-  const video = film.querySelector('video');
-  if (!video) return;
-  if (film === soundFilm) {
-    muteAllExcept(null);
-    return;
-  }
-  muteAllExcept(video);
-  soundFilm = film;
-  choice.set(film, true);
-  film.classList.remove('is-held');
-  load(film, video);
-  video.muted = false;
-  setSoundButton(film, true);
-  video.play().catch(() => {
-    if (film === soundFilm) muteAllExcept(null);
+function stop(film: HTMLElement) {
+  videoOf(film).pause();
+  if (film === heard) silence();
+  // A paused film keeps its frame; one that only gave way to another goes back to its poster.
+  if (!paused && choice.get(film) !== false) film.classList.remove('is-playing');
+}
+
+function pick() {
+  if (document.hidden || root.classList.contains('viewer-open')) return null;
+  const ready = films.filter((film) => onScreen.has(film) && wantsPlay(film));
+  if (heard && ready.includes(heard)) return heard;
+  if (hovered && ready.includes(hovered)) return hovered;
+  const distance = (film: HTMLElement) => {
+    const { top, height } = film.getBoundingClientRect();
+    return Math.abs(top + height / 2 - innerHeight / 2);
+  };
+  return ready.reduce<HTMLElement | null>((best, film) => (best && distance(best) <= distance(film) ? best : film), null);
+}
+
+// A press also retries a film the browser refused to start by itself, as in low power mode.
+function update(pressed = false) {
+  const next = pick();
+  if (next === active && !(pressed && next && videoOf(next).paused)) return;
+  if (active && active !== next) stop(active);
+  active = next;
+  if (next) play(next);
+}
+
+let queued = false;
+const schedule = () => {
+  if (queued) return;
+  queued = true;
+  requestAnimationFrame(() => {
+    queued = false;
+    update();
   });
+};
+
+// Sound must start inside the press itself, so this plays at once instead of waiting for a frame.
+function toggleSound(film: HTMLElement) {
+  const on = film !== heard;
+  silence();
+  if (on) {
+    heard = film;
+    onScreen.add(film);
+    choice.set(film, true);
+    videoOf(film).muted = false;
+    film.querySelector('[data-sound]')?.setAttribute('aria-pressed', 'true');
+  }
+  update(true);
 }
 
-const observer = new IntersectionObserver(
-  (entries) => {
-    for (const { target, isIntersecting } of entries) {
-      const film = target as HTMLElement;
-      if (isIntersecting) onScreen.add(film);
-      else onScreen.delete(film);
-      sync(film);
-    }
-  },
-  { threshold: 0.15 },
-);
-
-function label() {
-  if (!toggle) return;
-  toggle.textContent = paused ? 'Play films' : 'Pause films';
-  toggle.setAttribute('aria-pressed', String(paused));
+function showToggle() {
+  toggle?.classList.toggle('is-paused', paused);
+  if (toggleLabel) toggleLabel.textContent = paused ? 'Play films' : 'Pause films';
 }
 
 toggle?.addEventListener('click', () => {
   paused = !paused;
   choice.clear();
-  if (paused) muteAllExcept(null);
-  label();
-  films.forEach(sync);
+  showToggle();
+  update(true);
 });
 
 for (const film of films) {
-  film.addEventListener('click', (event) => {
-    // The sound button sits on the film; pressing it never pauses the film.
-    if ((event.target as Element).closest('[data-sound]')) return;
-    choice.set(film, !wantsPlay(film));
-    sync(film);
+  videoOf(film).addEventListener('playing', () => film === active && film.classList.add('is-playing'));
+  film.addEventListener('pointerenter', (event) => {
+    if (event.pointerType !== 'mouse') return;
+    hovered = film;
+    schedule();
   });
-  film.querySelector('[data-sound]')?.addEventListener('click', () => toggleSound(film));
-  // Guard: whenever a video is unmuted, every other one is muted.
-  film.querySelector('video')?.addEventListener('volumechange', (event) => {
-    const video = event.currentTarget as HTMLVideoElement;
-    if (!video.muted) muteAllExcept(video);
+  film.addEventListener('pointerleave', () => {
+    if (hovered === film) hovered = null;
+    schedule();
   });
+  const sound = film.querySelector<HTMLButtonElement>('[data-sound]');
+  sound?.addEventListener('click', () => toggleSound(film));
+  if (!sound) {
+    film.addEventListener('click', () => {
+      choice.set(film, videoOf(film).paused);
+      update(true);
+    });
+  }
 }
 
-portrait.addEventListener('change', () => films.forEach(sync));
-
-// A background tab never keeps playing out loud.
-document.addEventListener('visibilitychange', () => {
-  if (document.hidden) muteAllExcept(null);
+portrait.addEventListener('change', () => {
+  if (active) play(active);
 });
+document.addEventListener('visibilitychange', () => update());
+document.addEventListener('viewerchange', () => update());
+addEventListener('scroll', schedule, { passive: true });
+addEventListener('resize', schedule);
+
+const seen = new IntersectionObserver(
+  (entries) => {
+    for (const { target, intersectionRatio, intersectionRect } of entries) {
+      const film = target as HTMLElement;
+      if (intersectionRatio >= 0.35 || intersectionRect.height > innerHeight * 0.5) onScreen.add(film);
+      else onScreen.delete(film);
+    }
+    schedule();
+  },
+  { threshold: [0, 0.2, 0.35, 0.5] },
+);
+
+// Ask for a film's opening just before it arrives.
+const near = new IntersectionObserver(
+  (entries) => {
+    for (const { target, isIntersecting } of entries) {
+      const film = target as HTMLElement;
+      if (isIntersecting && wantsPlay(film) && film !== active) load(film, 'metadata');
+    }
+  },
+  { rootMargin: '50% 0px' },
+);
 
 function start() {
-  if (toggle) toggle.hidden = false;
-  document.querySelectorAll<HTMLElement>('[data-sound]').forEach((button) => (button.hidden = false));
-  label();
-  films.forEach((film) => observer.observe(film));
+  document.querySelectorAll<HTMLElement>('[data-films-toggle], [data-sound]').forEach((button) => (button.hidden = false));
+  showToggle();
+  for (const film of films) {
+    seen.observe(film);
+    near.observe(film);
+  }
 }
 
 // Let the first poster and the type paint before any video is requested.
