@@ -1,0 +1,7 @@
+# Upload only what the build needs. The original footage never leaves this machine.
+_clips/
+node_modules/
+dist/
+.astro/
+.claude/
+.impeccable/

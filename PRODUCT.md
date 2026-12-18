@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Astro, hosted on Cloudflare Pages.
+Astro, hosted on Vercel and deployed from GitHub.
 
 ## Users
 
