@@ -76,7 +76,7 @@ These are the only confirmed brand assets. A logo is in use on the site and wait
 
 - Read as an agency: show the making, the phone, the screen and the ads, as well as the food.
 - Minimal text. No captions, no guiding text, no visual or textual clutter. Do not assume the visitor needs help.
-- Sound is on by default, with one button to mute it. The hero is silent and has no sound button. No pause control.
+- Sound is on by default, with one button to mute it. The hero is silent and has no sound button. A clicked video always opens with its sound on, and can be muted there. No pause control.
 - Copyright-free stock is allowed where it is relevant, such as cameras, screens and phones. The portfolio shows only our own work, in two sections: one for videos and one for photos.
 - No repetitions: each moment of footage appears once on the page. Stills come from moments that are not used as video.
 

@@ -44,7 +44,7 @@ The owner set these. They hold even when a task seems to need otherwise. If one 
 - Web media is cut **only** by `scripts/cut.mjs`, whose recipes are the source of truth, and by `scripts/posters.mjs`. No hand-made exports.
 - **One film plays at a time**, and only while on screen (D-32). Respect `prefers-reduced-motion` and data saver. There is no pause control on the page (D-38); in the viewer, a press or Space pauses.
 - **No place names on films.** At least one original was not shot in London.
-- **Sound is on by default, and one button mutes it** (D-38). The films are silent files; one `<audio>` plays one soundtrack at a time. Browsers refuse sound until the visitor's first press, so it starts there. **The hero is silent and shows no sound button** (D-43).
+- **Sound is on by default, and one button mutes it** (D-38). The films are silent files; one `<audio>` plays one soundtrack at a time. Browsers refuse sound until the visitor's first press, so it starts there. **The hero is silent and shows no sound button** (D-43). **A film opened in the viewer always starts with its sound on,** even when the page is muted (D-46).
 
 ### Git, deploys and secrets
 - **Never push to `main` without the owner's explicit go-ahead for that push.** A push to `main` deploys to production. An approval for one push does not cover the next.

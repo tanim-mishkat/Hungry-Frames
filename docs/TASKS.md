@@ -25,6 +25,7 @@ The work queue. **A claim is the lock.** Before you start, put your name or agen
 
 | ID | Task | Done by · date | Result |
 |---|---|---|---|
+| T-23 | A clicked film opens with its sound on, even when the page is muted (D-46). | Claude Code · 2026-12-19 | Branch `fix/viewer-sound`, merged and pushed to `main` with the owner's go-ahead. |
 | T-22 | Sixteen stills in their own section, a silent hero, better process photos, and a photo behind contact and footer (D-42 to D-44). `media` | Claude Code · 2026-12-18 | Branch `feat/work-photos`, merged and pushed to `main` with the owner's go-ahead. Code review applied. |
 | T-08 | Business names beside footage in PRODUCT.md. | Claude Code · 2026-12-18 | Removed with the owner's go-ahead (D-45). They remain in the public Git history, which is never rewritten. |
 | T-12 | Music rights for the website. | Owner · 2026-12-18 | The owner has permission to use it (D-41). |

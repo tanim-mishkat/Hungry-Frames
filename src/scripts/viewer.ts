@@ -1,4 +1,4 @@
-// The viewer: one film at a time, looped, with its own soundtrack. Arrows or a swipe change film,
+// The viewer: one film at a time, looped, with its own soundtrack on. Arrows or a swipe change film,
 // a press on the film or Space pauses it, and Escape or a press beside it closes.
 import { lenis } from './motion';
 import { holdSound, playTrack } from './sound';

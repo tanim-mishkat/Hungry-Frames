@@ -323,7 +323,7 @@ One soundtrack for the page, separate from the films, which are silent. The hero
 
 ### Viewer
 A full-screen dialog on ink: sound and close on top, one film in the middle, then previous, the count and next.
-- **Behaviour:** the film loops with its own soundtrack. Arrow keys or a sideways swipe change film. Pressing the film or Space pauses picture and sound. Escape, close or a press beside the film closes it, and the page's soundtrack returns.
+- **Behaviour:** the film loops with its own soundtrack, always on when a film is opened, even if the page is muted, and at full volume in 0.25s. Its sound button mutes the film and the page. Arrow keys or a sideways swipe change film. Pressing the film or Space pauses picture and sound. Escape, close or a press beside the film closes it, and the page's soundtrack returns.
 
 ### Radius
 The signature drawing: a restaurant at the centre of three faint rings, with 64 people around it, all in cream. Every 5s a ring spreads from the centre, and each person lights up as it passes. It runs only while on screen, is hidden from screen readers, and stays a still drawing with reduced motion.

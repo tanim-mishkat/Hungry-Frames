@@ -1,6 +1,7 @@
 // The page's soundtrack. On by default below the hero, which stays silent and shows no sound button.
 // Browsers only allow sound after a press, so it waits for the visitor's first one. Any sound button
-// turns it off, and the choice is remembered. The viewer swaps in the soundtrack of the film it shows.
+// turns it off, and the choice is remembered. The viewer swaps in the soundtrack of the film it shows,
+// and a film opened there always starts with its sound on, even when the page is muted.
 import { gsap, reduced } from './motion';
 
 const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-sound]')];
@@ -23,7 +24,11 @@ const save = (value: string) => {
 };
 
 let on = saved() ? saved() === 'on' : !reduced && !connection?.saveData;
-let track = page;
+// The viewer's soundtrack, or null while it is closed, and whether that film is to be heard.
+let film: string | null = null;
+let filmOn = true;
+// The page's choice from before the film was opened.
+let before = on;
 let held = false;
 let inHero = Boolean(hero);
 // Whether the browser has allowed sound yet. Until then the buttons show it as off.
@@ -33,10 +38,13 @@ let loaded = '';
 const places = new Map<string, number>();
 audio.addEventListener('loadedmetadata', () => (audio.currentTime = places.get(loaded) ?? 0));
 
-const show = () => buttons.forEach((button) => button.setAttribute('aria-pressed', String(on && started)));
+const heard = () => (film === null ? on : filmOn) && started;
+const show = () => buttons.forEach((button) => button.setAttribute('aria-pressed', String(heard())));
 
 function sync() {
-  if (!on || held || inHero || document.hidden || !track) {
+  const track = film ?? page;
+  const wanted = film === null ? on && !inHero : filmOn && !held;
+  if (!wanted || document.hidden || !track) {
     audio.pause();
     return;
   }
@@ -48,7 +56,8 @@ function sync() {
   gsap.killTweensOf(audio);
   audio.volume = 0;
   audio.play().then(
-    () => gsap.to(audio, { volume: 1, duration: 1.2, ease: 'none', overwrite: true }),
+    // Under the page it eases in; with a film it is there almost at once.
+    () => gsap.to(audio, { volume: 1, duration: film === null ? 1.2 : 0.25, ease: 'none', overwrite: true }),
     ({ name }: DOMException) => {
       // Refused, as it always is before the first press: the next press tries again.
       if (name === 'NotAllowedError') {
@@ -61,8 +70,13 @@ function sync() {
   );
 }
 
+// Muting a film mutes the page too, so closing the viewer does not bring music back.
 function turn(value: boolean) {
-  on = value;
+  if (film === null) on = value;
+  else {
+    filmOn = value;
+    on = value && before;
+  }
   save(on ? 'on' : 'off');
   show();
   sync();
@@ -70,8 +84,13 @@ function turn(value: boolean) {
 
 // null: back to the page's own soundtrack.
 export function playTrack(src: string | null) {
-  track = src ?? page;
+  if (film === null && src !== null) {
+    filmOn = true;
+    before = on;
+  }
+  film = src;
   held = false;
+  show();
   sync();
 }
 
@@ -83,7 +102,7 @@ export function holdSound(hold: boolean) {
 
 for (const button of buttons) {
   button.hidden = false;
-  button.addEventListener('click', () => turn(!(on && started)));
+  button.addEventListener('click', () => turn(!heard()));
 }
 
 // Media keys, headsets and lock screens do the same as the button.

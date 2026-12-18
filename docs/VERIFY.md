@@ -40,7 +40,7 @@ For each width:
 | Videos | Eight films, edge to edge: 4 across from 700 px, 2 on phones. The films take turns. A hovered film plays. |
 | Photos | Sixteen stills, 4:5: 2 across on phones; from 700 px four columns, with four large ones and no gaps. Every one is painted, not just loaded. |
 | One film at a time | Never more than one film playing, at any scroll position. On a slow line, the photos below are not blank when you reach them. |
-| Viewer | Opens from any film with that film's own music. Arrows, swipe, Space, Escape and the buttons work. Space and a press on the film pause picture and sound together. Closing returns focus to the film and the page's music. |
+| Viewer | Opens from any film with that film's own music **on, even when the page is muted**; the button mutes it. Arrows, swipe, Space, Escape and the buttons work. Space and a press on the film pause picture and sound together. Closing returns focus to the film and the page's music. |
 | Process | Wide screens: one large photo, following the step being read. Below 1024 px: four small photos, two across. |
 | Contact | Fills the last screen, over a dimmed photo that runs on under the footer line. WhatsApp and the number are in view after a jump. |
 | Keyboard | The first Tab shows "Skip to content". Every link and button shows a focus ring. |
@@ -120,6 +120,7 @@ At each step, also count the films playing: never more than one.
 - Process, from 1024 px: move the mouse onto the photo. The step must not change.
 - Wall: sample every 0.9 s for 12 s. The films take turns, and never two at once.
 - Viewer: press Space right after opening. It pauses; it must not close. Muting there does not pause the film.
+- Viewer sound (D-46): with the page muted, with reduced motion, and as the very first click, each of the eight films opens with sound. Muted in the viewer, it stays muted on the next film and after closing, and the next clicked film has sound again. Muting then unmuting brings the page's music back on closing.
 - Phone: open the menu, close it, scroll down, open it. The X is on screen.
 - Reject `HTMLMediaElement.play` until a press, as Low Power Mode does. One tap starts the films.
 

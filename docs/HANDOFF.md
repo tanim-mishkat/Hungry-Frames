@@ -5,7 +5,7 @@ Where the project stands, what changed last and what to do next. Read [AGENTS.md
 ## State (2026-12-18, photos section and silent hero)
 
 - **Live:** https://hungry-frames.vercel.app serves the newest commit on `main`. `git log origin/main` shows which. No custom domain yet.
-- **Branches:** start new work on a fresh branch from `main`. `feat/work-photos` was fast-forward merged and is finished. `feat/motion-variants` on GitHub is stale (T-16).
+- **Branches:** start new work on a fresh branch from `main`. `feat/work-photos` and `fix/viewer-sound` were fast-forward merged and are finished. `feat/motion-variants` on GitHub is stale (T-16).
 - **Waiting on the owner:** T-18 (facts and footage), T-13 (real phones), T-14 (logo), and decisions T-07 and T-09.
 
 ### The page, top to bottom
@@ -28,6 +28,10 @@ Where the project stands, what changed last and what to do next. Read [AGENTS.md
 Every film, photo and source moment is listed in [FOOTAGE.md](FOOTAGE.md).
 
 ## Last session
+
+**2026-12-19 · Claude Code (Opus 5.5) · `fix/viewer-sound` → `main`**
+
+A film clicked in "Selected videos" now always opens with its sound on, with the button to mute it (D-46). Before, a muted page kept the viewer silent too. The viewer has its own sound state in `sound.ts`. Driven tests passed for all eight films, muted page, reduced motion, phone and keyboard. Pushed with the owner's go-ahead ("push").
 
 **2026-12-18 · Claude Code (Opus 5.5, with a reviewer agent) · `feat/work-photos` → `main`**
 
