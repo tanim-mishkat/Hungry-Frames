@@ -75,13 +75,13 @@ These are the only confirmed brand assets. A logo is in use on the site and wait
 
 - Read as an agency: show the making, the phone, the screen and the ads, as well as the food.
 - Minimal text. No captions, no guiding text, no visual or textual clutter. Do not assume the visitor needs help.
-- Sound is on by default, with one button to mute it. No pause control.
-- Copyright-free stock is allowed where it is relevant, such as cameras, screens and phones. The portfolio shows only our own work.
+- Sound is on by default, with one button to mute it. The hero is silent and has no sound button. No pause control.
+- Copyright-free stock is allowed where it is relevant, such as cameras, screens and phones. The portfolio shows only our own work, in two sections: one for videos and one for photos.
 - No repetitions: each moment of footage appears once on the page. Stills come from moments that are not used as video.
 
 ## Evidence on Hand
 
-**Available:** ten finished food video clips, all cleared to publish, including the grill clip. The site uses eight of them; two cake clips are free.
+**Available:** ten finished food video clips, all cleared to publish, including the grill clip. The site uses all ten.
 
 - Format: two wide (16:9), six vertical (9:16), two portrait (4:5).
 - Subjects include a flaming grill, a red wine pour, a Cinnabon shop, a Christmas cake, and celebration and Valentine's cakes for Rose Bakery & Bistro.

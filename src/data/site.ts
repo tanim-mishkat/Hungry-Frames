@@ -53,16 +53,47 @@ export interface Photo {
   file: string;
   // Widths cut by scripts/cut.mjs, smallest first. The largest is the photo's sharpness limit.
   widths: number[];
+  // Width over height.
+  ratio: number;
   alt: string;
 }
 
-// Free stock, from scripts/cut.mjs. All are 3:2.
-export const steps: { title: string; photo: Photo }[] = [
-  { title: 'We film.', photo: { file: 'film', widths: [480, 958], alt: 'A photographer at a tripod, shooting a laid restaurant table' } },
-  { title: 'We edit.', photo: { file: 'edit', widths: [480, 960], alt: 'A food film being cut in editing software' } },
-  { title: 'We post.', photo: { file: 'post', widths: [480, 960], alt: 'Two hands holding a phone with a dessert on its screen' } },
-  { title: 'We run the ads.', photo: { file: 'ads', widths: [480, 960], alt: 'Two hands holding a phone with a map on its screen' } },
+// Sixteen frames of our own footage, 4:5, from moments and dishes the films do not show.
+// large: fills four cells of the grid, which the order below depends on. Keep it for the sharpest originals.
+export interface Still extends Photo { large?: boolean }
+const still = (file: string, width: number, alt: string, large?: boolean): Still => ({
+  file, widths: [480, width], ratio: 4 / 5, alt, large,
+});
+
+export const stills: Still[] = [
+  still('dome', 864, 'Chocolate sauce poured over a gold-dusted chocolate dome', true),
+  still('wings', 720, 'Glazed wings with red chilli on a white plate'),
+  still('latte', 576, 'Milk poured into a latte'),
+  still('scallops', 720, 'Tweezers placing a petal on seared scallops and cress'),
+  still('wine', 720, 'Red wine poured into a glass'),
+  still('salmon', 720, 'Salmon with vine tomatoes, asparagus and lime on a marbled plate'),
+  still('salt', 720, 'Salt falling from a gloved hand into a hot pan'),
+  still('smoke', 864, 'Smoke rolling off an amber cocktail', true),
+  still('hearts', 576, 'A glossy purple cake topped with two hearts'),
+  still('bao', 864, 'Bao in a bamboo steamer, in steam'),
+  still('flowers', 720, 'A plate finished with edible flowers, handed across a dark table'),
+  still('burgers', 720, 'Two mini burgers set down on a dark board by gloved hands'),
+  still('espresso', 576, 'Ground coffee falling into an espresso basket'),
+  still('beef', 720, 'Glazed beef with peppers'),
+  still('shank', 960, 'A lamb shank in a white bowl, in smoke', true),
+  still('blueberry', 960, 'The glossy blue beads of a blueberry cheesecake', true),
 ];
+
+// Free stock, from scripts/cut.mjs.
+const stock = (file: string, alt: string): Photo => ({ file, widths: [480, 960, 1600], ratio: 3 / 2, alt });
+export const steps: { title: string; photo: Photo }[] = [
+  { title: 'We film.', photo: stock('film', 'A cinema camera filming a chef at work in a restaurant kitchen') },
+  { title: 'We edit.', photo: stock('edit', 'An editor in silhouette, cutting a film in a dark room') },
+  { title: 'We post.', photo: stock('post', 'A phone photographing a tray of bowls and plates from above') },
+  { title: 'We run the ads.', photo: stock('ads', 'London from above at night, its streets lit up') },
+];
+// Behind the last screen, so it says nothing to a screen reader.
+export const closing: Photo = { file: 'table', widths: [960, 1600, 2560], ratio: 27 / 17, alt: '' };
 
 export const offer = [
   { quantity: '10', title: 'videos' },

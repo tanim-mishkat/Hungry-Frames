@@ -167,7 +167,7 @@
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "The offer, work and process headings."
+        "purpose": "The offer, videos, photos and process headings."
       },
       "menu-link": {
         "displayName": "Menu Link",
@@ -364,17 +364,17 @@
       "refersTo": "step-title",
       "description": "The process titles from 1024px; the step being read is italic and in full colour.",
       "html": "<ol class=\"ds-steps\"><li class=\"ds-active\">We film.</li><li>We edit.</li><li>We post.</li><li>We run the ads.</li></ol>",
-      "css": ".ds-steps{margin:0;padding:24px;display:grid;gap:20px;list-style:none;background:#f5f1e8;color:#5f5a50}.ds-steps li{font-family:'Instrument Serif','Times New Roman',serif;font-weight:400;font-size:clamp(1.5rem,4.6vw,4rem);line-height:1.1;letter-spacing:-.01em;transition:color .3s}.ds-steps .ds-active{color:#10100e;font-style:italic}"
+      "css": ".ds-steps{margin:0;padding:24px;display:grid;gap:20px;list-style:none;background:#10100e;color:#a6a198}.ds-steps li{font-family:'Instrument Serif','Times New Roman',serif;font-weight:400;font-size:clamp(1.5rem,4.6vw,4rem);line-height:1.1;letter-spacing:-.01em;transition:color .3s}.ds-steps .ds-active{color:#fcf9f2;font-style:italic}"
     }
   ],
   "narrative": {
     "northStar": "The Showreel",
-    "overview": "The name is a working label for this file, not an owner decision. What it stands for is the owner's: Hungry Frames is a social media and content agency that also runs Meta ads, and the page must read that way, not as a cafe or a food business.\n\nThe page works like a reel. Each section makes one point in a few very large words, then moves on: film, the offer, the ads, the work, the process, the way to get in touch. The offer is 10 videos, 10 photos and Meta ads in a 20-mile radius.\n\nFilm and scale do the explaining, so the interface stays quiet. There are no captions, film labels or guiding lines. Colour from the interface is rare: chilli marks what to press and what is recording.",
+    "overview": "The name is a working label for this file, not an owner decision. What it stands for is the owner's: Hungry Frames is a social media and content agency that also runs Meta ads, and the page must read that way, not as a cafe or a food business.\n\nThe page works like a reel. Each section makes one point in a few very large words, then moves on: film, the offer, the ads, the videos, the photos, the process, the way to get in touch. The offer is 10 videos, 10 photos and Meta ads in a 20-mile radius.\n\nFilm and scale do the explaining, so the interface stays quiet. There are no captions, film labels or guiding lines. Colour from the interface is rare: chilli marks what to press and what is recording.",
     "keyCharacteristics": [
-      "A fixed rhythm of grounds: film hero, ivory offer, oxblood ads, ink work wall, ivory process, ink contact and footer.",
+      "A fixed rhythm of grounds: film hero, ivory offer, oxblood ads, ink videos, ivory photos, ink process, and a dimmed photograph behind contact and footer.",
       "One short paragraph on the whole page, in the hero.",
       "Instrument Serif at one weight, up to 13.5rem; the turn in a heading is in italic.",
-      "An edge-to-edge wall of eight portfolio films, with nothing written on or under them.",
+      "An edge-to-edge wall of eight portfolio films, with nothing written on or under them, then sixteen stills on ivory.",
       "The logo's viewfinder comes back as film corners and a recording light.",
       "One authored motion moment: the ads headline and its radius."
     ],
@@ -406,7 +406,7 @@
       },
       {
         "name": "The Own Pixels Rule",
-        "body": "Below the hero, films and photos are never shown wider than their own pixels: the wall stops at 1920px, the process frame at about 805px, and a film in the viewer at its own size. The hero is the exception: it always fills the screen, so a window wider than 1920px or taller than 1080px stretches it.",
+        "body": "Below the hero, films and photos are never shown wider than their own pixels: the wall stops at 1920px, a large still at 691px, a small one at 337px, the process frame at about 805px, and a film in the viewer at its own size. Two pictures are exceptions, because they always fill the screen: the hero film, which a window wider than 1920px or taller than 1080px stretches, and the photo behind contact, which is 2560px wide.",
         "section": "layout"
       },
       {
@@ -437,10 +437,10 @@
       "Don't set Instrument Serif in bold. It has one weight.",
       "Don't round the corners of films or photos.",
       "Don't use chilli as a section ground, for text or on oxblood, or oxblood for a second section.",
-      "Don't put stock in the portfolio wall.",
+      "Don't put stock in the portfolio, in the videos or the photos.",
       "Don't play two films or two soundtracks at once.",
       "Don't add a pause control to the page films.",
-      "Don't show a film or photo below the hero wider than its own pixels.",
+      "Don't show a film or photo wider than its own pixels, except the two that fill a screen.",
       "Don't add shadows.",
       "Don't add a second authored motion moment or a scroll scene."
     ]

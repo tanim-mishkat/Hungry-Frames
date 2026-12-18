@@ -74,6 +74,26 @@
   .wall { grid-template-columns: repeat(4, 1fr); }
 }
 
+/* The stills: prints on paper, four of them large. */
+
+.stills { padding-block: var(--space); }
+.stills ul {
+  margin-top: clamp(32px, 4vw, 56px);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(8px, 1.2vw, 18px);
+}
+.stills img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; background: rgb(16 16 14 / 0.07); }
+
+@media (min-width: 700px) {
+  /* Large, four small; four small, large; four small; large, large. */
+  .stills ul { grid-template-columns: repeat(4, 1fr); }
+  .stills .is-large { position: relative; grid-area: span 2 / span 2; }
+  .stills .is-large:nth-of-type(8) { grid-area: 3 / 3 / span 2 / span 2; }
+  /* Out of the flow, so the small ones beside them set the rows. The last two have none, and set their own. */
+  .stills .is-large:nth-of-type(-n + 8) img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
+}
+
 /* From kitchen to screen: four steps, one photograph at a time. */
 
 .process { padding-block: var(--space); }
@@ -85,7 +105,7 @@
   grid-template-columns: 1fr 1fr;
   gap: 32px 14px;
 }
-.process img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: rgb(16 16 14 / 0.07); }
+.process img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: var(--charcoal); }
 .process h3 {
   margin-top: 10px;
   font: 400 clamp(1.5rem, 4.6vw, 4rem)/1.1 var(--serif);
@@ -94,7 +114,7 @@
 
 @media (min-width: 1024px) {
   .process ol {
-    /* Seven of twelve columns, so a photograph never outgrows its 958 px. */
+    /* Seven of twelve columns. */
     --frame: calc((100cqw - 11 * var(--gap)) / 12 * 7 + 6 * var(--gap));
     min-height: calc(var(--frame) / 1.5);
     padding-left: calc(var(--frame) + 4cqw);
@@ -123,14 +143,27 @@
   .process img { position: static; width: 100%; opacity: 1; }
 }
 
-/* Contact */
+/* Contact: the last screen, over a dimmed photograph that runs on under the footer. */
 
-/* With the footer's 64px it fills the last screen. */
 .contact {
-  min-height: calc(100svh - 64px);
-  padding-block: calc(var(--header) + 40px) 40px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100svh;
+  padding-block: calc(var(--header) + 40px) calc(var(--footer) + 40px);
   display: grid;
   align-items: center;
+}
+.contact-photo { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; }
+/* Darkest behind the words, and at the edges where the header and footer sit. */
+.contact::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to bottom, var(--ink), transparent 24%, transparent 70%, rgb(16 16 14 / 0.8)),
+    linear-gradient(to right, rgb(16 16 14 / 0.84), rgb(16 16 14 / 0.62) 60%, rgb(16 16 14 / 0.3));
 }
 .contact h2 { font-size: clamp(4.25rem, 13.4vw, 13.5rem); line-height: 0.86; letter-spacing: -0.03em; }
 .contact em { display: block; }

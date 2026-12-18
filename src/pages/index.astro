@@ -5,11 +5,13 @@ import Film from '../components/Film.astro';
 import Icon from '../components/Icon.astro';
 import Photo from '../components/Photo.astro';
 import Radius from '../components/Radius.astro';
-import { contact, copy, messages, offer, steps, whatsappLink, work, type Clip } from '../data/site';
+import { closing, contact, copy, messages, offer, steps, stills, whatsappLink, work, type Clip } from '../data/site';
 
 // Cells are 4:5. A wide film fills one by its height, so it is drawn 2.2 times as wide as the cell.
 const wallSizes = ({ width, height }: Clip) =>
   width > height ? '(min-width: 700px) min(56vw, 1067px), 112vw' : '(min-width: 700px) min(25vw, 480px), 50vw';
+const stillSizes = (large?: boolean) =>
+  large ? '(min-width: 700px) min(44vw, 691px), 44vw' : '(min-width: 700px) min(22vw, 337px), 44vw';
 ---
 
 <Base>
@@ -33,13 +35,24 @@ const wallSizes = ({ width, height }: Clip) =>
   </section>
 
   <section class="work" id="work" aria-labelledby="work-title" data-nav="work" data-tone="ink">
-    <div class="wrap"><h2 id="work-title">Selected work.</h2></div>
+    <div class="wrap"><h2 id="work-title">Selected videos.</h2></div>
     <div class="wall" data-wall>
       {work.map((clip, index) => <Film clip={clip} index={index} sizes={wallSizes(clip)} />)}
     </div>
   </section>
 
-  <section class="process paper" aria-labelledby="process-title" data-nav="work" data-tone="paper">
+  <section class="stills paper" aria-labelledby="stills-title" data-nav="work" data-tone="paper">
+    <div class="wrap">
+      <h2 id="stills-title">Selected photos.</h2>
+      <ul role="list">
+        {stills.map(({ large, ...photo }) => (
+          <li class:list={{ 'is-large': large }}><Photo photo={photo} sizes={stillSizes(large)} /></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="process" aria-labelledby="process-title" data-nav="work" data-tone="ink">
     <div class="wrap">
       <h2 id="process-title">From kitchen to screen.</h2>
       <ol role="list" data-steps>
@@ -54,6 +67,7 @@ const wallSizes = ({ width, height }: Clip) =>
   </section>
 
   <section class="contact" id="contact" aria-labelledby="contact-title" data-nav="contact" data-tone="ink">
+    <Photo photo={closing} sizes="max(100vw, 159svh)" class="contact-photo" />
     <div class="wrap">
       <h2 id="contact-title">Let’s make <em>them hungry.</em></h2>
       <div class="contact-actions">

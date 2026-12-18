@@ -35,13 +35,14 @@ For each width:
 | Header | Always in view. Clear over the hero until its words arrive, otherwise the colour of the section beneath it. The red dot marks the current section. |
 | Nav jumps | Services, Work and "Let's talk" land with the heading in view, from above and from below. |
 | Phone menu (< 700 px) | Opens as a circle; focus moves in; the page does not scroll. Escape, the X, a link or the logo close it. |
-| Sound | Nothing plays on arrival. The first click, tap or key anywhere starts the music; scrolling does not. The button shows the true state, mutes it, and the choice survives a reload. Use real clicks. |
+| Sound | The hero is silent and has no sound button, even after a click. Past it, the button appears, and the music plays if there has been a click, tap or key; scrolling alone does not start it. Back up in the hero it stops. The button shows the true state, mutes it, and the choice survives a reload. Use real clicks. |
 | Offer and ads | "10 videos", "10 photos" and "Meta ads in your 20-mile radius, to drive traffic." No price. The radius pulses only on screen. |
-| Work | Eight films, edge to edge: 4 across from 700 px, 2 on phones. The films take turns. A hovered film plays. |
+| Videos | Eight films, edge to edge: 4 across from 700 px, 2 on phones. The films take turns. A hovered film plays. |
+| Photos | Sixteen stills, 4:5: 2 across on phones; from 700 px four columns, with four large ones and no gaps. Every one is painted, not just loaded. |
 | One film at a time | Never more than one film playing, at any scroll position. On a slow line, the photos below are not blank when you reach them. |
 | Viewer | Opens from any film with that film's own music. Arrows, swipe, Space, Escape and the buttons work. Space and a press on the film pause picture and sound together. Closing returns focus to the film and the page's music. |
 | Process | Wide screens: one large photo, following the step being read. Below 1024 px: four small photos, two across. |
-| Contact | Fills the last screen with the footer. WhatsApp and the number are in view after a jump. |
+| Contact | Fills the last screen, over a dimmed photo that runs on under the footer line. WhatsApp and the number are in view after a jump. |
 | Keyboard | The first Tab shows "Skip to content". Every link and button shows a focus ring. |
 
 No sideways scroll at any width: `document.documentElement.scrollWidth > innerWidth` must be `false`.
@@ -64,6 +65,8 @@ Text sits on moving footage, so a single screenshot proves little. Sample the wh
 **Needed at the worst frame:** 3:1 for the hero headline and the wordmark; 4.5:1 for everything else (hero copy, nav, "Let's talk", the sound button).
 
 **Last result (2026-12-18):** all pass at every width. The tightest are the hero headline at 1440 px (3.37) and the nav at 1920 px (5.04).
+
+**Contact and footer:** one still photo, so one capture per width is enough. Compare each letter with the pixels behind it once the text is hidden. Last result (2026-12-18, 320 to 2560 px), worst pixel: headline 5.0, phone number 5.46, copyright line 6.16.
 
 ## 5. Footage
 
@@ -108,7 +111,10 @@ At each step, also count the films playing: never more than one.
 **Sound needs Chrome's real policy.** Headless Chrome allows sound freely. Launch it with `--autoplay-policy=document-user-activation-required`, and use real clicks.
 
 **Cases worth scripting.** Each one caught a real fault, or guards a rule:
-- Sound: silent on arrival and while scrolling, on after the first click, off with the button, still off after another click and after a reload.
+- Sound: silent in the hero even after a click, on past it, off with the button, still off after another click and after a reload. Without any click, silent while scrolling too.
+- **A script's scroll can count as a press.** Playwright's `evaluate` unlocks sound. To test "no press yet", scroll with `mouse.wheel`, or with touch events sent through CDP.
+- Photos: at each scroll step, check that every photo on screen is painted as well as loaded. With `decoding="async"`, Chrome loaded one large still and left it blank, so neither `Photo.astro` nor `Film.astro` sets it.
+- Photos, shape: at 320, 390, 699, 700, 768, 1023, 1024, 1440, 1920 and 2560 px, measure every photo. Stills are 4:5, process photos 3:2, none is drawn wider than its file, and the stills fill their grid. This catches a collapsed row: the last two large stills have no small ones beside them to give their rows a height.
 - First press on the sound button itself: it turns sound on, not off.
 - Sound, when things go wrong: block the file once, then press again; refuse `play()` later on, then press again. Both times the button shows off, then the music plays.
 - Process, from 1024 px: move the mouse onto the photo. The step must not change.

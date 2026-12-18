@@ -15,14 +15,17 @@ const src = {
   chef: '05 snapgram.io_DaAaF8Og 720x1280.mov',
   steakhouse: '06 snapgram.io_tabus5f8 720x1280.mov',
   bakery: '07 AQPKJKyVw9QuRUbiW-1p 1280x720.mov',
+  cakes: '08 AQMydrus0uT7DfPzlD3f 1080x1920.mov',
   cherry: 'Cake.mp4',
-  // Free stock of phones, screens and a photographer. Never in the portfolio. Sources: docs/FOOTAGE.md.
+  hearts: 'Cake 1.mp4',
+  // Free stock of shoots, screens, London and a dinner table. Never in the portfolio. Sources: docs/FOOTAGE.md.
   grading: 'stock/mixkit-50610.mp4',
-  timeline: 'stock/mixkit-50605.mp4',
   phone: 'stock/mixkit-4853.mp4',
-  map: 'stock/mixkit-21605.mp4',
-  photographer: 'stock/cc0-C41BF38AB9.jpg',
-  handset: 'stock/cc0-KIQWVWJ5MS.jpg',
+  shoot: 'stock/unsplash-0reZtj8eS-c.jpg',
+  editor: 'stock/unsplash-VW2oU66mwbc.jpg',
+  handset: 'stock/unsplash-ta-3Jfd4Ti4.jpg',
+  london: 'stock/unsplash-j0Sl8er69_4.jpg',
+  table: 'stock/unsplash-lc-RbsnQO8M.jpg',
 };
 const path = (from) => `${root}_clips/${src[from]}`;
 
@@ -56,12 +59,34 @@ const films = [
     parts: [[5.3, 6.38], [6.5, 7.6]] },
 ];
 
-// "From kitchen to screen", one per step. Without at, the original is a photo.
+// Without at, the original is a photo. look: ffmpeg filters that finish a frame of video as a photograph.
+const crisp = 'unsharp=5:5:0.5';
 const photos = [
-  { name: 'film', from: 'photographer', crop: [958, 639, 0, 0] },
-  { name: 'edit', from: 'timeline', at: 6.0, crop: [2700, 1800, 420, 0] },
-  { name: 'post', from: 'handset', crop: [960, 640, 0, 0] },
-  { name: 'ads', from: 'map', at: 1.2, crop: [3240, 2160, 600, 0] },
+  // The sixteen stills in the portfolio, 4:5, from moments the films do not use.
+  { name: 'dome', from: 'restaurant', at: 52.6, crop: [864, 1080, 700, 0], look: crisp },
+  { name: 'smoke', from: 'restaurant', at: 55.251, crop: [864, 1080, 230, 0], look: crisp },
+  { name: 'beef', from: 'restaurant', at: 51.892, crop: [720, 900, 690, 180], look: `eq=contrast=1.06:brightness=-0.03:saturation=0.95,${crisp}` },
+  { name: 'bao', from: 'plates', at: 11.126, crop: [864, 1080, 150, 190], look: crisp },
+  { name: 'shank', from: 'valentine', at: 13, crop: [1080, 1350, 0, 570], look: crisp },
+  { name: 'salt', from: 'chef', at: 0.2, crop: [720, 900, 0, 140], look: crisp },
+  { name: 'wings', from: 'chef', at: 13.1, crop: [720, 900, 0, 140], look: crisp },
+  { name: 'burgers', from: 'chef', at: 11.25, crop: [720, 900, 0, 140], look: crisp },
+  { name: 'scallops', from: 'chef', at: 12.117, crop: [720, 900, 0, 140], look: crisp },
+  { name: 'salmon', from: 'chef', at: 13.533, crop: [720, 900, 0, 140], look: crisp },
+  { name: 'flowers', from: 'steakhouse', at: 21.02, crop: [720, 900, 0, 300], look: crisp },
+  // Starts below the crest on the bottle's neck.
+  { name: 'wine', from: 'steakhouse', at: 0.92, crop: [720, 900, 0, 370], look: crisp },
+  { name: 'latte', from: 'bakery', at: 52.61, crop: [576, 720, 400, 0], look: crisp },
+  { name: 'espresso', from: 'bakery', at: 45.32, crop: [576, 720, 400, 0], look: crisp },
+  { name: 'blueberry', from: 'cakes', at: 9.91, crop: [1080, 1350, 0, 570], look: crisp },
+  { name: 'hearts', from: 'hearts', at: 4.6, crop: [576, 720, 72, 420], look: crisp },
+  // "From kitchen to screen", one per step, 3:2.
+  { name: 'film', from: 'shoot', crop: [2700, 1800, 250, 0], widths: [480, 960, 1600] },
+  { name: 'edit', from: 'editor', crop: [2427, 1618, 400, 0], widths: [480, 960, 1600] },
+  { name: 'post', from: 'handset', crop: [3200, 2133, 0, 0], widths: [480, 960, 1600] },
+  { name: 'ads', from: 'london', crop: [3200, 2133, 0, 0], widths: [480, 960, 1600] },
+  // Behind the last screen.
+  { name: 'table', from: 'table', crop: [2700, 1700, 0, 130], widths: [960, 1600, 2560] },
 ];
 
 // Soundtracks, each from its original. 'page' plays under the page, the rest with their film in the viewer.
@@ -102,10 +127,10 @@ for (const { name, from, size: [w, h], crop, parts, speed = 1, crf = 26, fps, po
   console.log(`clips/${name}.mp4`);
 }
 
-for (const { name, from, at, crop, widths = [480, Math.min(960, crop[0])] } of photos.filter(wanted)) {
+for (const { name, from, at, crop, look, widths = [480, Math.min(960, crop[0])] } of photos.filter(wanted)) {
   const seek = at === undefined ? [] : ['-ss', String(at)];
   const frame = ff([...seek, '-i', path(from), '-frames:v', '1',
-    '-vf', `${cropFilter(crop)}format=rgb24`, '-c:v', 'png', '-f', 'image2pipe', '-'], { maxBuffer: 64 * 1024 * 1024 });
+    '-vf', `${cropFilter(crop)}${look ? `${look},` : ''}format=rgb24`, '-c:v', 'png', '-f', 'image2pipe', '-'], { maxBuffer: 64 * 1024 * 1024 });
   const exif = { IFD0: { ImageDescription: `From ${src[from]}${at === undefined ? '' : ` at ${at}s`}` } };
   for (const width of widths) {
     await sharp(frame).resize(width).webp({ quality: 80 }).withExif(exif).toFile(out(`photos/${name}-${width}.webp`));

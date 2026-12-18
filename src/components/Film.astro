@@ -32,7 +32,6 @@ const srcset = (c: Clip) =>
       alt={clip.alt}
       loading={priority ? 'eager' : 'lazy'}
       fetchpriority={priority ? 'high' : 'auto'}
-      decoding="async"
     />
   </picture>
   <video

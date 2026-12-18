@@ -1,10 +1,12 @@
-// The page's soundtrack. On by default: browsers only allow sound after a press, so it starts with the
-// visitor's first one, wherever that is. Any sound button turns it off, and the choice is remembered.
-// The viewer swaps in the soundtrack of the film it shows.
+// The page's soundtrack. On by default below the hero, which stays silent and shows no sound button.
+// Browsers only allow sound after a press, so it waits for the visitor's first one. Any sound button
+// turns it off, and the choice is remembered. The viewer swaps in the soundtrack of the film it shows.
 import { gsap, reduced } from './motion';
 
 const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-sound]')];
-const page = document.querySelector<HTMLElement>('[data-sound-track]')?.dataset.soundTrack ?? '';
+const pageButton = document.querySelector<HTMLElement>('[data-sound-track]');
+const page = pageButton?.dataset.soundTrack ?? '';
+const hero = document.querySelector('.hero');
 const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
 const KEY = 'sound';
 
@@ -23,6 +25,7 @@ const save = (value: string) => {
 let on = saved() ? saved() === 'on' : !reduced && !connection?.saveData;
 let track = page;
 let held = false;
+let inHero = Boolean(hero);
 // Whether the browser has allowed sound yet. Until then the buttons show it as off.
 let started = false;
 let loaded = '';
@@ -33,7 +36,7 @@ audio.addEventListener('loadedmetadata', () => (audio.currentTime = places.get(l
 const show = () => buttons.forEach((button) => button.setAttribute('aria-pressed', String(on && started)));
 
 function sync() {
-  if (!on || held || document.hidden || !track) {
+  if (!on || held || inHero || document.hidden || !track) {
     audio.pause();
     return;
   }
@@ -90,6 +93,8 @@ navigator.mediaSession?.setActionHandler('pause', () => turn(false));
 // Any press starts the sound if it is on but not yet playing. A press on a sound button is left to the button.
 const press = (event: Event) => {
   if ((event.target as Element).closest?.('[data-sound]')) return;
+  // Safari lets a player start later, without a press, once it has been loaded during one.
+  if (inHero && !started) audio.load();
   sync();
 };
 for (const name of ['pointerup', 'click', 'keydown']) document.addEventListener(name, press);
@@ -99,4 +104,16 @@ audio.addEventListener('playing', () => {
 });
 
 document.addEventListener('visibilitychange', sync);
-sync();
+
+// The hero counts until it has left the lower half of the screen.
+const place = () => {
+  pageButton?.classList.toggle('is-away', inHero);
+  sync();
+};
+if (hero) {
+  new IntersectionObserver((entries) => {
+    inHero = entries[entries.length - 1].isIntersecting;
+    place();
+  }, { rootMargin: '-50% 0px 0px' }).observe(hero);
+}
+place();

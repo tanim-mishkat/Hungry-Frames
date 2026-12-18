@@ -37,13 +37,13 @@ The owner set these. They hold even when a task seems to need otherwise. If one 
 ### Footage and images
 - **No repetitions (binding).** Each moment of footage and each dish appears **once** on the page. Stills come only from moments that are not used as video. Check the ledger in docs/FOOTAGE.md before adding or moving any media.
 - **Never upscale.** Never encode a film, poster or photo larger than its source crop.
-- **The portfolio is our own footage only.** Free stock is allowed for process and agency imagery: cameras, screens, phones (D-39). Record its source and licence in docs/FOOTAGE.md. No AI-generated imagery.
+- **The portfolio is our own footage only.** Free stock is allowed for process and agency imagery, such as cameras, screens and phones (D-39), and behind the last screen (D-44). Record its source and licence in docs/FOOTAGE.md. No AI-generated imagery.
 - **CircleMotion Studio** is a separate name, not part of Hungry Frames, and the owner allows its clips. Prefer moments without its mark. Never blur, clone or paint it out; framing a crop so the mark falls outside is the accepted method.
 - The original footage lives in `_clips/`. It is **never** committed or uploaded: `_clips/` is excluded by both `.gitignore` and `.vercelignore`. Never change that.
 - Web media is cut **only** by `scripts/cut.mjs`, whose recipes are the source of truth, and by `scripts/posters.mjs`. No hand-made exports.
 - **One film plays at a time**, and only while on screen (D-32). Respect `prefers-reduced-motion` and data saver. There is no pause control on the page (D-38); in the viewer, a press or Space pauses.
 - **No place names on films.** At least one original was not shot in London.
-- **Sound is on by default, and one button mutes it** (D-38). The films are silent files; one `<audio>` plays one soundtrack at a time. Browsers refuse sound until the visitor's first press, so it starts there.
+- **Sound is on by default, and one button mutes it** (D-38). The films are silent files; one `<audio>` plays one soundtrack at a time. Browsers refuse sound until the visitor's first press, so it starts there. **The hero is silent and shows no sound button** (D-43).
 
 ### Git, deploys and secrets
 - **Never push to `main` without the owner's explicit go-ahead for that push.** A push to `main` deploys to production. An approval for one push does not cover the next.
@@ -57,7 +57,7 @@ The owner set these. They hold even when a task seems to need otherwise. If one 
 
 ```
 src/layouts/Base.astro       Head, header (with the sound button and phone menu), hero, footer, viewer.
-src/pages/index.astro        The sections below the hero: offer, ads, Work, process, contact.
+src/pages/index.astro        The sections below the hero: offer, ads, videos, photos, process, contact.
 src/styles/global.css        Tokens in :root; base, header, films, hero, menu, viewer, footer.
 src/styles/home.css          The sections below the hero.
 src/data/site.ts             All content: contact, WhatsApp messages, hero and Work films, steps, offer, copy.
@@ -68,7 +68,7 @@ src/components/Viewer.astro  The full-screen film viewer (a native dialog).
 src/components/Icon.astro    Inline SVG line icons, for controls and links only.
 src/components/Mark.astro    The logo: a viewfinder with a bitten corner and a recording light (D-28). public/favicon.svg repeats it.
 src/scripts/films.ts         Plays one film at a time; films in the Work wall take turns.
-src/scripts/sound.ts         The soundtrack: on by default, the sound buttons, the remembered choice.
+src/scripts/sound.ts         The soundtrack: on by default below the hero, the sound buttons, the remembered choice.
 src/scripts/viewer.ts        The viewer: open, keys, swipe, pause, each film's own soundtrack.
 src/scripts/motion.ts        GSAP (ScrollTrigger, SplitText) and Lenis smooth scroll, shared.
 src/scripts/home.ts          The scroll motion of the sections below the hero.
@@ -78,7 +78,7 @@ src/assets/fonts/            Instrument Serif and Manrope (latin), self-hosted.
 scripts/cut.mjs              Cuts films, posters, photos and sound from _clips/ originals (needs ffmpeg).
 scripts/posters.mjs          Makes responsive WebP posters from public/clips/*.jpg.
 public/clips/                Web films (.mp4) and poster frames (.jpg). The WebP posters are in posters/.
-public/photos/               The four process photos (WebP, 480 px and full width).
+public/photos/               The sixteen stills, the four process photos and the one behind contact (WebP, in two or three widths).
 public/sound/                Soundtracks (.m4a).
 PRODUCT.md / DESIGN.md       Product truth and the design system.
 .impeccable/                 Impeccable design-skill state. Its mocks/ and review/ subfolders are ignored by Git.

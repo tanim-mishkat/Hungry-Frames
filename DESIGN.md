@@ -182,15 +182,15 @@ components:
 
 The name is a working label for this file, not an owner decision. What it stands for is the owner's: Hungry Frames is a social media and content agency that also runs Meta ads, and the page must read that way, not as a cafe or a food business.
 
-The page works like a reel. Each section makes one point in a few very large words, then moves on: film, the offer, the ads, the work, the process, the way to get in touch. The offer is 10 videos, 10 photos and Meta ads in a 20-mile radius.
+The page works like a reel. Each section makes one point in a few very large words, then moves on: film, the offer, the ads, the videos, the photos, the process, the way to get in touch. The offer is 10 videos, 10 photos and Meta ads in a 20-mile radius.
 
 Film and scale do the explaining, so the interface stays quiet. There are no captions, film labels or guiding lines. Colour from the interface is rare: chilli marks what to press and what is recording.
 
 **Key Characteristics:**
-- A fixed rhythm of grounds: film hero, ivory offer, oxblood ads, ink work wall, ivory process, ink contact and footer.
+- A fixed rhythm of grounds: film hero, ivory offer, oxblood ads, ink videos, ivory photos, ink process, and a dimmed photograph behind contact and footer.
 - One short paragraph on the whole page, in the hero.
 - Instrument Serif at one weight, up to 13.5rem; the turn in a heading is in italic.
-- An edge-to-edge wall of eight portfolio films, with nothing written on or under them.
+- An edge-to-edge wall of eight portfolio films, with nothing written on or under them, then sixteen stills on ivory.
 - The logo's viewfinder comes back as film corners and a recording light.
 - One authored motion moment: the ads headline and its radius.
 
@@ -206,12 +206,12 @@ Warm black and warm ivory carry the page, with oxblood used once and chilli used
 - **Oxblood** (#74251f): the ground of the ads section, and of the header while it passes over it.
 
 ### Neutral
-- **Ink** (#10100e): the page's base ground, the work, contact and footer grounds, the menu and viewer, the hero gradients, and text on ivory and on the cream button.
-- **Charcoal** (#1b1a17): what shows behind a film before its poster loads.
-- **Ivory** (#f5f1e8): the ground of the offer and process sections, and the cream button on hover.
+- **Ink** (#10100e): the page's base ground, the videos and process grounds, the menu and viewer, the gradients over the hero and contact, and text on ivory and on the cream button.
+- **Charcoal** (#1b1a17): what shows behind a film or a process photo before it loads.
+- **Ivory** (#f5f1e8): the ground of the offer and photos sections, and the cream button on hover.
 - **Cream** (#fcf9f2): text on ink, oxblood, chilli and film; the film corners; and on oxblood the button, the recording lights and the radius drawing.
-- **Soft on Dark** (#a6a198): the footer line.
-- **Soft on Paper** (#5f5a50): the steps not being read, from 1024px, and the page scrollbar thumb.
+- **Soft on Dark** (#a6a198): the footer line, and the steps not being read, from 1024px.
+- **Soft on Paper** (#5f5a50): the page scrollbar thumb.
 
 Text contrast on flat grounds: cream on ink 18.11:1, cream on oxblood 9.85:1, cream on chilli 5.67:1, ink on ivory 16.90:1, soft on ink 7.41:1, soft on ivory 6.08:1.
 
@@ -235,7 +235,7 @@ Both are self-hosted Latin files. Instrument Serif is a deliberate choice, with 
 - **Offer Line** (400, min(13.2vw, 13.5rem), 0.92): "10 videos" and "10 photos", side by side. Under 700px it is Offer Line Phone (clamp(5.25rem, 25vw, 9rem)), one above the other. The number is upright and the word italic.
 - **Headline Contact** (400, clamp(4.25rem, 13.4vw, 13.5rem), 0.86): the last heading.
 - **Headline Ads** (400, clamp(3.25rem, 7vw, 6.75rem), 0.96): the ads heading.
-- **Headline** (400, clamp(2.875rem, 6.1vw, 5.5rem), 0.98): the offer, work and process headings. All headings have balanced line breaks.
+- **Headline** (400, clamp(2.875rem, 6.1vw, 5.5rem), 0.98): the offer, videos, photos and process headings. All headings have balanced line breaks.
 - **Menu Link** (400, clamp(3.5rem, 18vw, 5rem), 1): the phone menu.
 - **Step Title** (400, clamp(1.5rem, 4.6vw, 4rem), 1.1): the four process steps.
 - **Wordmark** (400, 1.625rem, 1): the name in the header.
@@ -258,24 +258,26 @@ Content sits in one column (`.wrap`) up to 1400px wide, inside side padding of c
 - **Hero:** one screen tall (100svh, at least 600px), with the type in the lower left.
 - **Offer:** a heading, then two lines that spread to both edges of the column from 700px.
 - **Ads:** the heading and button, with the radius under them. From 1024px they sit side by side in a 7 to 5 split.
-- **Work:** the wall runs edge to edge, up to 1920px, with 4px between films. Two columns, four from 700px, every film cropped to 4:5. It has no space below it, so it meets the next section.
+- **Videos:** the wall runs edge to edge, up to 1920px, with 4px between films. Two columns, four from 700px, every film cropped to 4:5. It has no space below it, so it meets the next section.
+- **Photos:** sixteen stills, 4:5, inside the column, with gaps of clamp(8px, 1.2vw, 18px). Two columns, four from 700px, where four large ones take 2 by 2 cells: the first at top left, the second on the right of the next band, and the last two side by side to close the grid. Order matters, and no cell is left empty.
 - **Process:** a two-column grid of photo and title. From 1024px the photos share one frame on the left, seven of twelve columns wide, and the four titles share its height on the right.
-- **Contact:** fills the last screen together with the 64px footer, with its content centred in height. The footer is one copyright line.
+- **Contact:** fills the last screen over a photograph, with its content centred in height. The footer is one copyright line, 64px tall, over the foot of the same picture.
 
 Jump links land on the section's edge, because each section brings its own top space and the header takes its ground.
 
 ### Named Rules
 
-**The Own Pixels Rule.** Below the hero, films and photos are never shown wider than their own pixels: the wall stops at 1920px, the process frame at about 805px, and a film in the viewer at its own size. The hero is the exception: it always fills the screen, so a window wider than 1920px or taller than 1080px stretches it.
+**The Own Pixels Rule.** Below the hero, films and photos are never shown wider than their own pixels: the wall stops at 1920px, a large still at 691px, a small one at 337px, the process frame at about 805px, and a film in the viewer at its own size. Two pictures are exceptions, because they always fill the screen: the hero film, which a window wider than 1920px or taller than 1080px stretches, and the photo behind contact, which is 2560px wide.
 
 ## Elevation & Depth
 
-The page is flat and has no shadows. Depth comes from the change of ground and from the gradients over the hero film.
+The page is flat and has no shadows. Depth comes from the change of ground and from the gradients over the hero film and the contact photograph.
 
 ### Film Gradients
 - **Hero, 700px and wider:** up from the bottom in ink at 0.86, 0.7 (20%), 0.26 (46%) and clear at 66%, plus a radial from the lower left at 0.62, 0.56 (70%) and clear.
 - **Hero, under 700px:** up from the bottom at 0.88, 0.74 (30%), 0.62 (52%), 0.46 (68%) and clear at 92%.
 - **Behind the header, over the hero:** down from the top at 0.7, 0.58 (56px) and clear at 168px.
+- **Contact and footer:** from left to right in ink at 0.84, 0.62 (60%) and 0.3, with solid ink at the top that clears at 24%, and 0.8 at the foot, rising from 70%. The worst pixel behind a letter leaves 5.0:1 for the headline, 5.46:1 for the phone number and 6.16:1 for the copyright line.
 
 ### Named Rules
 
@@ -314,10 +316,10 @@ A 44px target with a 22px icon and no ground, for sound, close, previous and nex
 - **Picture:** square corners on charcoal. The poster shows until the video is playing, then the video fades in over 0.5s.
 - **Portfolio films:** the whole film is the button that opens the viewer, and the viewfinder closes in on hover or focus. Its name is for screen readers only.
 - **Playback:** one film plays at a time: the one under the pointer, or the one nearest the middle of the screen. The wall counts as one, and its films on screen take turns. A film counts as on screen at 35% visible. Reduced motion and data saver stay on posters. Page films carry no pause control, by the owner's decision.
-- **Sources:** the portfolio wall shows our own films only. Copyright-free stock is allowed for process and agency imagery, and is used in the hero and the steps.
+- **Sources:** the portfolio shows our own footage only, as films and as stills. Copyright-free stock is allowed for process and agency imagery, and is used in the hero, in the steps and behind contact.
 
 ### Sound
-One soundtrack for the page, separate from the films, which are silent. It is on by default, except with reduced motion or data saver. Browsers refuse sound before the first press, so it starts with that press and fades up over 1.2s. The files themselves are cut quiet (-24 LUFS), because iPhones ignore a volume set in script. The button in the header turns it off, and the choice is remembered. The button shows sound as off until it has really started.
+One soundtrack for the page, separate from the films, which are silent. The hero has none, and no sound button: both come in once the hero has left the lower half of the screen, the button over 0.3s. Below it, sound is on by default, except with reduced motion or data saver. Browsers refuse sound before the first press, so it starts with that press and fades up over 1.2s. The files themselves are cut quiet (-24 LUFS), because iPhones ignore a volume set in script. The button in the header turns it off, and the choice is remembered. The button shows sound as off until it has really started.
 
 ### Viewer
 A full-screen dialog on ink: sound and close on top, one film in the middle, then previous, the count and next.
@@ -328,6 +330,9 @@ The signature drawing: a restaurant at the centre of three faint rings, with 64 
 
 ### Steps
 Four short sentences, each with a 3:2 photo. Under 1024px each step shows its own photo above its title. From 1024px all four share one frame, and the step being read, or pointed at, shows its photo over 0.6s and turns its title from soft to full colour and italic.
+
+### Stills
+Sixteen photographs, each a frame of our own footage from a moment no film uses. Square corners, no caption, no hover and nothing to press: they are there to be looked at.
 
 ### Motion
 - **Easing:** `cubic-bezier(0.22, 1, 0.36, 1)` for interface changes; expo out for type that rises from a mask.
@@ -356,9 +361,9 @@ Four short sentences, each with a 3:2 photo. Under 1024px each step shows its ow
 - **Don't** set Instrument Serif in bold. It has one weight.
 - **Don't** round the corners of films or photos.
 - **Don't** use chilli as a section ground, for text or on oxblood, or oxblood for a second section.
-- **Don't** put stock in the portfolio wall.
+- **Don't** put stock in the portfolio, in the videos or the photos.
 - **Don't** play two films or two soundtracks at once.
 - **Don't** add a pause control to the page films.
-- **Don't** show a film or photo below the hero wider than its own pixels.
+- **Don't** show a film or photo wider than its own pixels, except the two that fill a screen.
 - **Don't** add shadows.
 - **Don't** add a second authored motion moment or a scroll scene.

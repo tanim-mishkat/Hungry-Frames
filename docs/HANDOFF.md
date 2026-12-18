@@ -2,11 +2,11 @@
 
 Where the project stands, what changed last and what to do next. Read [AGENTS.md](../AGENTS.md) first for the rules. **Update the "Last session" block before you stop.**
 
-## State (2026-12-18, after the agency repositioning)
+## State (2026-12-18, photos section and silent hero)
 
 - **Live:** https://hungry-frames.vercel.app serves the newest commit on `main`. `git log origin/main` shows which. No custom domain yet.
-- **Branches:** start new work on a fresh branch from `main`. `feat/sound-on-less-text` was fast-forward merged and is finished. `feat/motion-variants` on GitHub is stale (T-16).
-- **Waiting on the owner:** T-18 (facts and footage), T-13 (real phones), T-14 (logo), and decisions T-07 to T-09.
+- **Branches:** `feat/work-photos` holds the work below and is **not pushed**: it needs the owner's go-ahead. It also carries `b310df2` (PRODUCT.md), which is not live either. Start new work from it, or from `main` once it is merged. `feat/motion-variants` on GitHub is stale (T-16).
+- **Waiting on the owner:** the push, T-18 (facts and footage), T-13 (real phones), T-14 (logo), and decisions T-07 to T-09.
 
 ### The page, top to bottom
 
@@ -14,38 +14,41 @@ Where the project stands, what changed last and what to do next. Read [AGENTS.md
 
 | Section | Ground | Content | Media |
 |---|---|---|---|
-| Header | Clear over the hero, else the ground beneath it | Logo, Services, Work, sound, "Let's talk". Always in view. Under 700 px: logo, sound, menu button. | — |
-| Hero | Film | "Salt, Camera, Action.", what the agency does in two sentences, WhatsApp. | `hero-wide`, or `hero-tall` in portrait |
+| Header | Clear over the hero, else the ground beneath it | Logo, Services, Work, sound, "Let's talk". Always in view. No sound button over the hero. Under 700 px: logo, sound, menu button. | — |
+| Hero | Film | "Salt, Camera, Action.", what the agency does in two sentences, WhatsApp. Silent. | `hero-wide`, or `hero-tall` in portrait |
 | Offer (`#services`) | Ivory | "Every month." 10 videos, 10 photos. | — |
 | Ads | Oxblood | "Meta ads in your 20-mile radius, to drive traffic." "Message us for pricing". The radius pulses. | `Radius.astro` |
-| Work (`#work`) | Black | "Selected work." Eight films, edge to edge, no captions. | 8 films |
-| Process | Ivory | "From kitchen to screen." We film, edit, post, run the ads. | 4 stock photos |
-| Contact (`#contact`) | Black | "Let's make them hungry." WhatsApp, or the number. | — |
-| Footer | Black | One copyright line. | — |
+| Videos (`#work`) | Black | "Selected videos." Eight films, edge to edge, no captions. | 8 films |
+| Photos | Ivory | "Selected photos." Sixteen stills, no captions. | 16 stills from our own footage |
+| Process | Black | "From kitchen to screen." We film, edit, post, run the ads. | 4 stock photos |
+| Contact (`#contact`) | Dimmed photo | "Let's make them hungry." WhatsApp, or the number. | 1 stock photo |
+| Footer | The same photo | One copyright line. | — |
 | Viewer | Black | One film at a time with its own music: sound, close, previous, next. | All 8 films |
 
 Every film, photo and source moment is listed in [FOOTAGE.md](FOOTAGE.md).
 
 ## Last session
 
-**2026-12-18 · Claude Code (Opus 5.5, with reviewer and documenter agents) · `feat/sound-on-less-text` → `main`**
+**2026-12-18 · Claude Code (Opus 5.5, with a reviewer agent) · `feat/work-photos`, not pushed**
 
-The owner reviewed the live redesign and asked for less: no text per video in the hero, no pause control, sound on by default, minimal text, less clutter, free stock where useful. Above all: "looks like we are a cafe or food business but we are not. We are an agency… We make content and we do ads." That is D-37 to D-40.
+The owner asked for four things (D-42 to D-44): sixteen premium stills in a section of their own, no music and no sound button in the hero, better images in "From kitchen to screen", and a photo under a dark overlay behind the footer.
 
-1. **The page was cut down and turned round.** The offer (10 videos, 10 photos, Meta ads in a 20-mile radius) comes straight after the hero. Photographs, studio, statement, questions, captions, the dock and the footer columns are gone.
-2. **New media.** Both heroes open on a phone filming food and show an edit in progress. Four stock process photos. Seven soundtracks in `public/sound/`.
-3. **New sound.** `src/scripts/sound.ts` plays one soundtrack at a time. The film files are silent.
-4. **Checked** at 320, 390, 768, 1024, 1440, 1920 and 2560 px, with driven tests under Chrome's real autoplay policy, a contrast sweep of the whole hero loop, and a 4 Mb/s phone line. Not checked on a real phone (T-13).
-5. **Code review applied.** Among its findings: the process photo always jumped to the last step under the mouse, the dim sum poster was soft, and a soundtrack that failed to load left the sound button dead.
-6. **Pushed to `main`** with the owner's go-ahead ("push it once the review is done").
-7. **Afterwards:** the owner confirmed the music permission, and PRODUCT.md was brought up to date (D-41). Documentation only.
+1. **Photos.** Sixteen frames, 4:5, from eight of our ten originals. "16 most premium frames from each videos" was read as sixteen in all; the owner has been told and may correct it.
+2. **Sound.** `sound.ts` watches the hero. Silent there, then music and button together.
+3. **Stock.** Five new Unsplash photos. The process section is now on black.
+4. **A fault found on the way:** with `decoding="async"`, Chrome loaded the first large still at 768 px and never painted it. The attribute is gone from `Photo.astro` and `Film.astro`. Do not put it back.
+5. **Code review applied.** It found the last two large stills collapsed to slivers from 700 px, a brewery's name in a stock photo, a producer's crest on the wine bottle, and the film's cherry cake repeated in a still. All four are fixed.
+6. **Checked** at 320, 390, 768, 1024, 1440, 1920 and 2560 px: scroll-step captures, paint and shape checks of every photo, driven sound tests on desktop and phone under Chrome's real autoplay policy, contrast over the footer photo, a 4 Mb/s phone line. **Not checked:** Safari and real phones (T-13). Safari's start of sound after the hero is written from its documented rules, not tested.
+
+**Before that, the same day:** the agency repositioning (D-37 to D-41) went live as `15984f3`.
 
 ## Next steps (in order)
 
-1. **T-18, owner:** footage of the team at work, client names, real ad results, social handles.
-2. **T-13:** check on a real iPhone (Safari) and an Android phone.
-3. **T-14, owner:** approve the logo, or ask for another round.
-4. Decisions T-07 to T-09 and T-16.
+1. **Owner:** approve the push of `feat/work-photos`. Then check the live site (VERIFY.md §7).
+2. **T-18, owner:** footage of the team at work, client names, real ad results, social handles.
+3. **T-13:** check on a real iPhone (Safari) and an Android phone.
+4. **T-14, owner:** approve the logo, or ask for another round.
+5. Decisions T-07 to T-09 and T-16.
 
 ## Environment
 
@@ -88,7 +91,7 @@ The owner reviewed the live redesign and asked for less: no text per video in th
 - **Detector suppressions:** the impeccable command is `impeccable ignores ignore-value <rule> <value> --reason '…'`, not `impeccable ignore-value`.
 - **Auto-deploys:** a push to `main` deploys, even for docs only.
 - **Lenis anchors:** Lenis 1.3 already subtracts the page's `scroll-padding-top`. Never pass a header offset as well, or every jump lands one header-height too high.
-- **Sound needs a real press:** browsers refuse it before the first tap, click or key, and scrolling does not count. No code gets round this. Headless Chrome is laxer: see VERIFY.md §8.
+- **Sound needs a real press:** browsers refuse it before the first tap, click or key, and scrolling does not count. No code gets round this. The hero is silent by choice as well (D-43). Headless Chrome is laxer: see VERIFY.md §8.
 - **Dark stock vanishes under the hero gradient.** A moody camera shot that looked good alone was nearly black on phones. Judge hero shots in place.
 - **390 px in a desktop Chrome:** write an iframe of exact size into a same-origin page, such as the 404 page at `/robots-none`, and drive it from there. Inside an iframe the header's solid state can look wrong, because IntersectionObserver roots are offset there; that is not a page bug.
 - **The logo's source** is `src/components/Mark.astro`. The favicon repeats the same paths on a dark square; change both together.
