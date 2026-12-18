@@ -5,7 +5,7 @@ Where the project stands, what changed last and what to do next. Read [AGENTS.md
 ## State (2026-12-18)
 
 - **Live:** https://hungry-frames.vercel.app. The page itself last changed in commit `2f43e65` ("Redesign the landing page as a dark, film-led page"). The docs commit that followed did not change the site. No custom domain.
-- **Branch:** `main`, pushed. The working tree is clean.
+- **Branch:** `main` is unchanged and live. Work in progress is on **`feat/motion-variants`** (T-11): three motion-led versions of everything below the hero, at `/a`, `/b` and `/c`, waiting for the owner to pick one. The branch has its own Vercel preview link; `main` and production are untouched.
 - **Quality:** build clean; `tsc --strict` clean on both page scripts; no console errors; audit 15/20 (Good). Open findings are T-01 to T-05.
 
 ### The page, top to bottom
@@ -14,7 +14,7 @@ One page, `src/pages/index.astro`.
 
 | Section | Content | Media |
 |---|---|---|
-| Header | Wordmark; nav (Work, Package, How it works, Contact) from 700 px; films toggle. Clear over the hero, solid after it. | — |
+| Header | Wordmark; nav (Work, Package, How it works, Contact) from 700 px. Clear over the hero, solid after it. (On the branch: no films toggle; tap a film to pause.) | — |
 | Hero | **"Salt, Camera, Action."** · "One shoot a month. A full month of content." · WhatsApp button · "See the work" cue | `hero-wide` on landscape screens, `hero-tall` on portrait screens |
 | Work (`#work`) | "Work" plus one line; 8 film tiles with food captions | grill, cocktails, dim-sum, cherry-lift, chilli-prawns, gold-dumplings, frosting, torch |
 | Package (`#package`) | "The monthly package": one visit, around 20 short videos, around 12 photos, posted for you. Ads are an optional add-on. "Message us for pricing" | 6 photos |
@@ -28,28 +28,43 @@ Every film, photo and source moment is listed in [FOOTAGE.md](FOOTAGE.md).
 
 ## Last session
 
-**2026-12-18 · Claude Code (Opus) · on `main` (docs commit pushed with the owner's go-ahead)**
+**2026-12-18 · Claude Code (Opus, orchestrating three coder agents) · branch `feat/motion-variants`**
 
-1. **Redesign shipped (`2f43e65`).**
-   - New footage cuts from all ten originals; the no-repetition ledger holds.
-   - Fewer words; the canon layout.
-   - The finish reviewer's 7 fixes were applied, and its verdict was "ship".
-   - DESIGN.md and `.impeccable/design.json` were rewritten by the documenter.
-   - Pushed with the owner's go-ahead, and checked live.
-2. **Visual audit of the live site in Chrome.**
-   - Scored 15/20. The report is in [AUDIT.md](AUDIT.md), and its findings became T-01 to T-05.
-   - Nothing was fixed: the audit only documents.
-3. **Docs set for several people and agents.**
-   - AGENTS.md and CLAUDE.md were missing from disk and were restored with their known content.
-   - Added: README.md, docs/HANDOFF.md, TASKS.md, FOOTAGE.md, DECISIONS.md, VERIFY.md and AUDIT.md.
-   - No code changed.
+The owner liked the hero and asked for everything below it to become an award-level, motion-led showcase for face-to-face pitches. Their choices: tap a film to pause (no buttons), GSAP only (no 3D), re-cut three films larger to stay sharp, and a private preview of all three directions.
+
+1. **Shared base (commit `7a1488b`).**
+   - `src/layouts/Base.astro` holds the head, header, hero, footer and dock for `/` and the three versions. A version adds `noindex` and the A / B / C switcher.
+   - Tap-to-pause replaces the films toggle. A keyboard-only "Pause films" control appears on the second Tab (D-20).
+   - GSAP and Lenis are set up in `src/scripts/motion.ts` and load only on `/a`, `/b` and `/c`, at about 53 KB gzip (D-21).
+   - Chilli prawns and bao were re-cut at 1080×1350 and dim sum at 864×1080 (D-23).
+   - T-02 is fixed: the header turns solid after a jump to `#work`.
+   - `/` looks as before; its section styles moved to `src/styles/sections-current.css`.
+2. **Three versions, each in its own three files** (`src/pages/x.astro`, `src/styles/v-x.css`, `src/scripts/v-x.ts`). The brief and contract are in [VARIANTS.md](VARIANTS.md).
+   - **A Zoom grid:** chilli prawns fills the screen, then pulls back into a bento of all eight films. Photos deal out from a pile. Steps are stacking cards. The dining room opens from a card to full bleed.
+   - **B Cinema reel:** a pinned sideways reel with a caption bar, counter and progress rail. Photos open like shutters. One giant step word at a time. Letterbox bars over the dining room. Phones get a swipe strip.
+   - **C Editorial gallery:** a magazine grid with curtain reveals and parallax. Sticky package terms beside a photo masonry. Stepped rows. An inset dining-room frame with an overlapping heading.
+3. **Checked in Chrome** at 1359×867 and in a 390×844 frame.
+   - Fixed after the browser check:
+     - B's caption bar was off screen.
+     - B's step words never rested.
+     - B's phone caption sat under the dock.
+     - A's stacking cards showed through each other.
+     - A's package photos were too small.
+   - No sideways scroll and no console errors from the pages.
+   - Text over the dining-room film passes on all three: headings at least 7.05:1 and body at least 7.62:1.
+   - `tsc --strict` and the build are clean.
+   - **Not yet checked:** reduced motion in a real browser (each version returns early and shows a static layout, per code), 768 and 1024 px, a real phone, and an Impeccable motion capture and review.
 
 ## Next steps (in order)
 
-1. **T-01 (P1):** hero offer line contrast at mid widths.
-2. **T-02 (P2):** header solid state after a jump to a section. A small change in `src/scripts/chrome.ts`.
-3. T-04 and T-05, then `/impeccable polish` and a fresh audit.
-4. **Owner decisions:** T-07 (domain, then social sharing), T-08 (business names in PRODUCT.md), T-09 (package terms), T-10 (optional ideas).
+1. **Owner picks A, B or C** from the branch's Vercel preview. Mixing parts is fine, but name them.
+2. **Promote the pick:**
+   - Move its markup into `src/pages/index.astro`, and its CSS and script into the page's own files.
+   - Delete the other two versions, `/a`, `/b` and `/c`, the `.versions` switcher (global.css and Base.astro) and `sections-current.css`.
+   - Trim VARIANTS.md down to a record.
+3. Check reduced motion, 768 and 1024 px and a real phone. Then run the motion capture and the `impeccable-motion-reviewer`, the finish reviewer, and the documenter (DESIGN.md).
+4. Merge to `main` **only with the owner's go-ahead for that push**.
+5. Then T-01 (offer line contrast, hero unchanged), T-05, and the owner decisions T-07 to T-10.
 
 ## Environment
 

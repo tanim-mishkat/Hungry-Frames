@@ -32,15 +32,15 @@ For each width:
 | Area | What to check |
 |---|---|
 | Hero | The film plays. On portrait screens it is `hero-tall`, the lamb shank. The headline and offer line are readable on every frame. The WhatsApp button and the "See the work" cue sit inside the first screen. |
-| Header | It is clear over the hero, and solid (`.is-solid`) once the hero has passed. Under 700 px it shows only the wordmark and the films toggle. |
+| Header | It is clear over the hero, and solid (`.is-solid`) once the hero has passed, including right after a jump to `#work`. Under 700 px it shows only the wordmark. |
 | Work | 8 tiles, each with a caption. Only tiles on screen play. |
 | Package | At 1024 px and wider, with a window at least 800 px tall, the copy sticks while the 6 photos scroll. Photos sit in 2 columns, or 3 at 700–1023 px. |
 | How a month works | 4 steps, then "Then we do it again next month." |
 | Only restaurants… | The dining-room film plays behind the text, and the text is readable. |
 | Contact | The WhatsApp and Call buttons, and the bao film. |
 | Phone dock (< 700 px) | Hidden while the hero or contact buttons are on screen, and shown otherwise. It never covers the footer text. |
-| Films toggle | Pauses every film, then resumes only the films on screen. |
-| Keyboard | The first Tab shows "Skip to content". Every link and button shows a white focus ring. |
+| Pausing | Tapping a film pauses it and shows "Paused"; tapping again plays it. The keyboard-only "Pause films" control (Tab after "Skip to content") pauses every film, then resumes only those on screen. |
+| Keyboard | The first Tab shows "Skip to content", and the second shows "Pause films". Every link and button shows a white focus ring. |
 
 No sideways scroll at any width: `document.documentElement.scrollWidth > innerWidth` must be `false`.
 

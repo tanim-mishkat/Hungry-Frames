@@ -1,1 +1,318 @@
 /* Design version A: Zoom grid. Sections below the hero. */
+
+.a-work,
+.a-package,
+.a-month,
+.a-why,
+.a-contact { overflow-x: clip; }
+
+/* Work: a bento of two bands. Every frame in a band is the same height, and each
+   cell's flex-grow is its film's width / height, so frames keep their film's shape. */
+
+.a-stage {
+  position: relative;
+  overflow: clip;
+  min-height: calc(100svh - var(--header));
+  padding-block: clamp(20px, 2.5vw, 36px) clamp(64px, 8vw, 128px);
+}
+
+.a-bento {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(28px, 3vw, 44px);
+}
+
+.a-band { display: flex; gap: 16px; }
+.a-band-list { display: contents; }
+
+.a-cell { flex: var(--g) 1 0px; min-width: 0; }
+.a-cell[data-a-lead] { position: relative; z-index: 2; }
+.a-frame { aspect-ratio: var(--ar); }
+
+.a-cell figcaption {
+  margin-top: 12px;
+  max-width: 34ch;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--soft);
+  transition: color 0.3s;
+}
+
+@media (hover: hover) {
+  .a-cell:hover figcaption { color: var(--ink); }
+}
+
+.a-head {
+  flex: 0.62 1 0px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 32px;
+}
+
+.a-head h2 {
+  font-size: clamp(3.25rem, 6.4vw, 6rem);
+  line-height: 0.9;
+}
+
+.a-head p {
+  max-width: 30ch;
+  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  color: var(--soft);
+}
+
+/* Tablets: the heading takes its own row, and the second band breaks after three films. */
+@media (min-width: 700px) and (max-width: 1023px) {
+  .a-band { flex-wrap: wrap; row-gap: 28px; }
+  .a-head {
+    flex-basis: 100%;
+    flex-direction: row;
+    align-items: end;
+    padding-bottom: 8px;
+  }
+  .a-head p { max-width: 34ch; }
+  .a-band-2 .a-cell { flex-basis: calc(var(--g) * 42%); }
+}
+
+/* Phones: one two-column grid, the lead film full width. */
+@media (max-width: 699px) {
+  .a-bento {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 12px;
+  }
+  .a-band { display: contents; }
+  .a-head,
+  .a-cell { order: var(--po, 0); }
+  .a-head,
+  .a-wide { grid-column: 1 / -1; }
+  .a-head { gap: 14px; padding-bottom: 4px; }
+  .a-head h2 { font-size: clamp(3.25rem, 16vw, 4.5rem); }
+  .a-cell figcaption { margin-top: 10px; font-size: 0.8125rem; }
+}
+
+/* Package */
+
+.a-package {
+  background: var(--band);
+  padding-block: var(--space);
+}
+
+.a-package-inner {
+  display: grid;
+  gap: clamp(48px, 6vw, 88px);
+}
+
+.a-terms {
+  margin-top: clamp(28px, 3vw, 44px);
+  border-top: 1px solid var(--rule);
+}
+
+.a-terms li {
+  padding-block: 16px 18px;
+  border-bottom: 1px solid var(--rule);
+  font-weight: 800;
+  font-size: clamp(1.5rem, 2.7vw, 2.375rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.a-more {
+  margin-top: 32px;
+  display: grid;
+  justify-items: start;
+  gap: 24px;
+}
+.a-more p { max-width: 40ch; color: var(--soft); }
+
+.a-photos {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.a-photos img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background: var(--bg);
+}
+
+@media (min-width: 700px) {
+  .a-photos { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+}
+
+/* Desktop: the copy spreads across the top, and the photos take the full width below it, 3 across. */
+@media (min-width: 1024px) {
+  .a-package-copy {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: clamp(48px, 6vw, 96px);
+    align-items: end;
+  }
+  .a-package-copy h2 { grid-column: 1 / -1; }
+  .a-more { margin-top: 0; padding-bottom: 18px; }
+  .a-photos { gap: 24px; }
+}
+
+/* How a month works: plates on the pass. Each card sticks a little lower than the last. */
+
+.a-month { padding-block: var(--space); }
+
+.a-steps {
+  margin-top: clamp(32px, 4vw, 56px);
+  display: grid;
+  gap: 20px;
+}
+
+.a-step {
+  position: sticky;
+  top: calc(var(--header) + 16px + var(--i) * 14px);
+  min-height: clamp(220px, 50svh, 520px);
+  padding: clamp(20px, 3vw, 44px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  background: var(--band);
+  border: 1px solid var(--rule);
+  transform-origin: 50% 0;
+  --dim: 0;
+}
+
+/* A covered card dims under an overlay; the card itself stays opaque. --dim is set from JavaScript. */
+.a-step::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  background: var(--bg);
+  opacity: var(--dim);
+  pointer-events: none;
+}
+
+.a-step-num {
+  font-weight: 600;
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.a-step-word {
+  font-weight: 800;
+  font-size: clamp(3rem, 9vw, 6rem);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+
+.a-month-note {
+  margin-top: clamp(32px, 4vw, 56px);
+  font-weight: 600;
+  font-size: clamp(1.25rem, 2vw, 1.625rem);
+  letter-spacing: -0.01em;
+}
+
+@media (max-width: 699px) {
+  .a-steps { gap: 14px; }
+  .a-step { min-height: clamp(200px, 40svh, 340px); top: calc(var(--header) + 12px + var(--i) * 10px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a-step { position: static; }
+}
+
+/* Only restaurants: the dining room opens from a card to full bleed. Never wider than 1920 px. */
+
+.a-why {
+  position: relative;
+  isolation: isolate;
+  height: min(100svh, 1080px);
+  min-height: 560px;
+  display: grid;
+  align-items: end;
+  overflow: clip;
+}
+
+.a-why-media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  max-width: 1920px;
+  margin-inline: auto;
+}
+
+.a-why-film { position: absolute; inset: 0; }
+
+.a-why-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(8 8 10 / 0.5), transparent 65%), var(--scrim);
+  pointer-events: none;
+}
+
+/* Taps pass through the copy to the film, which pauses on tap. */
+.a-why-copy {
+  padding-block: var(--space) clamp(48px, 8vw, 112px);
+  text-shadow: 0 2px 24px rgb(0 0 0 / 0.35);
+  pointer-events: none;
+}
+
+.a-why h2 {
+  max-width: 13ch;
+  font-size: clamp(2.5rem, 5.6vw, 5.5rem);
+  line-height: 0.98;
+}
+
+.a-why p {
+  margin-top: 20px;
+  max-width: 44ch;
+  font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+  color: rgb(255 255 255 / 0.9);
+}
+
+/* Contact */
+
+.a-contact {
+  padding-block: var(--space);
+  display: grid;
+  gap: clamp(40px, 5vw, 80px);
+  align-items: center;
+}
+
+.a-contact h2 {
+  font-size: clamp(3rem, 6.6vw, 6rem);
+  line-height: 0.95;
+}
+
+.a-contact p {
+  margin-top: 24px;
+  max-width: 34ch;
+  font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+  color: var(--soft);
+}
+
+.a-actions {
+  margin-top: 36px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.a-contact-film {
+  width: 100%;
+  max-width: 560px;
+  aspect-ratio: 4 / 5;
+}
+
+@media (max-width: 699px) {
+  .a-actions .button { flex: 1 1 100%; }
+}
+
+@media (min-width: 1024px) {
+  .a-contact { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .a-contact-film { max-width: 520px; justify-self: end; }
+}

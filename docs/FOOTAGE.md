@@ -8,7 +8,7 @@ Every original clip, every placement on the page, and what is still free to use.
 - **No business names here or anywhere beside footage.** Describe the food. The originals are referred to by number.
 - `scripts/cut.mjs` is the source of truth. If this ledger and the script disagree, the script wins: fix the ledger.
 
-Last checked against `scripts/cut.mjs` and `src/data/site.ts` on 2026-12-18 (commit `2f43e65`).
+Last checked against `scripts/cut.mjs` and `src/data/site.ts` on 2026-12-18 (branch `feat/motion-variants`). There, chilli prawns, dim sum and bao were re-cut at their full crop size, so the larger grids stay sharp.
 
 ## Originals
 
@@ -33,6 +33,8 @@ CircleMotion Studio is a separate name, not part of Hungry Frames, and the owner
 
 Times are seconds in the original. Crop is `[w, h, x, y]` in source pixels. Output sizes are never larger than the crop or source.
 
+**Display rule:** a film or photo is never rendered wider, in CSS pixels, than its output width, at any breakpoint or at any point in an animation. Its output width is its sharpness limit.
+
 ### Films (`public/clips/<name>.mp4`, poster `<name>.jpg`, WebP posters in `public/clips/posters/`)
 
 | Where | File | From | Parts (s) | Crop | Output | Dishes and moments |
@@ -41,14 +43,14 @@ Times are seconds in the original. Crop is `[w, h, x, y]` in source pixels. Outp
 | Hero, portrait screens | `hero-tall` | 04 | 10.85–15.2 | — | 1080×1920, crf 27 | Lamb shank |
 | Work 1 | `grill` | 06 | 18.64–19.2, 19.28–20.04, 22.2–23.04, 23.12–24.12, 25.48–26.4 | — | 720×1280 | Salt on steaks, flames over skewers, sauce over steak, lamb chops, a steak being cut |
 | Work 2 | `cocktails` | 06 | 1.0–2.08, 2.16–2.8, 10.12–11.08 | — | 720×1280 | Smoke cloche lifted off a red cocktail, a row of cocktails, a martini pour |
-| Work 3 | `dim-sum` | 01 | 40.9–42.35, 42.42–43.55 | 864×1080 at 528,0 | 720×900 | Bamboo steamer set down and opened on dim sum |
+| Work 3 | `dim-sum` | 01 | 40.9–42.35, 42.42–43.55 | 864×1080 at 528,0 | 864×1080 | Bamboo steamer set down and opened on dim sum |
 | Work 4 | `cherry-lift` | cherry | 10.0–13.25 at 0.8× speed | — | 720×1280 | Gold spoon lifting a cherry from a cake |
-| Work 5 | `chilli-prawns` | 02 | 5.8–7.64, 7.75–10.15 | — | 720×900 | Coriander on chilli prawns, served in a teal bowl |
+| Work 5 | `chilli-prawns` | 02 | 5.8–7.64, 7.75–10.15 | — | 1080×1350 | Coriander on chilli prawns, served in a teal bowl |
 | Work 6 | `gold-dumplings` | 03 | 0.3–2.4, 12.4–16.5 | — | 720×900 | Gold dust on a black dumpling in a spoon, then a row of them |
 | Work 7 | `frosting` | 07 | 17.48–20.64 | 576×720 at 352,0 | 576×720 | Palette knife frosting cinnamon rolls |
 | Work 8 | `torch` | 05 | 5.3–6.38, 6.5–7.6 | 720×900 at 0,140 | 720×900 | Torch blistering vine tomatoes on a plated steak |
 | "Only restaurants…" section | `dining-room` | 01 | 18.6–20.74, 20.8–21.78, 21.84–22.83 | — | 1920×1080, crf 28 | Dining room under warm pendant lights |
-| Contact | `bao` | 02 | 10.28–12.88 | — | 720×900 | Bao in a bamboo basket with steam |
+| Contact | `bao` | 02 | 10.28–12.88 | — | 1080×1350 | Bao in a bamboo basket with steam |
 
 ### Photos (`public/photos/<name>-360.webp` and `-<full>.webp`)
 

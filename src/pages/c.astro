@@ -5,15 +5,117 @@ import '../styles/v-c.css';
 import Film from '../components/Film.astro';
 import Icon from '../components/Icon.astro';
 import { contact, contactFilm, copy, diningRoom, messages, photos, whatsappLink, work } from '../data/site';
+
+// Gallery order sets the magazine rhythm (slots in v-c.css). Unlisted films follow, so all eight always show once.
+const order = ['chilli-prawns', 'grill', 'cocktails', 'dim-sum', 'gold-dumplings', 'cherry-lift', 'frosting', 'torch'];
+const rank = (file: string) => (order.includes(file) ? order.indexOf(file) : order.length);
+const gallery = [...work].sort((a, b) => rank(a.file) - rank(b.file));
+
+// Widest desktop render per slot, in px at 1440 (12 columns of 88 px, 24 px gaps).
+const slotWidth = [760, 424, 424, 648, 536, 424, 424, 536];
+const sizes = (i: number) => `(min-width: 1024px) ${slotWidth[i] ?? 536}px, (min-width: 700px) 76vw, 92vw`;
+
+const pad = (n: number) => String(n).padStart(2, '0');
+const ratio = (c: { width: number; height: number }) => `--w: ${c.width}; --h: ${c.height}`;
+const columns = [0, 1].map((col) => photos.filter((_, i) => i % 2 === col));
 ---
 
 <Base variant="c" title="Hungry Frames | Version C: Editorial gallery">
-  <section id="work" aria-labelledby="work-title"><h2 id="work-title">{copy.workTitle}</h2></section>
-  <section id="package" aria-labelledby="package-title"><h2 id="package-title">{copy.packageTitle}</h2></section>
-  <section id="month" aria-labelledby="month-title"><h2 id="month-title">{copy.monthTitle}</h2></section>
-  <section id="contact" aria-labelledby="contact-title">
-    <h2 id="contact-title">{copy.contactTitle}</h2>
-    <div data-contact-actions><a class="button primary" href={whatsappLink(messages.general)}><Icon name="whatsapp" />Message us on WhatsApp</a></div>
+  <section class="cg-work wrap" id="work" aria-labelledby="work-title">
+    <div class="cg-work-head">
+      <h2 id="work-title" data-title>{copy.workTitle}</h2>
+      <p data-lines>{copy.workIntro}</p>
+    </div>
+    <ul class="cg-grid" role="list">
+      {gallery.map((clip, i) => (
+        <li class="cg-item cg-media" style={ratio(clip)}>
+          <figure>
+            <Film clip={clip} class="cg-film" sizes={sizes(i)} />
+            <figcaption>
+              <span class="cg-count" aria-hidden="true">{pad(i + 1)} / {pad(gallery.length)}</span>
+              <span class="cg-caption">{clip.caption}</span>
+            </figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="cg-package" id="package" aria-labelledby="package-title">
+    <div class="wrap cg-package-grid">
+      <div class="cg-package-copy">
+        <h2 id="package-title" data-lines>{copy.packageTitle}</h2>
+        <ul class="cg-terms" role="list">
+          {copy.packageTerms.map((line) => (
+            <li>
+              <span class="cg-rule" aria-hidden="true"></span>
+              <span class="cg-mask"><span>{line}</span></span>
+            </li>
+          ))}
+        </ul>
+        <div class="cg-package-more" data-rise>
+          <p>{copy.addOn}</p>
+          <a class="button outline" href={whatsappLink(messages.pricing)}>{copy.pricing}</a>
+        </div>
+      </div>
+      <div class="cg-photos" role="group" aria-label="Photos">
+        {columns.map((column) => (
+          <ul class="cg-photo-col" role="list">
+            {column.map(({ file, width, alt }) => (
+              <li>
+                <img
+                  src={`/photos/${file}-360.webp`}
+                  srcset={`/photos/${file}-360.webp 360w, /photos/${file}-${width}.webp ${width}w`}
+                  sizes="(min-width: 1024px) 368px, 46vw"
+                  width="360"
+                  height="450"
+                  alt={alt}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="cg-month wrap" id="month" aria-labelledby="month-title">
+    <h2 id="month-title" data-lines>{copy.monthTitle}</h2>
+    <ol class="cg-steps" role="list">
+      {copy.steps.map((step, i) => (
+        <li style={`--i: ${i}`}>
+          <span class="cg-rule" aria-hidden="true"></span>
+          {i === copy.steps.length - 1 && <span class="cg-rule cg-rule-end" aria-hidden="true"></span>}
+          <span class="cg-step-num" aria-hidden="true">{pad(i + 1)}</span>
+          <span class="cg-mask cg-step-word"><span>{step}</span></span>
+        </li>
+      ))}
+    </ol>
+    <p class="cg-month-note" data-rise>{copy.monthNote}</p>
+  </section>
+
+  <section class="cg-why wrap" aria-labelledby="why-title">
+    <Film clip={diningRoom} class="cg-why-film" sizes="(min-width: 1440px) 1320px, 92vw" />
+    <div class="cg-why-copy">
+      <h2 id="why-title" data-lines>{copy.whyTitle}</h2>
+      <p data-rise>{copy.whyText}</p>
+    </div>
+  </section>
+
+  <section class="cg-contact wrap" id="contact" aria-labelledby="contact-title">
+    <div class="cg-contact-copy">
+      <h2 id="contact-title" data-lines>{copy.contactTitle}</h2>
+      <p data-rise>{copy.contactText}</p>
+      <div class="cg-actions" data-contact-actions data-rise>
+        <a class="button primary" href={whatsappLink(messages.general)}><Icon name="whatsapp" />Message us on WhatsApp</a>
+        <a class="button outline" href={`tel:${contact.phone.number}`}><Icon name="phone" />Call {contact.phone.label}</a>
+      </div>
+    </div>
+    <div class="cg-contact-media cg-media" style={ratio(contactFilm)}>
+      <Film clip={contactFilm} class="cg-film" sizes="(min-width: 1024px) 536px, 92vw" />
+    </div>
   </section>
 </Base>
 

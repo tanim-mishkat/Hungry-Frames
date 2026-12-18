@@ -1,1 +1,340 @@
 /* Design version C: Editorial gallery. Sections below the hero. */
+
+.cg-work,
+.cg-package,
+.cg-month,
+.cg-why,
+.cg-contact {
+  padding-block: var(--space);
+  overflow-x: clip;
+}
+
+/* Masks for rising text. The padding keeps ascenders and descenders unclipped at rest. */
+.cg-mask,
+.cg-line-mask {
+  display: block;
+  overflow: clip;
+  padding-block: 0.1em;
+  margin-block: -0.1em;
+}
+.cg-mask > span { display: block; }
+
+.cg-rule {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--rule);
+  transform-origin: left;
+}
+.cg-rule-end { inset: auto 0 0; }
+
+/* Sized frames: never wider than the film's own pixels at the 1.15 reveal scale, never taller than the screen. */
+.cg-media {
+  --vcap: calc(100svh - var(--header) - 32px);
+  --cap: min(var(--w) * 1px / 1.15, var(--vcap) * var(--w) / var(--h));
+  width: min(100%, var(--cap));
+}
+.cg-film { aspect-ratio: var(--w) / var(--h); }
+
+@media (min-width: 1024px) {
+  .cg-media { --vcap: 100svh; }
+}
+
+/* Work */
+
+.cg-work-head {
+  margin-bottom: clamp(56px, 8vw, 128px);
+  display: grid;
+  gap: 24px;
+}
+
+.cg-work-head h2 {
+  font-size: clamp(6rem, 25vw, 18rem);
+  line-height: 0.82;
+  letter-spacing: -0.04em;
+}
+
+.cg-work-head p {
+  max-width: 30ch;
+  font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+  line-height: 1.45;
+  color: var(--soft);
+}
+
+.cg-grid {
+  display: grid;
+  row-gap: clamp(64px, 12vw, 112px);
+}
+
+.cg-item { justify-self: center; }
+
+.cg-item figcaption {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: 20px;
+}
+
+.cg-count {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--soft);
+}
+
+.cg-caption {
+  font-weight: 600;
+  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+/* Tablet: one column that zigzags. */
+@media (min-width: 700px) and (max-width: 1023px) {
+  .cg-item { width: min(76%, var(--cap)); }
+  .cg-item:nth-child(odd) { justify-self: start; }
+  .cg-item:nth-child(even) { justify-self: end; }
+}
+
+/* Desktop: an asymmetric 12-column spread, with offsets for rhythm. */
+@media (min-width: 1024px) {
+  .cg-work-head {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+    align-items: end;
+  }
+  .cg-work-head h2 { grid-column: 1 / span 8; }
+  .cg-work-head p { grid-column: 9 / span 4; padding-bottom: 0.5em; }
+
+  .cg-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+    row-gap: clamp(96px, 9vw, 144px);
+    align-items: start;
+  }
+  .cg-item:nth-child(1) { grid-column: 1 / span 7; justify-self: start; }
+  .cg-item:nth-child(2) { grid-column: 9 / span 4; justify-self: end; margin-top: min(14vw, 200px); }
+  .cg-item:nth-child(3) { grid-column: 2 / span 4; justify-self: start; }
+  .cg-item:nth-child(4) { grid-column: 7 / span 6; justify-self: end; margin-top: min(10vw, 144px); }
+  .cg-item:nth-child(5) { grid-column: 1 / span 5; justify-self: start; }
+  .cg-item:nth-child(6) { grid-column: 8 / span 4; justify-self: start; margin-top: min(16vw, 232px); }
+  .cg-item:nth-child(7) { grid-column: 3 / span 4; justify-self: start; }
+  .cg-item:nth-child(8) { grid-column: 8 / span 5; justify-self: end; margin-top: min(8vw, 112px); }
+}
+
+/* Hovering a film dims the others. */
+@media (hover: hover) and (min-width: 1024px) {
+  .cg-item { transition: opacity 0.6s var(--ease); }
+  .cg-grid:has(.cg-item:hover) .cg-item:not(:hover) { opacity: 0.35; }
+}
+@media (hover: hover) and (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .cg-item figcaption { transition: transform 0.6s var(--ease); }
+  .cg-item:hover figcaption { transform: translateY(-6px); }
+}
+
+/* Package */
+
+.cg-package { background: var(--band); }
+
+.cg-package-grid {
+  display: grid;
+  gap: clamp(56px, 8vw, 96px);
+}
+
+.cg-package-copy {
+  display: grid;
+  align-content: start;
+  gap: 40px;
+}
+
+.cg-terms li {
+  position: relative;
+  padding-block: 20px;
+  font-weight: 600;
+  font-size: clamp(1.375rem, 2.2vw, 1.875rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.cg-package-more p {
+  max-width: 44ch;
+  color: var(--soft);
+}
+.cg-package-more .button { margin-top: 24px; }
+
+.cg-photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(12px, 2vw, 24px);
+}
+
+.cg-photo-col {
+  display: grid;
+  gap: clamp(12px, 2vw, 24px);
+}
+.cg-photo-col:nth-child(2) { margin-top: clamp(64px, 12vw, 180px); }
+
+.cg-photos li {
+  overflow: clip;
+  background: var(--bg);
+}
+
+.cg-photos img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+@media (min-width: 1024px) {
+  .cg-package-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+    align-items: start;
+  }
+  .cg-package-copy { grid-column: 1 / span 5; padding-right: clamp(0px, 2vw, 32px); }
+  .cg-photos { grid-column: 6 / span 7; }
+}
+
+/* The terms stay in view while the photos pass, when the screen is tall enough to hold them. */
+@media (min-width: 1024px) and (min-height: 760px) {
+  .cg-package-copy { position: sticky; top: calc(var(--header) + 48px); }
+}
+
+/* How a month works */
+
+.cg-month h2 { margin-bottom: clamp(40px, 6vw, 80px); }
+
+.cg-steps li {
+  position: relative;
+  padding-block: clamp(18px, 2.6vw, 36px);
+  display: grid;
+  grid-template-columns: 2.5ch 1fr;
+  align-items: baseline;
+  gap: clamp(16px, 3vw, 48px);
+}
+
+.cg-step-num {
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--soft);
+}
+
+.cg-step-word {
+  font-weight: 800;
+  font-size: clamp(2.75rem, 9vw, 6.5rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+/* Each step sits one column further in: the month moves forward. */
+@media (min-width: 1024px) {
+  .cg-step-word { padding-left: calc(var(--i) * 8.333%); }
+}
+
+.cg-month-note {
+  margin-top: clamp(24px, 3vw, 40px);
+  font-weight: 600;
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  letter-spacing: -0.02em;
+  color: var(--soft);
+}
+
+/* Only restaurants: an inset frame, with the heading across its lower edge */
+
+.cg-why-film {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  transform-origin: 50% 100%;
+}
+
+/* Scrim under the part of the frame the heading crosses. */
+.cg-why-film::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--scrim) 0 42%, rgb(8 8 10 / 0) 72%);
+  pointer-events: none;
+}
+
+.cg-why-copy {
+  position: relative;
+  z-index: 1;
+  padding-inline: clamp(16px, 4vw, 64px);
+  display: grid;
+  gap: 28px;
+}
+
+.cg-why h2 {
+  margin-top: -0.6em;
+  max-width: 14ch;
+  font-size: clamp(2.5rem, 6vw, 5.25rem);
+  line-height: 0.98;
+}
+
+.cg-why p {
+  max-width: 40ch;
+  font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+  color: var(--soft);
+}
+
+@media (min-width: 1024px) {
+  .cg-why-copy {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+    align-items: end;
+  }
+  .cg-why h2 { grid-column: 1 / span 8; }
+  .cg-why p { grid-column: 9 / span 4; }
+}
+
+/* Contact */
+
+.cg-contact {
+  display: grid;
+  gap: clamp(56px, 8vw, 96px);
+  align-items: center;
+}
+
+.cg-contact h2 {
+  max-width: 9ch;
+  font-size: clamp(3rem, 8.5vw, 6.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+.cg-contact-copy p {
+  margin-top: 24px;
+  max-width: 36ch;
+  font-size: clamp(1.125rem, 1.5vw, 1.3125rem);
+  color: var(--soft);
+}
+
+.cg-actions {
+  margin-top: 40px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+@media (max-width: 479px) {
+  .cg-actions .button { width: 100%; }
+}
+
+.cg-contact-media { justify-self: center; }
+
+@media (min-width: 1024px) {
+  .cg-contact {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+  }
+  .cg-contact-copy { grid-column: 1 / span 6; }
+  .cg-contact-media { grid-column: 8 / span 5; justify-self: end; }
+}
