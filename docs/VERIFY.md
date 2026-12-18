@@ -37,7 +37,7 @@ For each width:
 | Nav jumps | Work, Services, Studio and "Let's talk" each land on a finished layout with the heading in view, from above and from below. |
 | Phone menu (< 700 px) | Opens as a circle; focus moves in; the page does not scroll. Escape, the X, a link or the logo close it. **Open it, close it, scroll down, open it again: the X must be there.** |
 | Work | Chilli prawns fills the screen, then settles beside the heading (wide screens). Seven films with captions. The viewfinder closes on hover. |
-| One film at a time | Never more than one film playing, at any scroll position. The rest show posters. |
+| One film at a time | Never more than one film playing, at any scroll position. The rest show posters. On a slow line (about 290 KB/s), the photos below are not blank when you reach them, and a film left part-way plays again when you return. |
 | Sound | Pressing a film's sound button plays and unmutes only that film. Pressing another mutes the first. It goes quiet when pressed again, when it leaves the screen, or when the tab is hidden. Use real clicks. |
 | Viewer | Opens from a film, "Watch the films" and "Watch all eight films". Starts muted. Arrows, Space, Escape, swipe, the position bar and full screen work. Space right after opening pauses; it must not close. Closing returns focus to the film. |
 | Photographs | Three stories and one wide table that runs off the right edge. |

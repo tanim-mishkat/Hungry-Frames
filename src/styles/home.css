@@ -129,7 +129,8 @@ h2 + p { font-size: clamp(1.0625rem, 1.3vw, 1.1875rem); max-width: 30rem; }
 .photos-head p { color: var(--soft); }
 .story { margin-top: 72px; row-gap: 20px; }
 .story h3 { font-size: clamp(2rem, 3.4vw, 3rem); font-style: italic; }
-.photos img { width: 100%; height: auto; }
+/* The tint holds the place of a photo that is still loading. */
+.photos img { width: 100%; height: auto; background: rgb(16 16 14 / 0.07); }
 /* Never wider than the photo itself. */
 .story img { max-width: 720px; }
 .photos figcaption { margin-top: 12px; font-size: 0.9375rem; color: var(--soft); }

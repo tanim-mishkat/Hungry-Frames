@@ -45,11 +45,24 @@ function play(film: HTMLElement) {
   videoOf(film).play().catch(() => film === heard && silence());
 }
 
+// A film left part-way keeps downloading and holds up the photos below it. Wait for the fade, then
+// drop what is unfinished; the poster is showing, and a later visit starts it again.
+function release(film: HTMLElement) {
+  const video = videoOf(film);
+  const { buffered, duration } = video;
+  if (film === active || film.classList.contains('is-playing')) return;
+  if (buffered.length && buffered.end(buffered.length - 1) >= duration - 0.1) return;
+  video.removeAttribute('src');
+  video.load();
+}
+
 function stop(film: HTMLElement) {
   videoOf(film).pause();
   if (film === heard) silence();
   // A paused film keeps its frame; one that only gave way to another goes back to its poster.
-  if (!paused && choice.get(film) !== false) film.classList.remove('is-playing');
+  if (paused || choice.get(film) === false) return;
+  film.classList.remove('is-playing');
+  setTimeout(release, 600, film);
 }
 
 function pick() {

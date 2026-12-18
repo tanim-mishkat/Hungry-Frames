@@ -6,7 +6,8 @@ Where the project stands, what changed last and what to do next. Read [AGENTS.md
 
 - **Live:** https://hungry-frames.vercel.app serves the newest commit on `main`. `git log origin/main` shows which. No custom domain yet.
 - **Branches:** start new work on a fresh branch from `main`. `feat/editorial-redesign` was fast-forward merged and is finished. `feat/motion-variants` on GitHub is stale (T-16).
-- **Waiting on the owner:** T-18 (facts and footage the page still lacks), T-12 (listen to the films), T-13 (real phones), T-14 (logo), and decisions T-07 to T-09.
+- **Not live yet:** `fix/photo-loading` (local branch, not pushed) holds a loading fix, T-19. It needs the owner's go-ahead.
+- **Waiting on the owner:** T-19 (push the loading fix), T-18 (facts and footage the page still lacks), T-12 (listen to the films), T-13 (real phones), T-14 (logo), and decisions T-07 to T-09.
 
 ### The page, top to bottom
 
@@ -45,8 +46,11 @@ The owner pasted a full design audit of the live site, written with ChatGPT, and
    - The phone menu could open with its close button off screen.
 4. **Checked** at 320, 390, 768, 1024, 1440, 1920 and 2560 px with driven tests (VERIFY.md §8), a design review and a code review. Not checked on a real phone (T-13).
 
+5. **Pushed and checked live** as `6399489`. The live check found one more fault: on a slow line, photos stayed blank for up to 5 s, because films left part-way kept downloading. The fix is on `fix/photo-loading` and is **not pushed** (T-19).
+
 ## Next steps (in order)
 
+0. **T-19, owner:** say yes to pushing `fix/photo-loading` to `main`.
 1. **T-18, owner:** send the missing facts and footage. They are what the audit asks for that the page still lacks.
 2. **T-12, owner:** listen to the eight Work films with sound on.
 3. **T-13:** check on a real iPhone (Safari) and an Android phone.

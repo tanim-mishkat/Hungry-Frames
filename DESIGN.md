@@ -259,7 +259,7 @@ The footage is the spectacle, so the interface stays quiet. One film plays at a 
 - Instrument Serif at one weight; a heading's one turn is in italic.
 - An asymmetric 12-column layout, with films and photos at different sizes and heights.
 - The logo's viewfinder comes back as film corners and a recording light.
-- One film plays at a time; the others show their posters.
+- One film plays at a time; the others show their posters. A film left before it has loaded is dropped, so it does not hold up the photos below.
 - Two scroll scenes on wide screens, and little other motion.
 
 ## Colors
