@@ -12,10 +12,10 @@ npm run build          # must finish with no errors or warnings you introduced
 The page scripts are plain TypeScript, and `astro build` does not type-check them. Check them like this (it fetches TypeScript into the npm cache once):
 
 ```bash
-npx --yes -p typescript@5 tsc --noEmit --strict --target es2022 --module esnext --lib es2022,dom,dom.iterable src/scripts/films.ts src/scripts/chrome.ts
+npx --yes -p typescript@5 tsc --noEmit --strict --target es2022 --module esnext --moduleResolution bundler --lib es2022,dom,dom.iterable --types vite/client src/scripts/*.ts
 ```
 
-Last result: clean (TypeScript 5.9.3, 2026-12-18).
+Last result: clean on all six scripts (TypeScript 5.9.3, 2026-12-18).
 
 ## 2. Look at it
 
@@ -25,7 +25,8 @@ npm run preview        # serves dist/ at http://localhost:4321
 
 Check about **390, 768, 1024 and 1440 px** wide.
 - **Chrome** will not shrink a window below about 500 px. For 390 px, use DevTools device mode or a headless browser.
-- **Smooth scrolling:** the page has `scroll-behavior: smooth`. Before scripted scrolling or screenshots, set `document.documentElement.style.scrollBehavior = 'auto'`, or captures land mid-scroll.
+- **Smooth scrolling:** with motion on, Lenis drives the scroll, and a script's `scrollTo` lands at once. Under reduced motion, CSS `scroll-behavior: smooth` applies instead. Set `document.documentElement.style.scrollBehavior = 'auto'` before scripted captures there.
+- **Pinned scenes:** Work, How a month works (from 700 px wide and 560 px tall) and Only restaurants pin while you scroll. Check them by scrolling through, not from one full-page screenshot (§8).
 
 For each width:
 
@@ -49,7 +50,7 @@ No sideways scroll at any width: `document.documentElement.scrollWidth > innerWi
 
 ## 3. States
 
-- **Reduced motion** (DevTools > Rendering > `prefers-reduced-motion: reduce`): nothing autoplays, posters show, and the hero copy does not animate.
+- **Reduced motion** (DevTools > Rendering > `prefers-reduced-motion: reduce`): nothing autoplays and posters show. The hero copy does not animate. There are no pins and no reveals: the whole page is laid out and visible, and a full-page screenshot shows every section complete.
 - **Data saver** (`navigator.connection.saveData`): same as reduced motion.
 - **No JavaScript:** posters show, and every link works.
 - **Console:** no errors in any of the states above.
@@ -121,10 +122,49 @@ await sweep('.hero', [
 
 On Windows without `sh`, use `impeccable.cmd`.
 - The Inter `overused-font` warning is suppressed on purpose (`.impeccable/config.json`).
-- On 2026-12-18 the detector reported 7 advisories: type sizes and shadow colours that DESIGN.md does not list. See TASKS.md, T-05.
+- Last result: **0 findings** (2026-12-18, after DESIGN.md was rewritten from the shipped code). A new "outside DESIGN.md" advisory means you added a size, radius or colour: either document it in DESIGN.md, or use an existing one.
 - Any new finding needs a fix or a stated reason.
 
 ## 7. After a deploy (owner-approved pushes only)
 
 - **Vercel:** the newest production deployment is `READY` and aliased to https://hungry-frames.vercel.app. Read-only checks only: the dashboard, `vercel ls`, or the Vercel MCP `list_deployments` and `get_deployment`.
 - **Media:** new files return 200, for example `curl -sI https://hungry-frames.vercel.app/clips/<name>.mp4`. Removed files are no longer referenced in the page.
+- **The live page:** repeat §2 and §8 against https://hungry-frames.vercel.app, at least at 390 and 1440. In Chrome, write the exact-size iframe into `https://hungry-frames.vercel.app/robots-none`, a 404 page on the same origin. Test sound with real clicks.
+- **If the site looks old:** check you are not on a branch preview URL (`hungry-frames-git-…`), then hard-refresh.
+
+## 8. Scripted checks (scroll scenes, sound, menu)
+
+The repo has no browser scripts, to stay dependency-free. These are the checks used on 2026-12-18. They can be repeated in DevTools, or with `playwright-core` driving the installed Chrome (`chromium.launch({ channel: 'chrome' })`) from a scratch folder. **On the owner's machine, run one browser at a time.**
+
+**Scroll-step captures.** A single full-page screenshot of a motion page is not valid: pins and reversing reveals depend on where the page is scrolled. Instead, at each width, do this:
+1. Load the page and wait 2 s.
+2. Scroll down in steps of 0.9 screen heights, waiting 1.5 s at each step.
+3. Take a screen-sized capture at each step.
+
+Phones get `isMobile` and `hasTouch`. Put captures in `.impeccable/review/`, cleared first, so that every capture is newer than the last edit.
+
+**Reduced motion:** use a context with `reducedMotion: 'reduce'`. Scroll once through the page so the lazy posters load, then take a **full-page** capture. Here it is valid, because nothing pins.
+
+**Phone menu (390×844, touch):** tap `[data-menu-button]`. Expect:
+- `aria-expanded="true"`, focus on "01 Work", and `main.inert === true`
+- Escape, the X, any link, or the logo to close it, with focus back on the button
+
+**Month scene (wide screens):** the scene must rest on one whole step. At any stop, run this in the console:
+
+```js
+[...document.querySelectorAll('.month-step')].map((s) => getComputedStyle(s).clipPath)
+```
+
+Exactly one value should be `inset(0%)` (fully shown). Every other value should be `inset(0% 100% 0% 0%)` or `inset(0% 0% 0% 100%)`. Test these cases:
+- 12 stops through the pin (its spacer is `#month`'s parent `.pin-spacer`), waiting 1.3 s at each
+- a jump past the scene and back
+- a fast fling back up: 0.9 → 0.6 → 0.1 of the pin, 300 ms apart
+- a zig-zag
+- a resize to 600 px wide, which should give the list with all four steps
+
+**Only restaurants:** at 1440 and 1024, scroll through the pin. The heading and its line appear only as the frame finishes opening, and are complete at the end of the pin and after it.
+
+**Sound (real clicks only):** press a Work film's sound button. Only that video should have `muted === false`. Press another: the first mutes. Press it again: no video is unmuted, and the films keep playing. Then switch tabs, or scroll the film off screen, and it mutes.
+
+**Console:** collect `console` errors and `pageerror` events in every context. Expect none.
+

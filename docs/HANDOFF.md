@@ -2,17 +2,27 @@
 
 Where the project stands, what changed last and what to do next. Read [AGENTS.md](../AGENTS.md) first for the rules. **Update the "Last session" block before you stop.**
 
-## State (2026-12-18)
+## State (2026-12-18, end of day)
 
-- **Live:** https://hungry-frames.vercel.app. No custom domain.
-  - The owner's mix of the three motion versions (D-24) shipped to `main` on 2026-12-18, with the owner's go-ahead ("once done, push it").
-  - It brings the logo, sound on the Work films, the phone menu and the new footer.
-- **Branch:** `feat/motion-variants` was fast-forward merged into `main`. Start new work on a fresh branch from `main`.
-- **Quality:**
-  - The build and `tsc --strict` are clean, with no console errors.
-  - Checked in Chrome at 390, 768, 1024, 1440 and 1920 px.
-  - An independent code review was applied.
-  - Open: T-12 (the owner listens to the sound), T-01, T-05, T-07 to T-10.
+- **Live:** https://hungry-frames.vercel.app serves commit **`7d71b6c`** ("Ship the owner's mix…").
+  - Vercel production deployment `dpl_CxSAVxcacQbCcSWuQPxMk6E451bK` is `READY`.
+  - No custom domain yet.
+  - The rest of this docs pass may sit in a later commit. `git log origin/main` shows what is pushed.
+- **Branches:**
+  - `main` is the only branch that matters. Start new work on a fresh branch from it.
+  - `feat/motion-variants` was fast-forward merged into `main` and is finished.
+  - Its copy on GitHub is stale, at `1915e81`, and so is its Vercel preview: it still shows the old `/a`, `/b` and `/c` previews. Deleting it is the owner's call (T-16).
+- **Quality at `7d71b6c`:**
+  - The build is clean, `tsc --strict` passes on all six scripts, and the Impeccable detector finds 0 issues.
+  - There are no console errors at any size.
+  - Checked locally and **on the live site** at 390, 768, 1024 and 1440 px, plus 1920 locally.
+  - An independent code review and a design review (`impeccable-finish-reviewer`) were applied.
+  - The design review's last item, the month scene, was fixed and then verified by measurement rather than re-reviewed.
+- **Waiting on the owner:**
+  - T-12: listen to the films' sound.
+  - T-14: approve the logo.
+  - T-13: check on a real phone.
+  - Decisions T-07 to T-10.
 
 ### The page, top to bottom
 
@@ -35,55 +45,71 @@ Every film, photo and source moment is listed in [FOOTAGE.md](FOOTAGE.md). Its "
 
 ## Last session
 
-**2026-12-18 · Claude Code (Opus orchestrating; coder, reviewer, finish-reviewer and documenter agents; Codex for the logo) · `feat/motion-variants` → `main`**
+**2026-12-18 · Claude Code (Opus 5.5, orchestrating coder, reviewer, finish-reviewer and documenter agents; Codex CLI for the logo) · `feat/motion-variants` → `main` (`7d71b6c`)**
 
 The owner reviewed the three previews and asked for a mix. Their words were: "work from a, but no per video short description … the monthly package from c … How a month works from b … Start with one shoot from c … a nice footer … icons, minimal text … nice open and close animations". They then asked for:
 - a Codex-made, high-end logo
 - sound on the portfolio films, one at a time
-- a push, with checks in Chrome at several sizes
+- "push it", with checks in Chrome at several sizes, "no UI bugs … premium design"
 
 1. **The mix is now the real page (D-24).**
-   - The previews `/a`, `/b` and `/c`, their files, the switcher and `sections-current.css` are deleted.
-   - New files: `src/styles/home.css`, `src/scripts/home.ts`, `src/scripts/menu.ts`.
+   - The previews `/a`, `/b` and `/c`, their files, the switcher and `sections-current.css` are deleted. So is `docs/VARIANTS.md`.
+   - New files: `src/styles/home.css`, `src/scripts/home.ts` and `src/scripts/menu.ts`.
    - "Only restaurants…" comes from A; the owner did not mention it.
 2. **Logo (D-28).**
-   - Codex made three rounds; the files are in the session's scratch folder and are not kept. The pick was round 3, "mark-2": a viewfinder with a bite out of its top-right corner and a rose-red recording light.
-   - It lives in `src/components/Mark.astro`, in the header, the footer lockup and `public/favicon.svg`.
+   - Codex (`codex exec`, run from a scratch folder) made three rounds. Their files were not kept.
+   - The pick is round 3's "mark-2": a viewfinder with a bite out of its top-right corner and a rose-red recording light. Codex recommended a side-bite variant instead.
+   - The source is `src/components/Mark.astro`, used in the header and the footer lockup. `public/favicon.svg` repeats its paths on a dark square.
+   - The owner has not yet said yes to the design (T-14).
 3. **Sound (D-25).**
-   - The eight Work films were re-cut with `audio: true` in `scripts/cut.mjs`. Their sound runs unbroken (not cut with the picture) and is levelled to −18 LUFS.
+   - The eight Work films were re-cut with `audio: true`. Their sound runs unbroken from the first part, levelled to −18 LUFS.
    - `films.ts` keeps one film with sound at a time. A film goes quiet when it is paused, leaves the screen, or the tab is hidden.
    - **Nobody has listened to it yet (T-12).**
 4. **Phone menu (D-26) and footer (D-27).**
-5. **Fixes from Chrome checks and the code review:**
-   - Anchors landed one header-height too high, because Lenis already honours `scroll-padding-top`; it is now `anchors: true`.
-   - The "later" Work films now use `pinnedContainer`.
-   - Sound is muted on `visibilitychange`.
-   - Sound buttons are `hidden` until JS starts and have a fixed label.
+5. **Fixes from the Chrome checks and the code review:**
+   - Anchors landed one header-height low; Lenis already honours `scroll-padding-top`.
+   - `pinnedContainer` was added for the later Work films.
+   - Sound mutes when the tab is hidden.
+   - Sound buttons are `hidden` without JS and have a fixed label.
    - Off-stage Work cells are `inert` during the pin.
-   - Menu: focus is moved on a forced close, and any `#` link closes it.
+   - Menu: focus is handled on a forced close, and any `#` link closes it.
    - The month words are capped at 15rem.
-   - Phone footer: the 2×2 links, and the year on its own line.
-6. **Fixes from the design reviewer** (`impeccable-finish-reviewer`):
-   - **Frosting re-cut:** a maker's name engraved on the palette knife was legible at 18.0–19.0 s of clip 07. The film now runs 14.3–15.5, 16.0–17.25 and 19.5–20.64.
-   - **Dining-room heading and line:** they are now steps in the pinned timeline. Before, they never showed at 1440 and showed too early at 1024.
-   - **Month scene:** step changes are no longer scrubbed. The pin (2.8 screen heights) is split into one share per step. Crossing a share plays the change in full, and every step tweens straight to its state with `overwrite`, so any stop, fling or jump lands on one whole step. This was measured at 1440 and 1024 over 17 stops, flings, zig-zags, jumps and a resize.
-   - **Header:** it turns solid as "See the work" reaches it.
-   - **Header links:** they are 44 px tall.
-7. **Checked in Chrome**, at 390×844, 768×1024, 1024×768, 1440×900 and 1920×1080, in exact-size iframes:
-   - no sideways scroll
-   - no console errors
-   - the sound switching, tested with real clicks
-   - the menu open and close: focus, `inert`, Escape and links
-   - the logo at real sizes
+   - Phone footer: the links form a 2×2 grid, and the year sits on its own line.
+6. **Fixes from the design reviewer:**
+   - **Frosting re-cut.** A maker's name engraved on the palette knife was legible at 18.0–19.0 s of clip 07. The film now uses 14.3–15.5, 16.0–17.25 and 19.5–20.64 s.
+   - **Dining-room heading and line.** They are now steps in the pinned scrub timeline. Before, they never showed at 1440 and showed too early at 1024.
+   - **Month scene.** Step changes are no longer scrubbed. The pin (2.8 screen heights) has one share per step, and crossing a share plays the whole change. Every step tweens straight to its state with `overwrite`, so any stop, fling or jump lands on one whole step (D-29).
+   - **Header.** It turns solid as "See the work" reaches it.
+   - **Header links.** They now have 44 px targets.
+7. **DESIGN.md and `.impeccable/design.json`** were rewritten from the shipped code by the documenter. The detector went from 19 findings to 0.
+8. **Shipped.**
+   - `7d71b6c` was fast-forward merged into `main` and pushed, with the owner's go-ahead ("once done, push it").
+   - Vercel built it in about 8 s and reports `READY`.
+9. **Verified on the live site:**
+   - Chrome at 390 px: the logo, all 8 sound buttons and the favicon, with no sideways scroll.
+   - The menu opened with a real click, and Escape closed it.
+   - Sound with real clicks: grill on, then dumplings on (grill muted), then off (0 unmuted, all still playing).
+   - A headless pass (Playwright) at 390, 768, 1024 and 1440 px, with the menu open and reduced motion: 0 console errors and no sideways scroll.
+   - The month-state test passed every stop, fling, zig-zag and jump at 1440 and 1024.
+   - The local preview server was stopped and the test tabs closed.
+10. **After the ship:**
+    - The owner asked to "push to live" again. Nothing was unpushed, so nothing was pushed.
+    - Their open tab was the stale branch preview, not the live site.
+    - Then this docs pass.
 
 ## Next steps (in order)
 
-1. **T-12, the owner:** listen to the eight Work films with sound on. Any film with library music licensed only for a social app, or a spoken business name, gets re-cut without `audio: true`.
-2. T-01 (offer line contrast; the hero is otherwise unchanged), then T-05.
-3. Owner decisions T-07 to T-10.
-4. Not yet done:
-   - an Impeccable motion capture with `impeccable-motion-reviewer`
-   - a check on a real phone, with iOS Safari's address bar and the WhatsApp deep link
+1. **T-12, owner:** listen to the eight Work films with sound on. Any film with library music licensed only for a social app, or a spoken business name, gets re-cut without `audio: true`.
+2. **T-13:** check on a real iPhone (Safari) and an Android phone:
+   - the menu
+   - sound buttons on touch
+   - the WhatsApp and `tel:` links
+   - the dock
+   - the address-bar resize during the pinned scenes
+3. **T-14, owner:** approve the logo, or ask for another round.
+4. **T-15:** a motion capture with `impeccable-motion-reviewer`, which has not run yet.
+5. T-01 (hero offer-line contrast; the hero is otherwise frozen), then T-03.
+6. Owner decisions T-07 to T-10, and T-16 (the stale branch).
 
 ## Environment
 
@@ -107,13 +133,18 @@ The owner reviewed the three previews and asked for a mix. Their words were: "wo
 - Tracked: `.impeccable/config.json`, `design.json`, and the page brief `surfaces/src-pages-index-astro.md`.
 
 **Tests**
-- The repo has no test suite and no headless-browser scripts.
-- The checks used so far are described step by step in [VERIFY.md](VERIFY.md), so anyone can repeat them with a browser tool or DevTools.
+- The repo has no test suite and no committed browser scripts. That keeps it free of dependencies.
+- The checks are described step by step in [VERIFY.md](VERIFY.md), including the headless "scroll-step" capture method and the month-state check, so anyone can repeat them.
+- The Playwright scripts used on 2026-12-18 lived in a session scratch folder and are gone. Rebuild them from VERIFY.md §8 if needed, with `playwright-core` driving the installed Chrome (`channel: 'chrome'`).
+
+**Codex CLI**
+- It is installed on the owner's machine at `%LOCALAPPDATA%\Programs\OpenAI\Codex\bin\codex`. It was used for the logo.
+- Run it with `codex exec --skip-git-repo-check -s workspace-write -C <scratch dir> -`, with the prompt on stdin.
 
 ## Gotchas learned the hard way
 
 - **Contrast over film changes frame to frame.** Judge it with the `sweep()` in VERIFY.md, not with a screenshot.
-- **Smooth scrolling:** `scroll-behavior: smooth` makes scripted screenshots land mid-scroll. Set it to `auto` first.
+- **Smooth scrolling:** with motion on, Lenis drives scrolling, and a script's `scrollTo` lands at once. CSS `scroll-behavior: smooth` applies only when Lenis is off (`html:not(.lenis)`, so under reduced motion). If a scripted capture lands mid-scroll there, set it to `auto` first.
 - **Chrome window width:** Chrome will not size a window below about 500 px. Use device emulation for 390 px.
 - **Lazy films in full-page captures:** a full-page capture that never scrolls leaves the films blank, because they load only on screen. Scroll through the page, or capture section by section.
 - **Edge-touching intersections:** an IntersectionObserver counts them as intersecting. That is the cause of T-02.
@@ -125,4 +156,8 @@ The owner reviewed the three previews and asked for a mix. Their words were: "wo
 - **Unmuting needs a real click:** browsers allow sound only inside a real user gesture. A script `.click()` is not one, so test sound with real clicks or taps.
 - **390 px in a desktop Chrome:** write an iframe of exact size into a same-origin page, such as the 404 page at `/robots-none`, and drive it from there. Inside an iframe the header's solid state can look wrong, because IntersectionObserver roots are offset there; that is not a page bug.
 - **The logo's source** is `src/components/Mark.astro`. The favicon repeats the same paths on a dark square; change both together.
-
+- **Pinned scenes and extra triggers:** a ScrollTrigger whose trigger is a pinned section, created separately and especially later (for example in a SplitText `onSplit`), can fire at the wrong scroll position. It made the dining-room heading never show at 1440. Put such steps inside the pin's own timeline, or drive them from the pin's `onUpdate` progress, as the month scene does.
+- **Scrubbed wipes rest half-done:** anything scrubbed by scroll can stop mid-change. Use scrub only for continuous effects (zoom, parallax, clip opening). Step changes must play in full (D-29).
+- **Tweens started in scroll callbacks** sit outside the `gsap.matchMedia` context and are not reverted with it. Clean them up yourself in the scene's cleanup, as `monthScene` does.
+- **Same element in two timelines:** reversing one timeline while another changes the same property leaves mixed states (two month steps showing at once). Tween each element straight to its target with `overwrite: true` instead.
+- **Clip 07 (bakery) carries branding:** the business's signage, a branded cup and branded plate rims, plus a maker's name engraved on a palette knife. FOOTAGE.md lists the spans to avoid.

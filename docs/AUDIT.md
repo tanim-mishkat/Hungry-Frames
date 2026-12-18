@@ -4,6 +4,12 @@
 - **How:** done in Chrome (Claude in Chrome) at 1440, 1087 and 502 px wide. Contrast was measured across the whole film loop with the `sweep()` snippet in [VERIFY.md](VERIFY.md#4-contrast-over-film), and the Impeccable detector was run on `src/`.
 - **Method:** the impeccable `audit` playbook. It documents findings and fixes nothing. Each finding is a task in [TASKS.md](TASKS.md).
 - **Replacing it:** when you audit again, overwrite this file. Git keeps the history.
+- **Status since then (2026-12-18):** the page below the hero was rebuilt and shipped as `7d71b6c`, and this audit has not been re-run.
+  - T-02 (header after a jump) is fixed.
+  - T-04 (the films toggle) is superseded; the toggle is gone.
+  - T-05 (DESIGN.md drift) is done.
+  - T-01 and T-03 (hero contrast) are still open: the hero did not change.
+  - Re-audit the shipped page before the next large change.
 
 ## Audit Health Score
 

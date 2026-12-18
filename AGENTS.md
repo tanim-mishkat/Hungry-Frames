@@ -62,6 +62,7 @@ src/styles/home.css          The sections below the hero.
 src/data/site.ts             Content data: contact, WhatsApp messages, hero, work grid, photos.
 src/components/Film.astro    A film: responsive poster <picture> plus a lazy <video data-src>.
 src/components/Icon.astro    Inline SVG line icons; the `draw` prop lets them draw in.
+src/components/Mark.astro    The logo: a viewfinder with a bitten corner and a recording light (D-28). public/favicon.svg repeats it.
 src/scripts/films.ts         Plays films only on screen; tap-to-pause; the keyboard pause control; one-at-a-time sound.
 src/scripts/motion.ts        GSAP (ScrollTrigger, SplitText) and Lenis smooth scroll, shared.
 src/scripts/home.ts          The scroll motion of the sections below the hero.

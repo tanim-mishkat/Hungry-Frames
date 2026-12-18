@@ -322,7 +322,7 @@ A single scroll in one centred container (`min(100% - 2 × gutter, 1320px)`), wi
 
 Breakpoints are 480px (contact buttons go full width below), 700px (header nav replaces the menu button; dock disappears; footer nav leaves its 2×2 grid; the footer line stays on one line; Work leaves its phone grid), 1024px (88px header, 12-column package and contact, wider nav gaps), and height queries of 760px (with 1024px: sticky package copy) and 560px (with 700px: the pinned month scene).
 
-**The Phone Menu Rule.** Under 700px the header holds the wordmark and a menu button, and the four links live in a full-screen sheet with WhatsApp and Call. The fixed WhatsApp dock still carries the main action while the menu is shut.
+**The Phone Menu Rule.** Under 700px the header holds the mark, the wordmark and a menu button, and the four links live in a full-screen sheet with WhatsApp and Call. The fixed WhatsApp dock still carries the main action while the menu is shut.
 
 ## Elevation & Depth
 
