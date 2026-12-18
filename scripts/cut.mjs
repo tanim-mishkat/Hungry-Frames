@@ -20,27 +20,29 @@ const src = {
 };
 
 // parts: [start, end] seconds in the original. crop: [w, h, x, y] in source pixels.
+// audio: keep the original sound (the Work films, which play it only when a visitor turns it on).
 // Crops on 'chef' stop above the logo at the foot of its frames; on 'hearts' they sit between its text and logo.
 const films = [
   { name: 'hero-wide', from: 'restaurant', size: [1920, 1080], crf: 27, poster: 0.5,
     parts: [[37.97, 39.5], [39.58, 40.85], [52.1, 53.55], [36.0, 37.9]] },
   { name: 'hero-tall', from: 'valentine', size: [1080, 1920], crf: 27, poster: 1.5,
     parts: [[10.85, 15.2]] },
-  { name: 'grill', from: 'steakhouse', size: [720, 1280], poster: 0.9,
+  { name: 'grill', from: 'steakhouse', audio: true, size: [720, 1280], poster: 0.9,
     parts: [[18.64, 19.2], [19.28, 20.04], [22.2, 23.04], [23.12, 24.12], [25.48, 26.4]] },
-  { name: 'cocktails', from: 'steakhouse', size: [720, 1280], poster: 0.7,
+  { name: 'cocktails', from: 'steakhouse', audio: true, size: [720, 1280], poster: 0.7,
     parts: [[1.0, 2.08], [2.16, 2.8], [10.12, 11.08]] },
-  { name: 'dim-sum', from: 'restaurant', size: [864, 1080], crop: [864, 1080, 528, 0], poster: 2.2,
+  { name: 'dim-sum', from: 'restaurant', audio: true, size: [864, 1080], crop: [864, 1080, 528, 0], poster: 2.2,
     parts: [[40.9, 42.35], [42.42, 43.55]] },
-  { name: 'cherry-lift', from: 'cherry', size: [720, 1280], speed: 0.8, poster: 2.6,
+  { name: 'cherry-lift', from: 'cherry', audio: true, size: [720, 1280], speed: 0.8, poster: 2.6,
     parts: [[10.0, 13.25]] },
-  { name: 'chilli-prawns', from: 'plates', size: [1080, 1350], poster: 0.9,
+  { name: 'chilli-prawns', from: 'plates', audio: true, size: [1080, 1350], poster: 0.9,
     parts: [[5.8, 7.64], [7.75, 10.15]] },
-  { name: 'gold-dumplings', from: 'dumplings', size: [720, 900], poster: 1.0,
+  { name: 'gold-dumplings', from: 'dumplings', audio: true, size: [720, 900], poster: 1.0,
     parts: [[0.3, 2.4], [12.4, 16.5]] },
-  { name: 'frosting', from: 'bakery', size: [576, 720], crop: [576, 720, 352, 0], poster: 1.2,
-    parts: [[17.48, 20.64]] },
-  { name: 'torch', from: 'chef', size: [720, 900], crop: [720, 900, 0, 140], poster: 1.6,
+  // Skips 18.0–19.0, where a maker's name engraved on the palette knife can be read.
+  { name: 'frosting', from: 'bakery', audio: true, size: [576, 720], crop: [576, 720, 352, 0], poster: 0.6,
+    parts: [[14.3, 15.5], [16.0, 17.25], [19.5, 20.64]] },
+  { name: 'torch', from: 'chef', audio: true, size: [720, 900], crop: [720, 900, 0, 140], poster: 1.6,
     parts: [[5.3, 6.38], [6.5, 7.6]] },
   { name: 'dining-room', from: 'restaurant', size: [1920, 1080], crf: 28, poster: 0.4,
     parts: [[18.6, 20.74], [20.8, 21.78], [21.84, 22.83]] },
@@ -68,13 +70,21 @@ const out = (path) => `${root}public/${path}`;
 mkdirSync(out('clips'), { recursive: true });
 mkdirSync(out('photos'), { recursive: true });
 
-for (const { name, from, size: [w, h], crop, parts, speed = 1, crf = 26, poster } of films.filter(wanted)) {
+for (const { name, from, size: [w, h], crop, parts, speed = 1, crf = 26, poster, audio = false } of films.filter(wanted)) {
   const inputs = parts.flatMap(([a, b]) => ['-ss', String(a), '-t', (b - a).toFixed(3), '-i', `${root}${src[from]}`]);
   const chains = parts.map((_, i) =>
     `[${i}:v]${cropFilter(crop)}scale=${w}:${h}:flags=lanczos,setpts=PTS/${speed},setsar=1,format=yuv420p[v${i}]`);
+  // Sound runs on unbroken from the first part for the film's length, so music never jumps at the
+  // picture's cuts; it is slowed to match, faded at the loop ends and levelled across the films.
+  const total = parts.reduce((sum, [a, b]) => sum + b - a, 0);
+  if (audio) inputs.push('-ss', String(parts[0][0]), '-t', total.toFixed(3), '-i', `${root}${src[from]}`);
+  const length = total / speed;
+  const sound = audio ? [`[${parts.length}:a]atempo=${speed},aformat=sample_rates=48000:channel_layouts=stereo,`
+    + `afade=t=in:d=0.08,afade=t=out:st=${(length - 0.08).toFixed(3)}:d=0.08,loudnorm=I=-18:TP=-1.5:LRA=11,aresample=48000[aout]`] : [];
   const joined = `${parts.map((_, i) => `[v${i}]`).join('')}concat=n=${parts.length}:v=1:a=0[out]`;
   const file = out(`clips/${name}.mp4`);
-  ff([...inputs, '-filter_complex', `${chains.join(';')};${joined}`, '-map', '[out]', '-an',
+  ff([...inputs, '-filter_complex', [...chains, ...sound, joined].join(';'), '-map', '[out]',
+    ...(audio ? ['-map', '[aout]', '-c:a', 'aac', '-b:a', '128k'] : ['-an']),
     '-c:v', 'libx264', '-preset', 'slow', '-crf', String(crf), '-profile:v', 'high',
     '-maxrate', '6M', '-bufsize', '12M',
     '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709',

@@ -3,26 +3,28 @@ import '../styles/global.css';
 import fontUrl from '../assets/fonts/inter-latin.woff2?url';
 import Film from '../components/Film.astro';
 import Icon from '../components/Icon.astro';
-import { copy, hero, messages, whatsappLink } from '../data/site';
+import Mark from '../components/Mark.astro';
+import { contact, copy, hero, messages, whatsappLink } from '../data/site';
 
 interface Props {
   title?: string;
   description?: string;
-  // Preview builds of the page: not indexed, and they carry the version switcher.
-  variant?: 'a' | 'b' | 'c';
 }
 
 const {
   title = 'Hungry Frames | Food video and photos for London restaurants',
   description = 'One shoot a month. A full month of content. Around 20 short videos and 12 photos for restaurants, cafes and hospitality in London, posted for you.',
-  variant,
 } = Astro.props;
 
-const versions = [
-  ['a', 'Zoom grid'],
-  ['b', 'Cinema reel'],
-  ['c', 'Editorial gallery'],
+const links = [
+  ['#work', 'Work'],
+  ['#package', 'Package'],
+  ['#month', 'How it works'],
+  ['#contact', 'Contact'],
 ] as const;
+const whatsapp = whatsappLink(messages.general);
+const tel = `tel:${contact.phone.number}`;
+const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
 <!doctype html>
@@ -32,7 +34,6 @@ const versions = [
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {variant && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#0b0b0c" />
     <meta name="color-scheme" content="dark" />
     <meta property="og:title" content={title} />
@@ -47,14 +48,33 @@ const versions = [
     <button class="films-toggle" type="button" data-films-toggle aria-pressed="false" hidden>Pause films</button>
 
     <header class="header" data-header>
-      <a class="wordmark" href="#main">Hungry Frames</a>
+      <a class="wordmark" href="#main"><Mark />Hungry Frames</a>
       <nav aria-label="Main">
-        <a href="#work">Work</a>
-        <a href="#package">Package</a>
-        <a href="#month">How it works</a>
-        <a href="#contact">Contact</a>
+        {links.map(([href, label]) => <a href={href}>{label}</a>)}
       </nav>
+      <button class="menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu" data-menu-button hidden>
+        <span></span><span></span>
+      </button>
     </header>
+
+    <div class="menu" id="menu" data-menu data-lenis-prevent hidden>
+      <nav class="menu-nav" aria-label="Menu">
+        {links.map(([href, label], i) => (
+          <a href={href}>
+            <span class="menu-index" aria-hidden="true">{pad(i + 1)}</span>
+            <span class="mask"><span>{label}</span></span>
+            <Icon name="arrow" class="menu-arrow" />
+          </a>
+        ))}
+      </nav>
+      <div class="menu-foot">
+        <div class="menu-actions">
+          <a class="button primary" href={whatsapp}><Icon name="whatsapp" />Message us on WhatsApp</a>
+          <a class="button outline" href={tel}><Icon name="phone" />Call {contact.phone.label}</a>
+        </div>
+        <p class="menu-line">{copy.footerLine}</p>
+      </div>
+    </div>
 
     <main id="main">
       <section class="hero" aria-labelledby="tagline" data-hero>
@@ -62,7 +82,7 @@ const versions = [
         <div class="hero-copy">
           <h1 id="tagline">Salt, Camera, Action.</h1>
           <p><span>One shoot a month.</span> <span>A full month of content.</span></p>
-          <a class="button primary" href={whatsappLink(messages.general)} data-hero-action>
+          <a class="button primary" href={whatsapp} data-hero-action>
             <Icon name="whatsapp" />Message us on WhatsApp
           </a>
         </div>
@@ -72,34 +92,36 @@ const versions = [
       <slot />
     </main>
 
-    <slot name="footer">
-      <footer class="footer wrap">
-        <p>Hungry Frames</p>
-        <p>{copy.footerLine}</p>
-        <p>© {new Date().getFullYear()}</p>
-      </footer>
-    </slot>
+    <footer class="footer" data-footer>
+      <div class="wrap">
+        <div class="footer-mark">
+          <Mark class="footer-logo" />
+          <p class="footer-word mask"><span>Hungry Frames</span></p>
+        </div>
+        <div class="footer-row">
+          <nav class="footer-nav" aria-label="Footer">
+            {links.map(([href, label]) => <a href={href}>{label}</a>)}
+          </nav>
+          <div class="footer-actions">
+            <div class="footer-contact" data-footer-actions>
+              <a class="round primary" href={whatsapp} aria-label="Message us on WhatsApp"><Icon name="whatsapp" /></a>
+              <a class="round" href={tel} aria-label={`Call ${contact.phone.label}`}><Icon name="phone" /></a>
+            </div>
+            <a class="round" href="#main" aria-label="Back to top"><Icon name="up" /></a>
+          </div>
+        </div>
+        <p class="footer-line">{copy.footerLine}<span class="footer-sep" aria-hidden="true"> · </span><span>© {new Date().getFullYear()}</span></p>
+      </div>
+    </footer>
 
-    <a class="button primary dock" href={whatsappLink(messages.general)} data-dock inert>
+    <a class="button primary dock" href={whatsapp} data-dock inert>
       <Icon name="whatsapp" />Message us on WhatsApp
     </a>
-
-    {
-      variant && (
-        <nav class="versions" aria-label="Design versions">
-          {versions.map(([key, name]) => (
-            <a href={`/${key}`} aria-current={key === variant ? 'page' : undefined}>
-              {key.toUpperCase()}
-              <span>{name}</span>
-            </a>
-          ))}
-        </nav>
-      )
-    }
 
     <script>
       import '../scripts/films';
       import '../scripts/chrome';
+      import '../scripts/menu';
     </script>
   </body>
 </html>

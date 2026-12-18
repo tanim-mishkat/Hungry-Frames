@@ -41,7 +41,8 @@ The owner set these. They hold even when a task seems to need otherwise. If one 
 - **CircleMotion Studio** is a separate name, not part of Hungry Frames, and the owner allows its clips. Prefer moments without its mark. Never blur, clone or paint it out; framing a crop so the mark falls outside is the accepted method.
 - The original footage lives in `_clips/`. It is **never** committed or uploaded: `_clips/` is excluded by both `.gitignore` and `.vercelignore`. Never change that.
 - Web media is cut **only** by `scripts/cut.mjs`, whose recipes are the source of truth, and by `scripts/posters.mjs`. No hand-made exports.
-- Films play only while on screen. Respect `prefers-reduced-motion` and data saver. Keep the films toggle working.
+- Films play only while on screen. Respect `prefers-reduced-motion` and data saver. Keep tap-to-pause, the keyboard-only "Pause films" control and the Work films' sound buttons working.
+- **Sound:** films autoplay muted. Only the eight Work films carry sound, and only one film may play sound at a time (D-25).
 
 ### Git, deploys and secrets
 - **Never push to `main` without the owner's explicit go-ahead for that push.** A push to `main` deploys to production. An approval for one push does not cover the next.
@@ -54,12 +55,17 @@ The owner set these. They hold even when a task seems to need otherwise. If one 
 ## Project map
 
 ```
-src/pages/index.astro        The whole page: head, sections, markup.
-src/styles/global.css        All styles: tokens in :root, then one block per section.
+src/layouts/Base.astro       Head, header (with the phone menu), hero, footer, dock. The hero is the owner's favourite: leave it.
+src/pages/index.astro        The sections below the hero: Work, Package, How a month works, Only restaurants, Contact.
+src/styles/global.css        Tokens in :root; base, header, menu, hero, footer, dock.
+src/styles/home.css          The sections below the hero.
 src/data/site.ts             Content data: contact, WhatsApp messages, hero, work grid, photos.
 src/components/Film.astro    A film: responsive poster <picture> plus a lazy <video data-src>.
-src/components/Icon.astro    Inline SVG icons (whatsapp, phone, pause, play, down).
-src/scripts/films.ts         Plays films only on screen; reduced motion, data saver, films toggle.
+src/components/Icon.astro    Inline SVG line icons; the `draw` prop lets them draw in.
+src/scripts/films.ts         Plays films only on screen; tap-to-pause; the keyboard pause control; one-at-a-time sound.
+src/scripts/motion.ts        GSAP (ScrollTrigger, SplitText) and Lenis smooth scroll, shared.
+src/scripts/home.ts          The scroll motion of the sections below the hero.
+src/scripts/menu.ts          The phone menu: open and close animation, focus, Escape, scroll lock.
 src/scripts/chrome.ts        Header turns solid after the hero; the phone WhatsApp dock hides while another WhatsApp button is visible.
 src/assets/fonts/            Inter variable (latin), self-hosted.
 scripts/cut.mjs              Cuts films, posters and photos from _clips/ originals (needs ffmpeg).

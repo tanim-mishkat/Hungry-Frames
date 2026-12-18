@@ -1,21 +1,58 @@
 ---
+type Name =
+  | 'whatsapp' | 'phone' | 'pause' | 'play' | 'down' | 'up'
+  | 'calendar' | 'film' | 'camera' | 'share' | 'pin' | 'video' | 'download' | 'send'
+  | 'sound' | 'sound-off' | 'arrow';
+
 interface Props {
-  name: 'whatsapp' | 'phone' | 'pause' | 'play' | 'down';
+  name: Name;
+  // Adds pathLength="1" to every path, so the icon can draw in with stroke-dashoffset.
+  draw?: boolean;
+  class?: string;
 }
-const { name } = Astro.props;
+const { name, draw = false, class: className } = Astro.props;
+
+// One subpath per path, so a drawn icon's dash covers each stroke exactly once.
+const paths: Record<Name, string[]> = {
+  whatsapp: [
+    'M3.6 20.4 4.9 16A8.6 8.6 0 1 1 8.2 19.2z',
+    'M9.3 8.5c-.9 3.1 3.1 7.1 6.2 6.2l.5-1.7-1.9-1-.9.9a5.2 5.2 0 0 1-2.1-2.1l.9-.9-1-1.9z',
+  ],
+  pause: ['M8.5 5v14M15.5 5v14'],
+  play: ['M7.5 4.8v14.4L19 12z'],
+  phone: [
+    'M5.2 3.8h3.3l1.6 4.1-2 1.5a12.2 12.2 0 0 0 6.5 6.5l1.5-2 4.1 1.6v3.3a1.6 1.6 0 0 1-1.7 1.6C10.9 19.9 4.1 13.1 3.6 5.5a1.6 1.6 0 0 1 1.6-1.7z',
+  ],
+  down: ['M12 5v14M6 13l6 6 6-6'],
+  up: ['M12 19V5', 'M6 11l6-6 6 6'],
+  arrow: ['M5 12h14', 'M13 6l6 6-6 6'],
+  calendar: [
+    'M6 5h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z',
+    'M4 10h16',
+    'M8.5 3v4',
+    'M15.5 3v4',
+  ],
+  film: ['M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z', 'M10 8.8v6.4l5.2-3.2z'],
+  camera: [
+    'M4 8.5a2 2 0 0 1 2-2h2.2l1.5-2h4.6l1.5 2H18a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z',
+    'M15.4 13.2a3.4 3.4 0 1 1-6.8 0 3.4 3.4 0 1 1 6.8 0z',
+  ],
+  share: [
+    'M20.5 5.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0z',
+    'M8.5 12a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0z',
+    'M20.5 18.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0z',
+    'M8.2 10.8l7.6-4.1',
+    'M8.2 13.2l7.6 4.1',
+  ],
+  pin: ['M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z', 'M14.5 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0z'],
+  video: ['M5 6.5h8.5a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2z', 'M15.5 10.5 21 7.5v9l-5.5-3'],
+  download: ['M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3', 'M12 4v11', 'M7.5 10.5 12 15l4.5-4.5'],
+  send: ['M20.5 3.5 3.5 10.5l7 3 3 7z', 'M20.5 3.5 10.5 13.5'],
+  sound: ['M3.5 9.5h3.2l4.8-4v13l-4.8-4H3.5z', 'M15 9a4.2 4.2 0 0 1 0 6', 'M17.8 6.3a8 8 0 0 1 0 11.4'],
+  'sound-off': ['M3.5 9.5h3.2l4.8-4v13l-4.8-4H3.5z', 'M15.5 9.5l5 5', 'M20.5 9.5l-5 5'],
+};
 ---
 
-<svg class={`icon icon-${name}`} viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-  {name === 'whatsapp' && (
-    <Fragment>
-      <path d="M3.6 20.4 4.9 16A8.6 8.6 0 1 1 8.2 19.2z" />
-      <path d="M9.3 8.5c-.9 3.1 3.1 7.1 6.2 6.2l.5-1.7-1.9-1-.9.9a5.2 5.2 0 0 1-2.1-2.1l.9-.9-1-1.9z" />
-    </Fragment>
-  )}
-  {name === 'pause' && <path d="M8.5 5v14M15.5 5v14" />}
-  {name === 'play' && <path d="M7.5 4.8v14.4L19 12z" />}
-  {name === 'phone' && (
-    <path d="M5.2 3.8h3.3l1.6 4.1-2 1.5a12.2 12.2 0 0 0 6.5 6.5l1.5-2 4.1 1.6v3.3a1.6 1.6 0 0 1-1.7 1.6C10.9 19.9 4.1 13.1 3.6 5.5a1.6 1.6 0 0 1 1.6-1.7z" />
-  )}
-  {name === 'down' && <path d="M12 5v14M6 13l6 6 6-6" />}
+<svg class:list={['icon', `icon-${name}`, className]} viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  {paths[name].map((d) => <path d={d} pathLength={draw ? 1 : undefined} />)}
 </svg>

@@ -1,4 +1,4 @@
-// Shared motion setup for the design versions: GSAP plugins and Lenis smooth scrolling,
+// Shared motion setup: GSAP plugins and Lenis smooth scrolling,
 // driven by one ticker so ScrollTrigger and Lenis never disagree. Reduced motion keeps native scroll.
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -10,9 +10,8 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
 
 export const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const headerHeight = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header')) || 0;
-
-export const lenis = reduced ? null : new Lenis({ autoRaf: false, anchors: { offset: -headerHeight() } });
+// Anchor jumps clear the header through the page's scroll-padding-top, which Lenis honours.
+export const lenis = reduced ? null : new Lenis({ autoRaf: false, anchors: true });
 
 if (lenis) {
   lenis.on('scroll', ScrollTrigger.update);

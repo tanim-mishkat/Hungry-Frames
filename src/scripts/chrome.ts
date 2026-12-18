@@ -1,28 +1,35 @@
-// The header takes a solid ground once the hero has passed.
+// The header takes a solid ground as the hero's last line, "See the work", reaches it, so nothing
+// from the hero slides under the clear header's wordmark.
 const header = document.querySelector<HTMLElement>('[data-header]');
-const hero = document.querySelector('[data-hero]');
+const cue = document.querySelector('.scroll-cue');
 
-if (header && hero) {
-  // One pixel past the header: a jump to #work leaves the hero's edge exactly on the header's,
-  // and an edge-touching intersection still counts as intersecting.
+if (header && cue) {
+  // Solid while the cue is even partly behind or above the header; a cue below the fold does not count.
   new IntersectionObserver(
-    ([entry]) => header.classList.toggle('is-solid', !entry.isIntersecting),
-    { rootMargin: `-${header.offsetHeight + 1}px 0px 0px 0px` },
-  ).observe(hero);
+    ([entry]) => {
+      const top = entry.rootBounds?.top ?? 0;
+      header.classList.toggle('is-solid', entry.intersectionRatio < 1 && entry.boundingClientRect.top < top + 1);
+    },
+    { rootMargin: `-${header.offsetHeight}px 0px 0px 0px`, threshold: 1 },
+  ).observe(cue);
 }
 
-// Phones: the WhatsApp button follows along whenever no other one is in view.
+// Phones: the WhatsApp button follows along whenever no other one is in view and the menu is shut.
 const dock = document.querySelector<HTMLElement>('[data-dock]');
-const others = document.querySelectorAll('[data-hero-action], [data-contact-actions]');
+const others = document.querySelectorAll('[data-hero-action], [data-contact-actions], [data-footer-actions]');
 
 if (dock) {
   const visible = new Set<Element>();
+  const update = () => {
+    dock.inert = visible.size > 0 || document.documentElement.classList.contains('menu-open');
+  };
   const observer = new IntersectionObserver((entries) => {
     for (const { target, isIntersecting } of entries) {
       if (isIntersecting) visible.add(target);
       else visible.delete(target);
     }
-    dock.inert = visible.size > 0;
+    update();
   });
   others.forEach((element) => observer.observe(element));
+  document.addEventListener('menuchange', update);
 }

@@ -1,0 +1,370 @@
+/* Sections below the hero. Defaults are the final, readable state; src/scripts/home.ts adds
+   the motion states (.is-scene) and start states only when motion is allowed. */
+
+.work,
+.pkg,
+.month,
+.why,
+.contact { overflow-x: clip; }
+
+/* SplitText masks: room for descenders. */
+.split-line-mask,
+.split-word-mask {
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+/* A hairline that draws across from the left. */
+.rule {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--rule);
+  transform-origin: left;
+}
+.rule-end { inset: auto 0 0; }
+
+/* Work: a bento of two bands. Every frame in a band is the same height, and each
+   cell's flex-grow is its film's width / height, so frames keep their film's shape. */
+
+.work-stage {
+  position: relative;
+  overflow: clip;
+  min-height: calc(100svh - var(--header));
+  padding-block: clamp(20px, 2.5vw, 36px) clamp(64px, 8vw, 128px);
+}
+
+.work-bento {
+  --gap: clamp(10px, 1.2vw, 16px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+.work-band { display: flex; gap: var(--gap); }
+.work-list { display: contents; }
+
+.work-cell { flex: var(--g) 1 0px; min-width: 0; }
+.work-cell[data-work-lead] { position: relative; z-index: 2; }
+.work-frame { aspect-ratio: var(--ar); }
+
+/* The intro's last line sits on the films' bottom edge. */
+.work-head {
+  flex: 0.62 1 0px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.work-head h2 {
+  font-size: clamp(3.25rem, 6.4vw, 6rem);
+  line-height: 0.9;
+}
+
+.work-head p {
+  max-width: 30ch;
+  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  color: var(--soft);
+}
+
+/* Tablets: the heading takes its own row, and the second band breaks after three films. */
+@media (min-width: 700px) and (max-width: 1023px) {
+  .work-band { flex-wrap: wrap; }
+  .work-head {
+    flex-basis: 100%;
+    flex-direction: row;
+    align-items: end;
+    padding-bottom: 20px;
+  }
+  .work-head p { max-width: 34ch; }
+  .work-band-2 .work-cell { flex-basis: calc(var(--g) * 42%); }
+}
+
+/* Phones: one two-column grid, the lead film full width. */
+@media (max-width: 699px) {
+  .work-bento {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .work-band { display: contents; }
+  .work-head,
+  .work-cell { order: var(--po, 0); }
+  .work-head,
+  .work-wide { grid-column: 1 / -1; }
+  .work-head { gap: 14px; padding-bottom: 20px; }
+  .work-head h2 { font-size: clamp(3.25rem, 16vw, 4.5rem); }
+}
+
+/* Package: sticky terms beside a two-column photo masonry. */
+
+.pkg {
+  padding-block: var(--space);
+  background: var(--band);
+}
+
+.pkg-grid {
+  display: grid;
+  gap: clamp(56px, 8vw, 96px);
+}
+
+.pkg-copy {
+  display: grid;
+  align-content: start;
+  gap: 40px;
+}
+
+.pkg-terms li {
+  position: relative;
+  padding-block: 20px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(14px, 1.6vw, 20px);
+  font-weight: 600;
+  font-size: clamp(1.375rem, 2.2vw, 1.875rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.pkg-icon { width: 1.1em; height: 1.1em; }
+
+.pkg-more p {
+  max-width: 44ch;
+  color: var(--soft);
+}
+.pkg-more .button { margin-top: 24px; }
+
+.pkg-photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(12px, 2vw, 24px);
+}
+
+.pkg-photo-col {
+  display: grid;
+  gap: clamp(12px, 2vw, 24px);
+}
+.pkg-photo-col:nth-child(2) { margin-top: clamp(64px, 12vw, 180px); }
+
+.pkg-photos li {
+  overflow: clip;
+  background: var(--bg);
+}
+
+.pkg-photos img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+@media (min-width: 1024px) {
+  .pkg-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+    align-items: start;
+  }
+  .pkg-copy { grid-column: 1 / span 5; padding-right: clamp(0px, 2vw, 32px); }
+  .pkg-photos { grid-column: 6 / span 7; }
+}
+
+/* The terms stay in view while the photos pass, when the screen is tall enough to hold them. */
+@media (min-width: 1024px) and (min-height: 760px) {
+  .pkg-copy { position: sticky; top: calc(var(--header) + 48px); }
+}
+
+/* How a month works. Without motion: a list of large words, each led by its line icon. */
+
+.month { padding-block: var(--space); }
+
+.month-steps {
+  margin-top: clamp(32px, 5vw, 64px);
+  display: grid;
+  gap: clamp(8px, 1.5vw, 20px);
+}
+
+.month-step {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.6vw, 24px);
+  font-size: clamp(2.75rem, 13vw, 12rem);
+}
+
+.month-num {
+  flex: none;
+  font-weight: 600;
+  font-size: clamp(0.875rem, 1.2vw, 1.125rem);
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sized from the word: about 0.7 of its cap height. */
+.month-icon {
+  flex: none;
+  width: 0.5em;
+  height: 0.5em;
+}
+
+.month-word {
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+
+.month-ticks { display: none; }
+.month-ticks > span {
+  height: 2px;
+  background: var(--rule);
+}
+.month-tick {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+  transform-origin: left;
+}
+
+.month-note {
+  margin-top: clamp(28px, 4vw, 48px);
+  font-weight: 600;
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  letter-spacing: -0.015em;
+  color: var(--soft);
+}
+
+@media (max-width: 699px) {
+  .month-step { font-size: clamp(2.5rem, 12vw, 4rem); }
+  .month-icon { width: 0.42em; height: 0.42em; }
+}
+
+/* Scene: the steps share one cell and wipe through it. The icon and number sit above the word. */
+.month.is-scene {
+  height: 100svh;
+  padding: calc(var(--header) + 24px) 0 80px;
+}
+.month.is-scene .month-stage {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+.month.is-scene .month-steps {
+  margin: 0;
+  align-self: center;
+}
+.month.is-scene .month-step {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas: 'icon num' 'word word';
+  align-items: end;
+  gap: 0.08em 0.12em;
+  /* 15rem keeps "We deliver" inside the 1320 px column on wide screens. */
+  font-size: min(16.5vw, 30svh, 15rem);
+}
+.month.is-scene .month-icon { grid-area: icon; }
+.month.is-scene .month-num { grid-area: num; padding-bottom: 0.4em; }
+.month.is-scene .month-word { grid-area: word; }
+.month.is-scene .month-ticks {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.month.is-scene .month-note { margin: 0; }
+
+/* Only restaurants: the dining room opens from a card to full bleed. Never wider than 1920 px. */
+
+.why {
+  position: relative;
+  isolation: isolate;
+  height: min(100svh, 1080px);
+  min-height: 560px;
+  display: grid;
+  align-items: end;
+  overflow: clip;
+}
+
+.why-media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  max-width: 1920px;
+  margin-inline: auto;
+}
+
+.why-film { position: absolute; inset: 0; }
+
+.why-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(8 8 10 / 0.5), transparent 65%), var(--scrim);
+  pointer-events: none;
+}
+
+/* Taps pass through the copy to the film, which pauses on tap. */
+.why-copy {
+  padding-block: var(--space) clamp(48px, 8vw, 112px);
+  text-shadow: 0 2px 24px rgb(0 0 0 / 0.35);
+  pointer-events: none;
+}
+
+.why h2 {
+  max-width: 13ch;
+  font-size: clamp(2.5rem, 5.6vw, 5.5rem);
+  line-height: 0.98;
+}
+
+.why p {
+  margin-top: 20px;
+  max-width: 44ch;
+  font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+  color: rgb(255 255 255 / 0.9);
+}
+
+/* Contact */
+
+.contact {
+  padding-block: var(--space);
+  display: grid;
+  gap: clamp(56px, 8vw, 96px);
+  align-items: center;
+}
+
+.contact h2 {
+  max-width: 9ch;
+  font-size: clamp(3rem, 8.5vw, 6rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+.contact-actions {
+  margin-top: 40px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+@media (max-width: 479px) {
+  .contact-actions .button { width: 100%; }
+}
+
+/* Never wider than the film's own pixels at the 1.15 reveal scale, never taller than the screen. */
+.contact-media {
+  --vcap: calc(100svh - var(--header) - 32px);
+  width: min(100%, var(--w) * 1px / 1.15, var(--vcap) * var(--w) / var(--h));
+  justify-self: center;
+}
+.contact-film { aspect-ratio: var(--w) / var(--h); }
+
+@media (min-width: 1024px) {
+  .contact {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+  }
+  .contact-copy { grid-column: 1 / span 6; }
+  .contact-media { --vcap: 100svh; grid-column: 8 / span 5; justify-self: end; }
+}

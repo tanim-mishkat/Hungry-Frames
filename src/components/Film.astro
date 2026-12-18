@@ -1,5 +1,6 @@
 ---
 import type { Clip } from '../data/site';
+import Icon from './Icon.astro';
 
 interface Props {
   clip: Clip;
@@ -7,10 +8,12 @@ interface Props {
   // Shown instead of clip on portrait screens.
   portrait?: Clip;
   priority?: boolean;
+  // Adds a sound button. Only for films cut with an audio track.
+  sound?: boolean;
   class?: string;
 }
 
-const { clip, sizes, portrait, priority = false, class: className } = Astro.props;
+const { clip, sizes, portrait, priority = false, sound = false, class: className } = Astro.props;
 const srcset = (c: Clip) =>
   [480, 720, 1080, 1920]
     .filter((w) => w <= c.width)
@@ -44,4 +47,13 @@ const srcset = (c: Clip) =>
     tabindex="-1"
     aria-hidden="true"
   ></video>
+  {sound && (
+    <button type="button" class="film-sound" data-sound aria-pressed="false" aria-label={clip.caption ? `Sound: ${clip.caption}` : 'Sound'} hidden>
+      <span class="film-sound-face">
+        <Icon name="sound-off" class="film-sound-off" />
+        <Icon name="sound" class="film-sound-on" />
+        <span class="film-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+      </span>
+    </button>
+  )}
 </div>

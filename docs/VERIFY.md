@@ -32,13 +32,16 @@ For each width:
 | Area | What to check |
 |---|---|
 | Hero | The film plays. On portrait screens it is `hero-tall`, the lamb shank. The headline and offer line are readable on every frame. The WhatsApp button and the "See the work" cue sit inside the first screen. |
-| Header | It is clear over the hero, and solid (`.is-solid`) once the hero has passed, including right after a jump to `#work`. Under 700 px it shows only the wordmark. |
-| Work | 8 tiles, each with a caption. Only tiles on screen play. |
+| Header | The logo and wordmark. It is clear over the hero, and solid (`.is-solid`) once the hero has passed, including right after a jump to `#work`. Under 700 px it shows the logo, the wordmark and the menu button. A nav link lands its section right under the header, not one header-height lower. |
+| Phone menu (< 700 px) | The button opens the sheet with a growing circle; focus moves to "Work"; the page behind does not scroll. Escape, the X, a link, or the logo close it, and focus returns to the button. Widening to 700 px or more closes it. Nothing overflows at 320 px. |
+| Work | Chilli prawns fills the screen, then pulls back into the 8-film bento. No visible captions. Only films on screen play. |
+| Sound | Each Work film has a sound button. Pressing one unmutes only that film; pressing another mutes the first. Pausing, scrolling it off screen, or switching tabs mutes it and resets the button. Test with real clicks, not script clicks. |
 | Package | At 1024 px and wider, with a window at least 800 px tall, the copy sticks while the 6 photos scroll. Photos sit in 2 columns, or 3 at 700–1023 px. |
-| How a month works | 4 steps, then "Then we do it again next month." |
+| How a month works | 4 steps, then "Then we do it again next month." On wide screens the pinned scene must rest on **one whole step** wherever you stop, after a fast fling, and after a nav jump. Read each `.month-step`'s computed `clip-path`: exactly one is `inset(0%)`. |
 | Only restaurants… | The dining-room film plays behind the text, and the text is readable. |
 | Contact | The WhatsApp and Call buttons, and the bao film. |
-| Phone dock (< 700 px) | Hidden while the hero or contact buttons are on screen, and shown otherwise. It never covers the footer text. |
+| Footer | The logo and wordmark lockup fits at 320 px. The links are a 2×2 grid on phones. The year never sits alone after a separator dot. |
+| Phone dock (< 700 px) | Hidden while the hero, contact or footer buttons are on screen, or the menu is open; shown otherwise. It never covers the footer text. |
 | Pausing | Tapping a film pauses it and shows "Paused"; tapping again plays it. The keyboard-only "Pause films" control (Tab after "Skip to content") pauses every film, then resumes only those on screen. |
 | Keyboard | The first Tab shows "Skip to content", and the second shows "Pause films". Every link and button shows a white focus ring. |
 

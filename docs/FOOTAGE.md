@@ -47,7 +47,7 @@ Times are seconds in the original. Crop is `[w, h, x, y]` in source pixels. Outp
 | Work 4 | `cherry-lift` | cherry | 10.0–13.25 at 0.8× speed | — | 720×1280 | Gold spoon lifting a cherry from a cake |
 | Work 5 | `chilli-prawns` | 02 | 5.8–7.64, 7.75–10.15 | — | 1080×1350 | Coriander on chilli prawns, served in a teal bowl |
 | Work 6 | `gold-dumplings` | 03 | 0.3–2.4, 12.4–16.5 | — | 720×900 | Gold dust on a black dumpling in a spoon, then a row of them |
-| Work 7 | `frosting` | 07 | 17.48–20.64 | 576×720 at 352,0 | 576×720 | Palette knife frosting cinnamon rolls |
+| Work 7 | `frosting` | 07 | 14.3–15.5, 16.0–17.25, 19.5–20.64 | 576×720 at 352,0 | 576×720 | Glazed rolls in the oven, the tray pulled out, frosting smoothed on. **Skips 18.0–19.0:** a maker's name engraved on the palette knife can be read there. |
 | Work 8 | `torch` | 05 | 5.3–6.38, 6.5–7.6 | 720×900 at 0,140 | 720×900 | Torch blistering vine tomatoes on a plated steak |
 | "Only restaurants…" section | `dining-room` | 01 | 18.6–20.74, 20.8–21.78, 21.84–22.83 | — | 1920×1080, crf 28 | Dining room under warm pendant lights |
 | Contact | `bao` | 02 | 10.28–12.88 | — | 1080×1350 | Bao in a bamboo basket with steam |
@@ -64,6 +64,14 @@ Every photo is 4:5 and is a single frame. Full width is `min(720, crop width)`.
 | 4 | `prep-line` | 01 | 48.6 | 864×1080 at 528,0 | 720 | Kitchen prep line of steel trays |
 | 5 | `heart-cake` | hearts | 4.55 | 576×720 at 72,420 | 576 | Purple beaded cake topped with two hearts |
 | 6 | `espresso` | 07 | 45.9 | 576×720 at 400,0 | 576 | Ground coffee in an espresso basket |
+
+### Sound
+
+- **Only the eight Work films carry sound** (`audio: true` in `scripts/cut.mjs`): grill, cocktails, dim-sum, cherry-lift, chilli-prawns, gold-dumplings, frosting and torch. Every other film is cut with `-an`.
+- The sound comes from the same original. It runs **unbroken from the first part's start** for the film's length, so it does not jump at the picture's cuts. It is slowed to match any speed change (cherry-lift, 0.8×) and faded for 80 ms at the loop ends.
+- It is levelled to −18 LUFS, so the films play at about the same loudness (mean −19 to −22 dB). AAC at 128 kb/s, stereo.
+- **Not yet listened to by a person (T-12).** If a film's sound is library music licensed only for a social app, or names a business, re-cut that film without `audio: true`.
+- Work captions are no longer shown on the page. They remain in `src/data/site.ts` as screen-reader text and as the sound button's name, and still describe the food only.
 
 ## Dishes already on the page
 
@@ -82,7 +90,7 @@ Rough free spans (unchecked for content):
 - **04:** 0–10.85, 15.2–32.9
 - **05:** 0–5.3, 7.6–12.0, 12.0–22.4. Mind the mark at the foot of the frame.
 - **06:** 2.8–10.12, 11.08–18.64, 26.4–40.7
-- **07:** 0–17.48, 20.64–45.9, 45.9–52.4, 52.4–80.8
+- **07:** 0–14.3, 15.5–16.0, 17.25–19.5 (the knife's engraving is legible at 18.0–19.0), 20.64–45.9, 45.9–52.4, 52.4–80.8. **Business signage, a branded cup and branded plate rims** appear at 0–4, 21–23, 27–29 and 30–43: keep them out.
 - **08:** everything except the frame at 9.8
 - **cherry:** 0–10.0, 13.25–16.4. Same cake: a repeat.
 - **hearts:** everything except the frame at 4.55. Mind the text and mark.
