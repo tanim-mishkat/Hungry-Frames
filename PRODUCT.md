@@ -48,15 +48,14 @@ The service runs on a monthly cycle:
 - All site copy is in British English. No other languages.
 - Enquiries come through phone call and WhatsApp only. No enquiry form or email route.
 - Pricing is not shown on the site. Use "Message us for pricing".
+- One mobile number takes both calls and WhatsApp: 07305 769100 (+44 7305 769100).
 
 **Open decisions**
 
 - Final video and photo counts
 - Contract length and cancellation terms
-- Phone and WhatsApp number(s) to publish
 - Whether ads or brand films are also sold as separate productions
 - Domain name
-- Which clips Hungry Frames filmed itself, so copy credits the work correctly
 - Permission to name Cinnabon or Rose Bakery & Bistro, and to use clips showing their signage or logo
 
 ## Brand Commitments
@@ -72,7 +71,8 @@ These are the only confirmed brand assets. There is no confirmed logo, brand gui
 
 - Format: two wide (16:9), six vertical (9:16), two portrait (4:5).
 - Subjects include a flaming grill, a red wine pour, a Cinnabon shop, a Christmas cake, and celebration and Valentine's cakes for Rose Bakery & Bistro.
-- They include videos by CircleMotion Studio, a separate name and not part of Hungry Frames. Hungry Frames has permission to use them. This is settled: do not ask again.
+- Hungry Frames filmed all of the clips, so the site may say the work is its own.
+- Some clips show the CircleMotion Studio logo. CircleMotion Studio is a separate name and not part of Hungry Frames. Using these clips is settled: do not ask again.
 - Prefer moments where the CircleMotion logo is not on screen. Never blur or paint it out.
 - Originals live in `_clips/`, which is ignored by Git. Web loops and posters live in `public/clips/`.
 
@@ -80,6 +80,7 @@ These are the only confirmed brand assets. There is no confirmed logo, brand gui
 
 - Do not call any business a client or show its logo until the owner of Hungry Frames confirms it. This includes the businesses named above.
 - Do not name Cinnabon or Rose Bakery & Bistro in captions until confirmed. Describe the food instead.
+- The faint "ROSE" reflection on the cherry cake glaze is accepted as it is.
 - Do not fabricate anything on the unconfirmed list. Placeholders must never look like real work or real proof.
 
 ## Product Principles

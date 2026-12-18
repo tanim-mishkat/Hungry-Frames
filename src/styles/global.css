@@ -525,21 +525,8 @@ figcaption {
 }
 
 .contact-actions p {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
   margin-top: 12px;
   font-variant-numeric: tabular-nums;
-}
-
-.contact-actions em {
-  padding: 5px 8px 3px;
-  background: #fff;
-  color: var(--cherry);
-  font-size: var(--small);
-  line-height: 1.1;
-  font-style: normal;
 }
 
 .button.light {
@@ -907,10 +894,6 @@ figcaption {
     margin: 0;
   }
 
-
-  .contact-actions p {
-    justify-content: flex-start;
-  }
 }
 
 @media (min-width: 700px) and (max-width: 959px) {

@@ -100,11 +100,6 @@ components:
     textColor: "{colors.ink-soft}"
     typography: "{typography.small}"
     padding: "14px 0 0"
-  placeholder-tag:
-    backgroundColor: "{colors.white}"
-    textColor: "{colors.cherry}"
-    rounded: "{rounded.none}"
-    padding: "5px 8px 3px"
 ---
 
 # Design System: Hungry Frames
@@ -164,7 +159,7 @@ A cool, quiet neutral set with one saturated red.
 - **Title** (400, line-height 1, -0.035em): the name of each monthly step.
 - **Large** (400, line-height 1.3, -0.012em): supporting paragraphs and text links.
 - **Body** (400, line-height 1.45): navigation, button labels and supporting copy. Short notes are held to 30 to 34 characters a line where a measure is set.
-- **Small** (400, line-height 1.35): captions, film control, placeholder tag and footer.
+- **Small** (400, line-height 1.35): captions, film control and footer.
 
 The offer beside the tagline has its own size: 1.5rem on phones and `clamp(1.375rem, 2.1vw, 2rem)` from 700px, at line-height 1.22 and -0.015em.
 
@@ -223,7 +218,7 @@ Solid, square and calm.
 - **Primary:** white on cherry. Deep cherry on hover, ink when pressed. Colours change over 0.2s.
 - **On cherry:** a white button with cherry text for WhatsApp, and a transparent one with a 1px white inner line for the call. Both turn ink with white text on hover and when pressed.
 - **Focus:** the cherry and line buttons carry a 2px white ring inside the control, 7px in from its edge, so it stays clear over film. The light button has a white ring 4px outside it.
-- **Width:** full width on phones. From 700px the hero button fits its label, and the contact buttons match the width of the number beneath.
+- **Width:** full width on phones. From 700px the hero button fits its label, and the contact buttons fit their labels. One mobile number takes WhatsApp and calls, so it is shown once, beneath the call button.
 
 ### Text link
 
@@ -269,10 +264,6 @@ Four steps, each with a 1px rule above. The name is in the title size, with one 
 
 A full-width primary button fixed to the foot of the screen below 700px, at least 64px tall plus the safe area. It slides in over 0.45s (`cubic-bezier(0.16, 1, 0.3, 1)`) when neither the hero button nor the contact section is on screen.
 
-### Placeholder tag
-
-A small white label with cherry text beside each unconfirmed number. Numbers live in `src/data/site.ts`. Replace both, then set `isPlaceholder` to `false` to remove the tags.
-
 ## Do's and Don'ts
 
 ### Do:
@@ -282,7 +273,6 @@ A small white label with cherry text beside each unconfirmed number. Numbers liv
 - **Do** set all type in Special Gothic Regular and build hierarchy with size and space.
 - **Do** play films only while they are on screen, and show stills for reduced motion.
 - **Do** write captions that describe the food only.
-- **Do** keep placeholder numbers visibly labelled until the real ones are in `src/data/site.ts`.
 
 ### Don't:
 

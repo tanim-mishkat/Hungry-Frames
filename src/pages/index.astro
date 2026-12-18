@@ -139,7 +139,7 @@ const steps = [
 
       <section class="why section" aria-labelledby="why">
         <h2 id="why">We only work with restaurants, cafes and hospitality.</h2>
-        <p class="large">Nothing else. Every visit, every film and every photo is about food and the places that serve it.</p>
+        <p class="large">Nothing else. Every visit, every film and every photo is about food and the places that serve it. We filmed everything on this page.</p>
       </section>
 
       <section class="contact" aria-labelledby="contact" data-contact>
@@ -149,11 +149,11 @@ const steps = [
             <div class="contact-actions">
               <div>
                 <a class="button light" href={whatsappLink(messages.general)}><Icon name="whatsapp" />WhatsApp us</a>
-                <p>{contact.whatsapp.label}{contact.isPlaceholder && <em>Placeholder number</em>}</p>
+                {contact.whatsapp.label !== contact.phone.label && <p>{contact.whatsapp.label}</p>}
               </div>
               <div>
                 <a class="button line" href={`tel:${contact.phone.number}`}><Icon name="phone" />Call us</a>
-                <p>{contact.phone.label}{contact.isPlaceholder && <em>Placeholder number</em>}</p>
+                <p>{contact.phone.label}</p>
               </div>
             </div>
           </div>

@@ -1,9 +1,7 @@
-// Replace both numbers before launch, then set isPlaceholder to false.
-// The current ones come from Ofcom's ranges reserved for fictional use.
+// One mobile number takes both WhatsApp messages and calls.
 export const contact = {
-  isPlaceholder: true,
-  whatsapp: { label: '07700 900000', number: '447700900000' },
-  phone: { label: '020 7946 0000', number: '+442079460000' },
+  whatsapp: { label: '07305 769100', number: '447305769100' },
+  phone: { label: '07305 769100', number: '+447305769100' },
 };
 
 export const whatsappLink = (message: string) =>

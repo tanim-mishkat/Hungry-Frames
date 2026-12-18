@@ -137,7 +137,7 @@
       },
       "small": {
         "displayName": "Small",
-        "purpose": "Captions, film control, placeholder tag and footer."
+        "purpose": "Captions, film control and footer."
       }
     },
     "shadows": [
@@ -268,14 +268,6 @@
       "description": "Fixed to the foot of the screen below 700px. Shown in place here.",
       "html": "<a class=\"ds-dock\" href=\"#\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3.6 20.4 4.9 16A8.6 8.6 0 1 1 8.2 19.200z\" /><path d=\"M9.300 8.500c-.9 3.100 3.100 7.100 6.200 6.200l.5-1.700-1.900-1-.9.900a5.200 5.200 0 0 1-2.100-2.100l.9-.9-1-1.900z\" /></svg>WhatsApp us</a>",
       "css": ".ds-dock{display:inline-flex;align-items:center;justify-content:center;gap:12px;box-sizing:border-box;min-height:60px;padding:0 28px 0 24px;background:var(--cherry,#9e1018);color:#fff;font:400 1.125rem/1.45 'Special Gothic','Helvetica Neue',Arial,sans-serif;text-decoration:none;transition:background-color .2s,color .2s;width:100%;min-height:64px;}.ds-dock svg{flex:none}.ds-dock:hover{background:var(--cherry-deep,#7f0b13);color:#fff}.ds-dock:focus-visible{outline:2px solid #fff;outline-offset:-7px}.ds-dock:active{background:var(--ink,#0e1012);color:#fff}"
-    },
-    {
-      "name": "Placeholder Tag",
-      "kind": "chip",
-      "refersTo": "placeholder-tag",
-      "description": "Marks an unconfirmed phone number on the cherry field.",
-      "html": "<div class=\"ds-field\"><em class=\"ds-tag\">Placeholder number</em></div>",
-      "css": ".ds-field{padding:24px;background:var(--cherry,#9e1018)}.ds-tag{display:inline-block;padding:5px 8px 3px;background:#fff;color:var(--cherry,#9e1018);font:400 1.125rem/1.45 'Special Gothic','Helvetica Neue',Arial,sans-serif;font-size:.9375rem;line-height:1.1;font-style:normal}"
     }
   ],
   "narrative": {
@@ -335,8 +327,7 @@
       "**Do** keep cherry (#9e1018) for actions and the closing contact field.",
       "**Do** set all type in Special Gothic Regular and build hierarchy with size and space.",
       "**Do** play films only while they are on screen, and show stills for reduced motion.",
-      "**Do** write captions that describe the food only.",
-      "**Do** keep placeholder numbers visibly labelled until the real ones are in `src/data/site.ts`."
+      "**Do** write captions that describe the food only."
     ],
     "donts": [
       "**Don't** use cream or gold as interface colours, or gradients anywhere.",
