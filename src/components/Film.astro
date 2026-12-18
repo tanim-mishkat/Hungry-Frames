@@ -4,28 +4,44 @@ import type { Clip } from '../data/site';
 interface Props {
   clip: Clip;
   sizes: string;
+  // Shown instead of clip on portrait screens.
+  portrait?: Clip;
   priority?: boolean;
   class?: string;
 }
 
-const { clip, sizes, priority = false, class: className } = Astro.props;
-const srcset = [480, 720, 1080]
-  .filter((w) => w <= clip.width)
-  .map((w) => `/clips/posters/${clip.file}-${w}.webp ${w}w`)
-  .join(', ');
+const { clip, sizes, portrait, priority = false, class: className } = Astro.props;
+const srcset = (c: Clip) =>
+  [480, 720, 1080, 1920]
+    .filter((w) => w <= c.width)
+    .map((w) => `/clips/posters/${c.file}-${w}.webp ${w}w`)
+    .join(', ');
 ---
 
-<div class:list={['film', className]} style={`--ratio: ${clip.width} / ${clip.height}`} data-film>
-  <img
-    src={`/clips/${clip.file}.jpg`}
-    srcset={srcset}
-    sizes={sizes}
-    width={clip.width}
-    height={clip.height}
-    alt={clip.alt}
-    loading={priority ? 'eager' : 'lazy'}
-    fetchpriority={priority ? 'high' : 'auto'}
-    decoding="async"
-  />
-  <video data-src={`/clips/${clip.file}.mp4`} muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+<div class:list={['film', className]} data-film>
+  <picture>
+    {portrait && <source media="(orientation: portrait)" srcset={srcset(portrait)} sizes={sizes} />}
+    <img
+      src={`/clips/${clip.file}.jpg`}
+      srcset={srcset(clip)}
+      sizes={sizes}
+      width={clip.width}
+      height={clip.height}
+      alt={clip.alt}
+      loading={priority ? 'eager' : 'lazy'}
+      fetchpriority={priority ? 'high' : 'auto'}
+      decoding="async"
+    />
+  </picture>
+  <video
+    data-src={`/clips/${clip.file}.mp4`}
+    data-src-portrait={portrait && `/clips/${portrait.file}.mp4`}
+    muted
+    loop
+    playsinline
+    disablepictureinpicture
+    preload="none"
+    tabindex="-1"
+    aria-hidden="true"
+  ></video>
 </div>

@@ -2,33 +2,31 @@
 const films = [...document.querySelectorAll<HTMLElement>('[data-film]')];
 const toggle = document.querySelector<HTMLButtonElement>('[data-films-toggle]');
 const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+const portrait = matchMedia('(orientation: portrait)');
 
 const onScreen = new Set<HTMLElement>();
-const held = new Set<HTMLElement>();
 let paused = matchMedia('(prefers-reduced-motion: reduce)').matches || Boolean(connection?.saveData);
+
+// The hero carries a second, tall film for portrait screens.
+const sourceFor = (video: HTMLVideoElement) =>
+  (portrait.matches && video.dataset.srcPortrait) || video.dataset.src || '';
 
 function sync(film: HTMLElement) {
   const video = film.querySelector('video');
   if (!video) return;
 
-  if (paused || held.has(film) || !onScreen.has(film)) {
+  if (paused || !onScreen.has(film)) {
     video.pause();
     return;
   }
-  if (!video.src) {
-    video.src = video.dataset.src ?? '';
+  const src = sourceFor(video);
+  if (video.getAttribute('src') !== src) {
+    film.classList.remove('is-playing');
+    video.src = src;
     video.addEventListener('playing', () => film.classList.add('is-playing'), { once: true });
   }
   // Rejected in low power mode: the poster is already showing.
   video.play().catch(() => {});
-}
-
-// A held film is covered by another frame, so it should not play yet.
-export function hold(film: HTMLElement, isHeld: boolean) {
-  if (held.has(film) === isHeld) return;
-  if (isHeld) held.add(film);
-  else held.delete(film);
-  sync(film);
 }
 
 const observer = new IntersectionObserver(
@@ -46,7 +44,7 @@ const observer = new IntersectionObserver(
 function label() {
   if (!toggle) return;
   toggle.querySelector('span')!.textContent = paused ? 'Play films' : 'Pause films';
-  toggle.classList.toggle('is-paused', paused);
+  toggle.setAttribute('aria-pressed', String(paused));
 }
 
 toggle?.addEventListener('click', () => {
@@ -54,6 +52,8 @@ toggle?.addEventListener('click', () => {
   label();
   films.forEach(sync);
 });
+
+portrait.addEventListener('change', () => films.forEach(sync));
 
 function start() {
   if (toggle) toggle.hidden = false;

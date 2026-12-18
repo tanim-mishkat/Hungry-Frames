@@ -65,6 +65,10 @@ The service runs on a monthly cycle:
 
 These are the only confirmed brand assets. There is no confirmed logo, brand guide or voice.
 
+**Look (owner's choice, December 2026):** the category standard, played straight. A full-screen dark film sits behind a centred headline, followed by a grid of work. Finish it to the level of London film studios (Somesuch, Pulse Films) and London restaurant sites (Hawksmoor, Dishoom). The owner scrapped the earlier quiet near-white design and asked for more colour, modern, minimal, and video- and image-led.
+
+- No repetitions: each moment of footage appears once on the page. Stills come from moments that are not used as video.
+
 ## Evidence on Hand
 
 **Available:** ten finished food video clips, all cleared to publish. Use all ten, including the grill clip.

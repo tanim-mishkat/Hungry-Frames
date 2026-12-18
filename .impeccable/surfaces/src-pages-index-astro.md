@@ -7,24 +7,24 @@ related_targets: []
 
 # Landing page
 
-- **Scope:** one-page site, `src/pages/index.astro`
+- **Scope:** one-page site, `src/pages/index.astro`; replaces the scrapped near-white "one tall frame" design
 - **Mode:** persuade
 - **Audience:** owners of London restaurants and cafes, mostly on a phone between services
 - **Job:** understand one shoot a month for a full month of content, then message on WhatsApp or call
-- **Proof:** the seven loops in `public/clips`, with captions that describe the food only
-- **Constraints:** near-white ground, near-black text, one cherry accent sampled from the Cake clip; no cream, gold, gradients, retro posters, curved, outlined or chunky text, nested cards or fake food; no clients, results or reviews; no clip enlarged past the size where it stays sharp; videos play only on screen; reduced motion respected
-- **Open:** real phone and WhatsApp numbers; which clips Hungry Frames filmed itself; whether video 01 can fill a desktop hero
+- **Proof:** films and photos cut from the cleared originals by `scripts/cut.mjs`; each moment and each dish appears once; captions describe the food only
+- **Constraints:** owner asked for more colour, modern, minimal, video- and image-led, no repetitions; benchmark London film studios (Somesuch, Pulse Films) and restaurant sites (Hawksmoor, Dishoom); no clients, results or reviews; never encode past source size; play only on-screen films; reduced motion and data saver respected
+- **Open:** domain (no share image until then); final video and photo counts
 
 ## Direction contract
 
-**THESIS:** One frame becomes a month. A single tall film frame is the only object on the page, and everything else is made from it. Refuses the dark full-bleed food reel with centred type.
+**THESIS:** A London food film studio's front door where the footage fills the screen and the words stay short. The owner chose the category standard on purpose, so it refuses only the half-finished version of it: murky stock reels, long copy, and grids of the same clip.
 
-**OWN-WORLD:** Cool near-white ground, near-black Special Gothic in one weight, cherry #9e1018 for actions and one full closing field. Square-cornered frames at 9:16 and 4:5 are the only component shape. Scale and empty space do the work of decoration.
+**OWN-WORLD:** Near-black ground #0b0b0c with #151517 bands, white type with 72% white for secondary lines, one rose-red #e11d48 for the primary action only. Inter in 400, 600 and 800. Full-bleed films and square-cornered 4:5 tiles; 8px-radius buttons; 1px white-at-12% rules; no cards. All other colour comes from the food.
 
-**STORY:** The owner sees food worth stopping for, reads the offer in one line, watches one frame open into the wall, sees what a month contains and how it runs, then messages.
+**STORY:** The owner lands on fire and plating, reads the tagline and the offer, sees eight films of real food, reads what one month holds and its four steps, learns the studio only serves hospitality, then messages on WhatsApp or calls.
 
-**FIRST VIEWPORT:** Desktop: tagline on three lines at about 21% of viewport height per line, bottom left; offer beneath it with the cherry WhatsApp button one gap to its right; one 9:16 film frame at the right margin running the full height under the header. Phone: the film fills the screen, tagline and button at the foot.
+**FIRST VIEWPORT:** Full-screen film under a 52% near-black scrim: the wide restaurant montage on landscape screens, the tall film of a steaming lamb shank on portrait ones. 72px header (88px from 1024px): wordmark left, four links right; under 700px wide it keeps only the wordmark and the films toggle, because the page is a single scroll and the fixed WhatsApp dock carries the main action on phones. Headline centred, up to 96px on desktop and 52px on phone, offer line below, rose-red "Message us on WhatsApp" 40px under it, a quiet scroll cue at the foot. Motion grammar: films fade up from their posters; the header takes a solid ground once the hero has passed.
 
-**FORM:** Pinned frame that becomes the portfolio: the hero frame holds, cuts to the first piece of work, and its row slides out from behind it along one shared line. The second row repeats the move from its own right-hand frame. seed: none (pinned), "SIGNATURE IDEA: the frame. On desktop, the hero film plays in one tall, crisp frame beside the tagline. As you scroll, that frame smoothly becomes the portfolio. On phones, the hero film fills the screen." and "LOOK: modern quiet luxury. Minimal, precise, with the restraint of Apple or Aesop".
+**FORM:** The category standard ("The usual", canon card), chosen by the owner over the roll's line diagram. seed:9c26c3ebd0d399e1
 
 **FINISH:** "unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance"

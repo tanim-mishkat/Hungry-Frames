@@ -1,22 +1,17 @@
 ---
 import '../styles/global.css';
-import fontUrl from '../assets/fonts/special-gothic-latin.woff2?url';
+import fontUrl from '../assets/fonts/inter-latin.woff2?url';
 import Film from '../components/Film.astro';
 import Icon from '../components/Icon.astro';
-import { clips, contact, messages, whatsappLink } from '../data/site';
+import { contact, contactFilm, diningRoom, hero, messages, photos, whatsappLink, work } from '../data/site';
 
 const title = 'Hungry Frames | Food video and photos for London restaurants';
 const description =
   'One shoot a month. A full month of content. Around 20 short videos and 12 photos for restaurants, cafes and hospitality in London, posted for you.';
 
-const stills = Array.from({ length: 20 }, (_, i) => String(i + 1).padStart(2, '0'));
+const package_ = ['One visit to your restaurant', 'Around 20 short videos', 'Around 12 photos', 'Posted to your social media for you'];
 
-const steps = [
-  { name: 'We visit', text: 'Once a month, we come to your restaurant.' },
-  { name: 'We film', text: 'Videos and photos, all captured on site in that one visit.' },
-  { name: 'We deliver', text: 'Around 20 short videos and 12 photos, ready to use.' },
-  { name: 'We post', text: 'They become your social media posts for the month.' },
-];
+const steps = ['We visit', 'We film', 'We deliver', 'We post'];
 ---
 
 <!doctype html>
@@ -26,7 +21,8 @@ const steps = [
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f6f7f8" />
+    <meta name="theme-color" content="#0b0b0c" />
+    <meta name="color-scheme" content="dark" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -37,144 +33,122 @@ const steps = [
   <body>
     <a class="skip" href="#main">Skip to content</a>
 
-    <header class="header">
-      <div class="header-inner">
-        <a class="wordmark" href="#main">Hungry Frames</a>
-        <nav aria-label="Main">
-          <a href="#work">Work</a>
-          <a href="#package">Package</a>
-          <a href="#month">How it works</a>
-          <a href="#contact">Contact</a>
-        </nav>
-        <button class="films-toggle" type="button" data-films-toggle hidden>
-          <Icon name="pause" /><Icon name="play" /><span>Pause films</span>
-        </button>
-      </div>
+    <header class="header" data-header>
+      <a class="wordmark" href="#main">Hungry Frames</a>
+      <nav aria-label="Main">
+        <a href="#work">Work</a>
+        <a href="#package">Package</a>
+        <a href="#month">How it works</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="films-toggle" type="button" data-films-toggle aria-pressed="false" hidden>
+        <Icon name="pause" /><Icon name="play" /><span>Pause films</span>
+      </button>
     </header>
 
     <main id="main">
-      <div class="stage" data-stage>
-        <section class="hero" aria-labelledby="tagline">
-          <h1 id="tagline"><span>Salt,</span> <span>Camera,</span> <span>Action.</span></h1>
-          <div class="hero-offer">
-            <p><span>One shoot a month.</span> <span>A full month of content.</span></p>
-            <a class="button" href={whatsappLink(messages.general)} data-hero-action>
-              <Icon name="whatsapp" />WhatsApp us
-            </a>
-          </div>
-        </section>
-
-        <div class="rail" data-rail>
-          <figure class="lead" data-lead>
-            <div class="lead-frame" data-lead-frame>
-              <Film clip={clips.steak} class="lead-work" sizes="(min-width: 700px) 32vw, 1px" />
-              <Film clip={clips.hero} class="lead-hero" sizes="(min-width: 700px) 32vw, 100vw" priority />
-            </div>
-            <figcaption>{clips.steak.caption}</figcaption>
-          </figure>
+      <section class="hero" aria-labelledby="tagline" data-hero>
+        <Film clip={hero.wide} portrait={hero.tall} class="hero-film" sizes="100vw" priority />
+        <div class="hero-copy">
+          <h1 id="tagline">Salt, Camera, Action.</h1>
+          <p><span>One shoot a month.</span> <span>A full month of content.</span></p>
+          <a class="button primary" href={whatsappLink(messages.general)} data-hero-action>
+            <Icon name="whatsapp" />Message us on WhatsApp
+          </a>
         </div>
-
-        <section class="work" aria-labelledby="work-title">
-          <div class="wall wall-a">
-            <span class="work-anchor" id="work"></span>
-            <h2 id="work-title" data-wall-heading>Selected work</h2>
-            <figure class="piece steak-phone">
-              <Film clip={clips.steak} sizes="100vw" />
-              <figcaption>{clips.steak.caption}</figcaption>
-            </figure>
-            <figure class="piece cocktails" data-fan="0.38 0.95">
-              <Film clip={clips.cocktails} sizes="(min-width: 700px) 24vw, 50vw" />
-              <figcaption>{clips.cocktails.caption}</figcaption>
-            </figure>
-            <figure class="piece prawns" data-fan="0.3 0.9">
-              <Film clip={clips.prawns} sizes="(min-width: 700px) 42vw, 100vw" />
-              <figcaption>{clips.prawns.caption}</figcaption>
-            </figure>
-          </div>
-          <div class="wall wall-b">
-            <figure class="piece steamer" data-fan="0.2 0.68">
-              <Film clip={clips.steamer} sizes="(min-width: 700px) 32vw, 50vw" />
-              <figcaption>{clips.steamer.caption}</figcaption>
-            </figure>
-            <figure class="piece cherry" data-fan="0.08 0.58">
-              <Film clip={clips.cherry} sizes="(min-width: 700px) 34vw, 50vw" />
-              <figcaption>{clips.cherry.caption}</figcaption>
-            </figure>
-            <figure class="piece gold" data-anchor>
-              <Film clip={clips.gold} sizes="(min-width: 700px) 30vw, 50vw" />
-              <figcaption>{clips.gold.caption}</figcaption>
-            </figure>
-          </div>
-        </section>
-      </div>
-
-      <section class="package" aria-labelledby="package">
-        <h2 id="package">The monthly package</h2>
-        <div class="strip" aria-hidden="true">
-          {stills.map((n) => <img src={`/clips/stills/${n}.webp`} width="320" height="568" alt="" loading="lazy" decoding="async" />)}
-        </div>
-        <div class="package-terms">
-          <p class="statement">One visit, around 20 short videos and 12 photos, posted for you.</p>
-          <div class="package-more">
-            <p>Ads are an optional add-on. We can run your social media ads and marketing too, separately from the package.</p>
-            <a class="text-link" href={whatsappLink(messages.pricing)}>Message us for pricing</a>
-          </div>
-        </div>
+        <a class="scroll-cue" href="#work"><Icon name="down" />See the work</a>
       </section>
 
-      <section class="month section" aria-labelledby="month">
-        <div class="month-copy">
-          <h2 id="month">How a month works</h2>
-          <ol>
-            {steps.map(({ name, text }) => (
+      <section class="work wrap" id="work" aria-labelledby="work-title">
+        <div class="section-head">
+          <h2 id="work-title">Work</h2>
+          <p>Short films for restaurant social media. We filmed everything on this page.</p>
+        </div>
+        <ul class="grid" role="list">
+          {work.map((clip) => (
+            <li>
+              <figure>
+                <Film clip={clip} class="tile" sizes="(min-width: 1024px) 24vw, 50vw" />
+                <figcaption>{clip.caption}</figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="package" id="package" aria-labelledby="package-title">
+        <div class="wrap">
+          <div class="package-copy">
+            <h2 id="package-title">The monthly package</h2>
+            <ul class="terms" role="list">
+              {package_.map((line) => <li>{line}</li>)}
+            </ul>
+            <div class="package-more">
+              <p>Ads and marketing are an optional add-on, separate from the package.</p>
+              <a class="button outline" href={whatsappLink(messages.pricing)}>Message us for pricing</a>
+            </div>
+          </div>
+          <ul class="photos" role="list" aria-label="Photos">
+            {photos.map(({ file, width, alt }) => (
               <li>
-                <h3>{name}</h3>
-                <p>{text}</p>
+                <img
+                  src={`/photos/${file}-360.webp`}
+                  srcset={`/photos/${file}-360.webp 360w, /photos/${file}-${width}.webp ${width}w`}
+                  sizes="(min-width: 1024px) 23vw, (min-width: 700px) 31vw, 47vw"
+                  width="360"
+                  height="450"
+                  alt={alt}
+                  loading="lazy"
+                  decoding="async"
+                />
               </li>
             ))}
-          </ol>
+          </ul>
         </div>
-        <Film clip={clips.cherry} class="month-film" sizes="(min-width: 700px) 30vw, 100vw" />
       </section>
 
-      <section class="why section" aria-labelledby="why">
-        <h2 id="why">We only work with restaurants, cafes and hospitality.</h2>
-        <p class="large">Nothing else. Every visit, every film and every photo is about food and the places that serve it. We filmed everything on this page.</p>
+      <section class="month wrap" id="month" aria-labelledby="month-title">
+        <h2 id="month-title">How a month works</h2>
+        <ol class="steps" role="list">
+          {steps.map((step) => <li>{step}</li>)}
+        </ol>
+        <p class="month-note">Then we do it again next month.</p>
       </section>
 
-      <section class="contact" aria-labelledby="contact" data-contact>
-        <div class="contact-inner">
-          <div class="contact-copy">
-            <h2 id="contact">Start with one shoot.</h2>
-            <div class="contact-actions">
-              <div>
-                <a class="button light" href={whatsappLink(messages.general)}><Icon name="whatsapp" />WhatsApp us</a>
-                {contact.whatsapp.label !== contact.phone.label && <p>{contact.whatsapp.label}</p>}
-              </div>
-              <div>
-                <a class="button line" href={`tel:${contact.phone.number}`}><Icon name="phone" />Call us</a>
-                <p>{contact.phone.label}</p>
-              </div>
-            </div>
+      <section class="why" aria-labelledby="why-title">
+        <Film clip={diningRoom} class="why-film" sizes="100vw" />
+        <div class="why-copy wrap">
+          <h2 id="why-title">Only restaurants, cafes and hospitality.</h2>
+          <p>Nothing else. Every visit, every film and every photo is about food and the places that serve it.</p>
+        </div>
+      </section>
+
+      <section class="contact wrap" id="contact" aria-labelledby="contact-title">
+        <div class="contact-copy">
+          <h2 id="contact-title">Start with one shoot.</h2>
+          <p>Message us on WhatsApp or call. One number for both: {contact.phone.label}.</p>
+          <div class="actions" data-contact-actions>
+            <a class="button primary" href={whatsappLink(messages.general)}><Icon name="whatsapp" />Message us on WhatsApp</a>
+            <a class="button outline" href={`tel:${contact.phone.number}`}><Icon name="phone" />Call {contact.phone.label}</a>
           </div>
-          <Film clip={clips.hero} class="contact-film" sizes="(min-width: 700px) 32vw, 1px" />
         </div>
-        <footer>
-          <p>Hungry Frames</p>
-          <p>Food video and photos, London</p>
-          <p>© {new Date().getFullYear()}</p>
-        </footer>
+        <Film clip={contactFilm} class="contact-film" sizes="(min-width: 1024px) 36vw, 100vw" />
       </section>
     </main>
 
-    <a class="button dock" href={whatsappLink(messages.general)} data-dock inert>
-      <Icon name="whatsapp" />WhatsApp us
+    <footer class="footer wrap">
+      <p>Hungry Frames</p>
+      <p>Food video and photos for London restaurants</p>
+      <p>© {new Date().getFullYear()}</p>
+    </footer>
+
+    <a class="button primary dock" href={whatsappLink(messages.general)} data-dock inert>
+      <Icon name="whatsapp" />Message us on WhatsApp
     </a>
 
     <script>
       import '../scripts/films';
-      import '../scripts/frame';
-      import '../scripts/dock';
+      import '../scripts/chrome';
     </script>
   </body>
 </html>

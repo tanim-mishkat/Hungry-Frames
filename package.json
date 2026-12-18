@@ -7,7 +7,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "posters": "node scripts/posters.mjs",
-    "stills": "node scripts/stills.mjs"
+    "cut": "node scripts/cut.mjs"
   },
   "dependencies": {
     "astro": "^7.4.1",

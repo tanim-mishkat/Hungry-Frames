@@ -5,7 +5,7 @@ import sharp from 'sharp';
 
 const source = new URL('../public/clips/', import.meta.url);
 const target = new URL('posters/', source);
-const widths = [480, 720, 1080];
+const widths = [480, 720, 1080, 1920];
 
 await mkdir(target, { recursive: true });
 const posters = (await readdir(source)).filter((file) => file.endsWith('.jpg'));
