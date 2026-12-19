@@ -130,12 +130,6 @@
 
 .pkg-icon { width: 1.1em; height: 1.1em; }
 
-.pkg-more p {
-  max-width: 44ch;
-  color: var(--soft);
-}
-.pkg-more .button { margin-top: 24px; }
-
 .pkg-photos {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -172,7 +166,7 @@
 }
 
 /* The terms stay in view while the photos pass, when the screen is tall enough to hold them. */
-@media (min-width: 1024px) and (min-height: 760px) {
+@media (min-width: 1024px) and (min-height: 800px) {
   .pkg-copy { position: sticky; top: calc(var(--header) + 48px); }
 }
 

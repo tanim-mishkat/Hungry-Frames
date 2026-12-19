@@ -44,7 +44,7 @@ const shape = ({ clip, order }: Cell) =>
   `--ar: ${clip.width} / ${clip.height}; --g: ${(clip.width / clip.height).toFixed(4)}; --po: ${order}`;
 const pad = (n: number) => String(n).padStart(2, '0');
 
-const termIcons = ['calendar', 'film', 'camera', 'share'] as const;
+const termIcons = ['calendar', 'film', 'camera', 'share', 'pin'] as const;
 const stepIcons = ['pin', 'video', 'download', 'send'] as const;
 // Photo masonry: two columns that move at different speeds.
 const columns = [0, 1].map((col) => photos.filter((_, i) => i % 2 === col));
@@ -93,7 +93,6 @@ const columns = [0, 1].map((col) => photos.filter((_, i) => i % 2 === col));
           ))}
         </ul>
         <div class="pkg-more">
-          <p>{copy.addOn}</p>
           <a class="button outline" href={whatsappLink(messages.pricing)}>{copy.pricing}</a>
         </div>
       </div>

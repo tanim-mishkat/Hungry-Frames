@@ -4,10 +4,10 @@ Where the project stands, what changed last and what to do next. Read [AGENTS.md
 
 ## State (2026-12-19, reverted to the version before the ChatGPT audit)
 
-- **Branch `revert/pre-chatgpt-review`:** the site files are exactly those of `c5a5cd3` (D-47). **Not pushed.**
-- **Live:** https://hungry-frames.vercel.app serves the newest commit on `main`. Until this branch is merged and pushed, that is still the agency page (`d1ad3b2`). No custom domain yet.
+- **Live:** https://hungry-frames.vercel.app serves the newest commit on `main`. No custom domain yet.
+- **The page** is the one from `c5a5cd3` (D-47) with the current offer in the package section (D-48). `revert/pre-chatgpt-review` was fast-forward merged and is finished.
 - **The undone work is safe** in Git: `6399489` to `d1ad3b2` on `main`.
-- **Waiting on the owner:** the go-ahead to push, T-24 (the offer on the page), T-13 (real phones), T-14 (logo), and decisions T-07, T-09 and T-16.
+- **Waiting on the owner:** T-13 (real phones), T-14 (logo), and decisions T-07, T-09 and T-16.
 
 ### The page, top to bottom
 
@@ -19,7 +19,7 @@ Where the project stands, what changed last and what to do next. Read [AGENTS.md
 | Phone menu (< 700 px) | Full-screen sheet that opens as a circle growing from the button and closes in reverse. Links 01–04 on hairline rules with arrows, then WhatsApp, Call and the footer line. Escape, the X and any link close it; the page behind is `inert` and does not scroll. | — |
 | Hero | **"Salt, Camera, Action."** · "One shoot a month. A full month of content." · WhatsApp button · "See the work" cue. Unchanged: the owner's favourite. | `hero-wide` on landscape screens, `hero-tall` on portrait |
 | Work (`#work`) | "Work" plus one line. Chilli prawns fills the screen, then pulls back into a bento of all 8 films. **No visible captions**; they are screen-reader text. **Each film has a sound button.** | grill, cocktails, dim-sum, cherry-lift, chilli-prawns, gold-dumplings, frosting, torch |
-| Package (`#package`) | "The monthly package". Four terms with line icons, the ads add-on line, "Message us for pricing". The terms stick beside a photo masonry on wide screens. | 6 photos |
+| Package (`#package`) | "The monthly package". Five terms with line icons, "Message us for pricing". The terms stick beside a photo masonry on wide screens. | 6 photos |
 | How a month works (`#month`) | We visit · We film · We deliver · We post, each with an icon. Wide screens show one giant word at a time, pinned; phones and short screens get a list. Then "Then we do it again next month." | — |
 | Only restaurants, cafes and hospitality | A card that opens to full bleed as you scroll | `dining-room` |
 | Contact (`#contact`) | "Start with one shoot." WhatsApp and Call (07305 769100) | `bao` |
@@ -30,26 +30,25 @@ Every film, photo and source moment is listed in [FOOTAGE.md](FOOTAGE.md). Its "
 
 ## Last session
 
-**2026-12-19 · Claude Code (Opus 5.5) · `revert/pre-chatgpt-review`**
+**2026-12-19 · Claude Code (Opus 5.5) · `revert/pre-chatgpt-review` → `main`**
 
 The owner asked to "revert back to the pre chatgpt review version". The ChatGPT audit came in on 2026-12-18 and became `6399489`, so the target is the commit before it, `c5a5cd3`.
 
 1. **Restored from `c5a5cd3`:** `src/`, `public/`, `scripts/`, `vercel.json`, `.impeccable/`, DESIGN.md, FOOTAGE.md, VERIFY.md, AUDIT.md and CLAUDE.md. It is a new commit; no history was rewritten.
 2. **Kept current:** PRODUCT.md, because the old one names businesses beside their footage and has the old offer. Its "Look" section still describes the undone page; only the owner may change it. DECISIONS.md and TASKS.md keep their history.
 3. **Came back with the old page:**
-   - the older offer: around 20 videos, around 12 photos, ads as an add-on (T-24)
    - a stray frame that flashes as `bao` and `frosting` loop (T-25)
    - hero offer-line contrast (T-01)
-4. **Checked:** a clean build, and scroll-through captures at 390, 768, 1024 and 1440 px: no console errors, failed requests, broken images or sideways scroll. **Not checked again:** sound, the phone menu, reduced motion, real phones.
+4. **Then the offer** (D-48): the owner agreed to correct it before going live. Five lines instead of four, no add-on line, a new meta description.
+5. **Pushed to `main`** with the owner's go-ahead.
+6. **Checked:** a clean build, and scroll-through captures at 390, 768, 1024 and 1440 px: no console errors, failed requests, broken images or sideways scroll. **Not checked again:** sound, the phone menu, reduced motion, real phones.
 
 ## Next steps (in order)
 
-1. **Owner:** the go-ahead to merge and push this branch.
-2. **T-24, owner:** whether the page should show the current offer.
-3. **T-25:** re-cut the two looping films.
-4. **T-13:** check on a real iPhone (Safari) and an Android phone.
-5. **T-14, owner:** approve the logo, or ask for another round.
-6. T-01, T-03 and T-15, then decisions T-07, T-09 and T-16.
+1. **T-25:** re-cut the two looping films.
+2. **T-13:** check on a real iPhone (Safari) and an Android phone.
+3. **T-14, owner:** approve the logo, or ask for another round.
+4. T-01, T-03 and T-15, then decisions T-07, T-09 and T-16.
 
 ## Environment
 

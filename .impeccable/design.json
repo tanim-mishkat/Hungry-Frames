@@ -404,7 +404,7 @@
       },
       {
         "name": "tall",
-        "value": "(min-height: 760px)",
+        "value": "(min-height: 800px)",
         "note": "With lg: sticky package copy."
       },
       {
@@ -475,7 +475,7 @@
       "name": "Package Terms",
       "kind": "custom",
       "description": "Title-size lines led by line icons, between hairline rules.",
-      "html": "<ul class=\"ds-terms\"><li><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 5h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z\"/><path d=\"M4 10h16\"/><path d=\"M8.5 3v4\"/><path d=\"M15.5 3v4\"/></svg>One visit to your restaurant</li><li><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z\"/><path d=\"M10 8.8v6.4l5.2-3.2z\"/></svg>Around 20 short videos</li></ul>",
+      "html": "<ul class=\"ds-terms\"><li><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 5h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z\"/><path d=\"M4 10h16\"/><path d=\"M8.5 3v4\"/><path d=\"M15.5 3v4\"/></svg>One visit to your restaurant</li><li><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z\"/><path d=\"M10 8.8v6.4l5.2-3.2z\"/></svg>10 videos</li></ul>",
       "css": ":host { --bg: #0b0b0c; --band: #151517; --ink: #fff; --soft: rgb(255 255 255 / 0.72); --rule: rgb(255 255 255 / 0.12); --accent: #e11d48; --accent-deep: #be123c; --scrim: rgb(8 8 10 / 0.52); --ease: cubic-bezier(0.16, 1, 0.3, 1); } .ds-terms { margin: 0; padding: 24px; list-style: none; background: var(--band); color: #fff; font-family: Inter, system-ui, sans-serif; } .ds-terms li { padding-block: 20px; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 18px; border-top: 1px solid var(--rule); font-weight: 600; font-size: 1.75rem; line-height: 1.2; letter-spacing: -0.02em; } .ds-terms li:last-child { border-bottom: 1px solid var(--rule); } .ds-terms svg { width: 1.1em; height: 1.1em; }"
     },
     {

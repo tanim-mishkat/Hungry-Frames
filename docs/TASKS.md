@@ -14,7 +14,6 @@ The work queue. **A claim is the lock.** Before you start, put your name or agen
 
 | ID | Task | Type | Status | Claimed by · date · branch | Notes |
 |---|---|---|---|---|---|
-| T-24 | **Owner: should the page show the current offer?** The restored page says around 20 short videos, around 12 photos, and ads as an optional add-on. The offer is 10 videos, 10 photos, social media management and Meta ads, all in one package (D-45). | owner, then ui | open | — | `copy.packageTerms` and `copy.addOn` in `src/data/site.ts`, and the meta description in `src/layouts/Base.astro`. |
 | T-25 | A stray frame flashes each time `bao` and `frosting` loop. | media | open | | Back with D-47. `6399489` fixed it in `scripts/cut.mjs`; take only those two recipes. |
 | T-01 | **[P1]** Lift the hero offer line to AA contrast at about 1000–1260 px wide. It is 3.71:1 on bright frames. | ui | open | | Open again with D-47. AUDIT.md P1. `.hero p` in global.css. Change only the offer line's contrast, then re-run the VERIFY.md sweep at 1024, 1087 and 1280 px. |
 | T-03 | **[P3]** Nav link contrast over the hero is marginal ("How it works", 4.44:1 in 1 of 24 frames at 1440 px). | ui | open | | Open again with D-47. Re-check after T-01. |
@@ -30,7 +29,8 @@ The work queue. **A claim is the lock.** Before you start, put your name or agen
 
 | ID | Task | Done by · date | Result |
 |---|---|---|---|
-| T-26 | Revert the page to the version before the ChatGPT audit (D-47). | Claude Code · 2026-12-19 | Branch `revert/pre-chatgpt-review`, from `c5a5cd3`. Not pushed. It undoes the page work in T-17 and T-19 to T-23. |
+| T-24 | Show the current offer on the restored page (D-48). | Claude Code · 2026-12-19 | `site.ts`, `index.astro`, `home.css` and the meta description. Merged and pushed to `main` with the owner's go-ahead. |
+| T-26 | Revert the page to the version before the ChatGPT audit (D-47). | Claude Code · 2026-12-19 | Branch `revert/pre-chatgpt-review`, from `c5a5cd3`. Merged and pushed to `main` with the owner's go-ahead. It undoes the page work in T-17 and T-19 to T-23. |
 | T-23 | A clicked film opens with its sound on, even when the page is muted (D-46). | Claude Code · 2026-12-19 | Branch `fix/viewer-sound`, merged and pushed to `main` with the owner's go-ahead. |
 | T-22 | Sixteen stills in their own section, a silent hero, better process photos, and a photo behind contact and footer (D-42 to D-44). `media` | Claude Code · 2026-12-18 | Branch `feat/work-photos`, merged and pushed to `main` with the owner's go-ahead. Code review applied. |
 | T-08 | Business names beside footage in PRODUCT.md. | Claude Code · 2026-12-18 | Removed with the owner's go-ahead (D-45). They remain in the public Git history, which is never rewritten. |

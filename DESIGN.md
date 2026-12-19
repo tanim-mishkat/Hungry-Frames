@@ -269,7 +269,7 @@ A screening-room palette: two near-blacks, white type at full and reduced streng
 - **Ground** (#0b0b0c): Page background, the solid header, the menu sheet, the favicon tile, behind each package photo, the text on the keyboard controls, and the browser `theme-color`.
 - **Band** (#151517): The package section's background and the placeholder behind every film before its poster paints. The only tonal step on the page.
 - **Ink** (#ffffff): Headlines, body, the mark's brackets, focus rings, the keyboard controls' fill and the hover fill of outline and round buttons. Hero lede and Why copy sit at 90% white; the scroll cue at 86%.
-- **Ink Soft** (white at 72%): Secondary lines: the Work intro, the add-on note, the month note and step numbers, menu numbers, arrows and line, footer links and footer line.
+- **Ink Soft** (white at 72%): Secondary lines: the Work intro, the month note and step numbers, menu numbers, arrows and line, footer links and footer line.
 - **Rule** (white at 12%): 1px hairlines between package terms, between menu links, under the solid header, above the footer and its line, and the track of the month ticks. Outline and round buttons use white at 40% for their border.
 - **Scrim** (rgb 8 8 10 at 52%): Laid over the hero and dining-room films so white type reads on any frame. The dining room adds a bottom gradient from rgb 8 8 10 at 50% to clear at 65%.
 - **Chip** (rgb 8 8 10 at 55%): The dark face of the sound button.
@@ -300,7 +300,7 @@ A screening-room palette: two near-blacks, white type at full and reduced streng
 - **Wordmark** (800, 20px, -0.03em): The header wordmark.
 - **Body Large** (400, 17px to 20px): The Why line, 44ch, at 90% white.
 - **Intro** (400, 16px to 18px): The Work intro, 30ch (34ch on tablets), in Ink Soft.
-- **Body** (400, 17px, line-height 1.55): Running copy, such as the add-on note at 44ch. Buttons use 600 at the same size.
+- **Body** (400, 17px, line-height 1.55): Running copy, such as the Work intro. Buttons use 600 at the same size.
 - **Control** (600, 16px, line-height 1.2): The skip link and the keyboard-only films control.
 - **Label** (600, 15px): Header nav, footer nav and the scroll cue.
 - **Step Number** (600, 14px to 18px, tabular figures): The 01 to 04 beside each step, in Ink Soft.
@@ -314,13 +314,13 @@ A single scroll in one centred container (`min(100% - 2 × gutter, 1320px)`), wi
 
 - **Hero:** 100svh (min 560px), content centred in a grid; the scroll cue sits 28px from the foot.
 - **Work:** a stage at least the screen height below the header. A bento of two bands with gaps of 10px to 16px: band one holds the heading and intro, grill, the lead chilli prawns film and gold dumplings; band two holds five films. Every frame in a band shares one height, and each cell grows by its film's width over height, so every film keeps its own shape. Captions are screen-reader text only. Tablets (700px to 1023px) give the heading its own row and wrap band two after three films. Phones make one two-column grid, with the lead film and cherry lift full width.
-- **Package:** on the band. From 1024px, copy spans 5 columns and photos 7, with 56px to 96px between them when stacked. The photos are a two-column masonry of 4:5 stills (gaps 12px to 24px), the second column dropped 64px to 180px. From 1024px wide and 760px tall the copy is sticky (header + 48px).
+- **Package:** on the band. From 1024px, copy spans 5 columns and photos 7, with 56px to 96px between them when stacked. The photos are a two-column masonry of 4:5 stills (gaps 12px to 24px), the second column dropped 64px to 180px. From 1024px wide and 800px tall the copy is sticky (header + 48px).
 - **How a month works:** a list of steps (number, line icon, word). With motion on a screen at least 700px wide and 560px tall it becomes a pinned 100svh scene: the title, one step at a time in one cell, then four progress ticks (2px, 8px apart) and the note.
 - **Only restaurants:** full-bleed film, `min(100svh, 1080px)` tall, min 560px, the media never wider than 1920px. Copy is anchored bottom-left in the container.
 - **Contact:** heading and buttons stack above the bao film; from 1024px the copy takes columns 1 to 6 and the film columns 8 to 12, right-aligned. The film is never wider than its own pixels at the 1.15 reveal scale, and never taller than the screen.
 - **Footer:** the mark and wordmark, then a wrapping row (nav left; WhatsApp, Call and Back to top right), then the footer line above a rule. Top padding 64px to 128px; the bottom clears the safe area.
 
-Breakpoints are 480px (contact buttons go full width below), 700px (header nav replaces the menu button; dock disappears; footer nav leaves its 2×2 grid; the footer line stays on one line; Work leaves its phone grid), 1024px (88px header, 12-column package and contact, wider nav gaps), and height queries of 760px (with 1024px: sticky package copy) and 560px (with 700px: the pinned month scene).
+Breakpoints are 480px (contact buttons go full width below), 700px (header nav replaces the menu button; dock disappears; footer nav leaves its 2×2 grid; the footer line stays on one line; Work leaves its phone grid), 1024px (88px header, 12-column package and contact, wider nav gaps), and height queries of 800px (with 1024px: sticky package copy) and 560px (with 700px: the pinned month scene).
 
 **The Phone Menu Rule.** Under 700px the header holds the mark, the wordmark and a menu button, and the four links live in a full-screen sheet with WhatsApp and Call. The fixed WhatsApp dock still carries the main action while the menu is shut.
 
@@ -378,7 +378,7 @@ On the eight Work films only, 6px from the bottom-left corner. Films autoplay mu
 - **Hover screens:** 60% opacity until the film is hovered, the button focused, or sound is on (0.3s). Touch screens always show it in full.
 
 ### Package terms
-Four Title-size lines, each led by a 1.1em line icon (calendar, film, camera, share), 20px top and bottom, between Rule hairlines with a closing rule. With motion, each rule draws across from the left, its icon draws in and its line rises.
+Five Title-size lines, each led by a 1.1em line icon (calendar, film, camera, share, pin), 20px top and bottom, between Rule hairlines with a closing rule. With motion, each rule draws across from the left, its icon draws in and its line rises.
 
 ### Steps
 Four 800-weight verbs, each with its number and a line icon (pin, video, download, send) at 0.5em (0.42em on phones). In the pinned scene (2.8 screen heights), the pin is split into equal shares, one per step. Crossing a share plays the change in full, 0.9s: one wipe edge sweeps left to right, revealing the next step (number, icon and word) behind it as the last one leaves, the icon draws and the tick fills white. Crossing back plays it the other way. Any scroll stop rests on one whole step, never mid-wipe. "Then we do it again next month." rises on the last step. On phones and in the list, each step wipes in from the left as it arrives.
