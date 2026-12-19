@@ -8,7 +8,7 @@
   - T-02 (header after a jump) is fixed.
   - T-04 (the films toggle) is superseded; the toggle is gone.
   - T-05 (DESIGN.md drift) is done.
-  - T-01 and T-03 (hero contrast) are still open: the hero did not change.
+  - T-01 and T-03 (hero contrast) are fixed with the lighter hero (D-52, 2026-12-19).
   - Re-audit the shipped page before the next large change.
 
 ## Audit Health Score
