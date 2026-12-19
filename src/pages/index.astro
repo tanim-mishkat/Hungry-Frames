@@ -64,7 +64,7 @@ const stepIcons = ['pin', 'video', 'download', 'send'] as const;
               {band.map((c) => (
                 <li class:list={['work-cell', { 'work-wide': c.wide }]} style={shape(c)} data-work-lead={c.lead ? '' : undefined}>
                   <figure>
-                    <Film clip={c.clip} class="work-frame" sizes={c.sizes} sound />
+                    <Film clip={c.clip} class="work-frame" sizes={c.sizes} sound opens />
                     <figcaption class="sr-only">{c.clip.caption}</figcaption>
                   </figure>
                 </li>

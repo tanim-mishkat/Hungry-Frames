@@ -1,4 +1,5 @@
-// Plays only the films on screen. Tapping a film pauses or plays it; a keyboard-only
+// Plays only the films on screen, and none while the viewer is open. Tapping a film pauses or plays it,
+// except the Work films, which open in the viewer (viewer.ts); a keyboard-only
 // toggle does the same for every film. Reduced motion and data saver start with posters.
 // Work films carry a sound button. Only one film is ever heard, and only after a press.
 const films = [...document.querySelectorAll<HTMLElement>('[data-film]')];
@@ -21,9 +22,9 @@ const wantsPlay = (film: HTMLElement) => choice.get(film) ?? !paused;
 const setSoundButton = (film: HTMLElement, on: boolean) =>
   film.querySelector('[data-sound]')?.setAttribute('aria-pressed', String(on));
 
-// Mutes every video on the page except keep (none when null) and resets their sound buttons.
+// Mutes every film on the page except keep (none when null) and resets their sound buttons.
 function muteAllExcept(keep: HTMLVideoElement | null) {
-  for (const video of document.querySelectorAll('video')) {
+  for (const video of document.querySelectorAll<HTMLVideoElement>('[data-film] video')) {
     if (video === keep) continue;
     video.muted = true;
     const film = video.closest<HTMLElement>('[data-film]');
@@ -45,7 +46,7 @@ function sync(film: HTMLElement) {
   if (!video) return;
 
   film.classList.toggle('is-held', choice.get(film) === false);
-  if (!wantsPlay(film) || !onScreen.has(film)) {
+  if (!wantsPlay(film) || !onScreen.has(film) || document.documentElement.classList.contains('viewer-open')) {
     video.pause();
     // A paused or off-screen film falls silent, so its sound never comes back on its own.
     if (film === soundFilm) muteAllExcept(null);
@@ -63,6 +64,9 @@ function toggleSound(film: HTMLElement) {
   if (!video) return;
   if (film === soundFilm) {
     muteAllExcept(null);
+    // Back to the page default: a film that only played for its sound stops with it.
+    choice.delete(film);
+    sync(film);
     return;
   }
   muteAllExcept(video);
@@ -105,8 +109,8 @@ toggle?.addEventListener('click', () => {
 
 for (const film of films) {
   film.addEventListener('click', (event) => {
-    // The sound button sits on the film; pressing it never pauses the film.
-    if ((event.target as Element).closest('[data-sound]')) return;
+    // The sound and open buttons sit on the film; pressing them never pauses it.
+    if ((event.target as Element).closest('[data-sound], [data-open]')) return;
     // Judge by the video itself: when the browser has blocked autoplay, the first tap must start it.
     choice.set(film, film.querySelector('video')?.paused ?? false);
     sync(film);
@@ -120,6 +124,7 @@ for (const film of films) {
 }
 
 portrait.addEventListener('change', () => films.forEach(sync));
+document.addEventListener('viewerchange', () => films.forEach(sync));
 
 // A background tab never keeps playing out loud.
 document.addEventListener('visibilitychange', () => {

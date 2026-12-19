@@ -1,0 +1,24 @@
+---
+// The film viewer: one Work film, full screen, with player controls. viewer.ts fills and drives it.
+import Icon from './Icon.astro';
+---
+
+<dialog class="viewer" data-viewer aria-label="Work films" data-lenis-prevent>
+  <div class="viewer-stage" data-viewer-stage>
+    <video data-viewer-video loop playsinline disablepictureinpicture preload="auto"></video>
+  </div>
+  <div class="viewer-controls">
+    <p class="viewer-count" aria-live="polite" aria-atomic="true">
+      <span data-viewer-count></span> <span class="sr-only" data-viewer-title></span>
+    </p>
+    <button type="button" class="viewer-button" data-viewer-prev aria-label="Previous film"><Icon name="prev" /></button>
+    <button type="button" class="viewer-button viewer-toggle" data-viewer-toggle aria-label="Pause">
+      <Icon name="pause" /><Icon name="play" />
+    </button>
+    <button type="button" class="viewer-button" data-viewer-next aria-label="Next film"><Icon name="next" /></button>
+    <button type="button" class="viewer-button viewer-mute" data-viewer-mute aria-label="Mute">
+      <Icon name="sound" /><Icon name="sound-off" />
+    </button>
+  </div>
+  <button type="button" class="viewer-button viewer-close" data-viewer-close aria-label="Close"><Icon name="close" /></button>
+</dialog>

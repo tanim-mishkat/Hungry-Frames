@@ -105,7 +105,7 @@ a { color: inherit; text-decoration: none; }
   align-items: center;
   gap: 36px;
   border-bottom: 1px solid transparent;
-  text-shadow: 0 1px 12px rgb(0 0 0 / 0.35);
+  text-shadow: 0 0 3px rgb(0 0 0 / 0.6), 0 1px 12px rgb(0 0 0 / 0.6);
   transition: background-color 0.35s, border-color 0.35s;
 }
 
@@ -286,6 +286,164 @@ a { color: inherit; text-decoration: none; }
 
 .film-sound:focus-visible { outline-offset: 0; border-radius: 22px; }
 
+/* Opens a Work film in the viewer. The button covers the film; its face sits bottom right,
+   level with the sound button. */
+.film-open {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  padding: 0 10px 10px 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  border: 0;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+}
+.film-open[hidden] { display: none; }
+.film-open:focus-visible { outline-offset: -4px; border-radius: 0; }
+.film-open-face {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgb(8 8 10 / 0.55);
+}
+.film-open .icon { width: 18px; height: 18px; }
+
+@media (hover: hover) {
+  .film-open-face { opacity: 0.6; transition: opacity 0.3s; }
+  .film:hover .film-open-face,
+  .film-open:focus-visible .film-open-face { opacity: 1; }
+}
+
+/* Film viewer: one film on the ground colour, with its controls at the foot. */
+.viewer-open { overflow: hidden; scrollbar-gutter: stable; }
+
+.viewer {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .viewer[open] { opacity: 1; transition: opacity 0.3s; }
+  @starting-style {
+    .viewer[open] { opacity: 0; }
+  }
+}
+
+/* --room: the height left for the film. Phones use the whole screen, with the controls on top. */
+.viewer-stage {
+  --room: 100dvh;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+/* Whole, and never larger than the film's own pixels. */
+.viewer-stage video {
+  width: min(100vw, var(--w) * 1px, var(--room) * var(--w) / var(--h));
+  aspect-ratio: var(--w) / var(--h);
+  cursor: pointer;
+}
+
+.viewer-controls {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 48px 20px max(20px, env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-columns: 1fr auto auto auto 1fr;
+  align-items: center;
+  gap: 14px;
+  background: linear-gradient(to top, rgb(8 8 10 / 0.7), transparent);
+}
+
+.viewer-button {
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(8 8 10 / 0.6);
+  color: #fff;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.2s, color 0.2s;
+}
+.viewer-button .icon { width: 24px; height: 24px; }
+
+.viewer-toggle { width: 64px; height: 64px; background: #fff; color: var(--bg); }
+.viewer-toggle .icon { width: 28px; height: 28px; }
+.viewer-button .icon-play,
+.viewer-button .icon-prev,
+.viewer-button .icon-next { fill: currentColor; }
+
+/* Each switch holds both its icons and shows the one for its state. */
+.viewer-toggle:not(.is-off) .icon-play,
+.viewer-toggle.is-off .icon-pause,
+.viewer-mute:not(.is-off) .icon-sound-off,
+.viewer-mute.is-off .icon-sound { display: none; }
+
+.viewer-count {
+  justify-self: start;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgb(8 8 10 / 0.6);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.viewer-mute { justify-self: end; }
+
+.viewer-close {
+  position: absolute;
+  top: max(16px, env(safe-area-inset-top));
+  right: 16px;
+}
+
+/* Larger screens: the controls sit under the film, not on it. */
+@media (min-width: 700px) and (min-height: 560px) {
+  .viewer-stage { --room: calc(100dvh - 128px); bottom: 104px; }
+  .viewer-controls {
+    height: 104px;
+    padding-block: 0;
+    grid-template-columns: 96px auto auto auto 96px;
+    justify-content: center;
+    gap: 18px;
+    background: none;
+  }
+  .viewer-button:not(.viewer-toggle) { background: var(--band); }
+}
+
+@media (max-width: 359px) {
+  .viewer-controls { padding-inline: 12px; gap: 8px; }
+  .viewer-button:not(.viewer-toggle) { width: 44px; height: 44px; }
+}
+
+/* Touch screens keep a hover style after the tap, so only real pointers get one. */
+@media (hover: hover) {
+  .viewer-button:not(.viewer-toggle):hover { background: #fff; color: var(--bg); }
+  .viewer-toggle:hover { background: rgb(255 255 255 / 0.85); }
+}
+
 /* Hero */
 
 .hero {
@@ -309,10 +467,24 @@ a { color: inherit; text-decoration: none; }
   content: '';
   position: absolute;
   inset: 0;
-  background: var(--scrim);
+  /* Light, so the food stays bright: darker only behind the header and the scroll cue. The copy's
+     shadows carry the rest. */
+  background:
+    linear-gradient(to bottom, rgb(8 8 10 / 0.25), transparent 20%),
+    linear-gradient(to top, rgb(8 8 10 / 0.35), transparent 24%);
+}
+/* The wide film has flames and a white plate behind the words, so it also darkens softly there. */
+@media (orientation: landscape) {
+  .hero-film::after {
+    background:
+      linear-gradient(to bottom, rgb(8 8 10 / 0.42), transparent 20%),
+      linear-gradient(to top, rgb(8 8 10 / 0.48), transparent 24%),
+      radial-gradient(ellipse 56% 42% at 50% 52%, rgb(8 8 10 / 0.4), transparent),
+      rgb(8 8 10 / 0.06);
+  }
 }
 
-.hero-copy { text-shadow: 0 2px 28px rgb(0 0 0 / 0.35); }
+.hero-copy { text-shadow: 0 0 12px rgb(0 0 0 / 0.4), 0 2px 36px rgb(0 0 0 / 0.5); }
 
 .hero h1 {
   font-size: clamp(3.25rem, 7.4vw, 6rem);
@@ -324,7 +496,7 @@ a { color: inherit; text-decoration: none; }
   font-size: clamp(1.1875rem, 1.9vw, 1.5rem);
   font-weight: 600;
   letter-spacing: -0.01em;
-  color: rgb(255 255 255 / 0.9);
+  text-shadow: 0 0 3px rgb(0 0 0 / 0.85), 0 0 10px rgb(0 0 0 / 0.85), 0 0 26px rgb(0 0 0 / 0.9);
   text-wrap: balance;
 }
 /* Each sentence stays whole on narrow screens. */

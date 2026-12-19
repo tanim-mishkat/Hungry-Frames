@@ -2,10 +2,10 @@
 
 Where the project stands, what changed last and what to do next. Read [AGENTS.md](../AGENTS.md) first for the rules. **Update the "Last session" block before you stop.**
 
-## State (2026-12-19, reverted page with better stills and step films)
+## State (2026-12-19, film viewer and lighter hero)
 
 - **Live:** https://hungry-frames.vercel.app serves the newest commit on `main`. No custom domain yet.
-- **The page** is the one from `c5a5cd3` (D-47) with the current offer (D-48), sixteen better stills beside the package (D-50) and a film behind each month step (D-49). `revert/pre-chatgpt-review` and `feat/stills-and-step-films` are merged and finished.
+- **The page** is the one from `c5a5cd3` (D-47) with the current offer (D-48), sixteen better stills beside the package (D-50) and a film behind each month step (D-49). Pressing a Work film opens it full screen with player controls (D-51), and the hero film is brighter (D-52). `revert/pre-chatgpt-review` and `feat/stills-and-step-films` are merged and finished.
 - **The undone work is safe** in Git: `6399489` to `d1ad3b2` on `main`.
 - **Waiting on the owner:** T-13 (real phones), T-14 (logo), and decisions T-07, T-09 and T-16.
 
@@ -17,8 +17,8 @@ Where the project stands, what changed last and what to do next. Read [AGENTS.md
 |---|---|---|
 | Header | **Logo** (`Mark.astro`) and the "Hungry Frames" wordmark. The nav (Work, Package, How it works, Contact) shows from 700 px. Under 700 px a menu button opens the phone menu. Clear over the hero; solid once "See the work" reaches it. | — |
 | Phone menu (< 700 px) | Full-screen sheet that opens as a circle growing from the button and closes in reverse. Links 01–04 on hairline rules with arrows, then WhatsApp, Call and the footer line. Escape, the X and any link close it; the page behind is `inert` and does not scroll. | — |
-| Hero | **"Salt, Camera, Action."** · "One shoot a month. A full month of content." · WhatsApp button · "See the work" cue. Unchanged: the owner's favourite. | `hero-wide` on landscape screens, `hero-tall` on portrait |
-| Work (`#work`) | "Work" plus one line. Chilli prawns fills the screen, then pulls back into a bento of all 8 films. **No visible captions**; they are screen-reader text. **Each film has a sound button.** | grill, cocktails, dim-sum, cherry-lift, chilli-prawns, gold-dumplings, frosting, torch |
+| Hero | **"Salt, Camera, Action."** · "One shoot a month. A full month of content." · WhatsApp button · "See the work" cue. The owner's favourite; only its overlay was lightened, at the owner's ask. | `hero-wide` on landscape screens, `hero-tall` on portrait |
+| Work (`#work`) | "Work" plus one line. Chilli prawns fills the screen, then pulls back into a bento of all 8 films. **No visible captions**; they are screen-reader text. **Each film has a sound button, and opens full screen when pressed** (`Viewer.astro`, `viewer.ts`). | grill, cocktails, dim-sum, cherry-lift, chilli-prawns, gold-dumplings, frosting, torch |
 | Package (`#package`) | "The monthly package". Five terms with line icons, "Message us for pricing". The terms stick beside a wall of photos on wide screens. | 16 photos |
 | How a month works (`#month`) | We visit · We film · We deliver · We post, each with an icon. Each sits over its own black and white film. Wide screens show one step at a time, full screen and pinned; phones and short screens get four cards. Then "Then we do it again next month." | `step-visit` (ours); `step-film`, `step-deliver`, `step-post` (free stock) |
 | Only restaurants, cafes and hospitality | A card that opens to full bleed as you scroll | `dining-room` |
@@ -30,20 +30,18 @@ Every film, photo and source moment is listed in [FOOTAGE.md](FOOTAGE.md). Its "
 
 ## Last session
 
-**2026-12-19 · Claude Code (Opus 5.5) · `feat/stills-and-step-films` → `main`**
+**2026-12-19 · Claude Code (Opus 5.5) · `feat/film-viewer`**
 
-The owner asked to fix the two looping films, to use the sixteen better stills from the undone version, and allowed premium stock video.
+The owner asked for two things after the previous push.
 
-1. **Loops (T-25):** `bao` and `frosting` no longer flash a stray frame. `frosting` also had two stray frames at its second join and a green one in the middle; those are gone too.
-2. **Stills (D-50):** sixteen replace six. Three of the old set already play as films here, so unused moments took their places.
-3. **Step films (D-49):** each month step wipes in with its own film. Three are free stock, black and white. Only the visible one plays.
-4. **Copy:** the Work line now ends "We filmed every one." The old line, "We filmed everything on this page", stopped being true.
-5. **Media URLs carry a version** (`mediaVersion` in `site.ts`), so returning visitors get re-cut files at once. It starts at 4, because the undone version used up to 3.
-6. **Hero film on the owner's phone (T-28):** it started, then most likely froze. The 1080p films are re-encoded for phone decoders, and a tap now starts a film the phone has blocked. Not confirmed on the phone yet.
-7. **Reviewed** by `impeccable-finish-reviewer`; all five fixes applied.
-8. **Checked:** a clean build; captures at 390, 768, 1024 and 1440 px, plus 2560, a tall tablet and laptop windows 560 and 600 px tall; contrast over the moving step films (worst 4.1:1 on the title, 4.7:1 on small text); pausing, fast scrolling, resizing, reduced motion, and all eight sound buttons. No console errors. **Not checked:** real phones (T-13).
+1. **Film viewer (D-51):** pressing a Work film opens it full screen with its sound on. Pause, Next, Previous, Mute and Close, plus a swipe, the arrow keys, Space and Escape. The films outside Work keep tap-to-pause.
+2. **Lighter hero (D-52):** gradients only where text sits, instead of one flat 52% scrim. Contrast was measured around each letter, at 24 moments of the loop. This also settles T-01 and T-03.
+3. **Reviewed** by `reviewer`; every fix applied. The main ones: a tap beside the film could press the page underneath, Mute was cut off at 320 px, and with reduced motion a film started by its sound button could not be stopped.
+4. **Checked:** every viewer control at 360, 390, 768, 844×390, 1024 and 1440 px; the sound buttons; tap-to-pause; the month scene; the page at four widths and with reduced motion. No console errors. **Not checked:** real phones (T-13).
 
-Before this, the same day: the page went back to `c5a5cd3` (D-47) and took the current offer (D-48). PRODUCT.md's "Look" section still describes the undone page; only the owner may change it.
+**Just before, the same day (`feat/stills-and-step-films`, live as `b6b64a1`):** sixteen better stills (D-50), a film behind each month step (D-49), clean loops for `bao` and `frosting` (T-25), media URLs with a version, and 1080p films re-encoded for phone decoders because the hero froze on the owner's phone (T-28, not confirmed on the phone yet).
+
+PRODUCT.md's "Look" section still describes the undone page; only the owner may change it.
 
 ## Next steps (in order)
 
@@ -51,7 +49,7 @@ Before this, the same day: the page went back to `c5a5cd3` (D-47) and took the c
 2. **T-13:** check on a real iPhone (Safari) and an Android phone. Watch that only the visible month step plays.
 3. **T-18, owner:** footage of the team at work would replace the stock.
 4. **T-14, owner:** approve the logo, or ask for another round.
-5. T-01, T-03 and T-15, then decisions T-07, T-09 and T-16.
+5. T-15, then decisions T-07, T-09 and T-16.
 
 ## Environment
 

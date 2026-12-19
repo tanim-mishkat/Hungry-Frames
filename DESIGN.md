@@ -271,8 +271,8 @@ A screening-room palette: two near-blacks, white type at full and reduced streng
 - **Ink** (#ffffff): Headlines, body, the mark's brackets, focus rings, the keyboard controls' fill and the hover fill of outline and round buttons. Hero lede and Why copy sit at 90% white; the scroll cue at 86%.
 - **Ink Soft** (white at 72%): Secondary lines: the Work intro, the month note off film, menu numbers, arrows and line, footer links and footer line.
 - **Rule** (white at 12%): 1px hairlines between package terms, between menu links, under the solid header, above the footer and its line, and the track of the month ticks. Outline and round buttons use white at 40% for their border.
-- **Scrim** (rgb 8 8 10 at 52%): Laid over the hero and dining-room films so white type reads on any frame. The dining room adds a bottom gradient from rgb 8 8 10 at 50% to clear at 65%.
-- **Chip** (rgb 8 8 10 at 55%): The dark face of the sound button.
+- **Scrim** (rgb 8 8 10 at 52%): Laid over the dining-room film so white type reads on any frame. The hero does not use it: there the food stays bright, with light gradients from the same near-black. Portrait: 25% at the top edge and 35% at the foot, both fading to clear. Landscape, where flames and a white plate pass behind the words: 42% and 48%, a soft 40% ellipse behind the copy and 6% overall. The dining room adds a bottom gradient from rgb 8 8 10 at 50% to clear at 65%.
+- **Chip** (rgb 8 8 10 at 55%): The dark face of the sound and open buttons. The viewer's controls use 60%.
 - **Tag** (Ground at 72%): The "Paused" tag on a held film.
 - **Thumb** (#3a3a3e): The scrollbar thumb, on a Ground track.
 
@@ -296,7 +296,7 @@ A screening-room palette: two near-blacks, white type at full and reduced streng
 - **Menu Link** (800, 40px to 52px, line-height 1.05): The phone menu's four links.
 - **Title** (600, 22px to 30px, line-height 1.2, -0.02em): The package terms.
 - **Note** (600, 20px to 28px, -0.015em): The month note, in Ink Soft.
-- **Lede** (600, 19px to 24px, -0.01em): The hero offer line, at 90% white; each sentence is kept whole on narrow screens.
+- **Lede** (600, 19px to 24px, -0.01em): The hero offer line, in full white; each sentence is kept whole on narrow screens.
 - **Wordmark** (800, 20px, -0.03em): The header wordmark.
 - **Body Large** (400, 17px to 20px): The Why line, 44ch, at 90% white.
 - **Intro** (400, 16px to 18px): The Work intro, 30ch (34ch on tablets), in Ink Soft.
@@ -330,10 +330,10 @@ The system is flat; depth comes from film, scrims and one tonal band, not from s
 
 **Shadow Vocabulary:**
 - **Dock lift** (`0 8px 28px rgb(0 0 0 / 0.45)`): The phone WhatsApp dock only, so it separates from footage scrolling beneath it.
-- **Text over film** (`0 2px 28px rgb(0 0 0 / 0.35)` on hero copy, `0 2px 24px rgb(0 0 0 / 0.35)` on Why copy, `0 1px 12px rgb(0 0 0 / 0.35)` on the transparent header, `0 1px 12px rgb(0 0 0 / 0.5)` on the scroll cue): Soft legibility halos for white type over moving footage. Removed once the header turns solid, and from buttons.
+- **Text over film** (`0 0 12px rgb(0 0 0 / 0.4), 0 2px 36px rgb(0 0 0 / 0.5)` on the hero headline, a tighter triple halo of 3px, 10px and 26px at 85 to 90% on the hero offer line, `0 2px 24px rgb(0 0 0 / 0.35)` on Why copy, `0 0 3px rgb(0 0 0 / 0.6), 0 1px 12px rgb(0 0 0 / 0.6)` on the transparent header, `0 1px 12px rgb(0 0 0 / 0.5)` on the scroll cue): Soft legibility halos for white type over moving footage. Removed once the header turns solid, and from buttons.
 - **Mark and menu halo** (`drop-shadow(0 1px 10px rgb(0 0 0 / 0.35))` on the header mark, `0 1px 10px rgb(0 0 0 / 0.35)` on the menu button's lines): The same halo for the non-text header pieces, only while the header is transparent.
 
-**The Scrim Not Shadow Rule.** Type over film reads because of the 52% scrim and a soft halo, never because of a panel, card or blur behind it. The only dark faces on film are the small controls that sit on a frame: the sound button and the "Paused" tag.
+**The Scrim Not Shadow Rule.** Type over film reads because of a scrim or gradient and a soft halo, never because of a panel, card or blur behind it. Use the lightest scrim that keeps the type at 4.5:1, or 3:1 for large type; the hero's is the lightest. The only dark faces on film are the small controls that sit on a frame: the sound button, the open button, the viewer's controls on phones and the "Paused" tag.
 
 ## Shapes
 
@@ -368,8 +368,15 @@ Under 700px a 44px menu button shows two 22px lines, 6px apart, that turn into a
 
 ### Film (signature component)
 A poster first, video second. Each film is a Band-coloured frame holding a `<picture>` poster (WebP srcset at 480, 720, 1080 and 1920, never above the source width) with a muted, looping, inline `<video>` above it at zero opacity. The video source is only attached when the film is at least 15% on screen, and it fades in over 0.6s once it is actually playing. Off-screen films pause. Reduced motion and data saver start with posters. The hero swaps to its tall film on portrait screens. Posters are lazy except the hero's, which is eager and high priority.
-- **Tap to pause:** tapping or clicking a film holds or plays it; a held film shows the "Paused" tag 12px from its bottom-right corner.
+- **Tap to pause:** tapping or clicking a film outside Work holds or plays it; a held film shows the "Paused" tag 12px from its bottom-right corner.
 - **Keyboard control:** a "Pause films" / "Play films" button with `aria-pressed`, shown only on focus at the top-left with the skip link (white fill, Ground text, 12px 18px padding). There is no visible films toggle.
+
+### Film viewer
+Pressing a Work film opens it full screen in a `<dialog>` on the Ground colour, looped, with its sound on. An open button covers each Work film; its 36px Chip face (18px expand icon) sits 10px from the bottom-right corner, level with the sound button's face.
+- **Film:** shown whole, as large as the screen allows but never above its own pixels on larger screens. The page's own films stop while it is open.
+- **Controls:** the count ("2 / 8"), Previous, a 64px white Play or Pause, Next, and Mute at the foot; Close at the top right. The rest are 52px circles, 44px under 360px wide. On phones and short screens they lie over the film on a soft gradient; from 700px wide and 560px tall they sit under it on Band.
+- **Also:** a press on the film pauses it, a sideways swipe or the arrow keys change film (in the order shown on screen), and Escape or a press beside the film closes. Muting lasts until the viewer closes. Focus returns to the film that was pressed.
+- **Motion:** a 0.3s fade in; none under reduced motion.
 
 ### Sound button
 On the eight Work films only, 6px from the bottom-left corner. Films autoplay muted; pressing the button plays that film with sound and mutes every other video first, so only one film is ever heard. A film falls silent when it leaves the screen, is paused, or the tab is hidden.
@@ -418,6 +425,6 @@ GSAP (ScrollTrigger, SplitText) and Lenis smooth scrolling share one ticker, set
 - **Don't** use stock in Work, the photos, the hero or contact.
 - **Don't** name the businesses filmed or show their logos.
 - **Don't** blur or paint out the CircleMotion mark.
-- **Don't** put type over film without the scrim.
+- **Don't** put type over film without a scrim or gradient, and don't darken the hero film more than its type needs.
 - **Don't** bring back a visible films toggle; tap-to-pause and the keyboard control replace it.
 - **Don't** show the header links under 700px; the menu sheet carries them and the dock carries the action.

@@ -515,7 +515,7 @@
       },
       {
         "name": "The Scrim Not Shadow Rule",
-        "body": "Type over film reads because of the 52% scrim and a soft halo, never because of a panel, card or blur behind it. The only dark faces on film are the small controls that sit on a frame: the sound button and the \"Paused\" tag.",
+        "body": "Type over film reads because of a scrim or gradient and a soft halo, never because of a panel, card or blur behind it. Use the lightest scrim that keeps the type at 4.5:1, or 3:1 for large type; the hero's is the lightest. The only dark faces on film are the small controls that sit on a frame: the sound button, the open button, the viewer's controls on phones and the \"Paused\" tag.",
         "section": "elevation"
       }
     ],
@@ -539,7 +539,7 @@
       "Don't repeat a clip, a moment or a dish anywhere on the page.",
       "Don't name the businesses filmed or show their logos.",
       "Don't blur or paint out the CircleMotion mark.",
-      "Don't put type over film without the scrim.",
+      "Don't put type over film without a scrim or gradient, and don't darken the hero film more than its type needs.",
       "Don't bring back a visible films toggle; tap-to-pause and the keyboard control replace it.",
       "Don't show the header links under 700px; the menu sheet carries them and the dock carries the action."
     ]

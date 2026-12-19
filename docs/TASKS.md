@@ -14,8 +14,6 @@ The work queue. **A claim is the lock.** Before you start, put your name or agen
 
 | ID | Task | Type | Status | Claimed by · date · branch | Notes |
 |---|---|---|---|---|---|
-| T-01 | **[P1]** Lift the hero offer line to AA contrast at about 1000–1260 px wide. It is 3.71:1 on bright frames. | ui | open | | Open again with D-47. AUDIT.md P1. `.hero p` in global.css. Change only the offer line's contrast, then re-run the VERIFY.md sweep at 1024, 1087 and 1280 px. |
-| T-03 | **[P3]** Nav link contrast over the hero is marginal ("How it works", 4.44:1 in 1 of 24 frames at 1440 px). | ui | open | | Open again with D-47. Re-check after T-01. |
 | T-15 | **Motion review** of the scroll scenes (Work zoom, package, month, dining room, footer) with the `impeccable-motion-reviewer` agent. | ui | open | | Open again with D-47. Capture by scrolling (VERIFY.md §8). |
 | T-18 | **Owner: facts and footage the page still lacks** (D-34). <ul><li>Client names or logos we may show, and quotes with permission</li><li>One case study with real ad results</li><li>Instagram and TikTok handles</li><li>**Footage of you at work:** filming, editing, on your phones. It would replace the stock.</li></ul> | owner | open | — | Add each one only when the owner confirms it. Never invent them. |
 | T-13 | **Check on real phones:** an iPhone (Safari) and an Android phone (Chrome). | ui | open | | Check: <ul><li>the menu opening and closing, with the page not scrolling behind it</li><li>sound buttons on touch, with only one film heard at a time</li><li>the WhatsApp and `tel:` links</li><li>the dock hiding and showing</li><li>the address bar during the pinned scenes</li></ul> |
@@ -28,6 +26,10 @@ The work queue. **A claim is the lock.** Before you start, put your name or agen
 
 | ID | Task | Done by · date | Result |
 |---|---|---|---|
+| T-29 | Pressing a Work film opens it full screen with player controls (D-51). | Claude Code · 2026-12-19 | Branch `feat/film-viewer`. |
+| T-30 | A lighter hero that keeps its text contrast (D-52). | Claude Code · 2026-12-19 | Same branch. |
+| T-01 | Hero offer line contrast. | Claude Code · 2026-12-19 | Same branch, with D-52: 4.6:1 at worst, from 1024 to 1920 px. |
+| T-03 | Nav link contrast over the hero. | Claude Code · 2026-12-19 | Same branch: 4.9:1 at worst. |
 | T-27 | Sixteen better stills beside the package, and a film behind each month step (D-49, D-50). `media` | Claude Code · 2026-12-19 | Branch `feat/stills-and-step-films`, merged and pushed to `main` with the owner's go-ahead. |
 | T-25 | A stray frame flashed each time `bao` and `frosting` looped. `media` | Claude Code · 2026-12-19 | Same branch. Both starts trimmed. `frosting` also lost two stray frames at its second join and one green frame in the middle. Every frame of every film was then compared with its neighbours: clean. |
 | T-28 | The hero film did not play on the owner's Android phone. `media` | Claude Code · 2026-12-19 | Same branch. The phone had started the film (its screenshot matches the frame at 0.6 s), so it probably froze. The seven 1080p films were encoded at H.264 level 5.0; they are now 4.0, with the same picture. A tap also starts a film when the phone has blocked autoplay; before, it marked it "Paused". **The owner still has to confirm on the phone.** |

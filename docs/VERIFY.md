@@ -36,6 +36,7 @@ For each width:
 | Header | The logo and wordmark. It is clear over the hero, and solid (`.is-solid`) once the hero has passed, including right after a jump to `#work`. Under 700 px it shows the logo, the wordmark and the menu button. A nav link lands its section right under the header, not one header-height lower. |
 | Phone menu (< 700 px) | The button opens the sheet with a growing circle; focus moves to "Work"; the page behind does not scroll. Escape, the X, a link, or the logo close it, and focus returns to the button. Widening to 700 px or more closes it. Nothing overflows at 320 px. |
 | Work | Chilli prawns fills the screen, then pulls back into the 8-film bento. No visible captions. Only films on screen play. |
+| Film viewer | Tapping a Work film opens it full screen with its sound on; it does not pause it. Pause, Next, Previous, Mute and Close all work, and so do a tap on the film, a swipe, the arrow keys, Space and Escape. The films on the page stop behind it. After closing, the page has not moved and no film is heard. A tap beside the film only closes it; it never presses the page underneath. |
 | Sound | Each Work film has a sound button. Pressing one unmutes only that film; pressing another mutes the first. Pausing, scrolling it off screen, or switching tabs mutes it and resets the button. Test with real clicks, not script clicks. |
 | Package | At 1024 px and wider, with a window at least 800 px tall, the copy sticks while the 16 photos scroll. From 700 px the photos sit in 3 columns of 5, 6 and 5, laid like bricks; on phones, in 2 columns of 8. |
 | How a month works | 4 steps, each over its own black and white film, then "Then we do it again next month." In the pinned scene only the visible step's film plays. On wide screens the pinned scene must rest on **one whole step** wherever you stop, after a fast fling, and after a nav jump. Read each `.month-step`'s computed `clip-path`: exactly one is `inset(0%)`. |
@@ -43,7 +44,7 @@ For each width:
 | Contact | The WhatsApp and Call buttons, and the bao film. |
 | Footer | The logo and wordmark lockup fits at 320 px. The links are a 2×2 grid on phones. The year never sits alone after a separator dot. |
 | Phone dock (< 700 px) | Hidden while the hero, contact or footer buttons are on screen, or the menu is open; shown otherwise. It never covers the footer text. |
-| Pausing | Tapping a film pauses it and shows "Paused"; tapping again plays it. If the browser blocked autoplay, the first tap starts it. The keyboard-only "Pause films" control (Tab after "Skip to content") pauses every film, then resumes only those on screen. |
+| Pausing | Outside Work, tapping a film pauses it and shows "Paused"; tapping again plays it. If the browser blocked autoplay, the first tap starts it. The keyboard-only "Pause films" control (Tab after "Skip to content") pauses every film, then resumes only those on screen. |
 | Keyboard | The first Tab shows "Skip to content", and the second shows "Pause films". Every link and button shows a white focus ring. |
 
 No sideways scroll at any width: `document.documentElement.scrollWidth > innerWidth` must be `false`.
@@ -96,16 +97,11 @@ async function sweep(sectionSel, targets, scrim = 0.52, frames = 24) {
   return els.map((e) => `${e.name}: worst ${e.worst.toFixed(2)} (needs ${e.need}), frames below ${e.below}/${frames}`).join('\n');
 }
 
-await sweep('.hero', [
-  ['headline', '.hero h1', 1, 3],
-  ['offer line', '.hero p', 0.9, 4.5],   // use 3 only where it renders at 24px or larger
-  ['scroll cue', '.scroll-cue', 0.86, 4.5],
-  ['nav', '.header nav', 1, 4.5],
-]);
+await sweep('.why', [['heading', '.why h2', 1, 3], ['body', '.why p', 0.9, 4.5]]);
 ```
 
-- **Text opacities** come from `global.css`: `.hero p` and `.why p` are 90% white, `.scroll-cue` 86%, and the rest are white.
-- **The `why` section** uses the same `--scrim` (52%). Run it as `await sweep('.why', [['heading', '.why h2', 1, 3], ['body', '.why p', 0.9, 4.5]])`.
+- **Text opacities** come from `global.css`: `.why p` is 90% white, `.scroll-cue` 86%, and the rest are white.
+- **The hero** has light gradients and close text shadows, which this sweep cannot model (D-52). Measure it from screenshots: seek the film through its loop, hide the text colour but keep its shadows, and read the pixels within 2px of each letter. Sample at least 24 moments: 16 missed the nav's worst one. Worst on 2026-12-19, at nine sizes: headline 3.9:1 and wordmark 4.3:1 (both need 3), offer line 4.6:1, nav 4.9:1, scroll cue 5.0:1 (each needs 4.5).
 - **Results:** see [AUDIT.md](AUDIT.md).
 
 ## 5. Footage

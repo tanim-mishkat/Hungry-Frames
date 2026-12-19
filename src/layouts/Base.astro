@@ -4,6 +4,7 @@ import fontUrl from '../assets/fonts/inter-latin.woff2?url';
 import Film from '../components/Film.astro';
 import Icon from '../components/Icon.astro';
 import Mark from '../components/Mark.astro';
+import Viewer from '../components/Viewer.astro';
 import { contact, copy, hero, messages, whatsappLink } from '../data/site';
 
 interface Props {
@@ -114,6 +115,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
       </div>
     </footer>
 
+    <Viewer />
+
     <a class="button primary dock" href={whatsapp} data-dock inert>
       <Icon name="whatsapp" />Message us on WhatsApp
     </a>
@@ -122,6 +125,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
       import '../scripts/films';
       import '../scripts/chrome';
       import '../scripts/menu';
+      import '../scripts/viewer';
     </script>
   </body>
 </html>
