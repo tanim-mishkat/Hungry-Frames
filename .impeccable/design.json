@@ -124,21 +124,6 @@
           "#eeeef0"
         ]
       },
-      "chip": {
-        "role": "neutral",
-        "displayName": "Chip",
-        "canonical": "rgb(8 8 10 / 0.55)",
-        "tonalRamp": [
-          "#0b0b0c",
-          "#262628",
-          "#454547",
-          "#666668",
-          "#89898b",
-          "#adadb0",
-          "#d1d1d3",
-          "#eeeef0"
-        ]
-      },
       "tag": {
         "role": "neutral",
         "displayName": "Tag",
@@ -456,12 +441,12 @@
       "css": ":host { --bg: #0b0b0c; --band: #151517; --ink: #fff; --soft: rgb(255 255 255 / 0.72); --rule: rgb(255 255 255 / 0.12); --accent: #e11d48; --accent-deep: #be123c; --scrim: rgb(8 8 10 / 0.52); --ease: cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn { height: 56px; padding: 0 28px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; border-radius: 8px; border: 0; font-family: Inter, system-ui, sans-serif; font-weight: 600; font-size: 1.0625rem; white-space: nowrap; text-decoration: none; cursor: pointer; transition: background-color 0.2s, color 0.2s, border-color 0.2s; } .ds-btn:active { transform: translateY(1px); } .ds-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; } .ds-btn svg { width: 20px; height: 20px; } .ds-btn-primary { background: var(--accent); color: #fff; } .ds-btn-primary:hover { background: var(--accent-deep); } .ds-menu { width: 360px; padding: 24px 20px; display: grid; gap: 40px; background: var(--bg); color: #fff; font-family: Inter, system-ui, sans-serif; } .ds-menu-nav a { padding-block: 14px; display: grid; grid-template-columns: 2.25rem minmax(0, 1fr) auto; align-items: center; border-top: 1px solid var(--rule); font-weight: 800; font-size: 2.5rem; line-height: 1.05; letter-spacing: -0.035em; color: inherit; text-decoration: none; } .ds-menu-nav a:last-child { border-bottom: 1px solid var(--rule); } .ds-i { font-weight: 600; font-size: 0.8125rem; letter-spacing: 0; color: var(--soft); font-variant-numeric: tabular-nums; } .ds-menu-nav svg { width: 24px; height: 24px; color: var(--soft); transition: transform 0.3s var(--ease), color 0.2s; } .ds-menu-nav a:hover svg, .ds-menu-nav a:active svg { color: #fff; transform: translateX(5px); } .ds-menu-nav a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 4px; }"
     },
     {
-      "name": "Film With Sound",
+      "name": "Film",
       "kind": "custom",
       "refersTo": "film-frame",
-      "description": "A Work film: band frame, sound button bottom-left, Paused tag bottom-right while held.",
-      "html": "<div class=\"ds-film\"><button class=\"ds-sound\" type=\"button\" aria-pressed=\"true\" aria-label=\"Sound: Dim sum from the steamer\"><span class=\"ds-face\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3.5 9.5h3.2l4.8-4v13l-4.8-4H3.5z\"/><path d=\"M15 9a4.2 4.2 0 0 1 0 6\"/><path d=\"M17.8 6.3a8 8 0 0 1 0 11.4\"/></svg><span class=\"ds-eq\"><span></span><span></span><span></span></span></span></button><span class=\"ds-tag\">Paused</span></div>",
-      "css": ":host { --bg: #0b0b0c; --band: #151517; --ink: #fff; --soft: rgb(255 255 255 / 0.72); --rule: rgb(255 255 255 / 0.12); --accent: #e11d48; --accent-deep: #be123c; --scrim: rgb(8 8 10 / 0.52); --ease: cubic-bezier(0.16, 1, 0.3, 1); } .ds-film { position: relative; width: 240px; aspect-ratio: 4 / 5; overflow: hidden; background: linear-gradient(160deg, #3a2a1a, var(--band) 70%); color: #fff; font-family: Inter, system-ui, sans-serif; } .ds-sound { position: absolute; left: 6px; bottom: 6px; min-width: 44px; height: 44px; padding: 4px; display: flex; align-items: center; border: 0; border-radius: 22px; background: none; color: #fff; cursor: pointer; } .ds-sound:focus-visible { outline: 2px solid #fff; outline-offset: 0; } .ds-face { height: 36px; min-width: 36px; padding-inline: 9px; display: inline-flex; align-items: center; gap: 6px; border-radius: 18px; background: rgb(8 8 10 / 0.55); } .ds-face svg { width: 18px; height: 18px; } .ds-eq { height: 10px; display: inline-flex; align-items: flex-end; gap: 2px; } .ds-eq span { width: 2px; height: 100%; border-radius: 1px; background: currentColor; transform-origin: bottom; animation: ds-eq 0.8s ease-in-out infinite alternate; } .ds-eq span:nth-child(2) { animation-duration: 0.6s; } .ds-eq span:nth-child(3) { animation-duration: 1s; } @keyframes ds-eq { from { transform: scaleY(0.25); } to { transform: scaleY(1); } } .ds-tag { position: absolute; right: 12px; bottom: 12px; padding: 7px 11px; border-radius: 999px; background: rgb(11 11 12 / 0.72); font-size: 0.75rem; font-weight: 600; line-height: 1; }"
+      "description": "A film outside Work while held: band frame with the Paused tag bottom-right. Work films show no controls.",
+      "html": "<div class=\"ds-film\"><span class=\"ds-tag\">Paused</span></div>",
+      "css": ":host { --bg: #0b0b0c; --band: #151517; --ink: #fff; --soft: rgb(255 255 255 / 0.72); --rule: rgb(255 255 255 / 0.12); --accent: #e11d48; --accent-deep: #be123c; --scrim: rgb(8 8 10 / 0.52); --ease: cubic-bezier(0.16, 1, 0.3, 1); } .ds-film { position: relative; width: 240px; aspect-ratio: 4 / 5; overflow: hidden; background: linear-gradient(160deg, #3a2a1a, var(--band) 70%); color: #fff; font-family: Inter, system-ui, sans-serif; } .ds-tag { position: absolute; right: 12px; bottom: 12px; padding: 7px 11px; border-radius: 999px; background: rgb(11 11 12 / 0.72); font-size: 0.75rem; font-weight: 600; line-height: 1; }"
     },
     {
       "name": "Keyboard Control",
@@ -515,7 +500,7 @@
       },
       {
         "name": "The Scrim Not Shadow Rule",
-        "body": "Type over film reads because of a scrim or gradient and a soft halo, never because of a panel, card or blur behind it. Use the lightest scrim that keeps the type at 4.5:1, or 3:1 for large type; the hero's is the lightest. The only dark faces on film are the small controls that sit on a frame: the sound button, the open button, the viewer's controls on phones and the \"Paused\" tag.",
+        "body": "Type over film reads because of a scrim or gradient and a soft halo, never because of a panel, card or blur behind it. Use the lightest scrim that keeps the type at 4.5:1, or 3:1 for large type; the hero's is the lightest. The only dark faces on film are the viewer's controls on phones and the \"Paused\" tag. The Work films show no controls on the page.",
         "section": "elevation"
       }
     ],
@@ -525,7 +510,7 @@
       "Do set everything in Inter at 400, 600 or 800, with 800 headlines tracked to -0.035em.",
       "Do keep films and photos square-cornered, text buttons 56px with an 8px radius, and icon-only buttons 44px circles.",
       "Do show a poster first and play a film only while it is on screen; respect reduced motion, data saver, tap-to-pause and the keyboard \"Pause films\" control.",
-      "Do start every film muted, and let only one Work film play sound at a time.",
+      "Do keep every film on the page muted and free of controls; sound and controls belong to the viewer.",
       "Do make every scroll reveal reverse when scrolling back, and give reduced motion the static layout with no pins.",
       "Do use real footage only, cut from the cleared originals by `scripts/cut.mjs`, and encode no size above the source.",
       "Do use each moment of footage and each dish once on the page, and take stills from moments not used as video.",

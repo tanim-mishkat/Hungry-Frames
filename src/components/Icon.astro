@@ -2,7 +2,7 @@
 type Name =
   | 'whatsapp' | 'phone' | 'pause' | 'play' | 'down' | 'up'
   | 'calendar' | 'film' | 'camera' | 'share' | 'pin' | 'video' | 'download' | 'send'
-  | 'sound' | 'sound-off' | 'arrow' | 'prev' | 'next' | 'close' | 'expand';
+  | 'sound' | 'sound-off' | 'arrow' | 'prev' | 'next' | 'close';
 
 interface Props {
   name: Name;
@@ -52,7 +52,6 @@ const paths: Record<Name, string[]> = {
   prev: ['M18.5 5.5v13L9 12z', 'M5.5 5.5v13'],
   next: ['M5.5 5.5v13L15 12z', 'M18.5 5.5v13'],
   close: ['M6 6l12 12', 'M18 6 6 18'],
-  expand: ['M14 4.5h5.5V10', 'M19.5 4.5l-6 6', 'M10 19.5H4.5V14', 'M4.5 19.5l6-6'],
   'sound-off': ['M3.5 9.5h3.2l4.8-4v13l-4.8-4H3.5z', 'M15.5 9.5l5 5', 'M20.5 9.5l-5 5'],
 };
 ---

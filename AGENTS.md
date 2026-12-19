@@ -41,8 +41,8 @@ The owner set these. They hold even when a task seems to need otherwise. If one 
 - **CircleMotion Studio** is a separate name, not part of Hungry Frames, and the owner allows its clips. Prefer moments without its mark. Never blur, clone or paint it out; framing a crop so the mark falls outside is the accepted method.
 - The original footage lives in `_clips/`. It is **never** committed or uploaded: `_clips/` is excluded by both `.gitignore` and `.vercelignore`. Never change that.
 - Web media is cut **only** by `scripts/cut.mjs`, whose recipes are the source of truth, and by `scripts/posters.mjs`. No hand-made exports.
-- Films play only while on screen. Respect `prefers-reduced-motion` and data saver. Keep tap-to-pause (except on the Work films, which open in the viewer, D-51), the keyboard-only "Pause films" control and the Work films' sound buttons working.
-- **Sound:** films autoplay muted. Only the eight Work films carry sound, and only one film may play sound at a time (D-25).
+- Films play only while on screen. Respect `prefers-reduced-motion` and data saver. Keep tap-to-pause (except on the Work films, which open in the viewer, D-51), and the keyboard-only "Pause films" control working.
+- **Sound:** films on the page are always muted and carry no visible controls (D-55). A Work film is heard only in the viewer, which opens with its sound on.
 
 ### Git, deploys and secrets
 - **Push finished work the owner asked for to `main` without asking again** (D-54, a standing go-ahead). A push to `main` deploys to production, so first meet the definition of done below, and check the live site afterwards. Ask first only about work the owner did not ask for, or when a rule here would be broken.
@@ -64,7 +64,7 @@ src/components/Film.astro    A film: responsive poster <picture> plus a lazy <vi
 src/components/Viewer.astro  The full-screen film viewer's markup.
 src/components/Icon.astro    Inline SVG line icons; the `draw` prop lets them draw in.
 src/components/Mark.astro    The logo: a viewfinder with a bitten corner and a recording light (D-28). public/favicon.svg repeats it.
-src/scripts/films.ts         Plays films only on screen; tap-to-pause; the keyboard pause control; one-at-a-time sound.
+src/scripts/films.ts         Plays films only on screen; tap-to-pause; the keyboard pause control.
 src/scripts/viewer.ts        The viewer: opens a pressed Work film full screen; play, next, previous, mute, swipe, keys.
 src/scripts/motion.ts        GSAP (ScrollTrigger, SplitText) and Lenis smooth scroll, shared.
 src/scripts/home.ts          The scroll motion of the sections below the hero.

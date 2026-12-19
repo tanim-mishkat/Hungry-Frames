@@ -10,7 +10,6 @@ colors:
   rose: "#e11d48"
   rose-deep: "#be123c"
   scrim: "rgb(8 8 10 / 0.52)"
-  chip: "rgb(8 8 10 / 0.55)"
   tag: "rgb(11 11 12 / 0.72)"
   thumb: "#3a3a3e"
 typography:
@@ -161,8 +160,6 @@ rounded:
   hairline: "1px"
   focus: "4px"
   control: "8px"
-  chip-face: "18px"
-  chip: "22px"
   pill: "999px"
   round: "50%"
 spacing:
@@ -212,12 +209,6 @@ components:
     typography: "{typography.control}"
     rounded: "{rounded.control}"
     padding: "12px 18px"
-  sound-button:
-    backgroundColor: "{colors.chip}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.chip-face}"
-    height: "36px"
-    padding: "0 9px"
   paused-tag:
     backgroundColor: "{colors.tag}"
     textColor: "{colors.ink}"
@@ -272,7 +263,7 @@ A screening-room palette: two near-blacks, white type at full and reduced streng
 - **Ink Soft** (white at 72%): Secondary lines: the Work intro, the month note off film, menu numbers, arrows and line, footer links and footer line.
 - **Rule** (white at 12%): 1px hairlines between package terms, between menu links, under the solid header, above the footer and its line, and the track of the month ticks. Outline and round buttons use white at 40% for their border.
 - **Scrim** (rgb 8 8 10 at 52%): Laid over the dining-room film so white type reads on any frame. The hero does not use it: there the food stays bright, with light gradients from the same near-black. Both films have bright plates behind the words, so a soft ellipse sits behind the copy too. Portrait: 58% at the top edge, 60% at the foot and a 46% ellipse. Landscape: 42%, 48%, a 40% ellipse and 6% overall. The dining room adds a bottom gradient from rgb 8 8 10 at 50% to clear at 65%.
-- **Chip** (rgb 8 8 10 at 55%): The dark face of the sound and open buttons. The viewer's controls use 60%.
+- **Control face** (rgb 8 8 10 at 60%): The dark face of the viewer's controls.
 - **Tag** (Ground at 72%): The "Paused" tag on a held film.
 - **Thumb** (#3a3a3e): The scrollbar thumb, on a Ground track.
 
@@ -333,11 +324,11 @@ The system is flat; depth comes from film, scrims and one tonal band, not from s
 - **Text over film** (`0 0 12px rgb(0 0 0 / 0.4), 0 2px 36px rgb(0 0 0 / 0.5)` on the hero headline, a tighter triple halo of 3px, 10px and 26px at 85 to 90% on the hero offer line, `0 2px 24px rgb(0 0 0 / 0.35)` on Why copy, `0 0 3px rgb(0 0 0 / 0.6), 0 1px 12px rgb(0 0 0 / 0.6)` on the transparent header, `0 1px 12px rgb(0 0 0 / 0.5)` on the scroll cue): Soft legibility halos for white type over moving footage. Removed once the header turns solid, and from buttons.
 - **Mark and menu halo** (`drop-shadow(0 1px 10px rgb(0 0 0 / 0.35))` on the header mark, `0 1px 10px rgb(0 0 0 / 0.35)` on the menu button's lines): The same halo for the non-text header pieces, only while the header is transparent.
 
-**The Scrim Not Shadow Rule.** Type over film reads because of a scrim or gradient and a soft halo, never because of a panel, card or blur behind it. Use the lightest scrim that keeps the type at 4.5:1, or 3:1 for large type; the hero's is the lightest. The only dark faces on film are the small controls that sit on a frame: the sound button, the open button, the viewer's controls on phones and the "Paused" tag.
+**The Scrim Not Shadow Rule.** Type over film reads because of a scrim or gradient and a soft halo, never because of a panel, card or blur behind it. Use the lightest scrim that keeps the type at 4.5:1, or 3:1 for large type; the hero's is the lightest. The only dark faces on film are the viewer's controls on phones and the "Paused" tag. The Work films show no controls on the page.
 
 ## Shapes
 
-Films and photos are square-cornered rectangles: full-bleed in the hero and Why section, each film's own shape in the Work bento and contact, 4:5 for the package photos. Text buttons and the keyboard controls use an 8px radius; the focus ring uses 4px. Icon-only buttons are 44px circles. Controls on film are rounded: the sound button's 44px target (22px radius) around a 36px dark face (18px radius), and the fully rounded "Paused" tag. The equaliser bars and menu lines carry a 1px radius. Borders are 1px only: Rule-coloured hairlines between content, white at 40% on outline and round buttons.
+Films and photos are square-cornered rectangles: full-bleed in the hero and Why section, each film's own shape in the Work bento and contact, 4:5 for the package photos. Text buttons and the keyboard controls use an 8px radius; the focus ring uses 4px. Icon-only buttons are 44px circles. The "Paused" tag is fully rounded. The menu lines carry a 1px radius. Borders are 1px only: Rule-coloured hairlines between content, white at 40% on outline and round buttons.
 
 The mark is drawn in a 64-unit square: four filled corner brackets with 4-unit outer corners, the top-right one bitten by three scallops, and a 6.5-unit recording light at top left. The favicon is the mark at 87.5% on a Ground square with a 14-unit radius.
 
@@ -372,17 +363,11 @@ A poster first, video second. Each film is a Band-coloured frame holding a `<pic
 - **Keyboard control:** a "Pause films" / "Play films" button with `aria-pressed`, shown only on focus at the top-left with the skip link (white fill, Ground text, 12px 18px padding). There is no visible films toggle.
 
 ### Film viewer
-Pressing a Work film opens it full screen in a `<dialog>` on the Ground colour, looped, with its sound on. An open button covers each Work film; its 36px Chip face (18px expand icon) sits 10px from the bottom-right corner, level with the sound button's face.
+Pressing a Work film opens it full screen in a `<dialog>` on the Ground colour, looped, with its sound on. An invisible button covers each Work film, so nothing sits on the picture; it shows only its focus ring, 4px inside the edge.
 - **Film:** shown whole, as large as the screen allows but never above its own pixels on larger screens. The page's own films stop while it is open.
 - **Controls:** the count ("2 / 8"), Previous, a 64px white Play or Pause, Next, and Mute at the foot; Close at the top right. The rest are 52px circles, 44px under 360px wide. On phones and short screens they lie over the film on a soft gradient; from 700px wide and 560px tall they sit under it on Band.
 - **Also:** a press on the film pauses it, a sideways swipe or the arrow keys change film (in the order shown on screen), and Escape or a press beside the film closes. Muting lasts until the viewer closes. Focus returns to the film that was pressed.
 - **Motion:** a 0.3s fade in; none under reduced motion.
-
-### Sound button
-On the eight Work films only, 6px from the bottom-left corner. Films autoplay muted; pressing the button plays that film with sound and mutes every other video first, so only one film is ever heard. A film falls silent when it leaves the screen, is paused, or the tab is hidden.
-- **Shape:** a 44px target around a 36px Chip face with 18px icons; while sound is on, three 2px equaliser bars (10px tall) appear beside the icon and pulse (0.6s to 1s); they stay still under reduced motion.
-- **Label and state:** a fixed label, "Sound: <caption>", with `aria-pressed` carrying on or off.
-- **Hover screens:** 60% opacity until the film is hovered, the button focused, or sound is on (0.3s). Touch screens always show it in full.
 
 ### Package terms
 Five Title-size lines, each led by a 1.1em line icon (calendar, film, camera, share, pin), 20px top and bottom, between Rule hairlines with a closing rule. With motion, each rule draws across from the left, its icon draws in and its line rises.
@@ -410,7 +395,7 @@ GSAP (ScrollTrigger, SplitText) and Lenis smooth scrolling share one ticker, set
 - **Do** set everything in Inter at 400, 600 or 800, with 800 headlines tracked to -0.035em.
 - **Do** keep films and photos square-cornered, text buttons 56px with an 8px radius, and icon-only buttons 44px circles.
 - **Do** show a poster first and play a film only while it is on screen; respect reduced motion, data saver, tap-to-pause and the keyboard "Pause films" control.
-- **Do** start every film muted, and let only one Work film play sound at a time.
+- **Do** keep every film on the page muted and free of controls; sound and controls belong to the viewer.
 - **Do** make every scroll reveal reverse when scrolling back, and give reduced motion the static layout with no pins.
 - **Do** show only our own footage as work, cut from the cleared originals by `scripts/cut.mjs`, and encode no size above the source. Free stock may sit behind the month steps, in black and white, and in the phone hero.
 - **Do** use each moment of footage and each dish once on the page, and take stills from moments not used as video.

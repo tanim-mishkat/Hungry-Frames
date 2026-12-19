@@ -107,7 +107,7 @@ Sixteen stills beside the package terms, in page order. Every photo is 4:5 and i
 - The sound comes from the same original. It runs **unbroken from the first part's start** for the film's length, so it does not jump at the picture's cuts. It is slowed to match any speed change (cherry-lift, 0.8×) and faded for 80 ms at the loop ends.
 - It is levelled to −18 LUFS, so the films play at about the same loudness (mean −19 to −22 dB). AAC at 128 kb/s, stereo.
 - **Music rights are settled (D-41).** If a film's sound names a business, re-cut that film without `audio: true`.
-- Work captions are no longer shown on the page. They remain in `src/data/site.ts` as screen-reader text and as the sound button's name, and still describe the food only.
+- Work captions are no longer shown on the page. They remain in `src/data/site.ts` as screen-reader text and as the open button's name, and still describe the food only.
 
 ## Dishes already on the page
 

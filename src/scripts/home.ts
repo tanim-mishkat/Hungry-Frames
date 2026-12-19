@@ -104,7 +104,7 @@ function workScene(phone: boolean) {
   const later = films.filter((f) => !inView.includes(f));
   const far = Math.max(1, ...inView.map((f) => away(f).d));
 
-  // Off-stage cells stay out of the tab order (their sound buttons) until their film arrives.
+  // Off-stage cells stay out of the tab order (their open buttons) until their film arrives.
   const cells = films.map((f) => f.closest('li')).filter((li): li is HTMLLIElement => li !== null);
   const cellOf = (film: HTMLElement) => film.closest('li');
   const arrive = (film: HTMLElement) => ({

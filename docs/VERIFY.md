@@ -37,7 +37,7 @@ For each width:
 | Phone menu (< 700 px) | The button opens the sheet with a growing circle; focus moves to "Work"; the page behind does not scroll. Escape, the X, a link, or the logo close it, and focus returns to the button. Widening to 700 px or more closes it. Nothing overflows at 320 px. |
 | Work | Chilli prawns fills the screen, then pulls back into the 8-film bento. No visible captions. Only films on screen play. |
 | Film viewer | Tapping a Work film opens it full screen with its sound on; it does not pause it. Pause, Next, Previous, Mute and Close all work, and so do a tap on the film, a swipe, the arrow keys, Space and Escape. The films on the page stop behind it. After closing, the page has not moved and no film is heard. A tap beside the film only closes it; it never presses the page underneath. |
-| Sound | Each Work film has a sound button. Pressing one unmutes only that film; pressing another mutes the first. Pausing, scrolling it off screen, or switching tabs mutes it and resets the button. Test with real clicks, not script clicks. |
+| Sound | No film on the page has a button on it or is ever heard. A Work film opens in the viewer with its sound on. Test with real clicks, not script clicks. |
 | Package | At 1024 px and wider, with a window at least 800 px tall, the copy sticks while the 16 photos scroll. From 700 px the photos sit in 3 columns of 5, 6 and 5, laid like bricks; on phones, in 2 columns of 8. |
 | How a month works | 4 steps, each over its own black and white film, then "Then we do it again next month." In the pinned scene only the visible step's film plays. On wide screens the pinned scene must rest on **one whole step** wherever you stop, after a fast fling, and after a nav jump. Read each `.month-step`'s computed `clip-path`: exactly one is `inset(0%)`. |
 | Only restaurants… | The dining-room film plays behind the text, and the text is readable. |
@@ -160,7 +160,7 @@ Exactly one value should be `inset(0%)` (fully shown). Every other value should 
 
 **Only restaurants:** at 1440 and 1024, scroll through the pin. The heading and its line appear only as the frame finishes opening, and are complete at the end of the pin and after it.
 
-**Sound (real clicks only):** press a Work film's sound button. Only that video should have `muted === false`. Press another: the first mutes. Press it again: no video is unmuted, and the films keep playing. Then switch tabs, or scroll the film off screen, and it mutes.
+**Sound (real clicks only):** press a Work film. The viewer's video has `muted === false` and every film on the page is paused and muted. Close it: the page films play again, all muted.
 
 **Console:** collect `console` errors and `pageerror` events in every context. Expect none.
 
