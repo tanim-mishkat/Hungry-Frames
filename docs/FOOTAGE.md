@@ -8,7 +8,7 @@ Every original clip, every placement on the page, and what is still free to use.
 - **No business names here or anywhere beside footage.** Describe the food. The originals are referred to by number.
 - `scripts/cut.mjs` is the source of truth. If this ledger and the script disagree, the script wins: fix the ledger.
 
-Last checked against `scripts/cut.mjs` and `src/data/site.ts` on 2026-12-19 (branch `feat/stills-and-step-films`).
+Last checked against `scripts/cut.mjs` and `src/data/site.ts` on 2026-12-19 (branch `feat/bright-phone-hero`).
 
 ## Originals
 
@@ -19,7 +19,7 @@ They live in `_clips/` on the owner's machine only. They are never committed or 
 | 01 | `restaurant` | 1920×1080 (16:9) | 71.1 s | Kitchen and plating, dim sum, dining room, prep line | |
 | 02 | `plates` | 1080×1350 (4:5) | 35.1 s | Chilli prawns, bao | |
 | 03 | `dumplings` | 720×900 (4:5) | 25.6 s | Black dumplings dusted with gold | |
-| 04 | `valentine` | 1080×1920 (9:16) | 32.9 s | Lamb shank | |
+| 04 | `valentine` | 1080×1920 (9:16) | 32.9 s | Pink dumplings, raised glasses | The lamb shank (10.85–15.2) was the phone hero until D-53 |
 | 05 | `chef` | 720×1280 (9:16) | 22.4 s | Torch on vine tomatoes, scallops | CircleMotion Studio mark at the foot of the frame. Crops `[720,900,0,140]` stop above it. |
 | 06 | `steakhouse` | 720×1280 (9:16) | 40.7 s | Cocktails, grill | |
 | 07 | `bakery` | 1280×720 (16:9) | 80.8 s | Cinnamon rolls, espresso, latte | |
@@ -40,7 +40,7 @@ Times are seconds in the original. Crop is `[w, h, x, y]` in source pixels. Outp
 | Where | File | From | Parts (s) | Crop | Output | Dishes and moments |
 |---|---|---|---|---|---|---|
 | Hero, landscape screens | `hero-wide` | 01 | 37.97–39.5, 39.58–40.85, 52.1–53.55, 36.0–37.9 | — | 1920×1080, crf 27 | Wok in flames, vegetables tipped onto a plate, warm sauce poured over a chocolate dome, sauce piped onto a black plate |
-| Hero, portrait screens | `hero-tall` | 04 | 10.85–15.2 | — | 1080×1920, crf 27 | Lamb shank |
+| Hero, portrait screens | `hero-tall` | stock | 0.1–1.75 (12171), 2.5–4.15 (3084), 0.25–1.9 (100348), 6.3–7.95 (4860) | 12171 whole; 1215×2160 at 1200,0; 1000,0; 620,0 | 1080×1920, crf 28, 24 fps | Parmesan falling on spaghetti and meatballs, a fork breaking an egg yolk beside pink onions, cheese falling on a salad, honey on pancakes with berries |
 | Work 1 | `grill` | 06 | 18.64–19.2, 19.28–20.04, 22.2–23.04, 23.12–24.12, 25.48–26.4 | — | 720×1280 | Salt on steaks, flames over skewers, sauce over steak, lamb chops, a steak being cut |
 | Work 2 | `cocktails` | 06 | 1.0–2.08, 2.16–2.8, 10.12–11.08 | — | 720×1280 | Smoke cloche lifted off a red cocktail, a row of cocktails, a martini pour |
 | Work 3 | `dim-sum` | 01 | 40.9–42.35, 42.42–43.55 | 864×1080 at 528,0 | 864×1080 | Bamboo steamer set down and opened on dim sum |
@@ -62,13 +62,17 @@ Times are seconds in the original. Crop is `[w, h, x, y]` in source pixels. Outp
 
 ### Stock
 
-Free stock sits behind the month steps only (D-49). It shows the process and is never presented as our work. The files live in `_clips/stock/`, so they are not in the repo.
+Free stock sits behind the month steps (D-49) and in the phone hero (D-53). It is never presented as our work, and never used in Work or the photos. The files live in `_clips/stock/`, so they are not in the repo.
 
 | File | Source | Licence, checked 2026-12-19 |
 |---|---|---|
 | `mixkit-44076.mp4` | [Mixkit 44076](https://mixkit.co/free-stock-video/close-shot-on-a-dslr-camera-44076/) | Mixkit Stock Video Free License |
 | `mixkit-50610.mp4` | [Mixkit 50610](https://mixkit.co/free-stock-video/computer-screen-view-of-the-work-on-a-video-editing-50610/) | Mixkit Stock Video Free License |
 | `mixkit-4915.mp4` | [Mixkit 4915](https://mixkit.co/free-stock-video/hands-of-a-person-typing-on-a-cell-phone-4915/) | Mixkit Stock Video Free License |
+| `mixkit-12171.mp4` | [Mixkit 12171](https://mixkit.co/free-stock-video/serving-parmesan-cheese-in-spaghetti-bolognese-close-up-engraving-12171/) | Mixkit Stock Video Free License |
+| `mixkit-3084.mp4` | [Mixkit 3084](https://mixkit.co/free-stock-video/cutlery-breaking-an-egg-in-a-ramen-bowl-3084/) | Mixkit Stock Video Free License |
+| `mixkit-100348.mp4` | [Mixkit 100348](https://mixkit.co/free-stock-video/parmesan-cheese-sprinkled-in-slow-motion-over-a-green-delicious-salad-100348/) | Mixkit Stock Video Free License |
+| `mixkit-4860.mp4` | [Mixkit 4860](https://mixkit.co/free-stock-video/plate-with-a-tower-of-hot-cakes-for-breakfast-4860/) | Mixkit Stock Video Free License |
 
 **Check the licence on each clip's own page.** Some Mixkit clips carry the *Restricted* License, which does not cover commercial use. The unused files in `_clips/stock/` are left from earlier versions of the page.
 
@@ -107,7 +111,7 @@ Sixteen stills beside the package terms, in page order. Every photo is 4:5 and i
 
 ## Dishes already on the page
 
-Do not add another moment of any of these: vegetables from the wok, chocolate dome, sauce piped on a black plate, lamb shank, steak, skewers, lamb chops, cocktails (smoke cloche, row, martini, golden with smoke), dim sum, cherry cake, chilli prawns, black gold dumplings, cinnamon rolls, torched vine tomatoes on steak, the dining room, bao, pink dumplings, raised red glasses, cocoa dessert, beef with peppers, salt in a pan, glazed wings, small burgers, scallops, salmon, flower salad, red wine pour, latte, espresso, blueberry cheesecake, the heart cake.
+Do not add another moment of any of these: vegetables from the wok, chocolate dome, sauce piped on a black plate, spaghetti with meatballs, the egg bowl, the cheese salad, pancakes, steak, skewers, lamb chops, cocktails (smoke cloche, row, martini, golden with smoke), dim sum, cherry cake, chilli prawns, black gold dumplings, cinnamon rolls, torched vine tomatoes on steak, the dining room, bao, pink dumplings, raised red glasses, cocoa dessert, beef with peppers, salt in a pan, glazed wings, small burgers, scallops, salmon, flower salad, red wine pour, latte, espresso, blueberry cheesecake, the heart cake.
 
 **Accepted near-repeats,** each a different dish or drink:
 - three bamboo steamers: dim sum (01), bao (02) and the pink dumplings (04)
@@ -115,8 +119,9 @@ Do not add another moment of any of these: vegetables from the wok, chocolate do
 - smoke over two different cocktails (06 and 01)
 - salt over steaks (06) and into a pan (05)
 - the dining room (01): the film and the We visit step show different parts of it
+- the cheese salad (phone hero) and the flower salad (06), two different dishes
 
-**Left out on purpose:** three of the sixteen stills from `d1ad3b2` (the chocolate dome, the lamb shank and the bao) already play as films here. `cocoa`, `glasses` and `dumplings` take their places.
+**Left out on purpose:** three of the sixteen stills from `d1ad3b2` (the chocolate dome, the lamb shank and the bao) played as films here when the set was chosen. The lamb shank no longer does (D-53), so it is free again. `cocoa`, `glasses` and `dumplings` take their places.
 
 ## Free to use
 
@@ -126,7 +131,7 @@ Rough free spans (unchecked for content):
 - **01:** 0–18.6, 22.83–27.8, 30.4–36.0, 43.55–49.0 (the prep line at 47.9–48.9 is free again), 55.5–71.1
 - **02:** 0–5.8, 12.88–35.1
 - **03:** 2.4–12.4, 16.5–25.6. Mostly more gold dumplings: a repeat.
-- **04:** 0–8.5, 17.0–32.9
+- **04:** 0–8.5, 10.85–15.2 (the lamb shank, dark), 17.0–32.9. Text and a business name appear at 0–4 and from 24.5: keep them out.
 - **05:** 0.5–5.3, 7.6–11.0, 14.0–22.4. Mind the mark at the foot of the frame.
 - **06:** 2.8–10.12, 11.08–18.64, 26.4–40.7 (the wine still is at 0.92, the flower salad at 21.02)
 - **07:** 0–14.4, 15.5–16.1, 17.25–19.5 (the knife's engraving is legible at 18.0–19.0), 20.64–80.8 except the frames at 45.32 and 52.61. **Business signage, a branded cup and branded plate rims** appear at 0–4, 21–23, 27–29 and 30–43: keep them out.
@@ -138,7 +143,7 @@ Rough free spans (unchecked for content):
 
 These files are gone. Do not revive them without checking for overlap:
 - Films `salt-grill` and `steak-sauce`: their moments are now inside `grill`.
-- Film `lamb-shank`: the lamb shank is now `hero-tall`.
+- Film `lamb-shank`: the lamb shank then became `hero-tall`, until D-53.
 - Photo `smoked-cocktail`: it repeated the smoke cloche in `cocktails`.
 - Photos `wine-pour` and `celebration-cake`: dropped as off-brief or murky.
 

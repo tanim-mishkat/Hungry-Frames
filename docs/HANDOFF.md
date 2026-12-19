@@ -2,10 +2,10 @@
 
 Where the project stands, what changed last and what to do next. Read [AGENTS.md](../AGENTS.md) first for the rules. **Update the "Last session" block before you stop.**
 
-## State (2026-12-19, film viewer and lighter hero)
+## State (2026-12-19, brighter phone hero)
 
 - **Live:** https://hungry-frames.vercel.app serves the newest commit on `main`. No custom domain yet.
-- **The page** is the one from `c5a5cd3` (D-47) with the current offer (D-48), sixteen better stills beside the package (D-50) and a film behind each month step (D-49). Pressing a Work film opens it full screen with player controls (D-51), and the hero film is brighter (D-52). `revert/pre-chatgpt-review`, `feat/stills-and-step-films` and `feat/film-viewer` are merged and finished.
+- **The page** is the one from `c5a5cd3` (D-47) with the current offer (D-48), sixteen better stills beside the package (D-50) and a film behind each month step (D-49). Pressing a Work film opens it full screen with player controls (D-51), and the hero film is brighter (D-52). On phones the hero is four short shots of free food stock (D-53). `revert/pre-chatgpt-review`, `feat/stills-and-step-films` and `feat/film-viewer` are merged and finished.
 - **The undone work is safe** in Git: `6399489` to `d1ad3b2` on `main`.
 - **Waiting on the owner:** T-13 (real phones), T-14 (logo), and decisions T-07, T-09 and T-16.
 
@@ -17,7 +17,7 @@ Where the project stands, what changed last and what to do next. Read [AGENTS.md
 |---|---|---|
 | Header | **Logo** (`Mark.astro`) and the "Hungry Frames" wordmark. The nav (Work, Package, How it works, Contact) shows from 700 px. Under 700 px a menu button opens the phone menu. Clear over the hero; solid once "See the work" reaches it. | — |
 | Phone menu (< 700 px) | Full-screen sheet that opens as a circle growing from the button and closes in reverse. Links 01–04 on hairline rules with arrows, then WhatsApp, Call and the footer line. Escape, the X and any link close it; the page behind is `inert` and does not scroll. | — |
-| Hero | **"Salt, Camera, Action."** · "One shoot a month. A full month of content." · WhatsApp button · "See the work" cue. The owner's favourite; only its overlay was lightened, at the owner's ask. | `hero-wide` on landscape screens, `hero-tall` on portrait |
+| Hero | **"Salt, Camera, Action."** · "One shoot a month. A full month of content." · WhatsApp button · "See the work" cue. The owner's favourite; the owner asked for the lighter overlay and the new phone film. | `hero-wide` on landscape screens, `hero-tall` on portrait |
 | Work (`#work`) | "Work" plus one line. Chilli prawns fills the screen, then pulls back into a bento of all 8 films. **No visible captions**; they are screen-reader text. **Each film has a sound button, and opens full screen when pressed** (`Viewer.astro`, `viewer.ts`). | grill, cocktails, dim-sum, cherry-lift, chilli-prawns, gold-dumplings, frosting, torch |
 | Package (`#package`) | "The monthly package". Five terms with line icons, "Message us for pricing". The terms stick beside a wall of photos on wide screens. | 16 photos |
 | How a month works (`#month`) | We visit · We film · We deliver · We post, each with an icon. Each sits over its own black and white film. Wide screens show one step at a time, full screen and pinned; phones and short screens get four cards. Then "Then we do it again next month." | `step-visit` (ours); `step-film`, `step-deliver`, `step-post` (free stock) |
@@ -30,9 +30,15 @@ Every film, photo and source moment is listed in [FOOTAGE.md](FOOTAGE.md). Its "
 
 ## Last session
 
-**2026-12-19 · Claude Code (Opus 5.5) · `feat/film-viewer`, merged and pushed to `main` with the owner's go-ahead**
+**2026-12-19 · Claude Code (Opus 5.5) · `feat/bright-phone-hero`, waiting for the owner's go-ahead to push**
 
-The owner asked for two things after the previous push.
+1. **Phone hero (D-53):** `hero-tall` is now pasta, egg, salad and pancakes, 1.65 s each, instead of one dark shot of the lamb shank. Free Mixkit stock, at the owner's ask. Licences are in FOOTAGE.md.
+2. **`cut.mjs`:** a part can name its own original and crop, and a film can set `fps`.
+3. **Overlay on portrait screens:** stronger behind the header, the words and the cue, because the film is twice as bright. The result is about 60% brighter than before. The cue is full white with the offer line's shadow, on every screen.
+4. **Checked:** contrast at eight upright sizes from 320 to 820 px and six landscape ones; every frame of the film; tap-to-pause; blocked autoplay; the page at four widths and with reduced motion. No console errors. **Not checked:** real phones (T-13).
+5. The phone film is 1.4 MB, up from 0.5 MB. The poster still shows first.
+
+**Earlier the same day (`feat/film-viewer`, live as `914d485`):**
 
 1. **Film viewer (D-51):** pressing a Work film opens it full screen with its sound on. Pause, Next, Previous, Mute and Close, plus a swipe, the arrow keys, Space and Escape. The films outside Work keep tap-to-pause.
 2. **Lighter hero (D-52):** gradients only where text sits, instead of one flat 52% scrim. Contrast was measured around each letter, at 24 moments of the loop. This also settles T-01 and T-03.

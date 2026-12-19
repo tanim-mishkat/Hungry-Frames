@@ -32,7 +32,7 @@ For each width:
 
 | Area | What to check |
 |---|---|
-| Hero | The film plays. On portrait screens it is `hero-tall`, the lamb shank. The headline and offer line are readable on every frame. The WhatsApp button and the "See the work" cue sit inside the first screen. |
+| Hero | The film plays. On portrait screens it is `hero-tall`: pasta, egg, salad, pancakes. The headline and offer line are readable on every frame. The WhatsApp button and the "See the work" cue sit inside the first screen. |
 | Header | The logo and wordmark. It is clear over the hero, and solid (`.is-solid`) once the hero has passed, including right after a jump to `#work`. Under 700 px it shows the logo, the wordmark and the menu button. A nav link lands its section right under the header, not one header-height lower. |
 | Phone menu (< 700 px) | The button opens the sheet with a growing circle; focus moves to "Work"; the page behind does not scroll. Escape, the X, a link, or the logo close it, and focus returns to the button. Widening to 700 px or more closes it. Nothing overflows at 320 px. |
 | Work | Chilli prawns fills the screen, then pulls back into the 8-film bento. No visible captions. Only films on screen play. |

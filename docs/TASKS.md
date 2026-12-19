@@ -26,6 +26,7 @@ The work queue. **A claim is the lock.** Before you start, put your name or agen
 
 | ID | Task | Done by · date | Result |
 |---|---|---|---|
+| T-31 | A brighter phone hero: four short shots instead of one dark one (D-53). `media` | Claude Code · 2026-12-19 | Branch `feat/bright-phone-hero`. Lowest contrast over 24 moments at eight upright sizes: headline 4.3:1 and wordmark 3.3:1 (need 3), offer line 4.6:1, cue 4.7:1, nav 6.1:1 (need 4.5). |
 | T-29 | Pressing a Work film opens it full screen with player controls (D-51). | Claude Code · 2026-12-19 | Branch `feat/film-viewer`, merged and pushed to `main` with the owner's go-ahead. |
 | T-30 | A lighter hero that keeps its text contrast (D-52). | Claude Code · 2026-12-19 | Same branch. |
 | T-01 | Hero offer line contrast. | Claude Code · 2026-12-19 | Same branch, with D-52: 4.6:1 at worst, from 1024 to 1920 px. |

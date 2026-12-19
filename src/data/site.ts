@@ -13,7 +13,7 @@ export const messages = {
 };
 
 // Raise this when a film, poster or photo changes under the same name: /clips/ is cached for a week.
-const mediaVersion = 4;
+const mediaVersion = 5;
 export const mediaUrl = (path: string) => `/${path}?v=${mediaVersion}`;
 
 export interface Clip {
@@ -31,8 +31,8 @@ const clip = (file: string, width: number, height: number, alt: string, caption 
 // Films cut by scripts/cut.mjs. Each moment and each dish appears once on the page.
 export const hero = {
   // One poster shows at a time, so both carry the same description.
-  wide: clip('hero-wide', 1920, 1080, 'Dishes being cooked, plated and served in a restaurant'),
-  tall: clip('hero-tall', 1080, 1920, 'Dishes being cooked, plated and served in a restaurant'),
+  wide: clip('hero-wide', 1920, 1080, 'Dishes being cooked, plated and finished by hand'),
+  tall: clip('hero-tall', 1080, 1920, 'Dishes being cooked, plated and finished by hand'),
 };
 
 export const work: Clip[] = [

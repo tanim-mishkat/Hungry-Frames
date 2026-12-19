@@ -255,7 +255,7 @@ The build rejects the half-finished version of this genre: murky stock reels, lo
 - A code-drawn viewfinder mark with a rose recording light.
 - Full-bleed films and square-cornered frames; no cards.
 - Scroll-driven motion (GSAP and Lenis) that reverses on the way back and switches off under reduced motion.
-- The food is always our own footage, each moment once, never upscaled. Stock shows only the process, in black and white.
+- The food is our own footage, each moment once, never upscaled. The phone hero is the one exception: four bright shots of free food stock. Other stock shows only the process, in black and white.
 
 ## Colors
 
@@ -268,10 +268,10 @@ A screening-room palette: two near-blacks, white type at full and reduced streng
 ### Neutral
 - **Ground** (#0b0b0c): Page background, the solid header, the menu sheet, the favicon tile, behind each package photo, the text on the keyboard controls, and the browser `theme-color`.
 - **Band** (#151517): The package section's background and the placeholder behind every film before its poster paints. The only tonal step on the page.
-- **Ink** (#ffffff): Headlines, body, the mark's brackets, focus rings, the keyboard controls' fill and the hover fill of outline and round buttons. Hero lede and Why copy sit at 90% white; the scroll cue at 86%.
+- **Ink** (#ffffff): Headlines, body, the mark's brackets, focus rings, the keyboard controls' fill and the hover fill of outline and round buttons. Hero lede and Why copy sit at 90% white; the hero's scroll cue is full white.
 - **Ink Soft** (white at 72%): Secondary lines: the Work intro, the month note off film, menu numbers, arrows and line, footer links and footer line.
 - **Rule** (white at 12%): 1px hairlines between package terms, between menu links, under the solid header, above the footer and its line, and the track of the month ticks. Outline and round buttons use white at 40% for their border.
-- **Scrim** (rgb 8 8 10 at 52%): Laid over the dining-room film so white type reads on any frame. The hero does not use it: there the food stays bright, with light gradients from the same near-black. Portrait: 25% at the top edge and 35% at the foot, both fading to clear. Landscape, where flames and a white plate pass behind the words: 42% and 48%, a soft 40% ellipse behind the copy and 6% overall. The dining room adds a bottom gradient from rgb 8 8 10 at 50% to clear at 65%.
+- **Scrim** (rgb 8 8 10 at 52%): Laid over the dining-room film so white type reads on any frame. The hero does not use it: there the food stays bright, with light gradients from the same near-black. Both films have bright plates behind the words, so a soft ellipse sits behind the copy too. Portrait: 58% at the top edge, 60% at the foot and a 46% ellipse. Landscape: 42%, 48%, a 40% ellipse and 6% overall. The dining room adds a bottom gradient from rgb 8 8 10 at 50% to clear at 65%.
 - **Chip** (rgb 8 8 10 at 55%): The dark face of the sound and open buttons. The viewer's controls use 60%.
 - **Tag** (Ground at 72%): The "Paused" tag on a held film.
 - **Thumb** (#3a3a3e): The scrollbar thumb, on a Ground track.
@@ -412,7 +412,7 @@ GSAP (ScrollTrigger, SplitText) and Lenis smooth scrolling share one ticker, set
 - **Do** show a poster first and play a film only while it is on screen; respect reduced motion, data saver, tap-to-pause and the keyboard "Pause films" control.
 - **Do** start every film muted, and let only one Work film play sound at a time.
 - **Do** make every scroll reveal reverse when scrolling back, and give reduced motion the static layout with no pins.
-- **Do** show only our own footage as work, cut from the cleared originals by `scripts/cut.mjs`, and encode no size above the source. Free stock may sit behind the month steps, in black and white.
+- **Do** show only our own footage as work, cut from the cleared originals by `scripts/cut.mjs`, and encode no size above the source. Free stock may sit behind the month steps, in black and white, and in the phone hero.
 - **Do** use each moment of footage and each dish once on the page, and take stills from moments not used as video.
 - **Do** frame crops to exclude the CircleMotion mark.
 
@@ -422,7 +422,7 @@ GSAP (ScrollTrigger, SplitText) and Lenis smooth scrolling share one ticker, set
 - **Don't** use 01 to 04 numbering outside a real ordered sequence (the menu and the steps), and never as a label above a heading.
 - **Don't** upscale any film, poster or photo.
 - **Don't** repeat a clip, a moment or a dish anywhere on the page.
-- **Don't** use stock in Work, the photos, the hero or contact.
+- **Don't** use stock in Work, the photos, the wide hero or contact.
 - **Don't** name the businesses filmed or show their logos.
 - **Don't** blur or paint out the CircleMotion mark.
 - **Don't** put type over film without a scrim or gradient, and don't darken the hero film more than its type needs.
