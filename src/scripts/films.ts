@@ -107,7 +107,8 @@ for (const film of films) {
   film.addEventListener('click', (event) => {
     // The sound button sits on the film; pressing it never pauses the film.
     if ((event.target as Element).closest('[data-sound]')) return;
-    choice.set(film, !wantsPlay(film));
+    // Judge by the video itself: when the browser has blocked autoplay, the first tap must start it.
+    choice.set(film, film.querySelector('video')?.paused ?? false);
     sync(film);
   });
   film.querySelector('[data-sound]')?.addEventListener('click', () => toggleSound(film));

@@ -17,11 +17,18 @@ const src = {
   cakes: '_clips/08 AQMydrus0uT7DfPzlD3f 1080x1920.mov',
   cherry: '_clips/Cake.mp4',
   hearts: '_clips/Cake 1.mp4',
+  // Free stock for the step films only, never shown as our work. Sources and licences: docs/FOOTAGE.md.
+  lens: '_clips/stock/mixkit-44076.mp4',
+  grading: '_clips/stock/mixkit-50610.mp4',
+  handset: '_clips/stock/mixkit-4915.mp4',
 };
 
 // parts: [start, end] seconds in the original. crop: [w, h, x, y] in source pixels.
+// look: ffmpeg filters that grade the picture.
 // audio: keep the original sound (the Work films, which play it only when a visitor turns it on).
 // Crops on 'chef' stop above the logo at the foot of its frames; on 'hearts' they sit between its text and logo.
+// The step films are black and white, so colour on the page comes only from the food.
+const mono = 'hue=s=0';
 const films = [
   { name: 'hero-wide', from: 'restaurant', size: [1920, 1080], crf: 27, poster: 0.5,
     parts: [[37.97, 39.5], [39.58, 40.85], [52.1, 53.55], [36.0, 37.9]] },
@@ -41,22 +48,46 @@ const films = [
     parts: [[0.3, 2.4], [12.4, 16.5]] },
   // Skips 18.0–19.0, where a maker's name engraved on the palette knife can be read.
   { name: 'frosting', from: 'bakery', audio: true, size: [576, 720], crop: [576, 720, 352, 0], poster: 0.6,
-    parts: [[14.3, 15.5], [16.0, 17.25], [19.5, 20.64]] },
+    // Skips one frame at 15.16 with a green cast.
+    parts: [[14.44, 15.15], [15.19, 15.5], [16.16, 17.38], [19.5, 20.64]] },
   { name: 'torch', from: 'chef', audio: true, size: [720, 900], crop: [720, 900, 0, 140], poster: 1.6,
     parts: [[5.3, 6.38], [6.5, 7.6]] },
   { name: 'dining-room', from: 'restaurant', size: [1920, 1080], crf: 28, poster: 0.4,
     parts: [[18.6, 20.74], [20.8, 21.78], [21.84, 22.83]] },
   { name: 'bao', from: 'plates', size: [1080, 1350], poster: 1.0,
-    parts: [[10.28, 12.88]] },
+    parts: [[10.36, 12.88]] },
+  { name: 'step-visit', from: 'restaurant', size: [1920, 1080], crf: 30, look: mono, poster: 0.4,
+    parts: [[27.8, 30.4]] },
+  // Cropped to the lens, and ends before the camera's brand comes into frame.
+  { name: 'step-film', from: 'lens', size: [1920, 1080], crop: [2304, 1296, 1536, 480], crf: 30, look: `${mono},eq=contrast=1.1:brightness=0.02`, poster: 0.4,
+    parts: [[0.1, 3.7]] },
+  // Cropped to the controls, so no dish of someone else's shows, and ends before a menu opens.
+  { name: 'step-deliver', from: 'grading', size: [1920, 1080], crop: [1920, 1080, 1920, 1000], crf: 30, look: mono, poster: 0.4,
+    parts: [[2.6, 5.6]] },
+  { name: 'step-post', from: 'handset', size: [1920, 1080], crf: 30, look: mono, poster: 0.4,
+    parts: [[1.0, 5.0]] },
 ];
 
+// Sixteen stills, 4:5, from moments and dishes the films do not show. look finishes a frame as a photograph.
+const crisp = 'unsharp=5:5:0.5';
 const photos = [
-  { name: 'scallops', from: 'chef', at: 12.0, crop: [720, 900, 0, 140] },
-  { name: 'latte-pour', from: 'bakery', at: 52.4, crop: [576, 720, 360, 0] },
-  { name: 'cheesecake', from: 'cakes', at: 9.8, crop: [1080, 1350, 0, 570] },
-  { name: 'heart-cake', from: 'hearts', at: 4.55, crop: [576, 720, 72, 420] },
-  { name: 'espresso', from: 'bakery', at: 45.9, crop: [576, 720, 400, 0] },
-  { name: 'prep-line', from: 'restaurant', at: 48.6, crop: [864, 1080, 528, 0] },
+  { name: 'dumplings', from: 'valentine', at: 8.8, crop: [1080, 1350, 0, 130], look: crisp },
+  { name: 'glasses', from: 'valentine', at: 16.8, crop: [1080, 1350, 0, 400], look: crisp },
+  { name: 'cocoa', from: 'restaurant', at: 49.3, crop: [864, 1080, 560, 0], look: crisp },
+  { name: 'smoke', from: 'restaurant', at: 55.251, crop: [864, 1080, 230, 0], look: crisp },
+  { name: 'beef', from: 'restaurant', at: 51.892, crop: [720, 900, 690, 180], look: `eq=contrast=1.06:brightness=-0.03:saturation=0.95,${crisp}` },
+  { name: 'salt', from: 'chef', at: 0.2, crop: [720, 900, 0, 140], look: crisp },
+  { name: 'wings', from: 'chef', at: 13.1, crop: [720, 900, 0, 140], look: crisp },
+  { name: 'burgers', from: 'chef', at: 11.25, crop: [720, 900, 0, 140], look: crisp },
+  { name: 'scallops', from: 'chef', at: 12.117, crop: [720, 900, 0, 140], look: crisp },
+  { name: 'salmon', from: 'chef', at: 13.533, crop: [720, 900, 0, 140], look: crisp },
+  { name: 'flowers', from: 'steakhouse', at: 21.02, crop: [720, 900, 0, 300], look: crisp },
+  // Starts below the crest on the bottle's neck.
+  { name: 'wine', from: 'steakhouse', at: 0.92, crop: [720, 900, 0, 370], look: crisp },
+  { name: 'latte', from: 'bakery', at: 52.61, crop: [576, 720, 400, 0], look: crisp },
+  { name: 'espresso', from: 'bakery', at: 45.32, crop: [576, 720, 400, 0], look: crisp },
+  { name: 'blueberry', from: 'cakes', at: 9.91, crop: [1080, 1350, 0, 570], look: crisp },
+  { name: 'hearts', from: 'hearts', at: 4.6, crop: [576, 720, 72, 420], look: crisp },
 ];
 
 // Pass names to cut only those, e.g. `node scripts/cut.mjs torch scallops`.
@@ -65,15 +96,16 @@ const wanted = ({ name }) => !only.size || only.has(name);
 
 const ff = (args, opts) => execFileSync('ffmpeg', ['-nostdin', '-v', 'error', '-y', ...args], opts);
 const cropFilter = (c) => (c ? `crop=${c.join(':')},` : '');
+const lookFilter = (look) => (look ? `${look},` : '');
 const out = (path) => `${root}public/${path}`;
 
 mkdirSync(out('clips'), { recursive: true });
 mkdirSync(out('photos'), { recursive: true });
 
-for (const { name, from, size: [w, h], crop, parts, speed = 1, crf = 26, poster, audio = false } of films.filter(wanted)) {
+for (const { name, from, size: [w, h], crop, parts, speed = 1, crf = 26, look, poster, audio = false } of films.filter(wanted)) {
   const inputs = parts.flatMap(([a, b]) => ['-ss', String(a), '-t', (b - a).toFixed(3), '-i', `${root}${src[from]}`]);
   const chains = parts.map((_, i) =>
-    `[${i}:v]${cropFilter(crop)}scale=${w}:${h}:flags=lanczos,setpts=PTS/${speed},setsar=1,format=yuv420p[v${i}]`);
+    `[${i}:v]${cropFilter(crop)}scale=${w}:${h}:flags=lanczos,${lookFilter(look)}setpts=PTS/${speed},setsar=1,format=yuv420p[v${i}]`);
   // Sound runs on unbroken from the first part for the film's length, so music never jumps at the
   // picture's cuts; it is slowed to match, faded at the loop ends and levelled across the films.
   const total = parts.reduce((sum, [a, b]) => sum + b - a, 0);
@@ -85,7 +117,8 @@ for (const { name, from, size: [w, h], crop, parts, speed = 1, crf = 26, poster,
   const file = out(`clips/${name}.mp4`);
   ff([...inputs, '-filter_complex', [...chains, ...sound, joined].join(';'), '-map', '[out]',
     ...(audio ? ['-map', '[aout]', '-c:a', 'aac', '-b:a', '128k'] : ['-an']),
-    '-c:v', 'libx264', '-preset', 'slow', '-crf', String(crf), '-profile:v', 'high',
+    // Four reference frames keep 1080p at level 4.0. The preset's five make it 5.0, above many phone decoders.
+    '-c:v', 'libx264', '-preset', 'slow', '-refs', '4', '-crf', String(crf), '-profile:v', 'high',
     '-maxrate', '6M', '-bufsize', '12M',
     '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709',
     '-movflags', '+faststart', '-metadata', `comment=Cut from ${src[from].slice(7)}`, file]);
@@ -93,11 +126,11 @@ for (const { name, from, size: [w, h], crop, parts, speed = 1, crf = 26, poster,
   console.log(`clips/${name}.mp4`);
 }
 
-for (const { name, from, at, crop } of photos.filter(wanted)) {
+for (const { name, from, at, crop, look } of photos.filter(wanted)) {
   const frame = ff(['-ss', String(at), '-i', `${root}${src[from]}`, '-frames:v', '1',
-    '-vf', `${cropFilter(crop)}format=rgb24`, '-c:v', 'png', '-f', 'image2pipe', '-'], { maxBuffer: 64 * 1024 * 1024 });
+    '-vf', `${cropFilter(crop)}${lookFilter(look)}format=rgb24`, '-c:v', 'png', '-f', 'image2pipe', '-'], { maxBuffer: 64 * 1024 * 1024 });
   const exif = { IFD0: { ImageDescription: `Frame from ${src[from].slice(7)} at ${at}s, filmed by Hungry Frames` } };
-  for (const width of [360, Math.min(720, crop[0])]) {
+  for (const width of [480, Math.min(960, crop[0])]) {
     await sharp(frame).resize(width).webp({ quality: 80 }).withExif(exif).toFile(out(`photos/${name}-${width}.webp`));
   }
   console.log(`photos/${name}`);

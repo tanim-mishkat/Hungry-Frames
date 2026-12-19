@@ -196,11 +196,14 @@ function packageScene(desktop: boolean) {
 
   const photos = one('.pkg-photos', section);
   if (!photos) return;
-  const travel = desktop ? [40, 120] : [16, 48];
-  all('.pkg-photo-col', photos).forEach((col, i) => {
-    const y = travel[i] ?? 0;
+  // Photos sharing a left edge form a column: two on phones, three above.
+  const tiles = all('li', photos);
+  const lefts = [...new Set(tiles.map((tile) => tile.offsetLeft))].sort((a, b) => a - b);
+  const travel = lefts.length === 2 ? [12, 36] : desktop ? [56, 16, 88] : [32, 12, 52];
+  lefts.forEach((left, col) => {
+    const y = travel[col] ?? 0;
     gsap.fromTo(
-      col,
+      tiles.filter((tile) => tile.offsetLeft === left),
       { y },
       { y: -y, ease: 'none', scrollTrigger: { trigger: photos, start: 'top bottom', end: 'bottom top', scrub: true } },
     );
@@ -211,9 +214,9 @@ function packageScene(desktop: boolean) {
 }
 
 // Wide screens: a pinned scene showing one step at a time. Crossing a step's share of the pin plays
-// the change in full (one wipe edge sweeps the last step out and the next in, the icon draws, the
+// the change in full (one wipe edge sweeps the last film and word out and the next in, the icon draws, the
 // ticks follow), and crossing back plays it the other way, so any scroll stop rests on a whole step.
-// Phones: a static list of large words, each wiping in as it arrives.
+// Phones: a list of film cards, each wiping in as it arrives. films.ts plays only the steps a wipe has uncovered.
 function monthScene(wide: boolean) {
   const section = one('#month');
   if (!section) return;
@@ -267,7 +270,7 @@ function monthScene(wide: boolean) {
   });
 
   // The first step lands as the scene arrives.
-  draw(wipe([...items[0].children], fromLeft, section, 'top 40%', { duration: 1.4, stagger: 0.1 }), items[0], 0.2);
+  draw(wipe(all('.month-label > *', items[0]), fromLeft, section, 'top 40%', { duration: 1.4, stagger: 0.1 }), items[0], 0.2);
 
   // The step tweens start from scroll callbacks, outside the media context, so clear them here.
   return () => {

@@ -1,5 +1,5 @@
 ---
-import type { Clip } from '../data/site';
+import { mediaUrl, type Clip } from '../data/site';
 import Icon from './Icon.astro';
 
 interface Props {
@@ -17,7 +17,7 @@ const { clip, sizes, portrait, priority = false, sound = false, class: className
 const srcset = (c: Clip) =>
   [480, 720, 1080, 1920]
     .filter((w) => w <= c.width)
-    .map((w) => `/clips/posters/${c.file}-${w}.webp ${w}w`)
+    .map((w) => `${mediaUrl(`clips/posters/${c.file}-${w}.webp`)} ${w}w`)
     .join(', ');
 ---
 
@@ -25,7 +25,7 @@ const srcset = (c: Clip) =>
   <picture>
     {portrait && <source media="(orientation: portrait)" srcset={srcset(portrait)} sizes={sizes} />}
     <img
-      src={`/clips/${clip.file}.jpg`}
+      src={mediaUrl(`clips/${clip.file}.jpg`)}
       srcset={srcset(clip)}
       sizes={sizes}
       width={clip.width}
@@ -37,8 +37,8 @@ const srcset = (c: Clip) =>
     />
   </picture>
   <video
-    data-src={`/clips/${clip.file}.mp4`}
-    data-src-portrait={portrait && `/clips/${portrait.file}.mp4`}
+    data-src={mediaUrl(`clips/${clip.file}.mp4`)}
+    data-src-portrait={portrait && mediaUrl(`clips/${portrait.file}.mp4`)}
     muted
     loop
     playsinline

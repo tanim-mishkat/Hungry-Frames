@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import '../styles/home.css';
 import Film from '../components/Film.astro';
 import Icon from '../components/Icon.astro';
-import { contact, contactFilm, copy, diningRoom, messages, photos, whatsappLink, work, type Clip } from '../data/site';
+import { contact, contactFilm, copy, diningRoom, mediaUrl, messages, photos, stepFilms, whatsappLink, work, type Clip } from '../data/site';
 
 // Work bento. Cells in a band share one frame height, so each width follows its film's shape.
 // order: position on phones, where both bands become one two-column grid. wide: full width on phones.
@@ -46,8 +46,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
 const termIcons = ['calendar', 'film', 'camera', 'share', 'pin'] as const;
 const stepIcons = ['pin', 'video', 'download', 'send'] as const;
-// Photo masonry: two columns that move at different speeds.
-const columns = [0, 1].map((col) => photos.filter((_, i) => i % 2 === col));
 ---
 
 <Base>
@@ -96,26 +94,21 @@ const columns = [0, 1].map((col) => photos.filter((_, i) => i % 2 === col));
           <a class="button outline" href={whatsappLink(messages.pricing)}>{copy.pricing}</a>
         </div>
       </div>
-      <div class="pkg-photos" role="group" aria-label="Photos">
-        {columns.map((column) => (
-          <ul class="pkg-photo-col" role="list">
-            {column.map(({ file, width, alt }) => (
-              <li>
-                <img
-                  src={`/photos/${file}-360.webp`}
-                  srcset={`/photos/${file}-360.webp 360w, /photos/${file}-${width}.webp ${width}w`}
-                  sizes="(min-width: 1024px) min(26vw, 368px), 46vw"
-                  width="360"
-                  height="450"
-                  alt={alt}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </li>
-            ))}
-          </ul>
+      <ul class="pkg-photos" role="list" aria-label="Photos">
+        {photos.map(({ file, width, alt }) => (
+          <li>
+            <img
+              src={mediaUrl(`photos/${file}-480.webp`)}
+              srcset={`${mediaUrl(`photos/${file}-480.webp`)} 480w, ${mediaUrl(`photos/${file}-${width}.webp`)} ${width}w`}
+              sizes="(min-width: 1024px) min(17vw, 240px), (min-width: 700px) 30vw, 44vw"
+              width="480"
+              height="600"
+              alt={alt}
+              loading="lazy"
+            />
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   </section>
 
@@ -125,9 +118,12 @@ const columns = [0, 1].map((col) => photos.filter((_, i) => i % 2 === col));
       <ol class="month-steps" role="list">
         {copy.steps.map((step, i) => (
           <li class="month-step">
-            <span class="month-num" aria-hidden="true">{pad(i + 1)}</span>
-            <Icon name={stepIcons[i]} draw class="month-icon" />
-            <span class="month-word">{step}</span>
+            <Film clip={stepFilms[i]} class="month-film" sizes="(min-width: 700px) min(100vw, 1920px), 92vw" />
+            <div class="month-label wrap">
+              <span class="month-num" aria-hidden="true">{pad(i + 1)}</span>
+              <Icon name={stepIcons[i]} draw class="month-icon" />
+              <span class="month-word">{step}</span>
+            </div>
           </li>
         ))}
       </ol>

@@ -2,10 +2,10 @@
 
 Where the project stands, what changed last and what to do next. Read [AGENTS.md](../AGENTS.md) first for the rules. **Update the "Last session" block before you stop.**
 
-## State (2026-12-19, reverted to the version before the ChatGPT audit)
+## State (2026-12-19, reverted page with better stills and step films)
 
 - **Live:** https://hungry-frames.vercel.app serves the newest commit on `main`. No custom domain yet.
-- **The page** is the one from `c5a5cd3` (D-47) with the current offer in the package section (D-48). `revert/pre-chatgpt-review` was fast-forward merged and is finished.
+- **The page** is the one from `c5a5cd3` (D-47) with the current offer (D-48), sixteen better stills beside the package (D-50) and a film behind each month step (D-49). `revert/pre-chatgpt-review` and `feat/stills-and-step-films` are merged and finished.
 - **The undone work is safe** in Git: `6399489` to `d1ad3b2` on `main`.
 - **Waiting on the owner:** T-13 (real phones), T-14 (logo), and decisions T-07, T-09 and T-16.
 
@@ -19,8 +19,8 @@ Where the project stands, what changed last and what to do next. Read [AGENTS.md
 | Phone menu (< 700 px) | Full-screen sheet that opens as a circle growing from the button and closes in reverse. Links 01–04 on hairline rules with arrows, then WhatsApp, Call and the footer line. Escape, the X and any link close it; the page behind is `inert` and does not scroll. | — |
 | Hero | **"Salt, Camera, Action."** · "One shoot a month. A full month of content." · WhatsApp button · "See the work" cue. Unchanged: the owner's favourite. | `hero-wide` on landscape screens, `hero-tall` on portrait |
 | Work (`#work`) | "Work" plus one line. Chilli prawns fills the screen, then pulls back into a bento of all 8 films. **No visible captions**; they are screen-reader text. **Each film has a sound button.** | grill, cocktails, dim-sum, cherry-lift, chilli-prawns, gold-dumplings, frosting, torch |
-| Package (`#package`) | "The monthly package". Five terms with line icons, "Message us for pricing". The terms stick beside a photo masonry on wide screens. | 6 photos |
-| How a month works (`#month`) | We visit · We film · We deliver · We post, each with an icon. Wide screens show one giant word at a time, pinned; phones and short screens get a list. Then "Then we do it again next month." | — |
+| Package (`#package`) | "The monthly package". Five terms with line icons, "Message us for pricing". The terms stick beside a wall of photos on wide screens. | 16 photos |
+| How a month works (`#month`) | We visit · We film · We deliver · We post, each with an icon. Each sits over its own black and white film. Wide screens show one step at a time, full screen and pinned; phones and short screens get four cards. Then "Then we do it again next month." | `step-visit` (ours); `step-film`, `step-deliver`, `step-post` (free stock) |
 | Only restaurants, cafes and hospitality | A card that opens to full bleed as you scroll | `dining-room` |
 | Contact (`#contact`) | "Start with one shoot." WhatsApp and Call (07305 769100) | `bao` |
 | Footer | Logo and wordmark lockup, the four links (2×2 on phones), round WhatsApp, Call and Back to top buttons, "Food video and photos for London restaurants · © year" | — |
@@ -30,25 +30,28 @@ Every film, photo and source moment is listed in [FOOTAGE.md](FOOTAGE.md). Its "
 
 ## Last session
 
-**2026-12-19 · Claude Code (Opus 5.5) · `revert/pre-chatgpt-review` → `main`**
+**2026-12-19 · Claude Code (Opus 5.5) · `feat/stills-and-step-films` → `main`**
 
-The owner asked to "revert back to the pre chatgpt review version". The ChatGPT audit came in on 2026-12-18 and became `6399489`, so the target is the commit before it, `c5a5cd3`.
+The owner asked to fix the two looping films, to use the sixteen better stills from the undone version, and allowed premium stock video.
 
-1. **Restored from `c5a5cd3`:** `src/`, `public/`, `scripts/`, `vercel.json`, `.impeccable/`, DESIGN.md, FOOTAGE.md, VERIFY.md, AUDIT.md and CLAUDE.md. It is a new commit; no history was rewritten.
-2. **Kept current:** PRODUCT.md, because the old one names businesses beside their footage and has the old offer. Its "Look" section still describes the undone page; only the owner may change it. DECISIONS.md and TASKS.md keep their history.
-3. **Came back with the old page:**
-   - a stray frame that flashes as `bao` and `frosting` loop (T-25)
-   - hero offer-line contrast (T-01)
-4. **Then the offer** (D-48): the owner agreed to correct it before going live. Five lines instead of four, no add-on line, a new meta description.
-5. **Pushed to `main`** with the owner's go-ahead.
-6. **Checked:** a clean build, and scroll-through captures at 390, 768, 1024 and 1440 px: no console errors, failed requests, broken images or sideways scroll. **Not checked again:** sound, the phone menu, reduced motion, real phones.
+1. **Loops (T-25):** `bao` and `frosting` no longer flash a stray frame. `frosting` also had two stray frames at its second join and a green one in the middle; those are gone too.
+2. **Stills (D-50):** sixteen replace six. Three of the old set already play as films here, so unused moments took their places.
+3. **Step films (D-49):** each month step wipes in with its own film. Three are free stock, black and white. Only the visible one plays.
+4. **Copy:** the Work line now ends "We filmed every one." The old line, "We filmed everything on this page", stopped being true.
+5. **Media URLs carry a version** (`mediaVersion` in `site.ts`), so returning visitors get re-cut files at once. It starts at 4, because the undone version used up to 3.
+6. **Hero film on the owner's phone (T-28):** it started, then most likely froze. The 1080p films are re-encoded for phone decoders, and a tap now starts a film the phone has blocked. Not confirmed on the phone yet.
+7. **Reviewed** by `impeccable-finish-reviewer`; all five fixes applied.
+8. **Checked:** a clean build; captures at 390, 768, 1024 and 1440 px, plus 2560, a tall tablet and laptop windows 560 and 600 px tall; contrast over the moving step films (worst 4.1:1 on the title, 4.7:1 on small text); pausing, fast scrolling, resizing, reduced motion, and all eight sound buttons. No console errors. **Not checked:** real phones (T-13).
+
+Before this, the same day: the page went back to `c5a5cd3` (D-47) and took the current offer (D-48). PRODUCT.md's "Look" section still describes the undone page; only the owner may change it.
 
 ## Next steps (in order)
 
-1. **T-25:** re-cut the two looping films.
-2. **T-13:** check on a real iPhone (Safari) and an Android phone.
-3. **T-14, owner:** approve the logo, or ask for another round.
-4. T-01, T-03 and T-15, then decisions T-07, T-09 and T-16.
+1. **T-28, owner:** does the hero film now play on your phone?
+2. **T-13:** check on a real iPhone (Safari) and an Android phone. Watch that only the visible month step plays.
+3. **T-18, owner:** footage of the team at work would replace the stock.
+4. **T-14, owner:** approve the logo, or ask for another round.
+5. T-01, T-03 and T-15, then decisions T-07, T-09 and T-16.
 
 ## Environment
 
@@ -100,4 +103,5 @@ The owner asked to "revert back to the pre chatgpt review version". The ChatGPT 
 - **Tweens started in scroll callbacks** sit outside the `gsap.matchMedia` context and are not reverted with it. Clean them up yourself in the scene's cleanup, as `monthScene` does.
 - **Same element in two timelines:** reversing one timeline while another changes the same property leaves mixed states (two month steps showing at once). Tween each element straight to its target with `overwrite: true` instead.
 - **Clip 07 (bakery) carries branding:** the business's signage, a branded cup and branded plate rims, plus a maker's name engraved on a palette knife. FOOTAGE.md lists the spans to avoid.
-- **Films are cached for a week** (`vercel.json`), and their URLs carry no version. Re-cut a film under the same name and returning visitors keep the old one for up to seven days. `6399489` has a fix to copy: `clipUrl` and `mediaVersion`.
+- **Films and posters are cached for a week** (`vercel.json`). Re-cut one under the same name and returning visitors keep the old file, unless you raise `mediaVersion` in `site.ts`.
+- **Stray frames at cuts:** a part that starts or ends on the edge of a shot picks up a frame of its neighbour. The middle of a shot can carry a bad frame too, so step through every frame.

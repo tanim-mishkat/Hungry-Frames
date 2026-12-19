@@ -343,7 +343,7 @@
       {
         "name": "month-scene",
         "value": "pin, scrub 1, +=260%, power3.inOut",
-        "purpose": "One step at a time, wiped left to right; ticks fill."
+        "purpose": "One step at a time, film and word wiped left to right together; ticks fill. Only the visible film plays."
       },
       {
         "name": "why-open",

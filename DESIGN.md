@@ -70,7 +70,7 @@ typography:
     letterSpacing: "-0.035em"
   step-scene:
     fontFamily: "Inter, system-ui, sans-serif"
-    fontSize: "min(16.5vw, 30svh, 15rem)"
+    fontSize: "min(16.5vw, 26svh, 15rem)"
     fontWeight: 800
     lineHeight: 0.92
     letterSpacing: "-0.035em"
@@ -173,7 +173,7 @@ spacing:
   header-wide: "88px"
   column-gap: "24px"
   bento-gap: "clamp(10px, 1.2vw, 16px)"
-  photo-gap: "clamp(12px, 2vw, 24px)"
+  photo-gap: "clamp(10px, 1.4vw, 18px)"
   split-gap: "clamp(56px, 8vw, 96px)"
   footer-top: "clamp(64px, 9vw, 128px)"
 components:
@@ -245,7 +245,7 @@ components:
 
 The lights are down and the food is on the screen. Every surface is near-black so that colour comes only from the footage: steak fire, cocktail amber, cherry glaze, teal bowls. The type is one family, Inter, used loud and short: 800-weight headlines with tight tracking, 600-weight supporting lines, nothing longer than it needs to be. The brand is a viewfinder: four white corner brackets, one with a bite out of it, and a rose-red recording light. The page earns its place through finish and motion, not decoration: posters that are already beautiful before the video plays, films that only run while on screen, scroll scenes that move the footage rather than ornament it, and one rose-red button that is always the next step.
 
-Structure is a single scroll. A full-bleed hero film under a scrim; Work, where the lead film zooms back into a bento of eight films; the monthly package on the lifted band, with sticky terms beside a photo masonry; How a month works, one giant word at a time; Only restaurants, a dining-room film that opens from a card to full bleed; Contact; and a footer built around the mark. Bands alternate between the ground and a barely lighter band colour; hairline white rules and line icons do the rest. There are no cards, no panels and no decoration.
+Structure is a single scroll. A full-bleed hero film under a scrim; Work, where the lead film zooms back into a bento of eight films; the monthly package on the lifted band, with sticky terms beside a wall of sixteen photos; How a month works, one giant word at a time, each over its own black and white film; Only restaurants, a dining-room film that opens from a card to full bleed; Contact; and a footer built around the mark. Bands alternate between the ground and a barely lighter band colour; hairline white rules and line icons do the rest. There are no cards, no panels and no decoration.
 
 The build rejects the half-finished version of this genre: murky stock reels, long copy, and grids of the same clip repeated.
 
@@ -255,7 +255,7 @@ The build rejects the half-finished version of this genre: murky stock reels, lo
 - A code-drawn viewfinder mark with a rose recording light.
 - Full-bleed films and square-cornered frames; no cards.
 - Scroll-driven motion (GSAP and Lenis) that reverses on the way back and switches off under reduced motion.
-- Real footage only, each moment once, never upscaled.
+- The food is always our own footage, each moment once, never upscaled. Stock shows only the process, in black and white.
 
 ## Colors
 
@@ -269,7 +269,7 @@ A screening-room palette: two near-blacks, white type at full and reduced streng
 - **Ground** (#0b0b0c): Page background, the solid header, the menu sheet, the favicon tile, behind each package photo, the text on the keyboard controls, and the browser `theme-color`.
 - **Band** (#151517): The package section's background and the placeholder behind every film before its poster paints. The only tonal step on the page.
 - **Ink** (#ffffff): Headlines, body, the mark's brackets, focus rings, the keyboard controls' fill and the hover fill of outline and round buttons. Hero lede and Why copy sit at 90% white; the scroll cue at 86%.
-- **Ink Soft** (white at 72%): Secondary lines: the Work intro, the month note and step numbers, menu numbers, arrows and line, footer links and footer line.
+- **Ink Soft** (white at 72%): Secondary lines: the Work intro, the month note off film, menu numbers, arrows and line, footer links and footer line.
 - **Rule** (white at 12%): 1px hairlines between package terms, between menu links, under the solid header, above the footer and its line, and the track of the month ticks. Outline and round buttons use white at 40% for their border.
 - **Scrim** (rgb 8 8 10 at 52%): Laid over the hero and dining-room films so white type reads on any frame. The dining room adds a bottom gradient from rgb 8 8 10 at 50% to clear at 65%.
 - **Chip** (rgb 8 8 10 at 55%): The dark face of the sound button.
@@ -292,7 +292,7 @@ A screening-room palette: two near-blacks, white type at full and reduced streng
 - **Headline Why** (800, 40px to 88px, line-height 0.98): The Only restaurants heading over film, held to 13ch.
 - **Headline** (800, 36px to 64px, line-height 1.02, -0.035em): The default `h2`: The monthly package and How a month works. All headings use `text-wrap: balance`.
 - **Footer Word** (800, 32px to 96px, line-height 1): The footer wordmark.
-- **Step** (800, line-height 0.92, no wrapping): The four verbs of How a month works. As a list, 44px to 192px (40px to 64px on phones); in the pinned scene, `min(16.5vw, 30svh, 15rem)` so "We deliver" stays inside the column.
+- **Step** (800, line-height 0.92, no wrapping): The four verbs of How a month works. On cards, 40px to 76px (40px to 64px on phones); in the pinned scene, `min(16.5vw, 26svh, 15rem)` so "We deliver" stays inside the column.
 - **Menu Link** (800, 40px to 52px, line-height 1.05): The phone menu's four links.
 - **Title** (600, 22px to 30px, line-height 1.2, -0.02em): The package terms.
 - **Note** (600, 20px to 28px, -0.015em): The month note, in Ink Soft.
@@ -314,8 +314,8 @@ A single scroll in one centred container (`min(100% - 2 × gutter, 1320px)`), wi
 
 - **Hero:** 100svh (min 560px), content centred in a grid; the scroll cue sits 28px from the foot.
 - **Work:** a stage at least the screen height below the header. A bento of two bands with gaps of 10px to 16px: band one holds the heading and intro, grill, the lead chilli prawns film and gold dumplings; band two holds five films. Every frame in a band shares one height, and each cell grows by its film's width over height, so every film keeps its own shape. Captions are screen-reader text only. Tablets (700px to 1023px) give the heading its own row and wrap band two after three films. Phones make one two-column grid, with the lead film and cherry lift full width.
-- **Package:** on the band. From 1024px, copy spans 5 columns and photos 7, with 56px to 96px between them when stacked. The photos are a two-column masonry of 4:5 stills (gaps 12px to 24px), the second column dropped 64px to 180px. From 1024px wide and 800px tall the copy is sticky (header + 48px).
-- **How a month works:** a list of steps (number, line icon, word). With motion on a screen at least 700px wide and 560px tall it becomes a pinned 100svh scene: the title, one step at a time in one cell, then four progress ticks (2px, 8px apart) and the note.
+- **Package:** on the band. From 1024px, copy spans 5 columns and photos 7, with 56px to 96px between them when stacked. The photos are sixteen 4:5 stills (gaps 10px to 18px). From 700px they sit in three columns of 5, 6 and 5, laid like bricks: the outer two drop by half a photo. On phones, two columns of eight, the second dropped 48px. From 1024px wide and 800px tall the copy is sticky (header + 48px).
+- **How a month works:** four 16:9 film cards (two by two from 700px), each with its number, line icon and word at the foot. With motion on a screen at least 700px wide and 560px tall it becomes a pinned scene, `min(100svh, 1080px)` tall: one step at a time fills the screen, never larger than its film's 1920×1080 (on taller windows the scene is 1080px tall), with the title, four progress ticks (2px, 8px apart) and the note on top.
 - **Only restaurants:** full-bleed film, `min(100svh, 1080px)` tall, min 560px, the media never wider than 1920px. Copy is anchored bottom-left in the container.
 - **Contact:** heading and buttons stack above the bao film; from 1024px the copy takes columns 1 to 6 and the film columns 8 to 12, right-aligned. The film is never wider than its own pixels at the 1.15 reveal scale, and never taller than the screen.
 - **Footer:** the mark and wordmark, then a wrapping row (nav left; WhatsApp, Call and Back to top right), then the footer line above a rule. Top padding 64px to 128px; the bottom clears the safe area.
@@ -381,7 +381,7 @@ On the eight Work films only, 6px from the bottom-left corner. Films autoplay mu
 Five Title-size lines, each led by a 1.1em line icon (calendar, film, camera, share, pin), 20px top and bottom, between Rule hairlines with a closing rule. With motion, each rule draws across from the left, its icon draws in and its line rises.
 
 ### Steps
-Four 800-weight verbs, each with its number and a line icon (pin, video, download, send) at 0.5em (0.42em on phones). In the pinned scene (2.8 screen heights), the pin is split into equal shares, one per step. Crossing a share plays the change in full, 0.9s: one wipe edge sweeps left to right, revealing the next step (number, icon and word) behind it as the last one leaves, the icon draws and the tick fills white. Crossing back plays it the other way. Any scroll stop rests on one whole step, never mid-wipe. "Then we do it again next month." rises on the last step. On phones and in the list, each step wipes in from the left as it arrives.
+Four 800-weight verbs, each over a black and white film of that step, with its number and a line icon (pin, video, download, send) at 0.5em. The films sit under the scrim plus a gradient that deepens towards the foot; everything on them is full white. In the pinned scene (2.8 screen heights), the pin is split into equal shares, one per step. Crossing a share plays the change in full, 0.9s: one wipe edge sweeps left to right, revealing the next step (film, number, icon and word) behind it as the last one leaves, the icon draws and the tick fills white. Crossing back plays it the other way. Any scroll stop rests on one whole step, never mid-wipe. "Then we do it again next month." rises on the last step. Only the visible step's film plays. On phones, each card wipes in from the left as it arrives.
 
 ### Phone dock
 A full-width primary button fixed 12px from the sides and the safe-area bottom, under 700px only. It is inert, faded and moved off-screen whenever the hero, contact or footer WhatsApp buttons are visible or the menu is open, and slides back in (0.45s) otherwise. No transition under reduced motion.
@@ -405,7 +405,7 @@ GSAP (ScrollTrigger, SplitText) and Lenis smooth scrolling share one ticker, set
 - **Do** show a poster first and play a film only while it is on screen; respect reduced motion, data saver, tap-to-pause and the keyboard "Pause films" control.
 - **Do** start every film muted, and let only one Work film play sound at a time.
 - **Do** make every scroll reveal reverse when scrolling back, and give reduced motion the static layout with no pins.
-- **Do** use real footage only, cut from the cleared originals by `scripts/cut.mjs`, and encode no size above the source.
+- **Do** show only our own footage as work, cut from the cleared originals by `scripts/cut.mjs`, and encode no size above the source. Free stock may sit behind the month steps, in black and white.
 - **Do** use each moment of footage and each dish once on the page, and take stills from moments not used as video.
 - **Do** frame crops to exclude the CircleMotion mark.
 
@@ -415,6 +415,7 @@ GSAP (ScrollTrigger, SplitText) and Lenis smooth scrolling share one ticker, set
 - **Don't** use 01 to 04 numbering outside a real ordered sequence (the menu and the steps), and never as a label above a heading.
 - **Don't** upscale any film, poster or photo.
 - **Don't** repeat a clip, a moment or a dish anywhere on the page.
+- **Don't** use stock in Work, the photos, the hero or contact.
 - **Don't** name the businesses filmed or show their logos.
 - **Don't** blur or paint out the CircleMotion mark.
 - **Don't** put type over film without the scrim.

@@ -37,7 +37,7 @@ The owner set these. They hold even when a task seems to need otherwise. If one 
 ### Footage and images
 - **No repetitions (binding).** Each moment of footage and each dish appears **once** on the page. Stills come only from moments that are not used as video. Check the ledger in docs/FOOTAGE.md before adding or moving any media.
 - **Never upscale.** Never encode a film, poster or photo larger than its source crop.
-- Real footage only. No AI-generated or stock imagery.
+- All food on the page is our own footage. Free stock is allowed only for the process (cameras, screens, phones), never in Work or the photos (D-49). No AI-generated imagery.
 - **CircleMotion Studio** is a separate name, not part of Hungry Frames, and the owner allows its clips. Prefer moments without its mark. Never blur, clone or paint it out; framing a crop so the mark falls outside is the accepted method.
 - The original footage lives in `_clips/`. It is **never** committed or uploaded: `_clips/` is excluded by both `.gitignore` and `.vercelignore`. Never change that.
 - Web media is cut **only** by `scripts/cut.mjs`, whose recipes are the source of truth, and by `scripts/posters.mjs`. No hand-made exports.
@@ -72,7 +72,7 @@ src/assets/fonts/            Inter variable (latin), self-hosted.
 scripts/cut.mjs              Cuts films, posters and photos from _clips/ originals (needs ffmpeg).
 scripts/posters.mjs          Makes responsive WebP posters from public/clips/*.jpg.
 public/clips/                Web films (.mp4) and poster frames (.jpg). The WebP posters are in posters/.
-public/photos/               Stills (WebP, 360 px and full width).
+public/photos/               Stills (WebP, 480 px and full width).
 PRODUCT.md / DESIGN.md       Product truth and the design system.
 .impeccable/                 Impeccable design-skill state. Its mocks/ and review/ subfolders are ignored by Git.
 .claude/                     Claude Code skill (impeccable) and subagents, shared with the repo.

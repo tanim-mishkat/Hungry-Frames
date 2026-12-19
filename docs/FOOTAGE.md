@@ -8,7 +8,7 @@ Every original clip, every placement on the page, and what is still free to use.
 - **No business names here or anywhere beside footage.** Describe the food. The originals are referred to by number.
 - `scripts/cut.mjs` is the source of truth. If this ledger and the script disagree, the script wins: fix the ledger.
 
-Last checked against `scripts/cut.mjs` and `src/data/site.ts` on 2026-12-18 (branch `feat/motion-variants`). There, chilli prawns, dim sum and bao were re-cut at their full crop size, so the larger grids stay sharp.
+Last checked against `scripts/cut.mjs` and `src/data/site.ts` on 2026-12-19 (branch `feat/stills-and-step-films`).
 
 ## Originals
 
@@ -47,23 +47,55 @@ Times are seconds in the original. Crop is `[w, h, x, y]` in source pixels. Outp
 | Work 4 | `cherry-lift` | cherry | 10.0–13.25 at 0.8× speed | — | 720×1280 | Gold spoon lifting a cherry from a cake |
 | Work 5 | `chilli-prawns` | 02 | 5.8–7.64, 7.75–10.15 | — | 1080×1350 | Coriander on chilli prawns, served in a teal bowl |
 | Work 6 | `gold-dumplings` | 03 | 0.3–2.4, 12.4–16.5 | — | 720×900 | Gold dust on a black dumpling in a spoon, then a row of them |
-| Work 7 | `frosting` | 07 | 14.3–15.5, 16.0–17.25, 19.5–20.64 | 576×720 at 352,0 | 576×720 | Glazed rolls in the oven, the tray pulled out, frosting smoothed on. **Skips 18.0–19.0:** a maker's name engraved on the palette knife can be read there. |
+| Work 7 | `frosting` | 07 | 14.44–15.15, 15.19–15.5, 16.16–17.38, 19.5–20.64 | 576×720 at 352,0 | 576×720 | Glazed rolls in the oven, the tray pulled out, frosting smoothed on. **Skips 15.16**, one frame with a green cast. **Skips 18.0–19.0:** a maker's name engraved on the palette knife can be read there. |
 | Work 8 | `torch` | 05 | 5.3–6.38, 6.5–7.6 | 720×900 at 0,140 | 720×900 | Torch blistering vine tomatoes on a plated steak |
 | "Only restaurants…" section | `dining-room` | 01 | 18.6–20.74, 20.8–21.78, 21.84–22.83 | — | 1920×1080, crf 28 | Dining room under warm pendant lights |
-| Contact | `bao` | 02 | 10.28–12.88 | — | 1080×1350 | Bao in a bamboo basket with steam |
+| Contact | `bao` | 02 | 10.36–12.88 | — | 1080×1350 | Bao in a bamboo basket with steam |
+| Month, We visit | `step-visit` | 01 | 27.8–30.4 | — | 1920×1080, crf 30, black and white | A set table by a round window, tracking past slatted screens. Our own footage. Another part of the restaurant in `dining-room` |
+| Month, We film | `step-film` | stock | 0.1–3.7 | 2304×1296 at 1536,480 | 1920×1080, crf 30, black and white | A camera lens. The crop and the end point keep the camera's brand out |
+| Month, We deliver | `step-deliver` | stock | 2.6–5.6 | 1920×1080 at 1920,1000 | 1920×1080, crf 30, black and white | Colour wheels and a timeline on an editing screen. The crop keeps the dish on that screen out, because it is not our film; a menu opens after 5.69 |
+| Month, We post | `step-post` | stock | 1.0–5.0 | — | 1920×1080, crf 30, black and white | Hands typing on a phone |
 
-### Photos (`public/photos/<name>-360.webp` and `-<full>.webp`)
+**Cut inside the shot, never on its edge.** A part that starts or ends one frame out picks up the neighbouring shot, and a loop flashes it every few seconds. After any cut, step through **every** frame: the ends, each join, and the middle, where an original can carry a bad frame of its own (T-25).
 
-Every photo is 4:5 and is a single frame. Full width is `min(720, crop width)`.
+**Keep 1080p films at H.264 level 4.0** (`-refs 4` in `cut.mjs`). The encoder's default gave 5.0, which many phone decoders do not claim to support.
 
-| Order | File | From | At (s) | Crop | Full width | Subject |
-|---|---|---|---|---|---|---|
-| 1 | `scallops` | 05 | 12.0 | 720×900 at 0,140 | 720 | Tweezers placing a red flower on seared scallops |
-| 2 | `latte-pour` | 07 | 52.4 | 576×720 at 360,0 | 576 | Milk poured into a latte |
-| 3 | `cheesecake` | 08 | 9.8 | 1080×1350 at 0,570 | 720 | Blueberry cheesecake with glossy blue pearls |
-| 4 | `prep-line` | 01 | 48.6 | 864×1080 at 528,0 | 720 | Kitchen prep line of steel trays |
-| 5 | `heart-cake` | hearts | 4.55 | 576×720 at 72,420 | 576 | Purple beaded cake topped with two hearts |
-| 6 | `espresso` | 07 | 45.9 | 576×720 at 400,0 | 576 | Ground coffee in an espresso basket |
+### Stock
+
+Free stock sits behind the month steps only (D-49). It shows the process and is never presented as our work. The files live in `_clips/stock/`, so they are not in the repo.
+
+| File | Source | Licence, checked 2026-12-19 |
+|---|---|---|
+| `mixkit-44076.mp4` | [Mixkit 44076](https://mixkit.co/free-stock-video/close-shot-on-a-dslr-camera-44076/) | Mixkit Stock Video Free License |
+| `mixkit-50610.mp4` | [Mixkit 50610](https://mixkit.co/free-stock-video/computer-screen-view-of-the-work-on-a-video-editing-50610/) | Mixkit Stock Video Free License |
+| `mixkit-4915.mp4` | [Mixkit 4915](https://mixkit.co/free-stock-video/hands-of-a-person-typing-on-a-cell-phone-4915/) | Mixkit Stock Video Free License |
+
+**Check the licence on each clip's own page.** Some Mixkit clips carry the *Restricted* License, which does not cover commercial use. The unused files in `_clips/stock/` are left from earlier versions of the page.
+
+### Photos (`public/photos/<name>-480.webp` and `-<full>.webp`)
+
+Sixteen stills beside the package terms, in page order. Every photo is 4:5 and is a single frame of our own footage. Full width is `min(960, crop width)`. Each is lightly sharpened; `beef` is also graded.
+
+| File | From | At (s) | Crop | Full width | Subject |
+|---|---|---|---|---|---|
+| `smoke` | 01 | 55.251 | 864×1080 at 230,0 | 864 | Smoke rolling off a golden cocktail in a margarita glass |
+| `dumplings` | 04 | 8.8 | 1080×1350 at 0,130 | 960 | Four pink dumplings in a bamboo steamer on red rose petals |
+| `wings` | 05 | 13.1 | 720×900 at 0,140 | 720 | Glazed chicken wings with red chilli and a dark drizzle |
+| `latte` | 07 | 52.61 | 576×720 at 400,0 | 576 | Milk being poured into a latte |
+| `salmon` | 05 | 13.533 | 720×900 at 0,140 | 720 | Crisp salmon with vine tomatoes, broccoli and lime |
+| `glasses` | 04 | 16.8 | 1080×1350 at 0,400 | 960 | Two tall glasses of a deep red drink raised together |
+| `cocoa` | 01 | 49.3 | 864×1080 at 560,0 | 864 | Chocolate sauce piped over a cocoa-dusted dessert |
+| `salt` | 05 | 0.2 | 720×900 at 0,140 | 720 | A gloved hand scattering salt over a hot pan |
+| `hearts` | hearts | 4.6 | 576×720 at 72,420 | 576 | A purple beaded cake topped with hearts |
+| `wine` | 06 | 0.92 | 720×900 at 0,370 | 720 | Red wine being poured into a glass |
+| `scallops` | 05 | 12.117 | 720×900 at 0,140 | 720 | Tweezers placing a red flower on seared scallops with micro herbs |
+| `burgers` | 05 | 11.25 | 720×900 at 0,140 | 720 | Two small burgers in lettuce, held with bamboo picks |
+| `espresso` | 07 | 45.32 | 576×720 at 400,0 | 576 | Freshly ground coffee falling into an espresso basket |
+| `beef` | 01 | 51.892 | 720×900 at 690,180 | 720 | Glazed beef with red and green peppers |
+| `blueberry` | 08 | 9.91 | 1080×1350 at 0,570 | 960 | Glossy blue pearls covering a blueberry cheesecake |
+| `flowers` | 06 | 21.02 | 720×900 at 0,300 | 720 | A plate of bright leaves and edible flowers being served |
+
+`wine` starts below the crest on the bottle's neck. The `chef` crops stop above the CircleMotion mark.
 
 ### Sound
 
@@ -75,25 +107,32 @@ Every photo is 4:5 and is a single frame. Full width is `min(720, crop width)`.
 
 ## Dishes already on the page
 
-Do not add another moment of any of these: vegetables from the wok, chocolate dome, sauce piped on a black plate, lamb shank, steak, skewers, lamb chops, cocktails (smoked, row, martini), dim sum, cherry cake, chilli prawns, black gold dumplings, cinnamon rolls, torched vine tomatoes on steak, the dining room, bao, scallops, latte, blueberry cheesecake, the prep line, the heart cake, espresso.
+Do not add another moment of any of these: vegetables from the wok, chocolate dome, sauce piped on a black plate, lamb shank, steak, skewers, lamb chops, cocktails (smoke cloche, row, martini, golden with smoke), dim sum, cherry cake, chilli prawns, black gold dumplings, cinnamon rolls, torched vine tomatoes on steak, the dining room, bao, pink dumplings, raised red glasses, cocoa dessert, beef with peppers, salt in a pan, glazed wings, small burgers, scallops, salmon, flower salad, red wine pour, latte, espresso, blueberry cheesecake, the heart cake.
 
-**Accepted near-repeat:** two bamboo steamers, the dim sum tile (01) and the bao contact film (02). They are different dishes from different originals, and the reviewer accepted this at ship.
+**Accepted near-repeats,** each a different dish or drink:
+- three bamboo steamers: dim sum (01), bao (02) and the pink dumplings (04)
+- vine tomatoes on the torched steak and on the salmon (05)
+- smoke over two different cocktails (06 and 01)
+- salt over steaks (06) and into a pan (05)
+- the dining room (01): the film and the We visit step show different parts of it
+
+**Left out on purpose:** three of the sixteen stills from `d1ad3b2` (the chocolate dome, the lamb shank and the bao) already play as films here. `cocoa`, `glasses` and `dumplings` take their places.
 
 ## Free to use
 
 Anything outside the ranges above, as long as its **dish** is not already on the page. Check the frames themselves: neighbouring seconds often show the same dish.
 
 Rough free spans (unchecked for content):
-- **01:** 0–18.6, 22.83–36.0, 43.55–48.6 (a still was taken at 48.6), 53.55–71.1
+- **01:** 0–18.6, 22.83–27.8, 30.4–36.0, 43.55–49.0 (the prep line at 47.9–48.9 is free again), 55.5–71.1
 - **02:** 0–5.8, 12.88–35.1
 - **03:** 2.4–12.4, 16.5–25.6. Mostly more gold dumplings: a repeat.
-- **04:** 0–10.85, 15.2–32.9
-- **05:** 0–5.3, 7.6–12.0, 12.0–22.4. Mind the mark at the foot of the frame.
-- **06:** 2.8–10.12, 11.08–18.64, 26.4–40.7
-- **07:** 0–14.3, 15.5–16.0, 17.25–19.5 (the knife's engraving is legible at 18.0–19.0), 20.64–45.9, 45.9–52.4, 52.4–80.8. **Business signage, a branded cup and branded plate rims** appear at 0–4, 21–23, 27–29 and 30–43: keep them out.
-- **08:** everything except the frame at 9.8
+- **04:** 0–8.5, 17.0–32.9
+- **05:** 0.5–5.3, 7.6–11.0, 14.0–22.4. Mind the mark at the foot of the frame.
+- **06:** 2.8–10.12, 11.08–18.64, 26.4–40.7 (the wine still is at 0.92, the flower salad at 21.02)
+- **07:** 0–14.4, 15.5–16.1, 17.25–19.5 (the knife's engraving is legible at 18.0–19.0), 20.64–80.8 except the frames at 45.32 and 52.61. **Business signage, a branded cup and branded plate rims** appear at 0–4, 21–23, 27–29 and 30–43: keep them out.
+- **08:** everything except the frame at 9.91
 - **cherry:** 0–10.0, 13.25–16.4. Same cake: a repeat.
-- **hearts:** everything except the frame at 4.55. Mind the text and mark.
+- **hearts:** everything except the frame at 4.6. Mind the text and mark.
 
 ## Removed in the redesign (`2f43e65`)
 
@@ -113,7 +152,7 @@ These files are gone. Do not revive them without checking for overlap:
    ```
 4. Add or edit the recipe in `scripts/cut.mjs`. Keep `size` at or below the crop. Cut only that item: `node scripts/cut.mjs <name>`.
 5. Rebuild the WebP posters: `npm run posters`. It rebuilds every poster from `public/clips/*.jpg`, and it never deletes. When you remove a film, delete its `.mp4`, `.jpg` and `posters/<name>-*.webp` yourself, and only those.
-6. Update `src/data/site.ts`: the alt text describes what is on screen, and the caption describes the food. No business names.
+6. Update `src/data/site.ts`: raise `mediaVersion` if a file changed under the same name, because browsers keep `/clips/` for a week. The alt text describes what is on screen, and the caption describes the food. No business names.
 7. Update this ledger in the same commit, then verify with [VERIFY.md](VERIFY.md).
 
 **ffmpeg on the owner's machine:** winget installed it, but it is not on PATH. In Git Bash:
@@ -124,5 +163,5 @@ export PATH="$(dirname "$(find "$LOCALAPPDATA/Microsoft/WinGet/Packages" -name f
 
 **Origin marks:**
 - Every film carries `comment=Cut from <original>` in its metadata.
-- Every photo carries its origin and time in EXIF `ImageDescription`.
+- Every photo (all our own) carries its origin and time in EXIF `ImageDescription`.
 - Every WebP poster names its film in EXIF.

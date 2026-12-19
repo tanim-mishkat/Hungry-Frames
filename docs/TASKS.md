@@ -14,7 +14,6 @@ The work queue. **A claim is the lock.** Before you start, put your name or agen
 
 | ID | Task | Type | Status | Claimed by · date · branch | Notes |
 |---|---|---|---|---|---|
-| T-25 | A stray frame flashes each time `bao` and `frosting` loop. | media | open | | Back with D-47. `6399489` fixed it in `scripts/cut.mjs`; take only those two recipes. |
 | T-01 | **[P1]** Lift the hero offer line to AA contrast at about 1000–1260 px wide. It is 3.71:1 on bright frames. | ui | open | | Open again with D-47. AUDIT.md P1. `.hero p` in global.css. Change only the offer line's contrast, then re-run the VERIFY.md sweep at 1024, 1087 and 1280 px. |
 | T-03 | **[P3]** Nav link contrast over the hero is marginal ("How it works", 4.44:1 in 1 of 24 frames at 1440 px). | ui | open | | Open again with D-47. Re-check after T-01. |
 | T-15 | **Motion review** of the scroll scenes (Work zoom, package, month, dining room, footer) with the `impeccable-motion-reviewer` agent. | ui | open | | Open again with D-47. Capture by scrolling (VERIFY.md §8). |
@@ -29,6 +28,9 @@ The work queue. **A claim is the lock.** Before you start, put your name or agen
 
 | ID | Task | Done by · date | Result |
 |---|---|---|---|
+| T-27 | Sixteen better stills beside the package, and a film behind each month step (D-49, D-50). `media` | Claude Code · 2026-12-19 | Branch `feat/stills-and-step-films`, merged and pushed to `main` with the owner's go-ahead. |
+| T-25 | A stray frame flashed each time `bao` and `frosting` looped. `media` | Claude Code · 2026-12-19 | Same branch. Both starts trimmed. `frosting` also lost two stray frames at its second join and one green frame in the middle. Every frame of every film was then compared with its neighbours: clean. |
+| T-28 | The hero film did not play on the owner's Android phone. `media` | Claude Code · 2026-12-19 | Same branch. The phone had started the film (its screenshot matches the frame at 0.6 s), so it probably froze. The seven 1080p films were encoded at H.264 level 5.0; they are now 4.0, with the same picture. A tap also starts a film when the phone has blocked autoplay; before, it marked it "Paused". **The owner still has to confirm on the phone.** |
 | T-24 | Show the current offer on the restored page (D-48). | Claude Code · 2026-12-19 | `site.ts`, `index.astro`, `home.css` and the meta description. Merged and pushed to `main` with the owner's go-ahead. |
 | T-26 | Revert the page to the version before the ChatGPT audit (D-47). | Claude Code · 2026-12-19 | Branch `revert/pre-chatgpt-review`, from `c5a5cd3`. Merged and pushed to `main` with the owner's go-ahead. It undoes the page work in T-17 and T-19 to T-23. |
 | T-23 | A clicked film opens with its sound on, even when the page is muted (D-46). | Claude Code · 2026-12-19 | Branch `fix/viewer-sound`, merged and pushed to `main` with the owner's go-ahead. |
