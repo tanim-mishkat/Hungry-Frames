@@ -12,10 +12,10 @@ npm run build          # must finish with no errors or warnings you introduced
 The page scripts are plain TypeScript, and `astro build` does not type-check them. Check them like this (it fetches TypeScript into the npm cache once):
 
 ```bash
-npx --yes -p typescript@5 tsc --noEmit --strict --skipLibCheck --target es2022 --module esnext --moduleResolution bundler --lib es2022,dom,dom.iterable --types vite/client src/scripts/*.ts
+npx --yes -p typescript@5 tsc --noEmit --strict --target es2022 --module esnext --moduleResolution bundler --lib es2022,dom,dom.iterable --types vite/client src/scripts/*.ts
 ```
 
-Last result: clean on all scripts (2026-12-18).
+Last result: clean on all six scripts (TypeScript 5.9.3, 2026-12-18).
 
 ## 2. Look at it
 
@@ -26,56 +26,93 @@ npm run preview        # serves dist/ at http://localhost:4321
 Check about **390, 768, 1024 and 1440 px** wide.
 - **Chrome** will not shrink a window below about 500 px. For 390 px, use DevTools device mode or a headless browser.
 - **Smooth scrolling:** with motion on, Lenis drives the scroll, and a script's `scrollTo` lands at once. Under reduced motion, CSS `scroll-behavior: smooth` applies instead. Set `document.documentElement.style.scrollBehavior = 'auto'` before scripted captures there.
+- **Pinned scenes:** Work, How a month works (from 700 px wide and 560 px tall) and Only restaurants pin while you scroll. Check them by scrolling through, not from one full-page screenshot (§8).
 
 For each width:
 
 | Area | What to check |
 |---|---|
-| Hero | The film plays; portrait screens get `hero-tall`. It opens on the phone filming pastries. Headline, two sentences and one button fit the first screen. |
-| Header | Always in view. Clear over the hero until its words arrive, otherwise the colour of the section beneath it. The red dot marks the current section. |
-| Nav jumps | Services, Work and "Let's talk" land with the heading in view, from above and from below. |
-| Phone menu (< 700 px) | Opens as a circle; focus moves in; the page does not scroll. Escape, the X, a link or the logo close it. |
-| Sound | The hero is silent and has no sound button, even after a click. Past it, the button appears, and the music plays if there has been a click, tap or key; scrolling alone does not start it. Back up in the hero it stops. The button shows the true state, mutes it, and the choice survives a reload. Use real clicks. |
-| Offer and ads | "10 videos", "10 photos" and "Meta ads in your 20-mile radius, to drive traffic." No price. The radius pulses only on screen. |
-| Videos | Eight films, edge to edge: 4 across from 700 px, 2 on phones. The films take turns. A hovered film plays. |
-| Photos | Sixteen stills, 4:5: 2 across on phones; from 700 px four columns, with four large ones and no gaps. Every one is painted, not just loaded. |
-| One film at a time | Never more than one film playing, at any scroll position. On a slow line, the photos below are not blank when you reach them. |
-| Viewer | Opens from any film with that film's own music **on, even when the page is muted**; the button mutes it. Arrows, swipe, Space, Escape and the buttons work. Space and a press on the film pause picture and sound together. Closing returns focus to the film and the page's music. |
-| Process | Wide screens: one large photo, following the step being read. Below 1024 px: four small photos, two across. |
-| Contact | Fills the last screen, over a dimmed photo that runs on under the footer line. WhatsApp and the number are in view after a jump. |
-| Keyboard | The first Tab shows "Skip to content". Every link and button shows a focus ring. |
+| Hero | The film plays. On portrait screens it is `hero-tall`, the lamb shank. The headline and offer line are readable on every frame. The WhatsApp button and the "See the work" cue sit inside the first screen. |
+| Header | The logo and wordmark. It is clear over the hero, and solid (`.is-solid`) once the hero has passed, including right after a jump to `#work`. Under 700 px it shows the logo, the wordmark and the menu button. A nav link lands its section right under the header, not one header-height lower. |
+| Phone menu (< 700 px) | The button opens the sheet with a growing circle; focus moves to "Work"; the page behind does not scroll. Escape, the X, a link, or the logo close it, and focus returns to the button. Widening to 700 px or more closes it. Nothing overflows at 320 px. |
+| Work | Chilli prawns fills the screen, then pulls back into the 8-film bento. No visible captions. Only films on screen play. |
+| Sound | Each Work film has a sound button. Pressing one unmutes only that film; pressing another mutes the first. Pausing, scrolling it off screen, or switching tabs mutes it and resets the button. Test with real clicks, not script clicks. |
+| Package | At 1024 px and wider, with a window at least 800 px tall, the copy sticks while the 6 photos scroll. Photos sit in 2 columns, or 3 at 700–1023 px. |
+| How a month works | 4 steps, then "Then we do it again next month." On wide screens the pinned scene must rest on **one whole step** wherever you stop, after a fast fling, and after a nav jump. Read each `.month-step`'s computed `clip-path`: exactly one is `inset(0%)`. |
+| Only restaurants… | The dining-room film plays behind the text, and the text is readable. |
+| Contact | The WhatsApp and Call buttons, and the bao film. |
+| Footer | The logo and wordmark lockup fits at 320 px. The links are a 2×2 grid on phones. The year never sits alone after a separator dot. |
+| Phone dock (< 700 px) | Hidden while the hero, contact or footer buttons are on screen, or the menu is open; shown otherwise. It never covers the footer text. |
+| Pausing | Tapping a film pauses it and shows "Paused"; tapping again plays it. The keyboard-only "Pause films" control (Tab after "Skip to content") pauses every film, then resumes only those on screen. |
+| Keyboard | The first Tab shows "Skip to content", and the second shows "Pause films". Every link and button shows a white focus ring. |
 
 No sideways scroll at any width: `document.documentElement.scrollWidth > innerWidth` must be `false`.
 
 ## 3. States
 
-- **Reduced motion** (DevTools > Rendering > `prefers-reduced-motion: reduce`): films stay on posters, the radius is still, nothing rises, and sound waits for its button.
-- **Data saver** (`navigator.connection.saveData`): films and sound as in reduced motion.
-- **No JavaScript:** posters show, every link works, every step shows its photo, and the header stays at the top of the page. Buttons that need scripts are hidden.
+- **Reduced motion** (DevTools > Rendering > `prefers-reduced-motion: reduce`): nothing autoplays and posters show. The hero copy does not animate. There are no pins and no reveals: the whole page is laid out and visible, and a full-page screenshot shows every section complete.
+- **Data saver** (`navigator.connection.saveData`): same as reduced motion.
+- **No JavaScript:** posters show, and every link works.
 - **Console:** no errors in any of the states above.
 
 ## 4. Contrast over film
 
-Text sits on moving footage, so a single screenshot proves little. Sample the whole loop, at 320, 390, 768, 1024, 1440 and 1920 px:
-1. Bring the section's film fully on screen and note the box of each piece of text.
-2. Hide the text, pause the film, and step `currentTime` through the loop every 0.35 s.
-3. Screenshot each step. This includes the real gradient, so nothing has to be modelled.
-4. In each text box, take the 95th-percentile brightest pixel and work out its contrast with the text colour (`#fcf9f2`).
+Text sits on moving footage, so a single screenshot proves little. Sample the whole loop. Paste this into the console of the preview or the live page, or run it with a browser tool such as Claude in Chrome's `javascript_tool`. Films are same-origin, so the canvas can read them.
 
-**Needed at the worst frame:** 3:1 for the hero headline and the wordmark; 4.5:1 for everything else (hero copy, nav, "Let's talk", the sound button).
+```js
+// Worst-case contrast of white text over a section's film, across the whole loop.
+// targets: [name, selector, text opacity, needed ratio]. Needed: 4.5 normal text, 3 large text
+// (24px+, or 18.66px+ at weight 700+). Models the 52% scrim; ignores text-shadow, so it errs low.
+async function sweep(sectionSel, targets, scrim = 0.52, frames = 24) {
+  const v = document.querySelector(`${sectionSel} video`);
+  if (!v || v.readyState < 2) return 'film not loaded: scroll it on screen and retry';
+  const box = v.getBoundingClientRect(), vw = v.videoWidth, vh = v.videoHeight;
+  const s = Math.max(box.width / vw, box.height / vh), ox = (box.width - vw * s) / 2, oy = (box.height - vh * s) / 2;
+  const c = Object.assign(document.createElement('canvas'), { width: Math.round(box.width), height: Math.round(box.height) });
+  const g = c.getContext('2d', { willReadFrequently: true });
+  const lin = (x) => ((x /= 255) <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4);
+  const lum = ([r, gg, b]) => 0.2126 * lin(r) + 0.7152 * lin(gg) + 0.0722 * lin(b);
+  const els = targets.map(([name, sel, alpha, need]) => {
+    const r = document.querySelector(sel).getBoundingClientRect();
+    return { name, alpha, need, x: r.left - box.left, y: r.top - box.top, w: r.width, h: r.height, worst: 99, below: 0 };
+  });
+  const playing = !v.paused, t0 = v.currentTime; v.pause();
+  for (let i = 0; i < frames; i++) {
+    await new Promise((done) => { v.onseeked = done; v.currentTime = (v.duration * (i + 0.5)) / frames; });
+    g.drawImage(v, ox, oy, vw * s, vh * s);
+    for (const e of els) {
+      const d = g.getImageData(Math.max(0, e.x | 0), Math.max(0, e.y | 0), Math.max(1, e.w | 0), Math.max(1, e.h | 0)).data, ratios = [];
+      for (let p = 0; p < d.length; p += 16) {
+        const bg = [0, 1, 2].map((k) => d[p + k] * (1 - scrim) + [8, 8, 10][k] * scrim);
+        const fg = bg.map((x) => 255 * e.alpha + x * (1 - e.alpha));
+        const a = lum(fg), b = lum(bg); ratios.push((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05));
+      }
+      ratios.sort((a, b) => a - b);
+      const p10 = ratios[Math.floor(ratios.length * 0.1)];
+      e.worst = Math.min(e.worst, p10); if (p10 < e.need) e.below++;
+    }
+  }
+  v.onseeked = null; v.currentTime = t0; if (playing) v.play();
+  return els.map((e) => `${e.name}: worst ${e.worst.toFixed(2)} (needs ${e.need}), frames below ${e.below}/${frames}`).join('\n');
+}
 
-**Last result (2026-12-18):** all pass at every width. The tightest are the hero headline at 1440 px (3.37) and the nav at 1920 px (5.04).
+await sweep('.hero', [
+  ['headline', '.hero h1', 1, 3],
+  ['offer line', '.hero p', 0.9, 4.5],   // use 3 only where it renders at 24px or larger
+  ['scroll cue', '.scroll-cue', 0.86, 4.5],
+  ['nav', '.header nav', 1, 4.5],
+]);
+```
 
-**Contact and footer:** one still photo, so one capture per width is enough. Compare each letter with the pixels behind it once the text is hidden. Last result (2026-12-18, 320 to 2560 px), worst pixel: headline 5.0, phone number 5.46, copyright line 6.16.
+- **Text opacities** come from `global.css`: `.hero p` and `.why p` are 90% white, `.scroll-cue` 86%, and the rest are white.
+- **The `why` section** uses the same `--scrim` (52%). Run it as `await sweep('.why', [['heading', '.why h2', 1, 3], ['body', '.why p', 0.9, 4.5]])`.
+- **Results:** see [AUDIT.md](AUDIT.md).
 
 ## 5. Footage
 
 - Every film, poster and photo you added or moved is in [FOOTAGE.md](FOOTAGE.md).
 - No moment and no dish appears twice.
 - No output is larger than its crop.
-- The first and last frames of every new film belong to the right shot.
-- `mediaVersion` in `src/data/site.ts` was raised if any file in `public/clips` or `public/sound` changed.
-- No logo, sign or marked food (a letter on a bun counts) is in frame.
 
 ## 6. Design detector
 
@@ -84,7 +121,7 @@ Text sits on moving footage, so a single screenshot proves little. Sample the wh
 ```
 
 On Windows without `sh`, use `impeccable.cmd`.
-- The Instrument Serif `overused-font` warning is suppressed on purpose (`.impeccable/config.json`): the owner's audit names the typeface.
+- The Inter `overused-font` warning is suppressed on purpose (`.impeccable/config.json`).
 - Last result: **0 findings** (2026-12-18, after DESIGN.md was rewritten from the shipped code). A new "outside DESIGN.md" advisory means you added a size, radius or colour: either document it in DESIGN.md, or use an existing one.
 - Any new finding needs a fix or a stated reason.
 
@@ -95,7 +132,7 @@ On Windows without `sh`, use `impeccable.cmd`.
 - **The live page:** repeat §2 and §8 against https://hungry-frames.vercel.app, at least at 390 and 1440. In Chrome, write the exact-size iframe into `https://hungry-frames.vercel.app/robots-none`, a 404 page on the same origin. Test sound with real clicks.
 - **If the site looks old:** check you are not on a branch preview URL (`hungry-frames-git-…`), then hard-refresh.
 
-## 8. Scripted checks (scrolling, sound, menu)
+## 8. Scripted checks (scroll scenes, sound, menu)
 
 The repo has no browser scripts, to stay dependency-free. These are the checks used on 2026-12-18. They can be repeated in DevTools, or with `playwright-core` driving the installed Chrome (`chromium.launch({ channel: 'chrome' })`) from a scratch folder. **On the owner's machine, run one browser at a time.**
 
@@ -106,23 +143,28 @@ The repo has no browser scripts, to stay dependency-free. These are the checks u
 
 Phones get `isMobile` and `hasTouch`. Put captures in `.impeccable/review/`, cleared first, so that every capture is newer than the last edit.
 
-At each step, also count the films playing: never more than one.
+**Reduced motion:** use a context with `reducedMotion: 'reduce'`. Scroll once through the page so the lazy posters load, then take a **full-page** capture. Here it is valid, because nothing pins.
 
-**Sound needs Chrome's real policy.** Headless Chrome allows sound freely. Launch it with `--autoplay-policy=document-user-activation-required`, and use real clicks.
+**Phone menu (390×844, touch):** tap `[data-menu-button]`. Expect:
+- `aria-expanded="true"`, focus on "01 Work", and `main.inert === true`
+- Escape, the X, any link, or the logo to close it, with focus back on the button
 
-**Cases worth scripting.** Each one caught a real fault, or guards a rule:
-- Sound: silent in the hero even after a click, on past it, off with the button, still off after another click and after a reload. Without any click, silent while scrolling too.
-- **A script's scroll can count as a press.** Playwright's `evaluate` unlocks sound. To test "no press yet", scroll with `mouse.wheel`, or with touch events sent through CDP.
-- Photos: at each scroll step, check that every photo on screen is painted as well as loaded. With `decoding="async"`, Chrome loaded one large still and left it blank, so neither `Photo.astro` nor `Film.astro` sets it.
-- Photos, shape: at 320, 390, 699, 700, 768, 1023, 1024, 1440, 1920 and 2560 px, measure every photo. Stills are 4:5, process photos 3:2, none is drawn wider than its file, and the stills fill their grid. This catches a collapsed row: the last two large stills have no small ones beside them to give their rows a height.
-- First press on the sound button itself: it turns sound on, not off.
-- Sound, when things go wrong: block the file once, then press again; refuse `play()` later on, then press again. Both times the button shows off, then the music plays.
-- Process, from 1024 px: move the mouse onto the photo. The step must not change.
-- Wall: sample every 0.9 s for 12 s. The films take turns, and never two at once.
-- Viewer: press Space right after opening. It pauses; it must not close. Muting there does not pause the film.
-- Viewer sound (D-46): with the page muted, with reduced motion, and as the very first click, each of the eight films opens with sound. Muted in the viewer, it stays muted on the next film and after closing, and the next clicked film has sound again. Muting then unmuting brings the page's music back on closing.
-- Phone: open the menu, close it, scroll down, open it. The X is on screen.
-- Reject `HTMLMediaElement.play` until a press, as Low Power Mode does. One tap starts the films.
+**Month scene (wide screens):** the scene must rest on one whole step. At any stop, run this in the console:
+
+```js
+[...document.querySelectorAll('.month-step')].map((s) => getComputedStyle(s).clipPath)
+```
+
+Exactly one value should be `inset(0%)` (fully shown). Every other value should be `inset(0% 100% 0% 0%)` or `inset(0% 0% 0% 100%)`. Test these cases:
+- 12 stops through the pin (its spacer is `#month`'s parent `.pin-spacer`), waiting 1.3 s at each
+- a jump past the scene and back
+- a fast fling back up: 0.9 → 0.6 → 0.1 of the pin, 300 ms apart
+- a zig-zag
+- a resize to 600 px wide, which should give the list with all four steps
+
+**Only restaurants:** at 1440 and 1024, scroll through the pin. The heading and its line appear only as the frame finishes opening, and are complete at the end of the pin and after it.
+
+**Sound (real clicks only):** press a Work film's sound button. Only that video should have `muted === false`. Press another: the first mutes. Press it again: no video is unmuted, and the films keep playing. Then switch tabs, or scroll the film off screen, and it mutes.
 
 **Console:** collect `console` errors and `pageerror` events in every context. Expect none.
 

@@ -28,4 +28,4 @@ npm run dev       # http://localhost:4321
 npm run build     # static output in dist/
 ```
 
-The original footage is not in this repo. The web films, posters, photos and sound in `public/` are all the build needs.
+The original footage is not in this repo. The web films, posters and photos in `public/` are all the build needs.

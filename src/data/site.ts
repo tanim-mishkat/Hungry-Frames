@@ -1,6 +1,6 @@
 // One mobile number takes both WhatsApp messages and calls.
 export const contact = {
-  whatsapp: { number: '447305769100' },
+  whatsapp: { label: '07305 769100', number: '447305769100' },
   phone: { label: '07305 769100', number: '+447305769100' },
 };
 
@@ -8,7 +8,7 @@ export const whatsappLink = (message: string) =>
   `https://wa.me/${contact.whatsapp.number}?text=${encodeURIComponent(message)}`;
 
 export const messages = {
-  general: 'Hello Hungry Frames, I would like to know more about content and ads for my restaurant.',
+  general: 'Hello Hungry Frames, I would like to know more about the monthly package.',
   pricing: 'Hello Hungry Frames, could you send me pricing for the monthly package?',
 };
 
@@ -17,91 +17,64 @@ export interface Clip {
   width: number;
   height: number;
   alt: string;
+  caption: string;
 }
 
-// Browsers keep films and sound for a week (vercel.json). Raise the number whenever one of them changes.
-const mediaVersion = 3;
-export const clipUrl = (path: string) => `/clips/${path}?v=${mediaVersion}`;
-export const soundUrl = (name: string) => `/sound/${name}.m4a?v=${mediaVersion}`;
-
-// Films cut by scripts/cut.mjs. Each moment and each dish appears once on the page.
-const heroAlt = 'A phone filming pastries and a food film being edited, between shots of food being cooked and served';
-export const hero = {
-  // One poster shows at a time, so both carry the same description.
-  wide: { file: 'hero-wide', width: 1920, height: 1080, alt: heroAlt },
-  tall: { file: 'hero-tall', width: 1080, height: 1920, alt: heroAlt },
-};
-
-// The portfolio: our own films only, never stock. sound: the original's soundtrack, for the viewer.
-export interface WorkFilm extends Clip { title: string; sound: string }
-const film = (file: string, width: number, height: number, sound: string, title: string, alt: string): WorkFilm => ({
-  file, width, height, sound, title, alt,
+const clip = (file: string, width: number, height: number, alt: string, caption = ''): Clip => ({
+  file, width, height, alt, caption,
 });
 
-export const work: WorkFilm[] = [
-  film('grill', 720, 1280, 'steakhouse', 'From the grill', 'Salt falling on steaks, flames over skewers, sauce poured over steak, lamb chops, and a steak being cut'),
-  film('chilli-prawns', 1080, 1350, 'plates', 'Chilli prawns', 'Coriander placed on glazed chilli prawns, then the prawns served in a teal bowl'),
-  film('cocktails', 720, 1280, 'steakhouse', 'Cocktails', 'A smoke-filled cloche lifted off a red cocktail, a row of cocktails, and a martini being poured'),
-  film('gold-dumplings', 720, 900, 'dumplings', 'Black dumplings', 'Gold dust settling on a black dumpling in a white spoon, then a row of them'),
-  film('cherry-lift', 720, 1280, 'cherry', 'Cherry cake', 'A gold spoon lifting a glossy red cherry from a cake'),
-  film('torch', 720, 900, 'chef', 'Vine tomatoes', "A chef's torch blistering vine tomatoes on a plated steak"),
-  film('dim-sum', 1920, 1080, 'restaurant', 'Dim sum', 'A chef sets a bamboo steamer on a steel counter, then it opens on bright dim sum'),
-  film('frosting', 576, 720, 'page', 'Cinnamon rolls', 'Cinnamon rolls glazing in the oven, a tray pulled out, then frosting smoothed on'),
+// Films cut by scripts/cut.mjs. Each moment and each dish appears once on the page.
+export const hero = {
+  // One poster shows at a time, so both carry the same description.
+  wide: clip('hero-wide', 1920, 1080, 'Dishes being cooked, plated and served in a restaurant'),
+  tall: clip('hero-tall', 1080, 1920, 'Dishes being cooked, plated and served in a restaurant'),
+};
+
+export const work: Clip[] = [
+  clip('grill', 720, 1280, 'Salt falling on steaks, flames over skewers, sauce poured over steak, lamb chops, and a steak being cut', 'Steak and lamb, from the grill to the plate'),
+  clip('cocktails', 720, 1280, 'A smoke-filled cloche lifted off a red cocktail, a row of cocktails, and a martini being poured', 'Cocktails, smoked and poured'),
+  clip('dim-sum', 864, 1080, 'A bamboo steamer set down and opened on bright dim sum', 'Dim sum from the steamer'),
+  clip('cherry-lift', 720, 1280, 'A gold spoon lifting a glossy red cherry from a cake', 'Cherry cake by the spoon'),
+  clip('chilli-prawns', 1080, 1350, 'Coriander placed on glazed chilli prawns, then the prawns served in a teal bowl', 'Chilli prawns with fresh coriander'),
+  clip('gold-dumplings', 720, 900, 'Gold dust settling on a black dumpling in a white spoon, then a row of them', 'Black dumplings, dusted with gold'),
+  clip('frosting', 576, 720, 'Cinnamon rolls glazing in the oven, a tray pulled out, then frosting smoothed on', 'Cinnamon rolls, baked and frosted'),
+  clip('torch', 720, 900, "A chef's torch blistering vine tomatoes on a plated steak", 'Vine tomatoes, finished with a torch'),
 ];
+
+export const diningRoom = clip('dining-room', 1920, 1080, 'A restaurant dining room under warm pendant lights');
+export const contactFilm = clip('bao', 1080, 1350, 'Bao in a bamboo basket with steam drifting around it');
 
 export interface Photo {
   file: string;
-  // Widths cut by scripts/cut.mjs, smallest first. The largest is the photo's sharpness limit.
-  widths: number[];
-  // Width over height.
-  ratio: number;
+  width: number;
   alt: string;
 }
 
-// Sixteen frames of our own footage, 4:5, from moments and dishes the films do not show.
-// large: fills four cells of the grid, which the order below depends on. Keep it for the sharpest originals.
-export interface Still extends Photo { large?: boolean }
-const still = (file: string, width: number, alt: string, large?: boolean): Still => ({
-  file, widths: [480, width], ratio: 4 / 5, alt, large,
-});
-
-export const stills: Still[] = [
-  still('dome', 864, 'Chocolate sauce poured over a gold-dusted chocolate dome', true),
-  still('wings', 720, 'Glazed wings with red chilli on a white plate'),
-  still('latte', 576, 'Milk poured into a latte'),
-  still('scallops', 720, 'Tweezers placing a petal on seared scallops and cress'),
-  still('wine', 720, 'Red wine poured into a glass'),
-  still('salmon', 720, 'Salmon with vine tomatoes, asparagus and lime on a marbled plate'),
-  still('salt', 720, 'Salt falling from a gloved hand into a hot pan'),
-  still('smoke', 864, 'Smoke rolling off an amber cocktail', true),
-  still('hearts', 576, 'A glossy purple cake topped with two hearts'),
-  still('bao', 864, 'Bao in a bamboo steamer, in steam'),
-  still('flowers', 720, 'A plate finished with edible flowers, handed across a dark table'),
-  still('burgers', 720, 'Two mini burgers set down on a dark board by gloved hands'),
-  still('espresso', 576, 'Ground coffee falling into an espresso basket'),
-  still('beef', 720, 'Glazed beef with peppers'),
-  still('shank', 960, 'A lamb shank in a white bowl, in smoke', true),
-  still('blueberry', 960, 'The glossy blue beads of a blueberry cheesecake', true),
+// Frames from moments that are not used as films. Every photo is 4:5.
+export const photos: Photo[] = [
+  { file: 'scallops', width: 720, alt: 'Tweezers placing a red flower on seared scallops with micro herbs' },
+  { file: 'latte-pour', width: 576, alt: 'Milk being poured into a latte' },
+  { file: 'cheesecake', width: 720, alt: 'A blueberry cheesecake covered in glossy blue pearls' },
+  { file: 'prep-line', width: 720, alt: 'A kitchen prep line of steel trays filled with ingredients' },
+  { file: 'heart-cake', width: 576, alt: 'A purple beaded cake topped with two hearts' },
+  { file: 'espresso', width: 576, alt: 'Freshly ground coffee in an espresso basket' },
 ];
 
-// Free stock, from scripts/cut.mjs.
-const stock = (file: string, alt: string): Photo => ({ file, widths: [480, 960, 1600], ratio: 3 / 2, alt });
-export const steps: { title: string; photo: Photo }[] = [
-  { title: 'We film.', photo: stock('film', 'A cinema camera filming a chef at work in a restaurant kitchen') },
-  { title: 'We edit.', photo: stock('edit', 'An editor in silhouette, cutting a film in a dark room') },
-  { title: 'We post.', photo: stock('post', 'A phone photographing a tray of bowls and plates from above') },
-  { title: 'We run the ads.', photo: stock('ads', 'London from above at night, its streets lit up') },
-];
-// Behind the last screen, so it says nothing to a screen reader.
-export const closing: Photo = { file: 'table', widths: [960, 1600, 2560], ratio: 27 / 17, alt: '' };
-
-export const offer = [
-  { quantity: '10', title: 'videos' },
-  { quantity: '10', title: 'photos' },
-];
-
+// Page copy, shared by every version of the page. Owner-approved wording: do not change it per version.
 export const copy = {
-  intro: 'A social media agency for London restaurants. We make the content and run the ads.',
-  ads: ['Meta ads in your 20-mile radius,', 'to drive traffic.'],
+  workTitle: 'Work',
+  workIntro: 'Short films for restaurant social media. We filmed everything on this page.',
+  packageTitle: 'The monthly package',
+  packageTerms: ['One visit to your restaurant', 'Around 20 short videos', 'Around 12 photos', 'Posted to your social media for you'],
+  addOn: 'Ads and marketing are an optional add-on, separate from the package.',
   pricing: 'Message us for pricing',
+  monthTitle: 'How a month works',
+  steps: ['We visit', 'We film', 'We deliver', 'We post'],
+  monthNote: 'Then we do it again next month.',
+  whyTitle: 'Only restaurants, cafes and hospitality.',
+  whyText: 'Nothing else. Every visit, every film and every photo is about food and the places that serve it.',
+  contactTitle: 'Start with one shoot.',
+  contactText: `Message us on WhatsApp or call. One number for both: ${contact.phone.label}.`,
+  footerLine: 'Food video and photos for London restaurants',
 };

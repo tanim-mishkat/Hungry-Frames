@@ -7,24 +7,24 @@ related_targets: []
 
 # Landing page
 
-- **Scope:** one-page site, `src/pages/index.astro`; replaces the all-dark, all-Inter "Screening Room" page
+- **Scope:** one-page site, `src/pages/index.astro`; replaces the scrapped near-white "one tall frame" design
 - **Mode:** persuade
 - **Audience:** owners of London restaurants and cafes, mostly on a phone between services
-- **Job:** see at once that Hungry Frames is an agency that makes the content and runs the ads, know what comes every month, then message on WhatsApp or call
-- **Proof:** eight films and sixteen stills cut from the cleared originals by `scripts/cut.mjs` (D-42); free stock only for process and agency imagery, never in the portfolio (D-39)
-- **Constraints:** no clients, results, reviews, email, prices or film locations until the owner confirms them; minimal text, no captions or guiding text (D-40); never encode past source size; one film plays at a time, only on screen; sound on by default with one mute button (D-38), but none in the hero (D-43); reduced motion and data saver respected
-- **Open:** domain and share image; client names, testimonials, a case study, footage of the team at work, social handles (all need the owner)
+- **Job:** understand one shoot a month for a full month of content, then message on WhatsApp or call
+- **Proof:** films and photos cut from the cleared originals by `scripts/cut.mjs`; each moment and each dish appears once; captions describe the food only
+- **Constraints:** owner asked for more colour, modern, minimal, video- and image-led, no repetitions; benchmark London film studios (Somesuch, Pulse Films) and restaurant sites (Hawksmoor, Dishoom); no clients, results or reviews; never encode past source size; play only on-screen films; reduced motion and data saver respected
+- **Open:** domain (no share image until then); final video and photo counts
 
 ## Direction contract
 
-**THESIS:** A content agency's page that says what it does in one screen each, with the restraint of a good magazine. It refuses to look like a cafe, and refuses the busy agency page.
+**THESIS:** A London food film studio's front door where the footage fills the screen and the words stay short. The owner chose the category standard on purpose, so it refuses only the half-finished version of it: murky stock reels, long copy, and grids of the same clip.
 
-**OWN-WORLD:** Ink #10100E and warm ivory #F5F1E8 chapters, one oxblood #74251F field, chilli #B83226 for the primary action and the recording light, cream where chilli would vanish. Instrument Serif, large and light, with one italic turn per statement; Manrope 400 to 600 for everything read or pressed. Square images, 2px buttons, no decoration. The logo's viewfinder corners close around a film on hover.
+**OWN-WORLD:** Near-black ground #0b0b0c with #151517 bands, white type with 72% white for secondary lines, one rose-red #e11d48 for the primary action only. Inter in 400, 600 and 800. Full-bleed films and square-cornered 4:5 tiles; 8px-radius buttons; 1px white-at-12% rules; no cards. All other colour comes from the food.
 
-**STORY:** The owner lands on a phone filming food and an edit in progress, reads the tagline and what the agency does, meets the offer in two lines, sees the ads reach out across their 20 miles, looks over a wall of eight films and then sixteen photographs, sees how it gets from kitchen to screen, then messages.
+**STORY:** The owner lands on fire and plating, reads the tagline and the offer, sees eight films of real food, reads what one month holds and its four steps, learns the studio only serves hospitality, then messages on WhatsApp or calls.
 
-**FIRST VIEWPORT:** Full-bleed film, darkened only behind the type. "Salt, Camera, / Action." lower left in Instrument Serif, "Action." in italic; three lines on phones. Under it two short sentences and one chilli WhatsApp button. Nothing else but the header: logo, Services, Work, "Let's talk". No sound here. Signature moment: the ads line rising as the radius starts to pulse.
+**FIRST VIEWPORT:** Full-screen film under a 52% near-black scrim: the wide restaurant montage on landscape screens, the tall film of a steaming lamb shank on portrait ones. 72px header (88px from 1024px): the viewfinder mark and wordmark left, four links right. Under 700px wide the links move into a full-screen menu sheet behind a menu button (D-26), and the fixed WhatsApp dock carries the main action on phones. Headline centred, up to 96px on desktop and 52px on phone, offer line below, rose-red "Message us on WhatsApp" 40px under it, a quiet scroll cue at the foot. Motion grammar: films fade up from their posters; the header takes a solid ground as the scroll cue reaches it. Below the hero, motion is GSAP and Lenis, and every scroll scene rests on whole states (D-29).
 
-**FORM:** Direction pinned whole by the owner's audit. seed: none (pinned) "Cinematic editorial minimalism"; "Use a full-bleed cinematic video with an asymmetric headline positioned towards the lower-left"; owner's answer: "Audit wins, hero too".
+**FORM:** The category standard ("The usual", canon card), chosen by the owner over the roll's line diagram. seed:9c26c3ebd0d399e1
 
 **FINISH:** "unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance"

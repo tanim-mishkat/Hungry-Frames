@@ -1,42 +1,35 @@
-export {};
-
-// The header takes the ground of the section under it and marks the section being read. Over the hero
-// it is clear until the hero's own words reach it.
+// The header takes a solid ground as the hero's last line, "See the work", reaches it, so nothing
+// from the hero slides under the clear header's wordmark.
 const header = document.querySelector<HTMLElement>('[data-header]');
-const heroBody = document.querySelector<HTMLElement>('[data-hero-body]');
-const toned = [...document.querySelectorAll<HTMLElement>('[data-tone]')].filter((el) => el !== header);
-const sections = [...document.querySelectorAll<HTMLElement>('[data-nav]')];
-const links = [...document.querySelectorAll<HTMLElement>('[data-nav-link]')];
+const cue = document.querySelector('.scroll-cue');
 
-const at = (list: HTMLElement[], y: number) =>
-  list.find((el) => {
-    const { top, bottom } = el.getBoundingClientRect();
-    return top <= y && bottom > y;
-  });
-
-function update() {
-  if (header) {
-    const tone = at(toned, header.offsetHeight / 2)?.dataset.tone ?? 'ink';
-    const met = heroBody && heroBody.getBoundingClientRect().top < header.offsetHeight;
-    header.dataset.tone = tone === 'film' && met ? 'ink' : tone;
-  }
-  const current = at(sections, innerHeight / 2)?.dataset.nav;
-  for (const link of links) {
-    if (link.dataset.navLink === current) link.setAttribute('aria-current', 'true');
-    else link.removeAttribute('aria-current');
-  }
+if (header && cue) {
+  // Solid while the cue is even partly behind or above the header; a cue below the fold does not count.
+  new IntersectionObserver(
+    ([entry]) => {
+      const top = entry.rootBounds?.top ?? 0;
+      header.classList.toggle('is-solid', entry.intersectionRatio < 1 && entry.boundingClientRect.top < top + 1);
+    },
+    { rootMargin: `-${header.offsetHeight}px 0px 0px 0px`, threshold: 1 },
+  ).observe(cue);
 }
 
-let queued = false;
-const schedule = () => {
-  if (queued) return;
-  queued = true;
-  requestAnimationFrame(() => {
-    queued = false;
+// Phones: the WhatsApp button follows along whenever no other one is in view and the menu is shut.
+const dock = document.querySelector<HTMLElement>('[data-dock]');
+const others = document.querySelectorAll('[data-hero-action], [data-contact-actions], [data-footer-actions]');
+
+if (dock) {
+  const visible = new Set<Element>();
+  const update = () => {
+    dock.inert = visible.size > 0 || document.documentElement.classList.contains('menu-open');
+  };
+  const observer = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      if (isIntersecting) visible.add(target);
+      else visible.delete(target);
+    }
     update();
   });
-};
-
-addEventListener('scroll', schedule, { passive: true });
-addEventListener('resize', schedule);
-update();
+  others.forEach((element) => observer.observe(element));
+  document.addEventListener('menuchange', update);
+}

@@ -9,7 +9,8 @@ const sheet = document.querySelector<HTMLElement>('[data-menu]');
 if (button && sheet) {
   const page = [...document.querySelectorAll<HTMLElement>('main, [data-footer]')];
   const words = [...sheet.querySelectorAll<HTMLElement>('.menu-nav .mask > span')];
-  const actions = [...sheet.querySelectorAll<HTMLElement>('.menu-foot > *')];
+  const marks = [...sheet.querySelectorAll<HTMLElement>('.menu-index, .menu-arrow')];
+  const actions = [...sheet.querySelectorAll<HTMLElement>('.menu-actions > *, .menu-line')];
   const first = sheet.querySelector<HTMLElement>('a');
   let open = false;
   let tl: gsap.core.Timeline | null = null;
@@ -35,6 +36,7 @@ if (button && sheet) {
         { clipPath: `circle(${radius}px at ${x}px ${y}px)`, duration: 0.75, ease: 'expo.inOut' },
       )
       .fromTo(words, { yPercent: 110 }, { yPercent: 0, duration: 0.9, ease: 'expo.out', stagger: 0.06 }, 0.3)
+      .fromTo(marks, { opacity: 0 }, { opacity: 1, duration: 0.6, ease: 'power2.out', stagger: 0.03 }, 0.4)
       .fromTo(actions, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: 'expo.out', stagger: 0.06 }, 0.45);
   };
 
@@ -48,6 +50,7 @@ if (button && sheet) {
     if (next) lenis?.stop();
     else lenis?.start();
     root.classList.toggle('menu-open', next);
+    document.dispatchEvent(new Event('menuchange'));
 
     if (next) {
       sheet.hidden = false;

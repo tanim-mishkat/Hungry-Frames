@@ -1,5 +1,6 @@
 ---
-import { clipUrl, type Clip, type WorkFilm } from '../data/site';
+import type { Clip } from '../data/site';
+import Icon from './Icon.astro';
 
 interface Props {
   clip: Clip;
@@ -7,16 +8,16 @@ interface Props {
   // Shown instead of clip on portrait screens.
   portrait?: Clip;
   priority?: boolean;
-  // Position in the portfolio. Adds the button that opens the viewer, and the viewfinder corners.
-  index?: number;
+  // Adds a sound button. Only for films cut with an audio track.
+  sound?: boolean;
   class?: string;
 }
 
-const { clip, sizes, portrait, priority = false, index, class: className } = Astro.props;
+const { clip, sizes, portrait, priority = false, sound = false, class: className } = Astro.props;
 const srcset = (c: Clip) =>
   [480, 720, 1080, 1920]
     .filter((w) => w <= c.width)
-    .map((w) => `${clipUrl(`posters/${c.file}-${w}.webp`)} ${w}w`)
+    .map((w) => `/clips/posters/${c.file}-${w}.webp ${w}w`)
     .join(', ');
 ---
 
@@ -24,7 +25,7 @@ const srcset = (c: Clip) =>
   <picture>
     {portrait && <source media="(orientation: portrait)" srcset={srcset(portrait)} sizes={sizes} />}
     <img
-      src={clipUrl(`${clip.file}.jpg`)}
+      src={`/clips/${clip.file}.jpg`}
       srcset={srcset(clip)}
       sizes={sizes}
       width={clip.width}
@@ -32,23 +33,27 @@ const srcset = (c: Clip) =>
       alt={clip.alt}
       loading={priority ? 'eager' : 'lazy'}
       fetchpriority={priority ? 'high' : 'auto'}
+      decoding="async"
     />
   </picture>
   <video
-    data-src={clipUrl(`${clip.file}.mp4`)}
-    data-src-portrait={portrait && clipUrl(`${portrait.file}.mp4`)}
+    data-src={`/clips/${clip.file}.mp4`}
+    data-src-portrait={portrait && `/clips/${portrait.file}.mp4`}
     muted
-    loop={index === undefined}
+    loop
     playsinline
     disablepictureinpicture
     preload="none"
     tabindex="-1"
     aria-hidden="true"
   ></video>
-  {index !== undefined && (
-    <>
-      <button type="button" class="film-open" data-open={index} aria-label={`Watch: ${(clip as WorkFilm).title}`} hidden></button>
-      <span class="corners" aria-hidden="true"></span>
-    </>
+  {sound && (
+    <button type="button" class="film-sound" data-sound aria-pressed="false" aria-label={clip.caption ? `Sound: ${clip.caption}` : 'Sound'} hidden>
+      <span class="film-sound-face">
+        <Icon name="sound-off" class="film-sound-off" />
+        <Icon name="sound" class="film-sound-on" />
+        <span class="film-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+      </span>
+    </button>
   )}
 </div>

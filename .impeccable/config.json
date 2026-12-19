@@ -6,9 +6,9 @@
     "ignoreValues": [
       {
         "rule": "overused-font",
-        "value": "instrument serif",
+        "value": "inter",
         "createdAt": "2026-12-18T11:01:49.420Z",
-        "reason": "Named by the owner-approved design audit (D-30); replaces Inter, which the page no longer uses"
+        "reason": "Owner-chosen canon direction; Inter 400/600/800 is in the direction contract"
       }
     ]
   }
