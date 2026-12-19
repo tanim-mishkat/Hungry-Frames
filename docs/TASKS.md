@@ -26,7 +26,7 @@ The work queue. **A claim is the lock.** Before you start, put your name or agen
 
 | ID | Task | Done by · date | Result |
 |---|---|---|---|
-| T-29 | Pressing a Work film opens it full screen with player controls (D-51). | Claude Code · 2026-12-19 | Branch `feat/film-viewer`. |
+| T-29 | Pressing a Work film opens it full screen with player controls (D-51). | Claude Code · 2026-12-19 | Branch `feat/film-viewer`, merged and pushed to `main` with the owner's go-ahead. |
 | T-30 | A lighter hero that keeps its text contrast (D-52). | Claude Code · 2026-12-19 | Same branch. |
 | T-01 | Hero offer line contrast. | Claude Code · 2026-12-19 | Same branch, with D-52: 4.6:1 at worst, from 1024 to 1920 px. |
 | T-03 | Nav link contrast over the hero. | Claude Code · 2026-12-19 | Same branch: 4.9:1 at worst. |

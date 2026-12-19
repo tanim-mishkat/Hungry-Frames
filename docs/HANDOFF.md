@@ -5,7 +5,7 @@ Where the project stands, what changed last and what to do next. Read [AGENTS.md
 ## State (2026-12-19, film viewer and lighter hero)
 
 - **Live:** https://hungry-frames.vercel.app serves the newest commit on `main`. No custom domain yet.
-- **The page** is the one from `c5a5cd3` (D-47) with the current offer (D-48), sixteen better stills beside the package (D-50) and a film behind each month step (D-49). Pressing a Work film opens it full screen with player controls (D-51), and the hero film is brighter (D-52). `revert/pre-chatgpt-review` and `feat/stills-and-step-films` are merged and finished.
+- **The page** is the one from `c5a5cd3` (D-47) with the current offer (D-48), sixteen better stills beside the package (D-50) and a film behind each month step (D-49). Pressing a Work film opens it full screen with player controls (D-51), and the hero film is brighter (D-52). `revert/pre-chatgpt-review`, `feat/stills-and-step-films` and `feat/film-viewer` are merged and finished.
 - **The undone work is safe** in Git: `6399489` to `d1ad3b2` on `main`.
 - **Waiting on the owner:** T-13 (real phones), T-14 (logo), and decisions T-07, T-09 and T-16.
 
@@ -30,7 +30,7 @@ Every film, photo and source moment is listed in [FOOTAGE.md](FOOTAGE.md). Its "
 
 ## Last session
 
-**2026-12-19 · Claude Code (Opus 5.5) · `feat/film-viewer`**
+**2026-12-19 · Claude Code (Opus 5.5) · `feat/film-viewer`, merged and pushed to `main` with the owner's go-ahead**
 
 The owner asked for two things after the previous push.
 
