@@ -45,7 +45,7 @@ The owner set these. They hold even when a task seems to need otherwise. If one 
 - **Sound:** films autoplay muted. Only the eight Work films carry sound, and only one film may play sound at a time (D-25).
 
 ### Git, deploys and secrets
-- **Never push to `main` without the owner's explicit go-ahead for that push.** A push to `main` deploys to production. An approval for one push does not cover the next.
+- **Push finished work the owner asked for to `main` without asking again** (D-54, a standing go-ahead). A push to `main` deploys to production, so first meet the definition of done below, and check the live site afterwards. Ask first only about work the owner did not ask for, or when a rule here would be broken.
 - Never force-push. Never rewrite published history.
 - The repo is public. Never commit secrets, the original footage, personal data, or a business's name beside its footage.
 - Never read or print `.env.local`. It holds a Vercel token. `.env*` is ignored by Git.
@@ -108,7 +108,7 @@ npm run posters        # rebuild the WebP posters from public/clips/*.jpg
    - DECISIONS.md: any new decision
    - FOOTAGE.md: any media change
    - DESIGN.md: any design-system change
-6. **Commit** with a plain-English message saying what changed and why. Push or open a PR **only** when the person directing you asks. Merging to `main` is the owner's call.
+6. **Commit** with a plain-English message saying what changed and why. Then fast-forward `main`, push, and check the live site (D-54). If the work is unfinished or a check fails, leave it on the branch and say so.
 7. **Before you stop**, even mid-task, update the HANDOFF.md "Last session" block and your TASKS.md row:
    - what you did
    - the branch

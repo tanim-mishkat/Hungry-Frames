@@ -30,7 +30,9 @@ Every film, photo and source moment is listed in [FOOTAGE.md](FOOTAGE.md). Its "
 
 ## Last session
 
-**2026-12-19 · Claude Code (Opus 5.5) · `feat/bright-phone-hero`, waiting for the owner's go-ahead to push**
+**2026-12-19 · Claude Code (Opus 5.5) · `feat/bright-phone-hero`, merged and pushed to `main`**
+
+The owner gave a standing go-ahead to push finished work (D-54).
 
 1. **Phone hero (D-53):** `hero-tall` is now pasta, egg, salad and pancakes, 1.65 s each, instead of one dark shot of the lamb shank. Free Mixkit stock, at the owner's ask. Licences are in FOOTAGE.md.
 2. **`cut.mjs`:** a part can name its own original and crop, and a film can set `fps`.

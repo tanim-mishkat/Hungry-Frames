@@ -121,7 +121,7 @@ On Windows without `sh`, use `impeccable.cmd`.
 - Last result: **5 advisories, 0 warnings** (2026-12-19). Four are the black text shadows over film and one is the month cards' type size; DESIGN.md describes all five in its text, which the detector does not read. A new "outside DESIGN.md" advisory means you added a size, radius or colour: either document it in DESIGN.md, or use an existing one.
 - Any new finding needs a fix or a stated reason.
 
-## 7. After a deploy (owner-approved pushes only)
+## 7. After a deploy
 
 - **Vercel:** the newest production deployment is `READY` and aliased to https://hungry-frames.vercel.app. Read-only checks only: the dashboard, `vercel ls`, or the Vercel MCP `list_deployments` and `get_deployment`.
 - **Media:** new files return 200, for example `curl -sI https://hungry-frames.vercel.app/clips/<name>.mp4`. Removed files are no longer referenced in the page.
