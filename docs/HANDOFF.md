@@ -5,7 +5,7 @@ Where the project stands, what changed last and what to do next. Read [AGENTS.md
 ## State
 
 - **Live:** https://hungry-frames.vercel.app serves the previous version on `main`. The 22 December playback update is built and checked locally. GitHub authentication was unavailable in this workspace. No custom domain yet.
-- **Current local page:** minimal split hero with an ivory campaign-plan enquiry, followed by an open gallery of ten films, booking disclosures and services (D-65).
+- **Current local page:** minimal split hero explaining nearby diners and table bookings, with an ivory campaign-plan enquiry, an open gallery of ten films, booking disclosures and services (D-65, D-67).
 - **The undone work is safe** in Git: `6399489` to `d1ad3b2` on `main`.
 - **Waiting on the owner:** T-13 (real phones), T-14 (logo), and decisions T-07, T-09 and T-16.
 
@@ -17,19 +17,28 @@ Where the project stands, what changed last and what to do next. Read [AGENTS.md
 |---|---|---|
 | Header | Mark and wordmark, with Work, Services, How it works and Contact. On phones the menu opens from the right-hand button. | — |
 | Phone menu (< 700 px) | Full-screen sheet with a short CSS transition. The page behind is inert while it is open. Escape and links close it. | — |
-| Hero | “Saturday’s busy. How’s Tuesday?” on Ground with one campaign-plan enquiry and a separate film looping silently in view. | `hero-mobile` on phones, `hero-wide` on other screens |
+| Hero | “Bring nearby diners to your tables.” on Ground with one campaign-plan enquiry and a separate film looping silently in view. | `hero-mobile` on phones, `hero-wide` on other screens |
 | Work (`#work`) | All ten 6–8 second previews are visible in three bands. Each starts when in view and opens a film with sound when pressed. | dim-sum, grill, valentine-table, chilli-prawns, gold-dumplings, torch, frosting, cherry-lift, seasonal-cakes, heart-cakes |
 | Booking journey (`#booking`) | Three native disclosures pair familiar booking problems with ways to fix them. | — |
 | Services (`#package`) | Five service descriptions cover photography and film, social management, local Meta campaigns, website and Google Business Profile work. | Six portfolio stills |
 | How we work (`#month`) | Plan, Shoot, Launch and Review sit in a grid with the process films. | `step-visit`, `step-film`, `step-deliver`, `step-post` |
 | Audience | “For established London restaurants.” The film loops while in view. | `dining-room` |
-| Contact (`#contact`) | “Which service could be busier?” with a WhatsApp enquiry and a phone link. | `bao` |
+| Contact (`#contact`) | “Let’s plan your next campaign.” with a WhatsApp enquiry and a phone link. | `bao` |
 | Footer | Mark, wordmark, four section links, WhatsApp, Call and Back to top. | — |
 | Phone dock | A fixed WhatsApp button under 700 px, shown only when no other WhatsApp button is on screen and the menu is closed | — |
 
 Every film, photo and source moment is listed in [FOOTAGE.md](FOOTAGE.md). Its "Sound" section covers the audio.
 
 ## Last session
+
+**2026-12-22 · Codex · `codex/portfolio-playback`, concise booking copy**
+
+- The hero now names the booking goal and explains content, local ads, the website and Google in one short paragraph. Booking answers address quieter services, finding the menu and reserving on mobile.
+- Services and the monthly process describe the actual work. Contact asks for the venue and service and explains that the team will suggest a campaign and how to run it.
+- The owner confirmed the site supports face-to-face outreach, with no case studies or testimonials available and BTS and a VSL planned later. Recorded these facts in PRODUCT.md.
+- Build passed. Chrome checked text and action sizing at 320, 390, 568 landscape, 768, 1024 and 1440px, with visual review of the main sections. Production still requires GitHub authentication.
+
+## Silent hero loop
 
 **2026-12-22 · Codex · `codex/portfolio-playback`, silent hero loop**
 

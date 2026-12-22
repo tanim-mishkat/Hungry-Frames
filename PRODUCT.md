@@ -20,6 +20,8 @@ Hungry Frames manages the route from local discovery to a table booking. The web
 
 Success: a qualified restaurant owner starts a conversation about a specific booking goal.
 
+The current sales approach is face-to-face outreach. The website supports that conversation with the food portfolio, a short explanation of the service and a clear next step.
+
 ## Positioning
 
 One team joins up the restaurant’s creative, Facebook and Instagram ads, website and Google Business Profile. The site leads with table bookings and uses the neighbourhood as the measure of audience relevance.
@@ -91,7 +93,9 @@ These are the only confirmed brand assets. A logo is in use on the site and wait
 - Prefer moments where the CircleMotion logo is not on screen. Never blur or paint it out.
 - Originals live in `_clips/`, which is ignored by Git. Web loops and posters live in `public/clips/`, and the music in `public/sound/`.
 
-**Not confirmed:** testimonials, results or performance numbers, client names and client logos.
+**Current evidence limits, confirmed by the owner on 22 December 2026:** the agency has restaurant films but no case studies or testimonials. Behind-the-scenes footage and a VSL are planned for later. Persuasion must come from the actual work, the service scope and a clear monthly process.
+
+**Not confirmed:** results or performance numbers, client names and client logos.
 
 - Do not call any business a client or show its logo until the owner of Hungry Frames confirms it. This includes the businesses in the clips.
 - Do not name the businesses in the clips anywhere, this file included. Describe the food instead.

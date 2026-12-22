@@ -31,7 +31,7 @@ For each width:
 
 | Area | What to check |
 |---|---|
-| Hero | The heading, a short paragraph and one ivory enquiry sit above the dessert film on upright phones and beside it on desktop. Copy uses Inter on the solid page background. “Get a campaign plan” opens a WhatsApp draft for the venue and service. Below 700 px the video request uses `hero-mobile.mp4`. With normal motion settings the hero autoplays muted, loops past its ending and resumes on returning to view. |
+| Hero | “Bring nearby diners to your tables.”, a short paragraph and one ivory enquiry sit above the dessert film on upright phones and beside it on desktop. Copy uses Inter on the solid page background. “Get a campaign plan” opens a WhatsApp draft for the venue and service. Below 700 px the video request uses `hero-mobile.mp4`. With normal motion settings the hero autoplays muted, loops past its ending and resumes on returning to view. |
 | Header | The desktop header has a visible enquiry link. Under 700 px the menu button replaces the desktop navigation. Section links clear the fixed header. |
 | Phone menu (< 700 px) | The CSS sheet opens and moves focus to Work. The page behind stays inert. Escape, the close button and links close the sheet and release scroll lock. Widening to 700 px or more closes it. |
 | Work | “Work we are proud of” follows the hero with all ten films visible in the gallery. Each preview starts muted as it enters the viewport. The viewer and the direct links include all ten films. |
@@ -41,7 +41,7 @@ For each width:
 | Services | All five descriptions are visible in their rows. From 1024 px wide and 1080 px tall the service copy sticks beside the photo grid. |
 | How we work | All four headings and descriptions are readable in the grid. Each video in view plays once. |
 | Audience | The dining-room film paints a poster, loads near the viewport and loops in view. Its frame and headline are visible without a scroll animation. |
-| Contact | The WhatsApp and Call buttons fit on phones. The bao frame has positive width and height and the video advances and loops in view. |
+| Contact | The text asks for the restaurant and service and explains the suggested campaign. The WhatsApp and Call buttons fit on phones. The bao frame has positive width and height and the video advances and loops in view. |
 | Footer | The logo and wordmark lockup fits at 320 px. The links are a 2×2 grid on phones. The year never sits alone after a separator dot. |
 | Phone dock (< 700 px) | Hidden while the hero, contact or footer buttons are on screen, or the menu is open; shown otherwise. It never covers the footer text. |
 | Pausing | Outside Work, tapping a film pauses it and shows "Paused"; tapping again plays it. If the browser blocked autoplay, the first tap starts it. The keyboard-only "Pause films" control (Tab after "Skip to content") pauses every film, then resumes only those on screen. |
