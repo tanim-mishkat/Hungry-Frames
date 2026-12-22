@@ -352,7 +352,7 @@ The fixed header uses Ground with a fine border. Navigation and the outlined Enq
 Under 700px the 44px menu control opens a full-screen Ground sheet. The panel fades in with a short CSS slide, and Escape and the close button return focus.
 
 ### Film (signature component)
-Posters paint before the films. Visible gallery previews loop silently and pause off screen. The hero and process films play once. The dining room and contact films start loading near the viewport and loop while visible. Motion and Data Saver settings control autoplay.
+Posters paint before the films. Visible gallery previews loop silently and pause off screen. The hero, dining room and contact films start loading near the viewport and loop silently while visible. Process films play once. Motion and Data Saver settings control autoplay.
 - **Tap to pause:** tapping or clicking a film outside Work holds or plays it; a held film shows the "Paused" tag 12px from its bottom-right corner.
 - **Keyboard control:** a "Pause films" / "Play films" button with `aria-pressed`, shown only on focus at the top-left with the skip link (white fill, Ground text, 12px 18px padding). There is no visible films toggle.
 

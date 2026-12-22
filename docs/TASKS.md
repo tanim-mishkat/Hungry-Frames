@@ -14,6 +14,7 @@ The work queue. **A claim is the lock.** Before you start, put your name or agen
 
 | ID | Task | Type | Status | Claimed by · date · branch | Notes |
 |---|---|---|---|---|---|
+| T-43 | Loop the hero video silently. | ui | review | Codex · 2026-12-22 · codex/portfolio-playback | Verified automatic muted playback and natural looping on mobile and desktop. Production requires GitHub authentication. |
 | T-42 | Simplify the hero and enquiry styling following the owner’s minimalism direction. | ui | review | Codex · 2026-12-22 · codex/portfolio-playback | Verified six layouts, all ten previews, full-film playback and slow mobile Contact. Publishing requires GitHub authentication. |
 | T-41 | Redesign the hero and enquiry CTA, and show all ten films together. | media | review | Codex · 2026-12-22 · codex/portfolio-playback | Checked six layouts, all ten inline previews, the viewer and the campaign-plan draft. |
 | T-40 | Sharpen enquiry actions, move Work below the hero and reduce initial loading. | media | review | Codex · 2026-12-22 · codex/portfolio-playback | Verified responsive CTAs, gallery behaviour and the smaller mobile rendition. |

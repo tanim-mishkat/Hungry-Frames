@@ -17,7 +17,7 @@ Where the project stands, what changed last and what to do next. Read [AGENTS.md
 |---|---|---|
 | Header | Mark and wordmark, with Work, Services, How it works and Contact. On phones the menu opens from the right-hand button. | — |
 | Phone menu (< 700 px) | Full-screen sheet with a short CSS transition. The page behind is inert while it is open. Escape and links close it. | — |
-| Hero | “Saturday’s busy. How’s Tuesday?” on Ground with one campaign-plan enquiry and a separate film. | `hero-mobile` on phones, `hero-wide` on other screens |
+| Hero | “Saturday’s busy. How’s Tuesday?” on Ground with one campaign-plan enquiry and a separate film looping silently in view. | `hero-mobile` on phones, `hero-wide` on other screens |
 | Work (`#work`) | All ten 6–8 second previews are visible in three bands. Each starts when in view and opens a film with sound when pressed. | dim-sum, grill, valentine-table, chilli-prawns, gold-dumplings, torch, frosting, cherry-lift, seasonal-cakes, heart-cakes |
 | Booking journey (`#booking`) | Three native disclosures pair familiar booking problems with ways to fix them. | — |
 | Services (`#package`) | Five service descriptions cover photography and film, social management, local Meta campaigns, website and Google Business Profile work. | Six portfolio stills |
@@ -30,6 +30,13 @@ Where the project stands, what changed last and what to do next. Read [AGENTS.md
 Every film, photo and source moment is listed in [FOOTAGE.md](FOOTAGE.md). Its "Sound" section covers the audio.
 
 ## Last session
+
+**2026-12-22 · Codex · `codex/portfolio-playback`, silent hero loop**
+
+- Both hero renditions now use the existing ambient loop behaviour. They autoplay silently while visible and respect reduced motion, Data Saver and pause controls.
+- Build passed. Chrome verified automatic silent playback and a natural loop at 390px and 1440px, plus reduced motion and off-screen loading. Production still requires GitHub authentication.
+
+## Minimal hero direction
 
 **2026-12-22 · Codex · `codex/portfolio-playback`, minimal hero direction**
 
