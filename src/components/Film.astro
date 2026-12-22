@@ -4,15 +4,15 @@ import { mediaUrl, type Clip } from '../data/site';
 interface Props {
   clip: Clip;
   sizes: string;
-  // Shown instead of clip on portrait screens.
-  portrait?: Clip;
   priority?: boolean;
   // Work tiles use an independent, muted preview file.
   preview?: boolean;
+  // The lower-page films warm up near the viewport and loop while visible.
+  ambientLoop?: boolean;
   class?: string;
 }
 
-const { clip, sizes, portrait, priority = false, preview = false, class: className } = Astro.props;
+const { clip, sizes, priority = false, preview = false, ambientLoop = false, class: className } = Astro.props;
 const srcset = (c: Clip) =>
   [480, 720, 1080, 1920]
     .filter((w) => w <= c.width)
@@ -21,9 +21,7 @@ const srcset = (c: Clip) =>
 ---
 
 <div class:list={['film', className]} data-film>
-  <picture>
-    {portrait && <source media="(orientation: portrait)" srcset={srcset(portrait)} sizes={sizes} />}
-    <img
+  <img
       src={mediaUrl(`clips/${clip.file}.jpg`)}
       srcset={srcset(clip)}
       sizes={sizes}
@@ -33,13 +31,12 @@ const srcset = (c: Clip) =>
       loading={priority ? 'eager' : 'lazy'}
       fetchpriority={priority ? 'high' : 'auto'}
       decoding="async"
-    />
-  </picture>
+  />
   <video
       data-src={mediaUrl(preview ? `clips/previews/${clip.file}.mp4` : `clips/${clip.file}.mp4`)}
       data-preview={preview ? '' : undefined}
-      loop={preview}
-      data-src-portrait={portrait && mediaUrl(`clips/${portrait.file}.mp4`)}
+      data-ambient-loop={ambientLoop ? '' : undefined}
+      loop={preview || ambientLoop}
       muted
       playsinline
       disablepictureinpicture

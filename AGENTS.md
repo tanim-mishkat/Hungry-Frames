@@ -37,12 +37,12 @@ The owner set these. They hold even when a task seems to need otherwise. If one 
 ### Footage and images
 - **No repetitions (binding).** Each dish appears once in the browsing experience wherever practical. D-58 pairs a short preview with its full, separately opened film. The full timelines may contain dishes seen elsewhere. Check the ledger in docs/FOOTAGE.md before adding or moving any media.
 - **Never upscale.** Never encode a film, poster or photo larger than its source crop.
-- The food on the page is our own footage, with one exception: the phone hero film is free food stock, at the owner's ask (D-53). Other free stock shows only the process (cameras, screens, phones; D-49). Never use stock in Work or the photos, and never present it as our work. No AI-generated imagery.
+- The food on the page is our own footage. Free stock shows the process (D-49). Keep Work and the photos to our own material.
 - **CircleMotion Studio** is a separate name, not part of Hungry Frames, and the owner allows its clips. Prefer moments without its mark. Never blur, clone or paint it out; framing a crop so the mark falls outside is the accepted method.
 - The original footage lives in `_clips/`. It is **never** committed or uploaded: `_clips/` is excluded by both `.gitignore` and `.vercelignore`. Never change that.
 - Web media is cut **only** by `scripts/cut.mjs`, whose recipes are the source of truth, and by `scripts/posters.mjs`. No hand-made exports.
-- Ambient films play once while on screen and hold on their last frame. Work plays every visible muted preview on a six-to-eight-second loop. Selecting a preview opens a separate full-length film. Respect `prefers-reduced-motion` and data saver. Keep tap-to-pause (except on the Work films, which open in the viewer, D-51), and the keyboard-only "Pause films" control working.
-- **Sound:** films on the page are always muted. The Work play cue opens the full-screen viewer, and the gallery has a pause control for previews (D-58). A Work film is heard only in the viewer, which opens with its sound on.
+- The hero and process films play once. The dining-room and contact films loop in view (D-62). Visible Work previews loop silently for six to eight seconds. Selecting a preview opens its portfolio film. Respect reduced motion and Data Saver. Keep tap-to-pause on ambient films and the keyboard-only “Pause films” control.
+- **Sound:** films on the page are muted. The play cue opens the full-screen viewer with sound on.
 
 ### Git, deploys and secrets
 - **Push finished work the owner asked for to `main` without asking again** (D-54, a standing go-ahead). A push to `main` deploys to production, so first meet the definition of done below, and check the live site afterwards. Ask first only about work the owner did not ask for, or when a rule here would be broken.
@@ -55,19 +55,17 @@ The owner set these. They hold even when a task seems to need otherwise. If one 
 ## Project map
 
 ```
-src/layouts/Base.astro       Head, header (with the phone menu), hero, footer, dock. The hero is the owner's favourite: leave it.
-src/pages/index.astro        The sections below the hero: Work, Package, How a month works, Only restaurants, Contact.
+src/layouts/Base.astro       Head, header, phone menu, split hero, footer and dock.
+src/pages/index.astro        Booking disclosures, Work, services, process, dining room and contact.
 src/styles/global.css        Tokens in :root; base, header, menu, hero, footer, dock.
 src/styles/home.css          The sections below the hero.
 src/data/site.ts             Content data: contact, WhatsApp messages, hero, work grid, photos.
-src/components/Film.astro    A film: responsive poster <picture> plus a lazy <video data-src>.
+src/components/Film.astro    Responsive poster and lazy video.
 src/components/Viewer.astro  The full-screen film viewer's markup.
-src/components/Icon.astro    Inline SVG line icons; the `draw` prop lets them draw in.
+src/components/Icon.astro    Interface icons and the WhatsApp brand mark.
 src/components/Mark.astro    The logo: a viewfinder with a bitten corner and a recording light (D-28). public/favicon.svg repeats it.
-src/scripts/films.ts         Plays films only on screen; tap-to-pause; the keyboard pause control.
+src/scripts/films.ts         Ambient films, gallery previews and early loading for the two lower loops.
 src/scripts/viewer.ts        The viewer: opens a pressed Work film full screen; play, next, previous, mute, swipe, keys.
-src/scripts/motion.ts        GSAP (ScrollTrigger, SplitText) and Lenis smooth scroll, shared.
-src/scripts/home.ts          The scroll motion of the sections below the hero.
 src/scripts/menu.ts          The phone menu: open and close animation, focus, Escape, scroll lock.
 src/scripts/chrome.ts        Header turns solid after the hero; the phone WhatsApp dock hides while another WhatsApp button is visible.
 src/assets/fonts/            Inter variable (latin), self-hosted.

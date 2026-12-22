@@ -1,7 +1,13 @@
-// The header takes a solid ground as the hero's scroll cue reaches it, so nothing
-// from the hero slides under the clear header's wordmark.
+// The header's hairline appears after the hero. Smooth anchor scrolling starts on click
+// so a cold link to a lower section can land before any offscreen films start loading.
 const header = document.querySelector<HTMLElement>('[data-header]');
 const cue = document.querySelector('.scroll-cue');
+
+document.addEventListener('click', (event) => {
+  if (event.target instanceof Element && event.target.closest('a[href^="#"]')) {
+    document.documentElement.classList.add('smooth-scroll');
+  }
+});
 
 if (header && cue) {
   // Solid while the cue is even partly behind or above the header; a cue below the fold does not count.

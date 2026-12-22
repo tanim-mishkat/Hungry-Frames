@@ -58,7 +58,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
       </button>
     </header>
 
-    <div class="menu" id="menu" data-menu data-lenis-prevent hidden>
+    <div class="menu" id="menu" data-menu hidden>
       <nav class="menu-nav" aria-label="Menu">
         {links.map(([href, label], i) => (
           <a href={href}>
@@ -78,16 +78,16 @@ const pad = (n: number) => String(n).padStart(2, '0');
     </div>
 
     <main id="main">
-      <section class="hero" aria-labelledby="tagline" data-hero>
-        <Film clip={hero.wide} portrait={hero.tall} class="hero-film" sizes="100vw" priority />
+      <section class="hero wrap" aria-labelledby="tagline" data-hero>
         <div class="hero-copy">
-          <h1 id="tagline">{copy.heroTitle}</h1>
+          <h1 id="tagline"><span>{copy.heroTitle[0]}</span>{' '}<span>{copy.heroTitle[1]}</span></h1>
           <p>{copy.heroIntro}</p>
           <a class="button primary" href={whatsapp} data-hero-action>
             <Icon name="whatsapp" />{copy.enquire}
           </a>
         </div>
-        <a class="scroll-cue" href="#booking"><Icon name="down" />See how it works</a>
+        <Film clip={hero} class="hero-film" sizes="(min-width: 1400px) 750px, (min-width: 850px) 55vw, 92vw" priority />
+        <a class="scroll-cue" href="#booking">See how we help <Icon name="down" /></a>
       </section>
 
       <slot />

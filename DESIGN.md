@@ -8,14 +8,14 @@ colors:
   ink-soft: "rgb(255 255 255 / 0.72)"
   rule: "rgb(255 255 255 / 0.12)"
   rose: "#e11d48"
-  rose-deep: "#be123c"
+  paper: "#f1ebdf"
   scrim: "rgb(8 8 10 / 0.52)"
   tag: "rgb(11 11 12 / 0.72)"
   thumb: "#3a3a3e"
 typography:
   display:
     fontFamily: "Inter, system-ui, sans-serif"
-    fontSize: "clamp(2.65rem, 7.4vw, 6.75rem)"
+    fontSize: "clamp(2.65rem, 7.4vw, 6rem)"
     fontWeight: 800
     lineHeight: 0.98
     letterSpacing: "-0.035em"
@@ -175,14 +175,14 @@ spacing:
   footer-top: "clamp(64px, 9vw, 128px)"
 components:
   button-primary:
-    backgroundColor: "{colors.rose}"
-    textColor: "{colors.ink}"
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ground}"
     typography: "{typography.button}"
     rounded: "{rounded.control}"
     padding: "0 28px"
     height: "56px"
   button-primary-hover:
-    backgroundColor: "{colors.rose-deep}"
+    backgroundColor: "{colors.ink}"
   button-outline:
     backgroundColor: "transparent"
     textColor: "{colors.ink}"
@@ -199,8 +199,8 @@ components:
     rounded: "{rounded.round}"
     size: "44px"
   button-round-primary:
-    backgroundColor: "{colors.rose}"
-    textColor: "{colors.ink}"
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ground}"
     rounded: "{rounded.round}"
     size: "44px"
   keyboard-control:
@@ -234,35 +234,34 @@ components:
 
 **Creative North Star: "The Screening Room"**
 
-The lights are down and the food is on the screen. Every surface is near-black so that colour comes only from the footage: steak fire, cocktail amber, cherry glaze, teal bowls. The type is one family, Inter, used loud and short: 800-weight headlines with tight tracking, 600-weight supporting lines, nothing longer than it needs to be. The brand is a viewfinder: four white corner brackets, one with a bite out of it, and a rose-red recording light. The page earns its place through finish and motion, not decoration: posters that are already beautiful before the video plays, films that only run while on screen, scroll scenes that move the footage rather than ornament it, and one rose-red button that is always the next step.
+Charcoal surfaces frame warm food and dining footage. Inter gives the short copy a clear hierarchy. The paper-coloured actions use the original WhatsApp mark where they lead to chat.
 
-Structure is a single scroll. A full-bleed hero film under a scrim; Work, an immediately available gallery of ten films; the monthly package on the lifted band, with sticky terms beside a wall of fourteen photos; How a month works, one giant word at a time, each over its own black and white film; Only restaurants, a dining-room film that opens from a card to full bleed; Contact; and a footer built around the mark. Bands alternate between the ground and a barely lighter band colour; hairline white rules and line icons do the rest. There are no cards, no panels and no decoration.
+The page opens with a split hero, followed by three booking disclosures, the film portfolio, services, the four process films, the dining room and contact.
 
-The build rejects the half-finished version of this genre: murky stock reels, long copy, and grids of the same clip repeated.
 
 **Key Characteristics:**
-- Near-black ground; all colour comes from the food, plus one rose-red.
+- Near-black ground, warm paper actions and a rose recording light.
 - One typeface (Inter) at three weights: 400, 600, 800.
 - A code-drawn viewfinder mark with a rose recording light.
-- Full-bleed films and square-cornered frames; no cards.
-- Scroll-driven motion (GSAP and Lenis) that reverses on the way back and switches off under reduced motion.
-- The food is our own footage, each moment once, never upscaled. The phone hero is the one exception: four bright shots of free food stock. Other stock shows only the process, in black and white.
+- A framed hero, square portfolio tiles and softly rounded lower films.
+- Native scrolling, a short hero entrance, native disclosures and poster-to-film fades.
+- Food footage comes from Hungry Frames. Free stock appears in process imagery.
 
 ## Colors
 
-A screening-room palette: two near-blacks, white type at full and reduced strength, and one rose-red for action and the recording light.
+Two near-blacks, white text and paper-coloured primary actions.
 
 ### Primary
-- **Rose** (#e11d48): The WhatsApp action (hero, contact, menu sheet, phone dock, the round footer button), the mark's recording light, and the text selection colour. White text on it passes AA (about 4.7:1).
-- **Rose Deep** (#be123c): Hover state of the primary and round primary buttons. Never used on its own.
+- **Rose** (#e11d48): The recording light and text selection.
+- **Paper** (#f1ebdf): The primary button fill. The WhatsApp mark uses its green on a dark circular background.
 
 ### Neutral
 - **Ground** (#0b0b0c): Page background, the solid header, the menu sheet, the favicon tile, behind each package photo, the text on the keyboard controls, and the browser `theme-color`.
 - **Band** (#151517): The package section's background and the placeholder behind every film before its poster paints. The only tonal step on the page.
-- **Ink** (#ffffff): Headlines, body, the mark's brackets, focus rings, the keyboard controls' fill and the hover fill of outline and round buttons. Hero lede and Why copy sit at 90% white; the hero's scroll cue is full white.
-- **Ink Soft** (white at 72%): Secondary lines: the Work intro, the month note off film, menu numbers, arrows and line, footer links and footer line.
-- **Rule** (white at 12%): 1px hairlines between package terms, between menu links, under the solid header, above the footer and its line, and the track of the month ticks. Outline and round buttons use white at 40% for their border.
-- **Scrim** (rgb 8 8 10 at 52%): Laid over the dining-room film so white type reads on any frame. The hero does not use it: there the food stays bright, with light gradients from the same near-black. Both films have bright plates behind the words, so a soft ellipse sits behind the copy too. Portrait: 58% at the top edge, 60% at the foot and a 46% ellipse. Landscape: 42%, 48%, a 40% ellipse and 6% overall. The dining room adds a bottom gradient from rgb 8 8 10 at 50% to clear at 65%.
+- **Ink** (#ffffff): Headings, focus rings and the hover fill of buttons.
+- **Ink Soft** (white at 72%): Supporting lines, secondary navigation and the scroll cue.
+- **Rule** (white at 12%): Hairlines between booking answers, services and menu links.
+- **Scrim**: The process films use the dark scrim and a bottom gradient. The dining room uses a bottom gradient behind its heading.
 - **Control face** (rgb 8 8 10 at 60%): The dark face of the viewer's controls.
 - **Tag** (Ground at 72%): The "Paused" tag on a held film.
 - **Thumb** (#3a3a3e): The scrollbar thumb, on a Ground track.
@@ -277,17 +276,17 @@ A screening-room palette: two near-blacks, white type at full and reduced streng
 **Display, Body and Label Font:** Inter variable (self-hosted from `src/assets/fonts/inter-latin.woff2`, preloaded, `font-display: swap`), falling back to `system-ui, sans-serif`. Stylistic sets `cv11` and `ss01` are on throughout. One family carries everything; hierarchy comes from weight and size, never from a second face. The detector's overused-font warning for Inter is an intentional, recorded suppression in `.impeccable/config.json`.
 
 ### Hierarchy
-- **Display** (800, 42px to 108px, line-height 0.98, -0.035em): The main booking headline, with a smaller range on short screens.
+- **Display**: A left-aligned, tightly tracked hero headline with balanced scale across phone and desktop.
 - **Headline Work** (800, 52px to 96px, line-height 0.9): The Work title. On phones it runs 52px to 72px (Headline Work Phone).
 - **Headline Contact** (800, 48px to 96px, line-height 0.95, -0.04em): The contact heading, held to 9ch.
 - **Headline Why** (800, 40px to 88px, line-height 0.98): The Only restaurants heading over film, held to 13ch.
 - **Headline** (800, 36px to 64px, line-height 1.02, -0.035em): The default `h2`: The monthly package and How a month works. All headings use `text-wrap: balance`.
 - **Footer Word** (800, 32px to 96px, line-height 1): The footer wordmark.
-- **Step** (800, line-height 0.92, no wrapping): The four verbs of How a month works. On cards, 40px to 76px (40px to 64px on phones); in the pinned scene, `min(16.5vw, 26svh, 15rem)` so "We deliver" stays inside the column.
+- **Step** (800, line-height 0.92): The four short process headings.
 - **Menu Link** (800, 40px to 52px, line-height 1.05): The phone menu's four links.
 - **Title** (600, 22px to 30px, line-height 1.2, -0.02em): The package terms.
 - **Note** (600, 20px to 28px, -0.015em): The month note, in Ink Soft.
-- **Lede** (600, 19px to 24px, -0.01em): The hero offer line, in full white; each sentence is kept whole on narrow screens.
+- **Lede**: A short, 16px to 19px line beside or above the hero film.
 - **Wordmark** (800, 20px, -0.03em): The header wordmark.
 - **Body Large** (400, 17px to 20px): The Why line, 44ch, at 90% white.
 - **Intro** (400, 16px to 18px): The Work intro, 30ch (34ch on tablets), in Ink Soft.
@@ -302,16 +301,16 @@ A screening-room palette: two near-blacks, white type at full and reduced streng
 
 A single scroll in one centred container (`min(100% - 2 × gutter, 1320px)`), with a fluid gutter (20px to 56px) and fluid section padding (88px to 168px). The header is fixed, 72px tall (88px from 1024px), and the page scroll-pads by the same height. Package and contact use a 12-column grid with 24px column gaps from 1024px.
 
-- **Hero:** centred heading, lead and primary action over food footage. The section uses at least the viewport height and grows with the copy on short screens. The scroll cue leads to the booking journey.
-- **Booking journey:** three rule-separated steps in one column on phones and three columns from 700px.
+- **Hero:** copy and enquiry above the film on smaller screens. At 850px they sit beside the warm, cropped film. The text link below leads to the booking section.
+- **Booking journey:** three rule-separated native disclosures show one answer at a time. At 740px the intro sits beside the answers.
 - **Work:** ten previews in three bands. The opening band contains Dining room to kitchen, From grill to table and A Valentine’s dinner. Frames in each band share a height. Phones use two columns with Dining room to kitchen and Chilli prawns and bao full width. Each tile has a play button, title and edit duration.
 - **Services:** five descriptions on Band with a staggered wall of portrait stills. From 1024px the descriptions and photos sit side by side. From 1080px high the service copy is sticky.
-- **How we work:** four film cards with a step heading, short description and line icon. With motion at 700px wide and 560px tall or above, a pinned scene displays one step at a time. The heading and four progress ticks stay above the image.
-- **Only restaurants:** full-bleed film, `min(100svh, 1080px)` tall, min 560px, the media never wider than 1920px. Copy is anchored bottom-left in the container.
-- **Contact:** heading and buttons stack above the bao film; from 1024px the copy takes columns 1 to 6 and the film columns 8 to 12, right-aligned. The film is never wider than its own pixels at the 1.15 reveal scale, and never taller than the screen.
+- **How we work:** four film cards in normal page flow, arranged in two columns from 700px.
+- **Audience:** a framed dining-room film with a heading at bottom left. The frame caps at 1280px.
+- **Contact:** heading, WhatsApp and Call above the bao film on phones. From 1024px the image sits to the right and caps at 480px.
 - **Footer:** the mark and wordmark, then a wrapping row (nav left; WhatsApp, Call and Back to top right), then the footer line above a rule. Top padding 64px to 128px; the bottom clears the safe area.
 
-Breakpoints are 480px (contact buttons go full width below), 700px (header nav replaces the menu button; dock disappears; footer nav leaves its 2×2 grid; the footer line stays on one line; Work leaves its phone grid), 1024px (88px header, 12-column package and contact, wider nav gaps), and height queries of 800px (with 1024px: sticky package copy) and 560px (with 700px: the pinned month scene).
+Breakpoints adjust the contact buttons at 480px, the menu, dock and gallery at 700px, the booking section at 740px, the hero at 850px and the services and contact grids at 1024px.
 
 **The Phone Menu Rule.** Under 700px the header holds the mark, the wordmark and a menu button, and the four links live in a full-screen sheet with WhatsApp and Call. The fixed WhatsApp dock still carries the main action while the menu is shut.
 
@@ -321,14 +320,14 @@ The system is flat; depth comes from film, scrims and one tonal band, not from s
 
 **Shadow Vocabulary:**
 - **Dock lift** (`0 8px 28px rgb(0 0 0 / 0.45)`): The phone WhatsApp dock only, so it separates from footage scrolling beneath it.
-- **Text over film** (`0 0 12px rgb(0 0 0 / 0.4), 0 2px 36px rgb(0 0 0 / 0.5)` on the hero headline, a tighter triple halo of 3px, 10px and 26px at 85 to 90% on the hero offer line, `0 2px 24px rgb(0 0 0 / 0.35)` on Why copy, `0 0 3px rgb(0 0 0 / 0.6), 0 1px 12px rgb(0 0 0 / 0.6)` on the transparent header, `0 1px 12px rgb(0 0 0 / 0.5)` on the scroll cue): Soft legibility halos for white type over moving footage. Removed once the header turns solid, and from buttons.
+- **Text over film**: the process and dining-room headings sit on a dark gradient. Hero copy sits on Ground.
 - **Mark and menu halo** (`drop-shadow(0 1px 10px rgb(0 0 0 / 0.35))` on the header mark, `0 1px 10px rgb(0 0 0 / 0.35)` on the menu button's lines): The same halo for the non-text header pieces, only while the header is transparent.
 
-**The Scrim Not Shadow Rule.** Type over film reads because of a scrim or gradient and a soft halo, never because of a panel, card or blur behind it. Use the lightest scrim that keeps the type at 4.5:1, or 3:1 for large type; the hero's is the lightest. Ambient films show a "Paused" tag when held. Each Work portrait has a single dark play cue that opens the full film. The gallery-level pause control sits beside the Work introduction.
+Use a dark gradient behind white text placed on moving footage. The gallery play cue opens the portfolio film. The keyboard control pauses on-page motion.
 
 ## Shapes
 
-Films and photos are square-cornered rectangles: full-bleed in the hero and Why section, each film's own shape in the Work bento and contact, 4:5 for the package photos. Text buttons and the keyboard controls use an 8px radius; the focus ring uses 4px. Icon-only buttons are 44px circles. The "Paused" tag is fully rounded. The menu lines carry a 1px radius. Borders are 1px only: Rule-coloured hairlines between content, white at 40% on outline and round buttons.
+Portfolio images have square corners. The split hero, dining room and contact film use a small radius. Text buttons use an 8px radius and icon-only buttons are 44px circles.
 
 The mark is drawn in a 64-unit square: four filled corner brackets with 4-unit outer corners, the top-right one bitten by three scallops, and a 6.5-unit recording light at top left. The favicon is the mark at 87.5% on a Ground square with a 14-unit radius.
 
@@ -348,7 +347,7 @@ Large, plain and certain. 56px tall, 0 28px padding, 8px radius, Inter 600 at 17
 - **States:** colour transitions at 0.2s; active nudges down 1px; focus shows the global 2px white outline at 3px offset.
 
 ### Header and navigation
-Fixed, transparent over the hero with a soft halo; takes the solid Ground with a Rule hairline as the hero's last line, "Watch the work", reaches it (0.35s), so no hero text slides under the clear wordmark. Mark and wordmark left; from 700px four links at Label size, each with a 44px-tall target, 24px apart (32px from 1024px), hovering to 70% opacity.
+The fixed header uses Ground with a hairline after the hero. Mark and wordmark sit left. Navigation shows from 700px.
 
 ### Phone menu (signature component)
 Under 700px a 44px menu button shows two 22px lines, 6px apart, that turn into an X (0.5s). It opens a full-screen Ground sheet under the header.
@@ -358,7 +357,7 @@ Under 700px a 44px menu button shows two 22px lines, 6px apart, that turn into a
 - **Behaviour:** focus moves to the first link; Escape or any same-page link closes it and focus returns to the button; the page behind is inert and does not scroll; it closes at once if the screen grows past 700px.
 
 ### Film (signature component)
-A poster first, video second. Each ambient film is a Band-coloured frame holding a `<picture>` poster (WebP srcset at 480, 720, 1080 and 1920, never above the source width) with a muted inline `<video>` above it at zero opacity. It plays once and holds the last frame. Work starts with posters and plays each visible 6–8 second preview. The preview is silent, loops and pauses offscreen, while the full link opens the matching film. The video source is only attached when the film is at least 15% on screen, and it fades in over 0.6s once it is actually playing. Off-screen films pause. Reduced motion and data saver start with posters. The hero swaps to its tall film on portrait screens. Posters are lazy except the hero's, which is eager and high priority.
+Posters paint before the films. Visible gallery previews loop silently and pause off screen. The hero and process films play once. The dining room and contact films start loading near the viewport and loop while visible. Motion and Data Saver settings control autoplay.
 - **Tap to pause:** tapping or clicking a film outside Work holds or plays it; a held film shows the "Paused" tag 12px from its bottom-right corner.
 - **Keyboard control:** a "Pause films" / "Play films" button with `aria-pressed`, shown only on focus at the top-left with the skip link (white fill, Ground text, 12px 18px padding). There is no visible films toggle.
 
@@ -373,31 +372,25 @@ Pressing a Work preview opens its full-length film full screen in a `<dialog>` o
 Five service headings and short descriptions are led by line icons and separated by Rule hairlines. With motion, each rule draws across from the left, its icon draws in and the heading rises.
 
 ### Steps
-Four step headings and descriptions sit over black and white films under a scrim. The pinned scene gives each step an equal share of its 2.8 screen heights. Crossing a share wipes the next film and its copy into view. Only the visible step plays. Phone cards sit in normal document flow.
+Four step headings and descriptions sit over black-and-white films under a scrim. Each card stays in normal document flow.
 
 ### Phone dock
 A full-width primary button fixed 12px from the sides and the safe-area bottom, under 700px only. It is inert, faded and moved off-screen whenever the hero, contact or footer WhatsApp buttons are visible or the menu is open, and slides back in (0.45s) otherwise. No transition under reduced motion.
 
-### Scroll motion
-GSAP (ScrollTrigger, SplitText) and Lenis smooth scrolling share one ticker, set up through `gsap.matchMedia`, once the font has loaded. CSS holds the final, readable layout; the script only adds start states.
-- **Reveals:** headings rise line by line from masks (1.1s, `expo.out`, 0.09s stagger; 0.05s word by word); copy and buttons lift 28px as they fade in (1s). Every reveal uses `toggleActions: play none none reverse`, so it reverses when you scroll back above it.
-- **Work:** ten posters on arrival, with all visible previews looping silently. The gallery is in normal page flow, with the lead poster first in the visual and keyboard order.
-- **Package:** photo columns drift at different speeds; each photo settles from 1.08 as it fades in.
-- **Only restaurants:** pinned for one screen height (0.6 on phones) and scrubbed. The film opens from a centred card (inset 24% / 30%, 24% / 8% on phones) to full bleed; as it finishes, the heading rises word by word and its line settles. All three are on the same scrubbed timeline, so the text never shows before the frame opens.
-- **Contact:** a curtain opens the bao film from below while its footage settles from 1.15 to 1.1 and drifts slower than its frame.
-- **Reduced motion:** no Lenis, no pins, no scroll motion: the static layout, with posters instead of playing films.
+### Motion
+Native scrolling keeps every section readable on arrival. The hero copy settles in over 0.42 seconds, the booking answers expand with a short transition in supporting browsers, and playing videos fade in after the first decoded frame. Reduced motion starts with posters and disables those effects.
 
 ## Do's and Don'ts
 
 ### Do:
 - **Do** keep the interface to Ground (#0b0b0c), Band (#151517), white, white at 72% and white-at-12% rules, and let the footage bring every other colour.
-- **Do** reserve Rose (#e11d48) for the WhatsApp action and the mark's recording light, with Rose Deep (#be123c) on hover.
+- **Do** use Paper for the primary action and Rose for the recording light and text selection.
 - **Do** set everything in Inter at 400, 600 or 800, with 800 headlines tracked to -0.035em.
-- **Do** keep films and photos square-cornered, text buttons 56px with an 8px radius, and icon-only buttons 44px circles.
+- **Do** keep portfolio tiles square-cornered, text buttons 56px high and icon-only buttons 44px across.
 - **Do** show a poster first and play a film only while it is on screen; respect reduced motion, data saver, tap-to-pause and the keyboard "Pause films" control.
 - **Do** keep every film on the page muted and free of controls; sound and controls belong to the viewer.
 - **Do** make every scroll reveal reverse when scrolling back, and give reduced motion the static layout with no pins.
-- **Do** show only our own footage as work, cut from the cleared originals by `scripts/cut.mjs`, and encode no size above the source. Free stock may sit behind the month steps, in black and white, and in the phone hero.
+- **Do** show only our own food footage. Free stock may sit behind the process steps.
 - **Do** use each moment of footage and each dish once on the page, and take stills from moments not used as video.
 - **Do** frame crops to exclude the CircleMotion mark.
 

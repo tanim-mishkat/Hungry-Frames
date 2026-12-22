@@ -1,10 +1,11 @@
 // Phone menu: a full-screen sheet that opens as a circle from the button, links rising from masks.
 // Closing plays the same timeline backwards, faster. Reduced motion gets a short fade.
-import { gsap, lenis, reduced } from './motion';
+import gsap from 'gsap';
 
 const root = document.documentElement;
 const button = document.querySelector<HTMLButtonElement>('[data-menu-button]');
 const sheet = document.querySelector<HTMLElement>('[data-menu]');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 if (button && sheet) {
   const page = [...document.querySelectorAll<HTMLElement>('main, [data-footer]')];
@@ -23,7 +24,7 @@ if (button && sheet) {
 
   const build = () => {
     const timeline = gsap.timeline({ onReverseComplete: finish });
-    if (reduced) return timeline.fromTo(sheet, { opacity: 0 }, { opacity: 1, duration: 0.15, ease: 'none' });
+    if (reducedMotion.matches) return timeline.fromTo(sheet, { opacity: 0 }, { opacity: 1, duration: 0.12, ease: 'none' });
 
     const r = button.getBoundingClientRect();
     const x = r.left + r.width / 2;
@@ -33,11 +34,11 @@ if (button && sheet) {
       .fromTo(
         sheet,
         { clipPath: `circle(0px at ${x}px ${y}px)` },
-        { clipPath: `circle(${radius}px at ${x}px ${y}px)`, duration: 0.75, ease: 'expo.inOut' },
+        { clipPath: `circle(${radius}px at ${x}px ${y}px)`, duration: 0.38, ease: 'power3.inOut' },
       )
-      .fromTo(words, { yPercent: 110 }, { yPercent: 0, duration: 0.9, ease: 'expo.out', stagger: 0.06 }, 0.3)
-      .fromTo(marks, { opacity: 0 }, { opacity: 1, duration: 0.6, ease: 'power2.out', stagger: 0.03 }, 0.4)
-      .fromTo(actions, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: 'expo.out', stagger: 0.06 }, 0.45);
+      .fromTo(words, { yPercent: 110 }, { yPercent: 0, duration: 0.36, ease: 'power3.out', stagger: 0.035 }, 0.1)
+      .fromTo(marks, { opacity: 0 }, { opacity: 1, duration: 0.2, ease: 'power2.out', stagger: 0.02 }, 0.18)
+      .fromTo(actions, { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: 'power3.out', stagger: 0.03 }, 0.19);
   };
 
   // instant: close without animation or moving focus, as when the screen grows past the phone layout.
@@ -47,8 +48,7 @@ if (button && sheet) {
     button.setAttribute('aria-expanded', String(next));
     page.forEach((el) => (el.inert = next));
     root.style.overflow = next ? 'hidden' : '';
-    if (next) lenis?.stop();
-    else lenis?.start();
+    sheet.inert = !next;
     root.classList.toggle('menu-open', next);
     document.dispatchEvent(new Event('menuchange'));
 
@@ -60,7 +60,7 @@ if (button && sheet) {
     } else if (instant || !tl) {
       finish();
     } else {
-      tl.timeScale(reduced ? 1 : 1.8).reverse();
+      tl.timeScale(reducedMotion.matches ? 1 : 1.8).reverse();
       button.focus({ preventScroll: true });
     }
   };
@@ -68,8 +68,7 @@ if (button && sheet) {
   button.hidden = false;
   button.addEventListener('click', () => setOpen(!open));
 
-  // Any same-page link (sheet, wordmark, skip link) closes the menu first; Lenis, listening on window,
-  // or the browser then scrolls with the header offset.
+  // Release scroll lock before the browser follows a same-page link.
   document.addEventListener('click', (e) => {
     if (open && (e.target as Element).closest('a[href^="#"]')) setOpen(false);
   });

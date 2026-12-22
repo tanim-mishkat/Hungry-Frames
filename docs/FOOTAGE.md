@@ -48,6 +48,8 @@ The Work gallery presents portfolio edits of all ten Drive originals, from about
 
 Reframes and moving inserts from the same source avoid visible branding and title graphics. A separate set of edit ranges removes repeated or slow sections. The original soundtrack excerpt plays continuously and each closing shot fades with the audio. The browser plays muted previews as they enter view and starts the portfolio edit after a selection. Data Saver and reduced motion show stills by default.
 
+The audience and contact films dissolve back into their opening shots at the loop point. Their exports use smaller frames for the size at which the page displays them.
+
 ## Placements on the page
 
 Times are seconds in the original. Crop is `[w, h, x, y]` in source pixels. Output sizes are never larger than the crop or source.
@@ -58,8 +60,7 @@ Times are seconds in the original. Crop is `[w, h, x, y]` in source pixels. Outp
 
 | Where | File | From | Parts (s) | Crop | Output | Dishes and moments |
 |---|---|---|---|---|---|---|
-| Hero, landscape screens | `hero-wide` | 01 | 37.97–39.5, 39.58–40.85, 52.1–53.55, 36.0–37.9 | — | 1920×1080, crf 27 | Wok in flames, vegetables tipped onto a plate, warm sauce poured over a chocolate dome, sauce piped onto a black plate |
-| Hero, portrait screens | `hero-tall` | stock | 0.1–1.75 (12171), 2.5–4.15 (3084), 0.25–1.9 (100348), 6.3–7.95 (4860) | 12171 whole; 1215×2160 at 1200,0; 1000,0; 620,0 | 1080×1920, crf 28, 24 fps | Parmesan falling on spaghetti and meatballs, a fork breaking an egg yolk beside pink onions, cheese falling on a salad, honey on pancakes with berries |
+| Hero | `hero-wide` | 01 | 39.58–40.85, 37.97–39.5, 36.0–37.9, 52.1–53.55 | — | 1440×810, crf 28, 24 fps | Vegetables plated, wok in flames, sauce piped onto a plate, chocolate dessert finished |
 | Work 1 | `chilli-prawns` | 02 | 0.72–5.64, 5.82–7.65, 7.76–10.10, 13.26–16.92 at 0.94× | Last shot 720×900 at 180,440 | 720×900 | Lettuce and prawn plating, coriander, finished bowl from the side, then overhead. The overhead crop excludes the bao basket. |
 | Work 2 | `grill` | 06 | 32.30–32.99, 18.64–20.04, 22.20–25.16, 25.50–27.96, 28.18–30.66 | — | 720×1280 | Table lamp, grill, lamb garnish, tableside saucing and cutting, dinner service. |
 | Work 3 | `gold-dumplings` | 03 | 0.62–6.72, 7.75–11.50, 11.95–16.46 | — | 720×900 | Gold dust, black dumplings revealed in a steamer, then two angles of the finished spoons. |
@@ -68,8 +69,8 @@ Times are seconds in the original. Crop is `[w, h, x, y]` in source pixels. Outp
 | Work 6 | `cherry-lift` | cherry | 9.46–9.93, 10.03–13.54, 13.56–14.33, 14.36–15.18 at 0.68× | First shot 504×896 at 108,384 and the cutaway 432×768 at 160,40 | 432×768 | Cake at the table, spoon lift, overhead cut and a close view of the cherries. |
 | Work 7 | `torch` | 05 | 1.69–2.91, 15.77–16.16, 16.32–16.66, 20.67–21.64, 21.76–22.19, 5.36–6.37, 6.43–7.78 at 0.73× | 720×900 at 0,140 | 720×900 | Pan flare, steak over the grill, plating, garnish and torch finish. |
 | Work 8 | `frosting` | 07 | 5.94–6.32, 6.35–7.65, 7.98–9.18, 9.50–11.72, 11.80–14.24, 14.44–15.11, 15.22–15.49, 15.66–16.10, 16.17–17.37, 19.50–20.86, 22.25–23.65 at 0.94× | 576×720 at 352,0 | 576×720 | Dough rolled, cinnamon spread, rolls shaped and baked, then frosting and chocolate. Skips the green frame at 15.16 and the visible knife engraving at 18.0–19.0. |
-| "Only restaurants…" section | `dining-room` | 01 | 18.6–20.74, 20.8–21.78, 21.84–22.83 | — | 1920×1080, crf 28 | Dining room under warm pendant lights |
-| Contact | `bao` | 02 | 10.36–12.88 | — | 1080×1350 | Bao in a bamboo basket with steam |
+| Audience section | `dining-room` | 01 | 18.6–20.74, 20.8–21.78, 21.84–22.83 | — | 1280×720, crf 29, 24 fps | Dining room under warm pendant lights |
+| Contact | `bao` | 02 | 10.36–12.88 | — | 720×900, crf 27, 24 fps | Bao in a bamboo basket with steam |
 | Month, We visit | `step-visit` | 01 | 27.8–30.4 | — | 1920×1080, crf 30, black and white | A set table by a round window, tracking past slatted screens. Our own footage. Another part of the restaurant in `dining-room` |
 | Month, We film | `step-film` | stock | 0.1–3.7 | 2304×1296 at 1536,480 | 1920×1080, crf 30, black and white | A camera lens. The crop and the end point keep the camera's brand out |
 | Month, We deliver | `step-deliver` | stock | 2.6–5.6 | 1920×1080 at 1920,1000 | 1920×1080, crf 30, black and white | Colour wheels and a timeline on an editing screen. The crop keeps the dish on that screen out, because it is not our film; a menu opens after 5.69 |
@@ -81,7 +82,7 @@ Times are seconds in the original. Crop is `[w, h, x, y]` in source pixels. Outp
 
 ### Stock
 
-Free stock sits behind the month steps (D-49) and in the phone hero (D-53). It is never presented as our work, and never used in Work or the photos. The files live in `_clips/stock/`, so they are not in the repo.
+Free stock sits behind the process steps (D-49). The stock portrait hero export from D-53 is retained as an earlier version. The files live in `_clips/stock/`.
 
 | File | Source | Licence, checked 2026-12-19 |
 |---|---|---|

@@ -14,6 +14,7 @@ The work queue. **A claim is the lock.** Before you start, put your name or agen
 
 | ID | Task | Type | Status | Claimed by · date · branch | Notes |
 |---|---|---|---|---|---|
+| T-39 | Refine the hero and booking copy, and improve lower-page film playback. | media | review | Codex · 2026-12-22 · codex/portfolio-playback | Verified local layout, keyboard controls and lower loops on a throttled mobile connection. |
 | T-38 | Reposition the site for established London restaurants and refine the Work films. | media | review | Codex · 2026-12-22 · codex/portfolio-playback | Booking journey and services implemented. All ten films recut and checked locally. |
 | T-37 | Remove full-film title cards and improve small-screen player fit. | media | review | Codex · 2026-12-22 · codex/portfolio-playback | All ten full films re-exported with the original running times. Production awaits GitHub access. |
 | T-36 | Loop all on-screen Work previews together. | ui | review | Codex · 2026-12-22 · codex/portfolio-playback | Keep the full-length player and pause controls. |

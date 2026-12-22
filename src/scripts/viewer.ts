@@ -1,7 +1,5 @@
 // Work films open with sound when the browser allows it. The still stays in place
 // until the selected film has a frame ready to show.
-import { lenis } from './motion';
-
 const dialog = document.querySelector<HTMLDialogElement>('[data-viewer]');
 const openers = [...document.querySelectorAll<HTMLAnchorElement>('[data-open]')];
 
@@ -93,8 +91,6 @@ if (dialog && openers.length && typeof dialog.showModal === 'function') {
 
   const changed = (open: boolean) => {
     document.documentElement.classList.toggle('viewer-open', open);
-    if (open) lenis?.stop();
-    else lenis?.start();
     document.dispatchEvent(new Event('viewerchange'));
   };
   const open = (opener: HTMLAnchorElement) => {

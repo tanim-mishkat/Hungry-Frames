@@ -23,9 +23,9 @@ const cell = (file: string, sizes: string, wide = false): Cell => {
 
 const bands: Cell[][] = [
   [
-    cell('dim-sum', '(min-width: 1024px) 28vw, (min-width: 700px) 35vw, 92vw', true),
-    cell('grill', '(min-width: 1024px) 20vw, (min-width: 700px) 25vw, 46vw'),
-    cell('valentine-table', '(min-width: 1024px) 27vw, (min-width: 700px) 35vw, 46vw'),
+    cell('dim-sum', '(min-width: 700px) 35vw, 92vw', true),
+    cell('grill', '(min-width: 700px) 25vw, 46vw'),
+    cell('valentine-table', '(min-width: 700px) 35vw, 46vw'),
   ],
   [
     cell('chilli-prawns', '(min-width: 700px) 25vw, 92vw', true),
@@ -49,32 +49,26 @@ const stepIcons = ['calendar', 'video', 'send', 'pin'] as const;
 
 <Base>
   <section class="booking-path wrap" id="booking" aria-labelledby="booking-title">
-    <h2 id="booking-title">{copy.journeyTitle}</h2>
-    <ol role="list">
-      {copy.journey.map(({ title, text }) => (
-        <li>
-          <h3>{title}</h3>
+    <div class="booking-intro">
+      <h2 id="booking-title">{copy.journeyTitle}</h2>
+      <p>{copy.journeyIntro}</p>
+    </div>
+    <div class="booking-answers">
+      {copy.journey.map(({ title, text }, i) => (
+        <details name="booking-friction" open={i === 0}>
+          <summary>{title}<span class="booking-toggle" aria-hidden="true"></span></summary>
           <p>{text}</p>
-        </li>
+        </details>
       ))}
-    </ol>
+    </div>
   </section>
 
   <section class="work" id="work" aria-labelledby="work-title">
     <div class="work-stage">
       <div class="work-bento wrap">
-        {bands.map((band, i) => (
-          <div class:list={['work-band', `work-band-${i + 1}`]}>
-            {i === 0 && (
-              <div class="work-head">
-                <h2 id="work-title">{copy.workTitle}</h2>
-                <div class="work-intro">
-                  <p>{copy.workIntro}</p>
-                  <p>{copy.workHint}</p>
-                  <button class="preview-toggle" type="button" data-preview-toggle hidden>Pause previews</button>
-                </div>
-              </div>
-            )}
+        <h2 class="work-title" id="work-title">{copy.workTitle}</h2>
+        {bands.map((band) => (
+          <div class="work-band">
             <ul class="work-list" role="list">
               {band.map((c) => (
                 <li class:list={['work-cell', { 'work-wide': c.wide }]} style={shape(c)}>
@@ -111,18 +105,15 @@ const stepIcons = ['calendar', 'video', 'send', 'pin'] as const;
   <section class="pkg" id="package" aria-labelledby="package-title">
     <div class="pkg-grid wrap">
       <div class="pkg-copy">
-        <div class="pkg-heading">
-          <h2 id="package-title">{copy.packageTitle}</h2>
-          <p>{copy.packageIntro}</p>
-        </div>
+        <h2 id="package-title">{copy.packageTitle}</h2>
         <ul class="pkg-terms" role="list">
           {copy.packageTerms.map(({ title, text }, i) => (
             <li>
               <span class="rule" aria-hidden="true"></span>
               {i === copy.packageTerms.length - 1 && <span class="rule rule-end" aria-hidden="true"></span>}
-              <Icon name={termIcons[i]} draw class="pkg-icon" />
+              <Icon name={termIcons[i]} class="pkg-icon" />
               <div class="pkg-detail">
-                <h3 class="mask"><span>{title}</span></h3>
+                <h3>{title}</h3>
                 <p>{text}</p>
               </div>
             </li>
@@ -158,28 +149,22 @@ const stepIcons = ['calendar', 'video', 'send', 'pin'] as const;
           <li class="month-step">
             <Film clip={stepFilms[i]} class="month-film" sizes="(min-width: 700px) min(100vw, 1920px), 92vw" />
             <div class="month-label wrap">
-              <Icon name={stepIcons[i]} draw class="month-icon" />
+              <Icon name={stepIcons[i]} class="month-icon" />
               <h3 class="month-word">{title}</h3>
               <p class="month-description">{text}</p>
             </div>
           </li>
         ))}
       </ol>
-      <div class="month-foot">
-        <div class="month-ticks" aria-hidden="true">
-          {copy.steps.map(() => <span><span class="month-tick" /></span>)}
-        </div>
-      </div>
     </div>
   </section>
 
-  <section class="why" aria-labelledby="why-title">
+  <section class="why wrap" aria-labelledby="why-title">
     <div class="why-media">
-      <Film clip={diningRoom} class="why-film" sizes="max(100vw, min(178vh, 1920px))" />
+      <Film clip={diningRoom} class="why-film" sizes="(min-width: 1400px) 1280px, 92vw" ambientLoop />
     </div>
-    <div class="why-copy wrap">
+    <div class="why-copy">
       <h2 id="why-title">{copy.whyTitle}</h2>
-      <p>{copy.whyText}</p>
     </div>
   </section>
 
@@ -192,13 +177,8 @@ const stepIcons = ['calendar', 'video', 'send', 'pin'] as const;
         <a class="button outline" href={`tel:${contact.phone.number}`}><Icon name="phone" />Call {contact.phone.label}</a>
       </div>
     </div>
-    <div class="contact-media" style={`--w: ${contactFilm.width}; --h: ${contactFilm.height}`}>
-      <Film clip={contactFilm} class="contact-film" sizes="(min-width: 1024px) min(38vw, 536px), min(92vw, 939px)" />
+    <div class="contact-media">
+      <Film clip={contactFilm} class="contact-film" sizes="(min-width: 1024px) min(38vw, 536px), min(92vw, 480px)" ambientLoop />
     </div>
   </section>
 </Base>
-
-<script>
-  import '../scripts/home';
-  import '../scripts/work-previews';
-</script>

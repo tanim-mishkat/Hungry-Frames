@@ -36,8 +36,8 @@ const src = {
 // The step films are black and white, so colour on the page comes only from the food.
 const mono = 'hue=s=0';
 const films = [
-  { name: 'hero-wide', from: 'restaurant', size: [1920, 1080], crf: 27, poster: 0.5,
-    parts: [[37.97, 39.5], [39.58, 40.85], [52.1, 53.55], [36.0, 37.9]] },
+  { name: 'hero-wide', from: 'restaurant', size: [1440, 810], crf: 28, fps: 24, poster: 0.72,
+    parts: [[39.58, 40.85], [37.97, 39.5], [36.0, 37.9], [52.1, 53.55]] },
   // Bright food in the lower half, below the words.
   { name: 'hero-tall', size: [1080, 1920], fps: 24, crf: 28, poster: 0.6,
     parts: [
@@ -67,9 +67,9 @@ const films = [
       [15.22, 15.49], [15.66, 16.10], [16.17, 17.37], [19.50, 20.86], [22.25, 23.65]] },
   { name: 'torch', from: 'chef', audio: true, size: [720, 900], crop: [720, 900, 0, 140], speed: 0.73, poster: 7.35,
     parts: [[1.69, 2.91], [15.77, 16.16], [16.32, 16.66], [20.67, 21.64], [21.76, 22.19], [5.36, 6.37], [6.43, 7.78]] },
-  { name: 'dining-room', from: 'restaurant', size: [1920, 1080], crf: 28, poster: 0.4,
+  { name: 'dining-room', from: 'restaurant', size: [1280, 720], crf: 29, fps: 24, poster: 0.4, loopBlend: 12,
     parts: [[18.6, 20.74], [20.8, 21.78], [21.84, 22.83]] },
-  { name: 'bao', from: 'plates', size: [1080, 1350], poster: 1.0,
+  { name: 'bao', from: 'plates', size: [720, 900], crf: 27, fps: 24, poster: 1.0, loopBlend: 10,
     parts: [[10.36, 12.88]] },
   { name: 'step-visit', from: 'restaurant', size: [1920, 1080], crf: 30, look: mono, poster: 0.4,
     parts: [[27.8, 30.4]] },
@@ -125,7 +125,7 @@ if (portfolioMode) {
   else buildPreviews(options);
 }
 
-for (const { name, from, size: [w, h], crop, parts, speed = 1, fps, crf = 26, look, poster, audio = false, audioStart = parts[0][0] } of films.filter((film) => !portfolioMode && wanted(film))) {
+for (const { name, from, size: [w, h], crop, parts, speed = 1, fps, crf = 26, look, poster, loopBlend, audio = false, audioStart = parts[0][0] } of films.filter((film) => !portfolioMode && wanted(film))) {
   const inputs = parts.flatMap(([a, b, clip = from]) => ['-ss', String(a), '-t', (b - a).toFixed(3), '-i', `${root}${src[clip]}`]);
   const chains = parts.map(([, , , box = crop], i) =>
     `[${i}:v]${cropFilter(box)}scale=${w}:${h}:flags=lanczos,${lookFilter(look)}setpts=PTS/${speed},setsar=1,format=yuv420p[v${i}]`);
@@ -137,9 +137,22 @@ for (const { name, from, size: [w, h], crop, parts, speed = 1, fps, crf = 26, lo
   const length = total / speed;
   const sound = audio ? [`[${parts.length}:a]atempo=${speed},aformat=sample_rates=48000:channel_layouts=stereo,atrim=duration=${length.toFixed(3)},`
     + `loudnorm=I=-18:TP=-1.5:LRA=11,aresample=48000,afade=t=in:d=0.1,afade=t=out:st=${(length - 0.18).toFixed(3)}:d=0.18[aout]`] : [];
-  const joined = `${parts.map((_, i) => `[v${i}]`).join('')}concat=n=${parts.length}:v=1:a=0${fps ? `,fps=${fps}` : ''}[out]`;
+  const output = loopBlend ? 'timeline' : 'out';
+  const joined = `${parts.map((_, i) => `[v${i}]`).join('')}concat=n=${parts.length}:v=1:a=0${fps ? `,fps=${fps}` : ''}[${output}]`;
+  const loop = [];
+  if (loopBlend) {
+    const lastFrame = Math.floor(length * fps);
+    const dissolveStart = lastFrame - loopBlend;
+    // Move the opening frames to the end as a dissolve, so the repeat resumes mid-shot.
+    loop.push('[timeline]split=3[body][tail][head]',
+      `[body]trim=start_frame=${loopBlend}:end_frame=${dissolveStart},setpts=PTS-STARTPTS[bodyCut]`,
+      `[tail]trim=start_frame=${dissolveStart}:end_frame=${lastFrame},setpts=PTS-STARTPTS[tailCut]`,
+      `[head]trim=end_frame=${loopBlend},setpts=PTS-STARTPTS[headCut]`,
+      `[tailCut][headCut]xfade=duration=${loopBlend / fps}:offset=0,trim=end_frame=${loopBlend},format=yuv420p[blend]`,
+      `[bodyCut][blend]concat=n=2:v=1:a=0,fps=${fps}[out]`);
+  }
   const file = out(`clips/${name}.mp4`);
-  ff([...inputs, '-filter_complex', [...chains, ...sound, joined].join(';'), '-map', '[out]',
+  ff([...inputs, '-filter_complex', [...chains, ...sound, joined, ...loop].join(';'), '-map', '[out]',
     ...(audio ? ['-map', '[aout]', '-c:a', 'aac', '-b:a', '128k'] : ['-an']),
     // Four reference frames keep 1080p at level 4.0. The preset's five make it 5.0, above many phone decoders.
     '-c:v', 'libx264', '-preset', 'slow', '-refs', '4', '-crf', String(crf), '-profile:v', 'high',

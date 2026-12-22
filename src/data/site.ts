@@ -13,7 +13,7 @@ export const messages = {
 };
 
 // Raise this when a film, poster or photo changes under the same name: /clips/ is cached for a week.
-const mediaVersion = 10;
+const mediaVersion = 11;
 export const mediaUrl = (path: string) => `/${path}?v=${mediaVersion}`;
 
 export interface Clip {
@@ -29,11 +29,7 @@ const clip = (file: string, width: number, height: number, alt: string, caption 
 });
 
 // Films cut by scripts/cut.mjs. Each moment and each dish appears once on the page.
-export const hero = {
-  // One poster shows at a time, so both carry the same description.
-  wide: clip('hero-wide', 1920, 1080, 'Dishes being cooked, plated and finished by hand'),
-  tall: clip('hero-tall', 1080, 1920, 'Dishes being cooked, plated and finished by hand'),
-};
+export const hero = clip('hero-wide', 1440, 810, 'Dishes being cooked, plated and finished by hand');
 
 export interface WorkClip extends Clip {
   title: string;
@@ -62,8 +58,8 @@ export const work: WorkClip[] = [
   workClip('heart-cakes', 576, 720, 432, 540, 'Heart cakes', '0:14', 'A heart-shaped cake beside decorated desserts'),
 ];
 
-export const diningRoom = clip('dining-room', 1920, 1080, 'A restaurant dining room under warm pendant lights');
-export const contactFilm = clip('bao', 1080, 1350, 'Bao in a bamboo basket with steam drifting around it');
+export const diningRoom = clip('dining-room', 1280, 720, 'A restaurant dining room under warm pendant lights');
+export const contactFilm = clip('bao', 720, 900, 'Bao in a bamboo basket with steam drifting around it');
 
 // Behind the steps of "How a month works". Decorative, so no alt text. All but the first are stock (D-49).
 export const stepFilms = ['step-visit', 'step-film', 'step-deliver', 'step-post'].map((file) => clip(file, 1920, 1080, ''));
@@ -94,38 +90,35 @@ export const photos: Photo[] = [
 
 // Page copy, shared by every version of the page. Owner-approved wording: do not change it per version.
 export const copy = {
-  heroTitle: 'Turn local attention into table bookings.',
-  heroIntro: 'Marketing for established London restaurants. We film your food, run Facebook and Instagram ads, and give nearby diners a clear route to book.',
-  enquire: 'Discuss your restaurant',
-  journeyTitle: 'From first look to booked table',
+  heroTitle: ['Saturday’s busy.', 'How’s Tuesday?'],
+  heroIntro: 'We help London restaurants fill quieter services with food content, local ads and a simpler way to book.',
+  enquire: 'Talk to us on WhatsApp',
+  journeyTitle: 'Where bookings get lost',
+  journeyIntro: 'When someone nearby wants dinner, how easy is it to choose you?',
   journey: [
-    { title: 'See the restaurant', text: 'Local ads put your menu, dining room and service in front of people who can visit.' },
-    { title: 'Check the details', text: 'Your website and Google listing help diners check the menu, hours and location.' },
-    { title: 'Book a table', text: 'A clear booking link takes diners straight to your reservations on their phone.' },
+    { title: 'Midweek is harder to fill.', text: 'We film what’s worth coming in for and run Facebook and Instagram ads for people nearby.' },
+    { title: 'The menu takes some digging.', text: 'We put your menu and opening hours where people look first, on Google and your website.' },
+    { title: 'Booking takes too many taps.', text: 'We give diners a clear way to reserve a table on their phone, from Google or your website.' },
   ],
-  workTitle: 'Selected work',
-  workIntro: 'Food, atmosphere and service, filmed by Hungry Frames.',
-  workHint: 'Tap a preview to watch the film.',
-  packageTitle: 'Everything behind the booking',
-  packageIntro: 'One team runs your content and local ads and looks after what diners find when they click.',
+  workTitle: 'Work we are proud of',
+  packageTitle: 'What we take care of',
   packageTerms: [
-    { title: 'Food photography and film', text: 'One shoot at your restaurant each month. You get 10 edited videos and 10 photos.' },
-    { title: 'Social media management', text: 'We plan and publish posts around your menu, events and seasonal changes.' },
-    { title: 'Facebook and Instagram ads', text: 'We run local campaigns for the services you want to fill, from a quieter Wednesday to a new tasting menu.' },
-    { title: 'Restaurant website', text: 'We build or improve a mobile-friendly site with a clear menu and booking link.' },
-    { title: 'Google Business Profile', text: 'We set up or improve your Google Search and Maps listing with accurate hours, photos and a booking link.' },
+    { title: 'Photography and film', text: 'One visit a month. Ten edited videos and ten photos.' },
+    { title: 'Social media', text: 'We plan and publish your posts.' },
+    { title: 'Facebook and Instagram ads', text: 'We promote the dates and menus you want to sell.' },
+    { title: 'Restaurant website', text: 'We build or improve your site for mobile bookings.' },
+    { title: 'Google Business Profile', text: 'We look after what diners see on Google Maps.' },
   ],
   pricing: 'Message us for pricing',
   monthTitle: 'How we work',
   steps: [
-    { title: 'Plan', text: 'We agree which services, dates or menus you want to promote and check how guests book today.' },
-    { title: 'Shoot', text: 'We capture the food, room and details guests come for in a monthly visit.' },
-    { title: 'Launch', text: 'We publish the content, run local ads and check the route from each campaign to your reservations.' },
-    { title: 'Refine', text: 'We review clicks and available booking data, then adjust the next month’s campaigns.' },
+    { title: 'Plan', text: 'Pick the service you want to fill.' },
+    { title: 'Shoot', text: 'We film around your service.' },
+    { title: 'Launch', text: 'We put the work in front of local diners.' },
+    { title: 'Review', text: 'We check clicks and the bookings we can track.' },
   ],
   whyTitle: 'For established London restaurants.',
-  whyText: 'You’ve built a dining room worth visiting. We work with teams ready to invest in filling quieter services and giving new menus a proper launch.',
-  contactTitle: 'Let’s talk about your tables.',
-  contactText: 'Tell us your restaurant name, where you are and which service you want to fill. We’ll talk through how guests find you today and what we’d change first.',
+  contactTitle: 'Which service could be busier?',
+  contactText: 'Send us your restaurant name and the service you’d like to fill.',
   footerLine: 'Restaurant marketing in London',
 };

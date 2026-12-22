@@ -1,72 +1,89 @@
-// Ambient films are silent, play only on screen and hold their last frame when they finish.
-const films = [...document.querySelectorAll<HTMLVideoElement>('[data-film] video:not([data-preview])')];
+// Keep the poster visible until a video has a frame, and play only what is on screen.
+const films = [...document.querySelectorAll<HTMLVideoElement>('[data-film] video')];
 const toggle = document.querySelector<HTMLButtonElement>('[data-films-toggle]');
-const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-const portrait = matchMedia('(orientation: portrait)');
+const connection = (navigator as Navigator & {
+  connection?: EventTarget & { saveData?: boolean; effectiveType?: string };
+}).connection;
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const preferStills = () => reducedMotion.matches || Boolean(connection?.saveData) ||
+  connection?.effectiveType === 'slow-2g' || connection?.effectiveType === '2g';
 
 const onScreen = new Set<HTMLVideoElement>();
+const nearby = new Set<HTMLVideoElement>();
 const choice = new Map<HTMLVideoElement, boolean>();
-let paused = reducedMotion.matches || Boolean(connection?.saveData);
+let paused = preferStills();
 
 function sync(video: HTMLVideoElement) {
-  const allowed = choice.get(video) ?? !paused;
   const page = document.documentElement.classList;
-  if (!allowed || !onScreen.has(video) || document.hidden || page.contains('viewer-open') || page.contains('menu-open')) {
-    video.pause();
-    return;
-  }
+  const allowed = (choice.get(video) ?? !paused) && !document.hidden &&
+    !page.contains('viewer-open') && !page.contains('menu-open');
+  const visible = onScreen.has(video);
 
-  const source = (portrait.matches && video.dataset.srcPortrait) || video.dataset.src;
-  if (source && video.getAttribute('src') !== source) {
-    video.closest('[data-film]')?.classList.remove('is-playing');
-    video.src = source;
+  if (allowed && (visible || nearby.has(video)) && !video.hasAttribute('src') && video.dataset.src) {
+    if (video.hasAttribute('data-ambient-loop')) video.preload = 'auto';
+    video.src = video.dataset.src;
   }
-  // Re-entering the viewport resumes an unfinished film. A finished film needs an explicit replay.
-  if (!video.ended) video.play().catch(() => {});
+  if (!allowed || !visible) {
+    if (!video.paused) video.pause();
+  } else if (video.paused && !video.ended) {
+    video.play().catch(() => {});
+  }
 }
 
-const visibleFraction = 0.15;
-const observer = new IntersectionObserver(
-  (entries) => {
-    for (const { target, intersectionRatio } of entries) {
-      const video = target.querySelector('video')!;
-      if (intersectionRatio >= visibleFraction) onScreen.add(video);
-      else onScreen.delete(video);
-      sync(video);
-    }
-  },
-  { threshold: visibleFraction },
-);
+const observer = new IntersectionObserver((entries) => {
+  for (const { target, intersectionRatio } of entries) {
+    const video = target as HTMLVideoElement;
+    const minimum = video.hasAttribute('data-preview') ? 0.01 : 0.15;
+    if (intersectionRatio >= minimum) onScreen.add(video);
+    else onScreen.delete(video);
+    sync(video);
+  }
+}, { threshold: [0.01, 0.15] });
+
+const warm = new IntersectionObserver((entries) => {
+  for (const { target, isIntersecting } of entries) {
+    const video = target as HTMLVideoElement;
+    if (isIntersecting) nearby.add(video);
+    else nearby.delete(video);
+    sync(video);
+  }
+}, { rootMargin: '420px 0px' });
 
 function setPaused(value: boolean) {
   paused = value;
+  choice.clear();
+  films.forEach((video) => video.closest('[data-film]')?.classList.remove('is-held'));
   if (toggle) {
     toggle.textContent = paused ? 'Play films' : 'Pause films';
     toggle.setAttribute('aria-pressed', String(paused));
   }
 }
 
-function clearChoices() {
-  choice.clear();
-  films.forEach((video) => video.closest('[data-film]')?.classList.remove('is-held'));
-}
+const syncAll = () => films.forEach(sync);
+const preferenceChanged = () => {
+  setPaused(preferStills());
+  syncAll();
+};
 
 toggle?.addEventListener('click', () => {
   setPaused(!paused);
-  clearChoices();
   if (!paused) {
     for (const video of onScreen) if (video.ended) video.currentTime = 0;
   }
-  films.forEach(sync);
+  syncAll();
 });
 
 for (const video of films) {
   const film = video.closest<HTMLElement>('[data-film]')!;
-  video.addEventListener('playing', () => film.classList.add('is-playing'));
+  video.addEventListener('playing', () => {
+    if (video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) film.classList.add('is-playing');
+  });
   video.addEventListener('error', () => film.classList.remove('is-playing'));
+
+  if (video.hasAttribute('data-preview')) continue;
   film.addEventListener('click', () => {
     const play = video.paused || video.ended;
+    if (video.error) video.load();
     if (video.ended) video.currentTime = 0;
     choice.set(video, play);
     film.classList.toggle('is-held', !play);
@@ -74,22 +91,26 @@ for (const video of films) {
   });
 }
 
-portrait.addEventListener('change', () => films.forEach(sync));
-reducedMotion.addEventListener('change', () => {
-  setPaused(reducedMotion.matches || Boolean(connection?.saveData));
-  clearChoices();
-  films.forEach(sync);
-});
-document.addEventListener('viewerchange', () => films.forEach(sync));
-document.addEventListener('menuchange', () => films.forEach(sync));
-document.addEventListener('visibilitychange', () => films.forEach(sync));
+reducedMotion.addEventListener('change', preferenceChanged);
+connection?.addEventListener('change', preferenceChanged);
+document.addEventListener('viewerchange', syncAll);
+document.addEventListener('menuchange', syncAll);
+document.addEventListener('visibilitychange', syncAll);
 
-function start() {
-  if (toggle) toggle.hidden = false;
-  setPaused(paused);
-  films.forEach((video) => observer.observe(video.closest('[data-film]')!));
+function observeFilms() {
+  requestAnimationFrame(() => {
+    if (toggle) toggle.hidden = false;
+    setPaused(paused);
+    for (const video of films) {
+      observer.observe(video);
+      if (video.hasAttribute('data-ambient-loop')) warm.observe(video);
+    }
+  });
 }
 
-// Let the first poster and the type paint before any video is requested.
-if (document.readyState === 'complete') start();
-else addEventListener('load', start, { once: true });
+// Let fragment navigation settle before deciding which videos are on screen.
+const sectionLink = location.hash && location.hash !== '#main';
+if (sectionLink && document.readyState !== 'complete') addEventListener('load', observeFilms, { once: true });
+else observeFilms();
+
+export {};

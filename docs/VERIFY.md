@@ -25,24 +25,23 @@ npm run preview        # serves dist/ at http://localhost:4321
 
 Check about **390, 768, 1024 and 1440 px** wide.
 - **Chrome** will not shrink a window below about 500 px. For 390 px, use DevTools device mode or a headless browser.
-- **Smooth scrolling:** with motion on, Lenis drives the scroll, and a script's `scrollTo` lands at once. Under reduced motion, CSS `scroll-behavior: smooth` applies instead. Set `document.documentElement.style.scrollBehavior = 'auto'` before scripted captures there.
-- **Pinned scenes:** How a month works (from 700 px wide and 560 px tall) and Only restaurants pin while you scroll. Check them by scrolling through, not from one full-page screenshot (§8).
+- **Scrolling:** content remains in normal document flow. Use instant scrolling for scripted layout measurements.
 
 For each width:
 
 | Area | What to check |
 |---|---|
-| Hero | The film plays. On portrait screens it is `hero-tall`, with pasta, egg, salad and pancakes. The booking headline and offer line stay readable over the picture. The WhatsApp button comes before the link to the booking journey. |
-| Header | The logo and wordmark. It is clear over the hero, and solid (`.is-solid`) once the hero has passed, including right after a jump to `#work`. Under 700 px it shows the logo, the wordmark and the menu button. A nav link lands its section right under the header, not one header-height lower. |
+| Hero | The main copy and enquiry sit above the film on phones and beside it at 850 px and above. The image fits without sideways overflow. The same food film plays at every width. |
+| Header | The logo and wordmark stay readable on Ground. The bottom rule appears after the hero, including after a direct jump to Work. Under 700 px the compact menu button replaces the desktop navigation. Section links land below the fixed header. |
 | Phone menu (< 700 px) | The button opens the sheet with a growing circle; focus moves to "Work"; the page behind does not scroll. Escape, the X, a link, or the logo close it, and focus returns to the button. Widening to 700 px or more closes it. Nothing overflows at 320 px. |
-| Work | All ten Work links are available on direct entry. Every visible muted 6–8 second preview plays together. Off-screen previews pause. Each has a play icon, full duration and title. Pause previews stops the loop. The visual order and keyboard order agree at all widths. |
+| Work | “Work we are proud of” shows ten links. All visible previews play silently, and off-screen previews pause. Tab to the keyboard-only Pause films control to test pausing. |
 | Film viewer | Tapping a Work preview opens its independently loaded full-length film with sound on; it does not pause it. Pause, Seek, Replay, Next, Previous, Mute and Close all work, and so do a tap on the film, a swipe, the arrow keys, Space and Escape. The poster stays visible while a film loads. Scrubbing previews the time and seeks when released. A film stops on its last frame and can be replayed. The films on the page stop behind it. After closing, the page has not moved and no film is heard. A tap beside the film only closes it; it never presses the page underneath. |
 | Sound | No film on the page has a button on it or is ever heard. A Work film opens in the viewer with its sound on. Test with real clicks, not script clicks. |
-| Booking journey | The three stages appear after the hero and explain how diners discover the restaurant, check the details and book. |
+| Booking journey | Expand each of the three answers by touch, click and keyboard. One opens at a time in browsers that support grouped `details`. |
 | Services | All five descriptions are visible in their rows. From 1024 px wide and 1080 px tall the service copy sticks beside the photo grid. |
-| How we work | Plan, Shoot, Launch and Refine each have a heading and a short description. In the pinned scene only the visible step's film plays. After an animation settles exactly one `.month-step` has a computed clip-path of `inset(0%)`. |
-| Only restaurants… | The dining-room film plays behind the text, and the text is readable. |
-| Contact | The WhatsApp and Call buttons, and the bao film. |
+| How we work | All four headings and descriptions are readable in the grid. Each video in view plays once. |
+| Audience | The dining-room film paints a poster, loads near the viewport and loops in view. Its frame and headline are visible without a scroll animation. |
+| Contact | The WhatsApp and Call buttons fit on phones. The bao frame has positive width and height and the video advances and loops in view. |
 | Footer | The logo and wordmark lockup fits at 320 px. The links are a 2×2 grid on phones. The year never sits alone after a separator dot. |
 | Phone dock (< 700 px) | Hidden while the hero, contact or footer buttons are on screen, or the menu is open; shown otherwise. It never covers the footer text. |
 | Pausing | Outside Work, tapping a film pauses it and shows "Paused"; tapping again plays it. If the browser blocked autoplay, the first tap starts it. The keyboard-only "Pause films" control (Tab after "Skip to content") pauses every film, then resumes only those on screen. |
@@ -98,11 +97,11 @@ async function sweep(sectionSel, targets, scrim = 0.52, frames = 24) {
   return els.map((e) => `${e.name}: worst ${e.worst.toFixed(2)} (needs ${e.need}), frames below ${e.below}/${frames}`).join('\n');
 }
 
-await sweep('.why', [['heading', '.why h2', 1, 3], ['body', '.why p', 0.9, 4.5]]);
+await sweep('.why', [['heading', '.why h2', 1, 3]]);
 ```
 
-- **Text opacities** come from `global.css`: `.why p` is 90% white, `.scroll-cue` 86%, and the rest are white.
-- **The hero** has light gradients and close text shadows, which this sweep cannot model (D-52). Measure it from screenshots: seek the film through its loop, hide the text colour but keep its shadows, and read the pixels within 2px of each letter. Sample at least 24 moments: 16 missed the nav's worst one. Worst on 2026-12-19, at nine sizes: headline 3.9:1 and wordmark 4.3:1 (both need 3), offer line 4.6:1, nav 4.9:1, scroll cue 5.0:1 (each needs 4.5).
+- **Audience heading:** for a precise check, sample the composite background including the actual bottom gradient. The canvas helper uses a uniform approximation.
+- **The hero:** copy sits on the solid page background, so test its colours directly.
 - **Results:** see [AUDIT.md](AUDIT.md).
 
 ## 5. Footage
@@ -129,37 +128,14 @@ On Windows without `sh`, use `impeccable.cmd`.
 - **The live page:** repeat §2 and §8 against https://hungry-frames.vercel.app, at least at 390 and 1440. In Chrome, write the exact-size iframe into `https://hungry-frames.vercel.app/robots-none`, a 404 page on the same origin. Test sound with real clicks.
 - **If the site looks old:** check you are not on a branch preview URL (`hungry-frames-git-…`), then hard-refresh.
 
-## 8. Scripted checks (scroll scenes, sound, menu)
+## 8. Scripted checks
 
-The repo has no browser scripts, to stay dependency-free. These are the checks used on 2026-12-18. They can be repeated in DevTools, or with `playwright-core` driving the installed Chrome (`chromium.launch({ channel: 'chrome' })`) from a scratch folder. **On the owner's machine, run one browser at a time.**
+Use DevTools or an installed Chrome harness at phone portrait, phone landscape, tablet and desktop sizes.
 
-**Scroll-step captures.** A single full-page screenshot of a motion page is not valid: pins and reversing reveals depend on where the page is scrolled. Instead, at each width, do this:
-1. Load the page and wait 2 s.
-2. Scroll down in steps of 0.9 screen heights, waiting 1.5 s at each step.
-3. Take a screen-sized capture at each step.
-
-Phones get `isMobile` and `hasTouch`. Put captures in `.impeccable/review/`, cleared first, so that every capture is newer than the last edit.
-
-**Reduced motion:** use a context with `reducedMotion: 'reduce'`. Scroll once through the page so the lazy posters load, then take a **full-page** capture. Here it is valid, because nothing pins.
-
-**Phone menu (390×844, touch):** tap `[data-menu-button]`. Expect:
-- `aria-expanded="true"`, focus on "01 Work", and `main.inert === true`
-- Escape, the X, any link, or the logo to close it, with focus back on the button
-
-**Month scene (wide screens):** the scene must rest on one whole step. At any stop, run this in the console:
-
-```js
-[...document.querySelectorAll('.month-step')].map((s) => getComputedStyle(s).clipPath)
-```
-
-Exactly one value should be `inset(0%)` (fully shown). Every other value should be `inset(0% 100% 0% 0%)` or `inset(0% 0% 0% 100%)`. Test these cases:
-- 12 stops through the pin (its spacer is `#month`'s parent `.pin-spacer`), waiting 1.3 s at each
-- a jump past the scene and back
-- a fast fling back up: 0.9 → 0.6 → 0.1 of the pin, 300 ms apart
-- a zig-zag
-- a resize to 600 px wide, which should give the list with all four steps
-
-**Only restaurants:** at 1440 and 1024, scroll through the pin. The heading and its line appear only as the frame finishes opening, and are complete at the end of the pin and after it.
+- Check the hero, each booking answer, the gallery and the footer. Repeat with reduced motion enabled.
+- Open and close the mobile menu with Escape, a section link and the close button. Verify focus and scroll lock.
+- Throttle the connection and open at `#contact`. Confirm a visible poster, a film with non-zero layout dimensions and advancing playback. Scroll back to the dining room and repeat. Both films should loop in view and pause off screen.
+- Jump directly to Work. Use the keyboard films control to pause and resume the visible previews. Check that opening the viewer stops the page’s films and that closing restores them.
 
 **Sound (real clicks only):** press a Work film. The viewer's video has `muted === false` and every film on the page is paused and muted. Close it: visible previews and unfinished ambient films resume muted.
 
