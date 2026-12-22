@@ -80,18 +80,19 @@ const tel = `tel:${contact.phone.number}`;
     <main id="main">
       <section class="hero wrap" aria-labelledby="tagline">
         <div class="hero-copy" data-dock-clear>
-          <p class="hero-audience">{copy.whyTitle}</p>
-          <h1 id="tagline"><span>{copy.heroTitle[0]}</span>{' '}<span>{copy.heroTitle[1]}</span></h1>
-          <p class="hero-intro">{copy.heroIntro}</p>
-          <div class="hero-actions">
-            <div>
-              <EnquiryLink />
-              <p class="contact-channel"><Icon name="whatsapp" /> Opens WhatsApp</p>
+          <div>
+            <p class="hero-audience">{copy.whyTitle}</p>
+            <h1 id="tagline"><span>{copy.heroTitle[0]}</span>{' '}<span>{copy.heroTitle[1]}</span></h1>
+          </div>
+          <div>
+            <p class="hero-intro">{copy.heroIntro}</p>
+            <div class="hero-actions">
+              <EnquiryLink icon="whatsapp" />
+              <a class="hero-package" href="#package">What’s included <Icon name="down" /></a>
             </div>
-            <a class="hero-package" href="#package">What’s included <Icon name="down" /></a>
           </div>
         </div>
-        <Film clip={hero} compactFile="hero-mobile" revision={12} class="hero-film" sizes="(min-width: 1400px) 656px, (min-width: 850px) 48vw, 92vw" priority ambientLoop />
+        <Film clip={hero} compactFile="hero-mobile" revision={12} class="hero-film" sizes="(min-width: 1440px) 1320px, 92vw" priority ambientLoop />
       </section>
 
       <slot />

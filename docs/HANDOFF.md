@@ -5,7 +5,7 @@ Where the project stands, what changed last and what to do next. Read [AGENTS.md
 ## State
 
 - **Live:** https://hungry-frames.vercel.app serves the previous version on `main`. The 22 December playback update is built and checked locally. GitHub authentication was unavailable in this workspace. No custom domain yet.
-- **Current local page:** minimal split hero explaining nearby diners and table bookings, with an ivory campaign-plan enquiry, a package shortcut and WhatsApp cue, an open gallery of ten films, booking disclosures and services (D-65, D-67, D-69).
+- **Current local page:** minimal split hero explaining nearby diners and table bookings, with an ivory campaign-plan enquiry, a package shortcut and WhatsApp mark inside the hero action, an open gallery of ten films, booking disclosures and services (D-65, D-67, D-69, D-70).
 - **The undone work is safe** in Git: `6399489` to `d1ad3b2` on `main`.
 - **Waiting on the owner:** T-13 (real phones), T-14 (logo), and decisions T-07, T-09 and T-16.
 
@@ -17,7 +17,7 @@ Where the project stands, what changed last and what to do next. Read [AGENTS.md
 |---|---|---|
 | Header | Mark and wordmark, with Work, Services, How it works and Contact. On phones the menu opens from the right-hand button. | — |
 | Phone menu (< 700 px) | Full-screen sheet with a short CSS transition. The page behind is inert while it is open. Escape and links close it. | — |
-| Hero | “Bring nearby diners to your tables.” on Ground, with the audience label, a campaign-plan enquiry, WhatsApp cue, package shortcut and a separate film looping silently in view. | `hero-mobile` on phones, `hero-wide` on other screens |
+| Hero | “Bring nearby diners to your tables.” on Ground, with the audience label, campaign-plan enquiry with a WhatsApp mark, package shortcut and a film looping silently in view. From 850px the film spans the full container beneath the copy. | `hero-mobile` on phones, `hero-wide` on other screens |
 | Work (`#work`) | All ten 6–8 second previews are visible in three bands. Each starts when in view and opens a film with sound when pressed. | dim-sum, grill, valentine-table, chilli-prawns, gold-dumplings, torch, frosting, cherry-lift, seasonal-cakes, heart-cakes |
 | Booking journey (`#booking`) | Three native disclosures pair familiar booking problems with ways to fix them. | — |
 | Services (`#package`) | Five service descriptions cover photography and film, social management, local Meta campaigns, website and Google Business Profile work. | Six portfolio stills |
@@ -30,6 +30,15 @@ Where the project stands, what changed last and what to do next. Read [AGENTS.md
 Every film, photo and source moment is listed in [FOOTAGE.md](FOOTAGE.md). Its "Sound" section covers the audio.
 
 ## Last session
+
+**2026-12-22 · Codex · `codex/portfolio-playback`, wider desktop hero and WhatsApp CTA**
+
+- The hero button uses the existing WhatsApp mark inside the action. The separate hero channel line is removed.
+- From 850px the headline and enquiry copy form a row above a full-width 21:9 film. The existing encoded footage stays within its output dimensions.
+- Build passed. Chrome checked six layouts, the CTA destination, the package shortcut and silent autoplay on desktop and phones. Reviewed the widescreen framing at all four hero shots.
+- Production still requires GitHub authentication.
+
+## Mobile clarity and smaller play cues
 
 **2026-12-22 · Codex · `codex/portfolio-playback`, mobile clarity and smaller play cues**
 

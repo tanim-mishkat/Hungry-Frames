@@ -235,16 +235,16 @@ components:
 
 **Creative North Star: "The Screening Room"**
 
-The interface uses near-black surfaces, Inter typography and ivory enquiry buttons. The hero places a short message beside the food film on wide screens and above it on phones.
+The interface uses near-black surfaces, Inter typography and ivory enquiry buttons. The hero uses an open layout, with a widescreen film below the copy on desktop.
 
-The page opens with a split hero and the proof gallery. It then follows with booking disclosures, services, the process, the dining room and contact.
+The page opens with the hero and the proof gallery. It then follows with booking disclosures, services, the process, the dining room and contact.
 
 
 **Key Characteristics:**
 - Near-black ground, ivory enquiry actions and a rose recording light.
 - One typeface (Inter) at three weights: 400, 600, 800.
 - A code-drawn viewfinder mark with a rose recording light.
-- An open split hero, square portfolio tiles and softly rounded lower films.
+- An open hero with a widescreen desktop film, square portfolio tiles and softly rounded lower films.
 - Native scrolling, native disclosures and poster-to-film fades.
 - Food footage comes from Hungry Frames. Free stock appears in process imagery.
 
@@ -301,7 +301,7 @@ The rose recording light remains part of the mark. The main enquiry uses Ivory.
 
 A single scroll in one centred container (`min(100% - 2 × gutter, 1320px)`), with a fluid gutter (20px to 56px) and fluid section padding (88px to 168px). The header is fixed, 72px tall (88px from 1024px), and the page scroll-pads by the same height. Package and contact use a 12-column grid with 24px column gaps from 1024px.
 
-- **Hero:** a short audience label, the heading, one paragraph, an enquiry with a WhatsApp cue and a “What’s included” link sit above a square-cornered food film on phones. At 850px, or in short landscape viewports, the copy and film sit side by side. The film stays clear of the text.
+- **Hero:** a short audience label, the heading, one paragraph, an enquiry with the green WhatsApp mark and a “What’s included” link sit above a square-cornered food film on phones. From 850px the heading and enquiry copy sit side by side above a full-width 21:9 film, centred at 53% vertically. Short phone landscape viewports use the compact split layout.
 - **Booking journey:** three rule-separated native disclosures show one answer at a time. At 740px the intro sits beside the answers.
 - **Work:** all ten films are visible in three bands immediately below the hero. No extra gallery disclosure is used.
 - **Services:** five descriptions and six selected photos sit side by side from 1024px.
@@ -340,7 +340,7 @@ A viewfinder, drawn in code (`Mark.astro`): brackets in `currentColor`, the dot 
 
 ### Buttons
 Large, plain and certain. 56px tall, 0 28px padding, 8px radius, Inter 600 at 17px, an optional 20px stroke icon with a 10px gap, no wrapping.
-- **Primary:** Ivory fill with Ground text. The enquiry action uses a plain arrow and opens a WhatsApp draft.
+- **Primary:** Ivory fill with Ground text. The enquiry action opens a WhatsApp draft. The hero uses the existing 22px green WhatsApp mark, and the other actions use a plain arrow.
 - **Outline:** transparent with a 1px border at 40% white; hover fills white with Ground text. Used for pricing and the call button.
 - **Round:** a 44px outlined circle for the footer’s WhatsApp, phone and back-to-top actions.
 - **States:** colour transitions at 0.2s; active nudges down 1px; focus shows the global 2px white outline at 3px offset.

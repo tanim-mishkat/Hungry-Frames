@@ -58,6 +58,8 @@ Times are seconds in the original. Crop is `[w, h, x, y]` in source pixels. Outp
 
 ### Films (`public/clips/<name>.mp4`, poster `<name>.jpg`, WebP posters in `public/clips/posters/`)
 
+The hero displays at 21:9 from 850px, with the frame centred at 53% vertically. Its maximum display width is 1320px, within the 1440px export. The four source shots were checked in this presentation.
+
 | Where | File | From | Parts (s) | Crop | Output | Dishes and moments |
 |---|---|---|---|---|---|---|
 | Hero | `hero-wide` | 01 | 52.1–53.55, 37.97–39.5, 36.0–37.9, 39.58–40.85 | — | 1440×810, crf 28, 24 fps | Chocolate dessert finished, wok in flames, sauce piped onto a plate, vegetables plated |

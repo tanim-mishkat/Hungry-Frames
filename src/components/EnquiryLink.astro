@@ -8,9 +8,10 @@ interface Props {
   outline?: boolean;
   dock?: boolean;
   class?: string;
+  icon?: 'arrow' | 'whatsapp';
 }
 
-const { label = copy.enquire, message = messages.general, outline, dock, class: className } = Astro.props;
+const { label = copy.enquire, message = messages.general, outline, dock, class: className, icon = 'arrow' } = Astro.props;
 ---
 
 <a
@@ -22,5 +23,5 @@ const { label = copy.enquire, message = messages.general, outline, dock, class: 
   inert={dock}
 >
   <span>{label}</span>
-  <span class="enquiry-arrow" aria-hidden="true"><Icon name="arrow" /></span>
+  <span class="enquiry-arrow" aria-hidden="true"><Icon name={icon} /></span>
 </a>
