@@ -84,7 +84,6 @@ export const photos: Photo[] = [
 // Page copy, shared by every version of the page. Owner-approved wording: do not change it per version.
 export const copy = {
   heroTitle: ['Saturday’s busy.', 'How’s Tuesday?'],
-  heroCategory: 'London restaurant marketing',
   heroIntro: 'We film your food and run Facebook and Instagram ads to bring nearby diners to your booking page.',
   enquire: 'Get a campaign plan',
   journeyTitle: 'Where bookings get lost',

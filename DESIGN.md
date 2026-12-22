@@ -9,17 +9,17 @@ colors:
   rule: "rgb(255 255 255 / 0.12)"
   rose: "#e11d48"
   paper: "#f1ebdf"
-  action: "#e8c68f"
+  action: "#f1ebdf"
   scrim: "rgb(8 8 10 / 0.52)"
   tag: "rgb(11 11 12 / 0.72)"
   thumb: "#3a3a3e"
 typography:
   display:
     fontFamily: "Inter, system-ui, sans-serif"
-    fontSize: "clamp(2.65rem, 7.4vw, 6rem)"
+    fontSize: "clamp(2rem, 9.4vw, 4rem)"
     fontWeight: 800
-    lineHeight: 0.98
-    letterSpacing: "-0.035em"
+    lineHeight: 1.04
+    letterSpacing: "-0.045em"
   headline-work:
     fontFamily: "Inter, system-ui, sans-serif"
     fontSize: "clamp(2.6rem, 4.1vw, 4.7rem)"
@@ -235,26 +235,26 @@ components:
 
 **Creative North Star: "The Screening Room"**
 
-Charcoal surfaces surround warm restaurant footage. The hero uses a brown-black frame and a serif accent for Tuesday. Champagne buttons lead to a campaign-plan enquiry.
+The interface uses near-black surfaces, Inter typography and ivory enquiry buttons. The hero places a short message beside the food film on wide screens and above it on phones.
 
 The page opens with a split hero and the proof gallery. It then follows with booking disclosures, services, the process, the dining room and contact.
 
 
 **Key Characteristics:**
-- Near-black ground, champagne enquiry actions and a rose recording light.
+- Near-black ground, ivory enquiry actions and a rose recording light.
 - One typeface (Inter) at three weights: 400, 600, 800.
 - A code-drawn viewfinder mark with a rose recording light.
-- A framed hero, square portfolio tiles and softly rounded lower films.
-- Native scrolling, a short hero entrance, native disclosures and poster-to-film fades.
+- An open split hero, square portfolio tiles and softly rounded lower films.
+- Native scrolling, native disclosures and poster-to-film fades.
 - Food footage comes from Hungry Frames. Free stock appears in process imagery.
 
 ## Colors
 
-Near-black surfaces, white text and champagne enquiry actions.
+Near-black surfaces, white text and ivory enquiry actions.
 
 ### Primary
 - **Rose** (#e11d48): The recording light and text selection.
-- **Champagne** (#e8c68f): The primary enquiry button. Hover uses #f6dbae. The hero frame uses #221a13.
+- **Ivory** (#f1ebdf): The primary enquiry button. Hover uses white.
 
 ### Neutral
 - **Ground** (#0b0b0c): Page background, the solid header, the menu sheet, the favicon tile, behind each package photo, the text on the keyboard controls, and the browser `theme-color`.
@@ -270,14 +270,14 @@ Near-black surfaces, white text and champagne enquiry actions.
 ### Named Rules
 **The Food Brings the Colour Rule.** The interface is ground, band, white and one rose-red. Any other colour on the page must come from the footage or photos.
 
-The rose recording light remains part of the mark. The main enquiry uses Champagne.
+The rose recording light remains part of the mark. The main enquiry uses Ivory.
 
 ## Typography
 
 **Display, Body and Label Font:** Inter variable (self-hosted from `src/assets/fonts/inter-latin.woff2`, preloaded, `font-display: swap`), falling back to `system-ui, sans-serif`. Stylistic sets `cv11` and `ss01` are on throughout. One family carries everything; hierarchy comes from weight and size, never from a second face. The detector's overused-font warning for Inter is an intentional, recorded suppression in `.impeccable/config.json`.
 
 ### Hierarchy
-- **Display**: Inter for the hero’s opening line and a Georgia italic accent for its question. Contrast comes from the left-side gradient on wide screens.
+- **Display**: Inter 800, line-height 1.04 and tracking -0.045em. Both headline lines sit on Ground. The question uses Ink Soft.
 - **Headline Work** (800, 52px to 96px, line-height 0.9): The Work title. On phones it runs 52px to 72px (Headline Work Phone).
 - **Headline Contact** (800, 48px to 96px, line-height 0.95, -0.04em): The contact heading, held to 9ch.
 - **Headline Why** (800, 40px to 88px, line-height 0.98): The Only restaurants heading over film, held to 13ch.
@@ -301,7 +301,7 @@ The rose recording light remains part of the mark. The main enquiry uses Champag
 
 A single scroll in one centred container (`min(100% - 2 × gutter, 1320px)`), with a fluid gutter (20px to 56px) and fluid section padding (88px to 168px). The header is fixed, 72px tall (88px from 1024px), and the page scroll-pads by the same height. Package and contact use a 12-column grid with 24px column gaps from 1024px.
 
-- **Hero:** a dessert-led frame sits above the copy on upright phones. On desktop the film fills the frame behind a controlled left gradient. The headline mixes Inter and a Georgia italic accent.
+- **Hero:** the heading, one short paragraph and one enquiry sit above a square-cornered food film on phones. At 850px, or in short landscape viewports, the copy and film sit side by side. The film stays clear of the text.
 - **Booking journey:** three rule-separated native disclosures show one answer at a time. At 740px the intro sits beside the answers.
 - **Work:** all ten films are visible in three bands immediately below the hero. No extra gallery disclosure is used.
 - **Services:** five descriptions and six selected photos sit side by side from 1024px.
@@ -326,7 +326,7 @@ Use a dark gradient behind white text placed on moving footage. The gallery play
 
 ## Shapes
 
-Portfolio images have square corners. The split hero, dining room and contact film use a small radius. Text buttons use an 8px radius and icon-only buttons are 44px circles.
+The hero film and portfolio images have square corners. The dining room and contact films have a small radius. Enquiry buttons use a 6px radius, other text buttons use 8px and icon-only buttons are 44px circles.
 
 The mark is drawn in a 64-unit square: four filled corner brackets with 4-unit outer corners, the top-right one bitten by three scallops, and a 6.5-unit recording light at top left. The favicon is the mark at 87.5% on a Ground square with a 14-unit radius.
 
@@ -340,7 +340,7 @@ A viewfinder, drawn in code (`Mark.astro`): brackets in `currentColor`, the dot 
 
 ### Buttons
 Large, plain and certain. 56px tall, 0 28px padding, 8px radius, Inter 600 at 17px, an optional 20px stroke icon with a 10px gap, no wrapping.
-- **Primary:** Rose fill, white text; hover Rose Deep. Used for "Message us on WhatsApp" only.
+- **Primary:** Ivory fill with Ground text. The enquiry action uses a plain arrow and opens a WhatsApp draft.
 - **Outline:** transparent with a 1px border at 40% white; hover fills white with Ground text. Used for pricing and the call button.
 - **Round:** a 44px outlined circle for the footer’s WhatsApp, phone and back-to-top actions.
 - **States:** colour transitions at 0.2s; active nudges down 1px; focus shows the global 2px white outline at 3px offset.
@@ -370,16 +370,16 @@ Five service headings and short descriptions are led by line icons and separated
 Four step headings and descriptions sit over black-and-white films under a scrim. Each card stays in normal document flow.
 
 ### Phone dock
-A compact champagne Get a plan button sits above the phone’s right safe area. It only shows when a main enquiry action is out of view and the menu and viewer are closed.
+A compact ivory Get a plan button sits above the phone’s right safe area. It only shows when a main enquiry action is out of view and the menu and viewer are closed.
 
 ### Motion
-Native scrolling keeps every section readable on arrival. The hero copy settles in over 0.42 seconds, the booking answers expand with a short transition in supporting browsers, and playing videos fade in after the first decoded frame. Reduced motion starts with posters and disables those effects.
+Native scrolling keeps every section readable on arrival. The hero copy appears immediately, booking answers expand with a short transition in supporting browsers, and playing videos fade in after the first decoded frame. Reduced motion starts with posters and disables those effects.
 
 ## Do's and Don'ts
 
 ### Do:
 - **Do** keep the interface to Ground (#0b0b0c), Band (#151517), white, white at 72% and white-at-12% rules, and let the footage bring every other colour.
-- **Do** use Champagne for the primary enquiry and Rose for the recording light and text selection.
+- **Do** use Ivory for the primary enquiry and Rose for the recording light and text selection.
 - **Do** set everything in Inter at 400, 600 or 800, with 800 headlines tracked to -0.035em.
 - **Do** keep portfolio tiles square-cornered, text buttons 56px high and icon-only buttons 44px across.
 - **Do** show a poster first and play a film only while it is on screen; respect reduced motion, data saver, tap-to-pause and the keyboard "Pause films" control.
