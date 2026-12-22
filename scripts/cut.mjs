@@ -169,7 +169,7 @@ for (const { name, from, at, crop, look } of photos.filter((photo) => !portfolio
   const frame = ff(['-ss', String(at), '-i', `${root}${src[from]}`, '-frames:v', '1',
     '-vf', `${cropFilter(crop)}${lookFilter(look)}format=rgb24`, '-c:v', 'png', '-f', 'image2pipe', '-'], { maxBuffer: 64 * 1024 * 1024 });
   const exif = { IFD0: { ImageDescription: `Frame from ${src[from].slice(7)} at ${at}s, filmed by Hungry Frames` } };
-  for (const width of [480, Math.min(960, crop[0])]) {
+  for (const width of [240, 480, Math.min(960, crop[0])]) {
     await sharp(frame).resize(width).webp({ quality: 80 }).withExif(exif).toFile(out(`photos/${name}-${width}.webp`));
   }
   console.log(`photos/${name}`);

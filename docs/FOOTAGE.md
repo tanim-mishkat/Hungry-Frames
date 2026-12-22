@@ -79,6 +79,8 @@ The hero displays at 21:9 from 850px, with the frame centred at 53% vertically. 
 | Month, We deliver | `step-deliver` | stock | 2.6–5.6 | 1920×1080 at 1920,1000 | 1920×1080, crf 30, black and white | Colour wheels and a timeline on an editing screen. The crop keeps the dish on that screen out, because it is not our film; a menu opens after 5.69 |
 | Month, We post | `step-post` | stock | 1.0–5.0 | — | 1920×1080, crf 30, black and white | Hands typing on a phone |
 
+Responsive posters use 320, 480, 720, 1080, 1440 and 1920px candidates where the source supports them, plus each source’s native width. Only the 17 currently displayed posters were regenerated in T-51. No upscaling or source-moment changes were made. Lazy posters and photos use automatic rendered-size selection with explicit fallback hints.
+
 **Cut inside the shot, never on its edge.** A part that starts or ends one frame out picks up the neighbouring shot, and a stray frame interrupts the edit. After any cut, step through **every** frame: the ends, each join, and the middle, where an original can carry a bad frame of its own (T-25).
 
 **Keep 1080p films at H.264 level 4.0** (`-refs 4` in `cut.mjs`). The encoder's default gave 5.0, which many phone decoders do not claim to support.
@@ -99,9 +101,9 @@ Free stock sits behind the process steps (D-49). The stock portrait hero export 
 
 **Check the licence on each clip's own page.** Some Mixkit clips carry the *Restricted* License, which does not cover commercial use. The unused files in `_clips/stock/` are left from earlier versions of the page.
 
-### Photos (`public/photos/<name>-480.webp` and `-<full>.webp`)
+### Photos (`public/photos/<name>-240.webp`, `-480.webp` and `-<full>.webp`)
 
-Fourteen stills beside the package terms, in page order. The heart cake and blueberry cheesecake moved into Work as films. Every photo is 4:5 and is a single frame of our own footage. Full width is `min(960, crop width)`. Each is lightly sharpened; `beef` is also graded.
+The six active service stills are smoke, dumplings, cocoa, wine, scallops and flowers. Each has a 240px thumbnail in addition to the existing 480px and full-width output. The table also retains earlier stills that are no longer displayed. The heart cake and blueberry cheesecake moved into Work as films. Every photo is 4:5 and is a single frame of our own footage. Full width is `min(960, crop width)`. Each is lightly sharpened; `beef` is also graded.
 
 | File | From | At (s) | Crop | Full width | Subject |
 |---|---|---|---|---|---|

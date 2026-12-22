@@ -22,12 +22,16 @@ function sync(video: HTMLVideoElement) {
     !page.contains('viewer-open') && !page.contains('menu-open');
   const visible = onScreen.has(video);
 
-  if (allowed && (visible || nearby.has(video)) && !video.hasAttribute('src')) {
+  if (allowed && (visible || nearby.has(video))) {
     if (video === hero && heroPoster && !heroPoster.complete) return;
     const source = (compactScreen.matches && video.dataset.compactSrc) || video.dataset.src;
     if (!source) return;
-    if (video.hasAttribute('data-ambient-loop')) video.preload = 'auto';
-    video.src = source;
+    if (video.getAttribute('src') !== source) {
+      const position = video.currentTime;
+      if (video.hasAttribute('data-ambient-loop')) video.preload = 'auto';
+      video.src = source;
+      if (position > 0) video.currentTime = position;
+    }
   }
   if (!allowed || !visible) {
     if (!video.paused) video.pause();
@@ -89,6 +93,7 @@ for (const video of films) {
     if (video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) film.classList.add('is-playing');
   });
   video.addEventListener('error', () => film.classList.remove('is-playing'));
+  video.addEventListener('emptied', () => film.classList.remove('is-playing'));
 
   if (video.hasAttribute('data-preview')) continue;
   film.addEventListener('click', () => {
@@ -102,6 +107,7 @@ for (const video of films) {
 }
 
 reducedMotion.addEventListener('change', preferenceChanged);
+compactScreen.addEventListener('change', syncAll);
 connection?.addEventListener('change', preferenceChanged);
 document.addEventListener('viewerchange', syncAll);
 document.addEventListener('menuchange', syncAll);

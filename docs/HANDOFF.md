@@ -6,7 +6,7 @@ Where the project stands, what changed last and what to do next. Read [AGENTS.md
 
 - **Live:** https://hungry-frames.vercel.app serves the previous version on `main`. The 22 December playback update is built and checked locally. GitHub authentication was unavailable in this workspace. No custom domain yet.
 - **Current local page:** playing hero with the audience and headline over the film, explaining nearby diners and table bookings, with an ivory campaign-plan enquiry, a package shortcut and WhatsApp mark inside the hero action, an open gallery of ten films, booking disclosures and services (D-65, D-67, D-69, D-70, D-72).
-- **The undone work is safe** in Git: `6399489` to `d1ad3b2` on `main`.
+- **The checked release is local** on `codex/portfolio-playback`; the December 22 work is committed there. It has not been published.
 - **Waiting on the owner:** T-13 (real phones), T-14 (logo), and decisions T-07, T-09 and T-16.
 
 ### The page, top to bottom
@@ -31,10 +31,12 @@ Every film, photo and source moment is listed in [FOOTAGE.md](FOOTAGE.md). Its "
 
 ## Last session
 
-**2026-12-22 · Codex · `codex/portfolio-playback`, desktop CTA alignment**
+**2026-12-22 · Codex · `codex/portfolio-playback`, release QA (T-51)**
 
-- The desktop hero CTA and package shortcut now sit below the supporting paragraph on its left edge.
-- Build passed. Browser checks at 390, 768, 1024 and 1440px verified that the button sits below the paragraph on the same left edge, with no horizontal overflow. Production still requires GitHub authentication.
+- Fixed accessible film labels, keyboard-control font/target size, responsive hero rendition switching and narrow-phone dining-room caption contrast. Added smaller responsive posters and service thumbnails without changing approved source moments or video edits. Updated Astro to 7.5.3.
+- Passed 42 functional and 13 failure/recovery checks across Chrome, WebKit and Firefox. All 37 videos decode. Final mobile and desktop Lighthouse each scored 100 in all four categories. Build and strict TypeScript checks pass. Detailed evidence and limitations are in [AUDIT.md](AUDIT.md).
+- Five transitive SVG build-tool dependency advisories remain upstream. Real-device verification remains T-13.
+- The owner authorised publishing, but HTTPS and SSH authentication are unavailable. Connect GitHub with write access to `tanim-mishkat/Hungry-Frames`, push the checked release to `main`, wait for Vercel and verify production. The current public site is still the previous release. No secrets were read.
 
 ## Headline over the hero video
 

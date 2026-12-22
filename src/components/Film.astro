@@ -16,8 +16,9 @@ interface Props {
 
 const { clip, sizes, priority = false, compactFile, revision, preview = false, ambientLoop = false, class: className } = Astro.props;
 const srcset = (c: Clip) =>
-  [480, 720, 1080, 1920]
+  [...new Set([320, 480, 720, 1080, 1440, 1920, c.width])]
     .filter((w) => w <= c.width)
+    .sort((a, b) => a - b)
     .map((w) => `${mediaUrl(`clips/posters/${c.file}-${w}.webp`, revision)} ${w}w`)
     .join(', ');
 ---
@@ -26,7 +27,7 @@ const srcset = (c: Clip) =>
   <img
       src={mediaUrl(`clips/${clip.file}.jpg`, revision)}
       srcset={srcset(clip)}
-      sizes={sizes}
+      sizes={priority ? sizes : `auto, ${sizes}`}
       width={clip.width}
       height={clip.height}
       alt={clip.alt}

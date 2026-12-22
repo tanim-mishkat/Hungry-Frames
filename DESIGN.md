@@ -10,6 +10,11 @@ colors:
   rose: "#e11d48"
   paper: "#f1ebdf"
   action: "#f1ebdf"
+  black: "#000000"
+  hero-shadow-start: "rgb(0 0 0 / 0.88)"
+  hero-shadow-mid: "rgb(0 0 0 / 0.68)"
+  hero-shadow-end: "rgb(0 0 0 / 0.12)"
+  dock-shadow: "rgb(0 0 0 / 0.32)"
   scrim: "rgb(8 8 10 / 0.52)"
   tag: "rgb(11 11 12 / 0.72)"
   thumb: "#3a3a3e"
@@ -22,28 +27,33 @@ typography:
     letterSpacing: "-0.045em"
   headline-work:
     fontFamily: "Inter, system-ui, sans-serif"
-    fontSize: "clamp(2.6rem, 4.1vw, 4.7rem)"
+    fontSize: "clamp(2.4rem, 5.3vw, 5rem)"
     fontWeight: 800
     lineHeight: 0.94
     letterSpacing: "-0.035em"
   headline-work-phone:
     fontFamily: "Inter, system-ui, sans-serif"
-    fontSize: "clamp(2.6rem, 11vw, 4.5rem)"
+    fontSize: "clamp(2.4rem, 5.3vw, 5rem)"
     fontWeight: 800
     lineHeight: 0.94
     letterSpacing: "-0.035em"
   headline-contact:
     fontFamily: "Inter, system-ui, sans-serif"
-    fontSize: "clamp(3rem, 8.5vw, 6rem)"
+    fontSize: "clamp(2.65rem, 6.2vw, 5rem)"
     fontWeight: 800
     lineHeight: 0.95
     letterSpacing: "-0.04em"
   headline-why:
     fontFamily: "Inter, system-ui, sans-serif"
-    fontSize: "clamp(2.5rem, 5.6vw, 5.5rem)"
+    fontSize: "clamp(2rem, 5vw, 5rem)"
     fontWeight: 800
     lineHeight: 0.98
     letterSpacing: "-0.035em"
+  booking-answer:
+    fontFamily: "Inter, system-ui, sans-serif"
+    fontSize: "clamp(1.125rem, 2.15vw, 1.6rem)"
+    fontWeight: 650
+    lineHeight: 1.2
   headline:
     fontFamily: "Inter, system-ui, sans-serif"
     fontSize: "clamp(2.25rem, 4.6vw, 4rem)"
@@ -58,7 +68,7 @@ typography:
     letterSpacing: "-0.035em"
   step:
     fontFamily: "Inter, system-ui, sans-serif"
-    fontSize: "clamp(2.75rem, 13vw, 12rem)"
+    fontSize: "clamp(2.5rem, 5.4vw, 4.75rem)"
     fontWeight: 800
     lineHeight: 0.92
     letterSpacing: "-0.035em"
@@ -160,6 +170,7 @@ rounded:
   none: "0"
   hairline: "1px"
   focus: "4px"
+  enquiry: "6px"
   control: "8px"
   pill: "999px"
   round: "50%"
@@ -262,7 +273,7 @@ Near-black surfaces, white text and ivory enquiry actions.
 - **Ink** (#ffffff): Headings, focus rings and the hover fill of buttons.
 - **Ink Soft** (white at 72%): Supporting lines, secondary navigation and the scroll cue.
 - **Rule** (white at 12%): Hairlines between booking answers, services and menu links.
-- **Scrim**: The process films use the dark scrim and a bottom gradient. The dining room uses a bottom gradient behind its heading.
+- **Scrim**: The process films use the dark scrim and a bottom gradient. The dining room uses a bottom gradient fading through the full frame behind its heading, maintaining narrow-phone contrast.
 - **Control face** (rgb 8 8 10 at 60%): The dark face of the viewer's controls.
 - **Tag** (Ground at 72%): The "Paused" tag on a held film.
 - **Thumb** (#3a3a3e): The scrollbar thumb, on a Ground track.
@@ -278,9 +289,9 @@ The rose recording light remains part of the mark. The main enquiry uses Ivory.
 
 ### Hierarchy
 - **Display**: Inter 800, line-height 1.04 and tracking -0.045em. Both hero headline lines use white over the film’s lower contrast gradient.
-- **Headline Work** (800, 52px to 96px, line-height 0.9): The Work title. On phones it runs 52px to 72px (Headline Work Phone).
-- **Headline Contact** (800, 48px to 96px, line-height 0.95, -0.04em): The contact heading, held to 9ch.
-- **Headline Why** (800, 40px to 88px, line-height 0.98): The Only restaurants heading over film, held to 13ch.
+- **Headline Work** (800, 38.4px to 80px, line-height 0.96): The Work title.
+- **Headline Contact** (800, 42.4px to 80px, line-height 0.95, -0.04em): The contact heading, held to 9ch.
+- **Headline Why** (800, 32px to 80px, line-height 1.02): The Only restaurants heading over film, held to 13ch.
 - **Headline** (800, 36px to 64px, line-height 1.02, -0.035em): The default `h2`: The monthly package and How a month works. All headings use `text-wrap: balance`.
 - **Footer Word** (800, 32px to 96px, line-height 1): The footer wordmark.
 - **Step** (800, line-height 0.92): The four short process headings.
@@ -352,7 +363,7 @@ The fixed header uses Ground with a fine border. Navigation and the outlined Enq
 Under 700px the 44px menu control opens a full-screen Ground sheet. The panel fades in with a short CSS slide, and Escape and the close button return focus.
 
 ### Film (signature component)
-Posters paint before the films. Visible gallery previews loop silently and pause off screen. The hero, dining room and contact films start loading near the viewport and loop silently while visible. Process films play once. Motion and Data Saver settings control autoplay.
+Posters paint before the films. Responsive WebP versions include 320px thumbnails and each source’s native width, without upscaling. Lazy posters use automatic rendered-size selection with fallback size hints; service photos also have 240px thumbnails. Visible gallery previews loop silently and pause off screen. The hero, dining room and contact films start loading near the viewport and loop silently while visible. The hero changes between its mobile and wide renditions when the screen crosses 700px, preserving its position. Process films play once. Motion and Data Saver settings control autoplay.
 - **Tap to pause:** tapping or clicking a film outside Work holds or plays it; a held film shows the "Paused" tag 12px from its bottom-right corner.
 - **Keyboard control:** a "Pause films" / "Play films" button with `aria-pressed`, shown only on focus at the top-left with the skip link (white fill, Ground text, 12px 18px padding). There is no visible films toggle.
 

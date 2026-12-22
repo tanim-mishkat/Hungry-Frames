@@ -10,7 +10,7 @@
     "cut": "node scripts/cut.mjs"
   },
   "dependencies": {
-    "astro": "^7.4.1",
+    "astro": "^7.5.3",
     "sharp": "^0.35.6"
   }
 }

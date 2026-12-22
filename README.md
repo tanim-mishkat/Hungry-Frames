@@ -1,9 +1,9 @@
 # Hungry Frames
 
-The one-page site for **Hungry Frames**, a social media and content agency for London restaurants, cafes and hospitality businesses.
+The one-page site for **Hungry Frames**, a marketing agency for established London restaurants.
 
 - **Live:** https://hungry-frames.vercel.app
-- **Stack:** Astro 7 (static), vanilla TypeScript, plain CSS, GSAP (ScrollTrigger, SplitText) and Lenis for the scroll motion. Hosted on Vercel, and every push to `main` deploys.
+- **Stack:** Astro 7 (static), vanilla TypeScript and plain CSS with native scrolling. Hosted on Vercel, and every push to `main` deploys.
 
 ## Start here
 

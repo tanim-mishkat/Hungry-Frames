@@ -326,7 +326,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgb(8 8 10 / 0.87), transparent 78%);
+  background: linear-gradient(to top, rgb(8 8 10 / 0.87), transparent);
   pointer-events: none;
 }
 .why-copy { padding: clamp(18px, 5vw, 66px); pointer-events: none; }

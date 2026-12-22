@@ -5,7 +5,7 @@ import sharp from 'sharp';
 
 const source = new URL('../public/clips/', import.meta.url);
 const target = new URL('posters/', source);
-const widths = [480, 720, 1080, 1920];
+const widths = [320, 480, 720, 1080, 1440, 1920];
 
 await mkdir(target, { recursive: true });
 const only = new Set(process.argv.slice(2));
@@ -17,7 +17,8 @@ for (const file of posters) {
   const image = sharp(fileURLToPath(new URL(file, source)));
   const { width } = await image.metadata();
   const exif = { IFD0: { ImageDescription: `Frame from ${file.replace('.jpg', '.mp4')}` } };
-  for (const w of widths.filter((w) => w <= width)) {
+  const sizes = [...new Set([...widths.filter((w) => w <= width), width])].sort((a, b) => a - b);
+  for (const w of sizes) {
     const name = file.replace('.jpg', `-${w}.webp`);
     const output = fileURLToPath(new URL(name, target));
     const { size } = await image.clone().resize(w).webp({ quality: 78 }).withExif(exif).toFile(output);

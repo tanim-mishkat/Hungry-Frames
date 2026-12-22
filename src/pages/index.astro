@@ -91,8 +91,8 @@ const stepIcons = ['calendar', 'video', 'send', 'pin'] as const;
           <li>
             <img
               src={mediaUrl(`photos/${file}-480.webp`)}
-              srcset={`${mediaUrl(`photos/${file}-480.webp`)} 480w, ${mediaUrl(`photos/${file}-${width}.webp`)} ${width}w`}
-              sizes="(min-width: 1024px) min(17vw, 240px), (min-width: 700px) 30vw, 44vw"
+              srcset={`${mediaUrl(`photos/${file}-240.webp`)} 240w, ${mediaUrl(`photos/${file}-480.webp`)} 480w, ${mediaUrl(`photos/${file}-${width}.webp`)} ${width}w`}
+              sizes="auto, (min-width: 1024px) min(17vw, 240px), (min-width: 700px) 30vw, 44vw"
               width="480"
               height="600"
               alt={alt}

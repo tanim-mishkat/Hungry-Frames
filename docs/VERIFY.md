@@ -15,7 +15,7 @@ The page scripts are plain TypeScript, and `astro build` does not type-check the
 npx --yes -p typescript@5 tsc --noEmit --strict --target es2022 --module esnext --moduleResolution bundler --lib es2022,dom,dom.iterable --types vite/client src/scripts/*.ts
 ```
 
-Last result: clean on all six scripts (TypeScript 5.9.3, 2026-12-18).
+Last result: clean on the current page scripts (TypeScript 5.9.3, 2026-12-22).
 
 ## 2. Look at it
 
@@ -141,3 +141,9 @@ Use DevTools or an installed Chrome harness at phone portrait, phone landscape, 
 
 **Console:** collect `console` errors and `pageerror` events in every context. Expect none.
 
+
+## Release QA recorded on 22 December 2026
+
+See [AUDIT.md](AUDIT.md) for the final local results and publication blocker. Repeat the functional journeys after deployment. Verify gallery accessible names include the visible title and runtime, and the keyboard films control uses Inter and is at least 44px high. Resize a playing hero across 700px and confirm its rendition changes, remains muted and continues near the previous position. All lazy-image srcset candidates must exist and successfully decode.
+
+The release was checked in Chrome, WebKit and Firefox at phone, short-landscape, tablet and desktop widths, with extra Chrome boundaries from 320 to 1920px. Recovery tests include failed video, stalled loading, closing during loading, rapid selection changes and Data Saver. macOS WebKit link navigation may require Alt+Tab according to system settings. These checks do not replace physical phones.
