@@ -1,10 +1,10 @@
-// The film viewer. Pressing a Work film opens it full screen, looped, with its own sound on.
+// The film viewer. Pressing a Work film opens it full screen, with its own sound on.
 // Buttons, arrow keys or a swipe change film; a press on the film pauses it; Escape, the X or a
 // press beside the film closes. Muting lasts from film to film until the viewer closes.
 import { lenis } from './motion';
 
 const dialog = document.querySelector<HTMLDialogElement>('[data-viewer]');
-const openers = [...document.querySelectorAll<HTMLButtonElement>('[data-open]')];
+const openers = [...document.querySelectorAll<HTMLAnchorElement>('[data-open]')];
 
 if (dialog && typeof dialog.showModal === 'function') {
   const part = <T extends HTMLElement>(name: string) => dialog.querySelector<T>(`[data-viewer-${name}]`)!;
@@ -12,11 +12,31 @@ if (dialog && typeof dialog.showModal === 'function') {
   const stage = part('stage');
   const toggleButton = part('toggle');
   const muteButton = part('mute');
-  // Phones show the films in their own order, so Next follows the order on screen.
-  const order = (opener: HTMLElement) => Number(getComputedStyle(opener.closest('li')!).order);
-  let films = openers;
+  const seek = part<HTMLInputElement>('seek');
+  const time = part('time');
+  const formatTime = (seconds: number) => {
+    const whole = Math.floor(seconds);
+    return Math.floor(whole / 60) + ':' + String(whole % 60).padStart(2, '0');
+  };
+  const updateProgress = () => {
+    const duration = Number.isFinite(video.duration) ? video.duration : 0;
+    const position = duration ? video.currentTime : 0;
+    seek.disabled = duration <= 0;
+    seek.value = String(duration > 0 ? (100 * position) / duration : 0);
+    const current = formatTime(position);
+    const total = formatTime(duration);
+    time.textContent = current + ' / ' + total;
+    seek.setAttribute('aria-valuetext', current + ' of ' + total);
+  };
+  seek.addEventListener('input', () => {
+    if (!seek.disabled) {
+      video.currentTime = (seek.valueAsNumber / 100) * video.duration;
+      updateProgress();
+    }
+  });
   let index = 0;
   let openedAt = 0;
+  let resume = false;
 
   const play = () =>
     video.play().catch((error: DOMException) => {
@@ -27,18 +47,19 @@ if (dialog && typeof dialog.showModal === 'function') {
     });
 
   const show = (i: number) => {
-    index = (i + films.length) % films.length;
-    const film = films[index].closest<HTMLElement>('[data-film]')!;
-    const image = film.querySelector('img')!;
-    const caption = films[index].dataset.open ?? '';
+    index = (i + openers.length) % openers.length;
+    const opener = openers[index];
+    const image = opener.closest('[data-film]')!.querySelector('img')!;
+    const caption = opener.dataset.open ?? '';
     // The attributes hold the film's true size; the element is only as large as its tile.
     stage.style.setProperty('--w', image.getAttribute('width'));
     stage.style.setProperty('--h', image.getAttribute('height'));
-    part('count').textContent = `${index + 1} / ${films.length}`;
+    part('count').textContent = `${index + 1} / ${openers.length}`;
     part('title').textContent = caption;
     video.setAttribute('aria-label', caption);
-    video.poster = image.src;
-    video.src = film.querySelector('video')!.dataset.src!;
+    video.poster = image.currentSrc || image.src;
+    video.src = opener.href;
+    updateProgress();
     play();
   };
 
@@ -50,8 +71,8 @@ if (dialog && typeof dialog.showModal === 'function') {
     document.dispatchEvent(new Event('viewerchange'));
   };
 
-  const open = (opener: HTMLButtonElement) => {
-    films = [...openers].sort((a, b) => order(a) - order(b));
+  const open = (opener: HTMLAnchorElement) => {
+    resume = false;
     openedAt = performance.now();
     changed(true);
     video.muted = false;
@@ -59,21 +80,24 @@ if (dialog && typeof dialog.showModal === 'function') {
     opener.focus({ preventScroll: true });
     dialog.showModal();
     toggleButton.focus();
-    show(films.indexOf(opener));
+    show(openers.indexOf(opener));
   };
 
   const toggle = () => {
+    if (video.ended) video.currentTime = 0;
     if (video.paused) play();
     else video.pause();
   };
 
   const label = () => {
-    toggleButton.setAttribute('aria-label', video.paused ? 'Play' : 'Pause');
+    toggleButton.setAttribute('aria-label', video.ended ? 'Replay film' : video.paused ? 'Play' : 'Pause');
     toggleButton.classList.toggle('is-off', video.paused);
     muteButton.setAttribute('aria-label', video.muted ? 'Unmute' : 'Mute');
     muteButton.classList.toggle('is-off', video.muted);
   };
-  for (const type of ['play', 'pause', 'volumechange']) video.addEventListener(type, label);
+  for (const type of ['play', 'pause', 'ended', 'volumechange', 'emptied']) video.addEventListener(type, label);
+
+  for (const type of ['durationchange', 'timeupdate', 'ended', 'emptied']) video.addEventListener(type, updateProgress);
 
   toggleButton.addEventListener('click', toggle);
   muteButton.addEventListener('click', () => (video.muted = !video.muted));
@@ -106,6 +130,12 @@ if (dialog && typeof dialog.showModal === 'function') {
   // On the document: a press on the film can leave focus outside the dialog.
   document.addEventListener('keydown', (e) => {
     if (!dialog.open || e.repeat) return;
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      dialog.close();
+      return;
+    }
+    if (e.target === seek) return;
     if (e.key === 'ArrowRight') show(index + 1);
     if (e.key === 'ArrowLeft') show(index - 1);
     if (e.key === ' ' && !(e.target as HTMLElement).closest('button')) {
@@ -115,7 +145,6 @@ if (dialog && typeof dialog.showModal === 'function') {
   });
 
   // The film waits while the tab is hidden, and carries on after.
-  let resume = false;
   document.addEventListener('visibilitychange', () => {
     if (!dialog.open) return;
     if (document.hidden) {
@@ -132,7 +161,11 @@ if (dialog && typeof dialog.showModal === 'function') {
   });
 
   for (const opener of openers) {
-    opener.hidden = false;
-    opener.addEventListener('click', () => open(opener));
+    opener.setAttribute('aria-haspopup', 'dialog');
+    opener.addEventListener('click', (event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      open(opener);
+    });
   }
 }

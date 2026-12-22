@@ -2,9 +2,9 @@
 
 Where the project stands, what changed last and what to do next. Read [AGENTS.md](../AGENTS.md) first for the rules. **Update the "Last session" block before you stop.**
 
-## State (2026-12-19, brighter phone hero)
+## State
 
-- **Live:** https://hungry-frames.vercel.app serves the newest commit on `main`. No custom domain yet.
+- **Live:** https://hungry-frames.vercel.app serves the previous version on `main`. The 22 December playback update is built and checked locally. GitHub authentication was unavailable in this workspace. No custom domain yet.
 - **The page** is the one from `c5a5cd3` (D-47) with the current offer (D-48), sixteen better stills beside the package (D-50) and a film behind each month step (D-49). Pressing a Work film opens it full screen with player controls (D-51), and the hero film is brighter (D-52). On phones the hero is four short shots of free food stock (D-53). `revert/pre-chatgpt-review`, `feat/stills-and-step-films` and `feat/film-viewer` are merged and finished.
 - **The undone work is safe** in Git: `6399489` to `d1ad3b2` on `main`.
 - **Waiting on the owner:** T-13 (real phones), T-14 (logo), and decisions T-07, T-09 and T-16.
@@ -18,7 +18,7 @@ Where the project stands, what changed last and what to do next. Read [AGENTS.md
 | Header | **Logo** (`Mark.astro`) and the "Hungry Frames" wordmark. The nav (Work, Package, How it works, Contact) shows from 700 px. Under 700 px a menu button opens the phone menu. Clear over the hero; solid once "See the work" reaches it. | — |
 | Phone menu (< 700 px) | Full-screen sheet that opens as a circle growing from the button and closes in reverse. Links 01–04 on hairline rules with arrows, then WhatsApp, Call and the footer line. Escape, the X and any link close it; the page behind is `inert` and does not scroll. | — |
 | Hero | **"Salt, Camera, Action."** · "One shoot a month. A full month of content." · WhatsApp button · "See the work" cue. The owner's favourite; the owner asked for the lighter overlay and the new phone film. | `hero-wide` on landscape screens, `hero-tall` on portrait |
-| Work (`#work`) | "Work" plus one line. Chilli prawns fills the screen, then pulls back into a bento of all 8 films. **No visible captions**; they are screen-reader text. **The films show no buttons and play muted; pressing one opens it full screen with its sound on** (`Viewer.astro`, `viewer.ts`). | grill, cocktails, dim-sum, cherry-lift, chilli-prawns, gold-dumplings, frosting, torch |
+| Work (`#work`) | "Work" plus one line. The eight posters appear on arrival in a two-band desktop gallery or two-column phone gallery. Pressing one opens a longer cut full screen with sound, seeking and replay (`Viewer.astro`, `viewer.ts`). | grill, cocktails, dim-sum, cherry-lift, chilli-prawns, gold-dumplings, frosting, torch |
 | Package (`#package`) | "The monthly package". Five terms with line icons, "Message us for pricing". The terms stick beside a wall of photos on wide screens. | 16 photos |
 | How a month works (`#month`) | We visit · We film · We deliver · We post, each with an icon. Each sits over its own black and white film. Wide screens show one step at a time, full screen and pinned; phones and short screens get four cards. Then "Then we do it again next month." | `step-visit` (ours); `step-film`, `step-deliver`, `step-post` (free stock) |
 | Only restaurants, cafes and hospitality | A card that opens to full bleed as you scroll | `dining-room` |
@@ -29,6 +29,14 @@ Where the project stands, what changed last and what to do next. Read [AGENTS.md
 Every film, photo and source moment is listed in [FOOTAGE.md](FOOTAGE.md). Its "Sound" section covers the audio.
 
 ## Last session
+
+**2026-12-22 · Codex · `codex/portfolio-playback`**
+
+- Recut all eight Work films from their cleared originals, with deliberate endings and runtimes of 4.2–9.9 seconds. Work loads stills first and opens films on request. The ambient films hold their final frame and replay only when requested. The portrait and landscape hero edits are the existing cuts.
+- The static Astro build and strict script type check passed. Chrome at 390, 768, 1024 and 1440 px verified the direct Work link, visible posters, selection, sound, seeking, replay and focus return. Also checked the 320 px viewer, menu, Data Saver, reduced motion, no-JavaScript fallback and pinned workflow. No script or HTTP errors in those checks.
+- GitHub authentication blocked the push dry run. The branch is local. Check the deployed site and real iPhone and Android devices after an authenticated push. The originals in `_clips/` are local links to the downloaded files and are ignored.
+
+## Previous sessions
 
 **2026-12-19 · Claude Code (Opus 5.5) · `feat/clean-work-films`, merged and pushed to `main`**
 

@@ -30,7 +30,7 @@ const src = {
 // parts: [start, end] seconds in the original. crop: [w, h, x, y] in source pixels.
 // A part may name its own original and crop: [start, end, from, crop]. Such a film needs fps, because originals differ.
 // look: ffmpeg filters that grade the picture.
-// audio: keep the original sound (the Work films, which play it only when a visitor turns it on).
+// audio: keep the original sound (the Work films, which play it after a visitor opens a film).
 // Crops on 'chef' stop above the logo at the foot of its frames; on 'hearts' they sit between its text and logo.
 // The step films are black and white, so colour on the page comes only from the food.
 const mono = 'hue=s=0';
@@ -45,24 +45,26 @@ const films = [
       [0.25, 1.9, 'salad', [1215, 2160, 1000, 0]],
       [6.3, 7.95, 'pancakes', [1215, 2160, 620, 0]],
     ] },
-  { name: 'grill', from: 'steakhouse', audio: true, size: [720, 1280], poster: 0.9,
-    parts: [[18.64, 19.2], [19.28, 20.04], [22.2, 23.04], [23.12, 24.12], [25.48, 26.4]] },
-  { name: 'cocktails', from: 'steakhouse', audio: true, size: [720, 1280], poster: 0.7,
-    parts: [[1.0, 2.08], [2.16, 2.8], [10.12, 11.08]] },
-  { name: 'dim-sum', from: 'restaurant', audio: true, size: [864, 1080], crop: [864, 1080, 528, 0], poster: 2.2,
-    parts: [[40.9, 42.35], [42.42, 43.55]] },
-  { name: 'cherry-lift', from: 'cherry', audio: true, size: [720, 1280], speed: 0.8, poster: 2.6,
-    parts: [[10.0, 13.25]] },
-  { name: 'chilli-prawns', from: 'plates', audio: true, size: [1080, 1350], poster: 0.9,
-    parts: [[5.8, 7.64], [7.75, 10.15]] },
-  { name: 'gold-dumplings', from: 'dumplings', audio: true, size: [720, 900], poster: 1.0,
-    parts: [[0.3, 2.4], [12.4, 16.5]] },
-  // Skips 18.0–19.0, where a maker's name engraved on the palette knife can be read.
-  { name: 'frosting', from: 'bakery', audio: true, size: [576, 720], crop: [576, 720, 352, 0], poster: 0.6,
-    // Skips one frame at 15.16 with a green cast.
-    parts: [[14.44, 15.15], [15.19, 15.5], [16.16, 17.38], [19.5, 20.64]] },
-  { name: 'torch', from: 'chef', audio: true, size: [720, 900], crop: [720, 900, 0, 140], poster: 1.6,
-    parts: [[5.3, 6.38], [6.5, 7.6]] },
+  { name: 'grill', from: 'steakhouse', audio: true, size: [720, 1280], poster: 1.12,
+    parts: [[18.64, 19.2], [19.28, 20.04], [22.2, 23.04], [23.12, 24.12],
+      [24.2, 25.24], [25.5, 26.35], [26.55, 27.78]] },
+  { name: 'cocktails', from: 'steakhouse', audio: true, size: [720, 1280], poster: 0.76,
+    parts: [[1.0, 2.08], [10.12, 13.88], [2.16, 2.8]] },
+  { name: 'dim-sum', from: 'restaurant', audio: true, size: [864, 1080], crop: [864, 1080, 528, 0], poster: 3.34,
+    parts: [[47.94, 48.86], [40.93, 42.35], [42.42, 44.1]] },
+  { name: 'cherry-lift', from: 'cherry', audio: true, size: [720, 1280], speed: 0.8, poster: 2.85,
+    parts: [[10.03, 13.26], [13.64, 14.19], [14.38, 15.14]] },
+  { name: 'chilli-prawns', from: 'plates', audio: true, size: [1080, 1350], poster: 4.18, crf: 27,
+    parts: [[0.95, 2.7], [3.8, 5.48], [5.82, 7.65], [7.76, 10.1]] },
+  { name: 'gold-dumplings', from: 'dumplings', audio: true, size: [720, 900], poster: 0.85,
+    parts: [[0.68, 3.0], [8.0, 10.8], [12.0, 16.2]] },
+  // Keep the rolling, baking and finishing sequence. Skip the green frame at 15.16
+  // and the palette knife engraving at 18.0–19.0.
+  { name: 'frosting', from: 'bakery', audio: true, size: [576, 720], crop: [576, 720, 352, 0], poster: 7.72,
+    parts: [[6.35, 7.65], [9.5, 10.75], [11.8, 14.24], [14.44, 15.11], [15.22, 15.49],
+      [16.17, 17.37], [19.5, 20.64], [22.25, 23.62]] },
+  { name: 'torch', from: 'chef', audio: true, size: [720, 900], crop: [720, 900, 0, 140], speed: 0.85, poster: 4.4,
+    parts: [[16.42, 17.18], [20.38, 21.6], [5.36, 6.37], [6.43, 7.78]] },
   { name: 'dining-room', from: 'restaurant', size: [1920, 1080], crf: 28, poster: 0.4,
     parts: [[18.6, 20.74], [20.8, 21.78], [21.84, 22.83]] },
   { name: 'bao', from: 'plates', size: [1080, 1350], poster: 1.0,
@@ -119,7 +121,7 @@ for (const { name, from, size: [w, h], crop, parts, speed = 1, fps, crf = 26, lo
     `[${i}:v]${cropFilter(box)}scale=${w}:${h}:flags=lanczos,${lookFilter(look)}setpts=PTS/${speed},setsar=1,format=yuv420p[v${i}]`);
   const origins = [...new Set(parts.map(([, , clip = from]) => src[clip].slice(7)))].join(', ');
   // Sound runs on unbroken from the first part for the film's length, so music never jumps at the
-  // picture's cuts; it is slowed to match, faded at the loop ends and levelled across the films.
+  // picture's cuts; it is slowed to match, faded at the ends and levelled across the films.
   const total = parts.reduce((sum, [a, b]) => sum + b - a, 0);
   if (audio) inputs.push('-ss', String(parts[0][0]), '-t', total.toFixed(3), '-i', `${root}${src[from]}`);
   const length = total / speed;

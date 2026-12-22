@@ -6,42 +6,39 @@ import Icon from '../components/Icon.astro';
 import { contact, contactFilm, copy, diningRoom, mediaUrl, messages, photos, stepFilms, whatsappLink, work, type Clip } from '../data/site';
 
 // Work bento. Cells in a band share one frame height, so each width follows its film's shape.
-// order: position on phones, where both bands become one two-column grid. wide: full width on phones.
+// Wide cells span both columns on phones.
 interface Cell {
   clip: Clip;
   sizes: string;
-  order: number;
   wide?: boolean;
-  lead?: boolean;
 }
 
 const unplaced = new Map(work.map((clip) => [clip.file, clip]));
-const cell = (file: string, order: number, sizes: string, extra: Partial<Cell> = {}): Cell => {
+const cell = (file: string, sizes: string, wide = false): Cell => {
   const clip = unplaced.get(file);
   if (!clip) throw new Error(`Film missing or placed twice: ${file}`);
   unplaced.delete(file);
-  return { clip, order, sizes, ...extra };
+  return { clip, sizes, wide };
 };
 
 const bands: Cell[][] = [
   [
-    cell('grill', 2, '(min-width: 1024px) min(20vw, 260px), (min-width: 700px) 25vw, 46vw'),
-    // Starts filling the screen height, never wider than 1080 px.
-    cell('chilli-prawns', 1, 'min(1080px, 100vw)', { wide: true, lead: true }),
-    cell('gold-dumplings', 5, '(min-width: 1024px) min(27vw, 370px), (min-width: 700px) 35vw, 46vw'),
+    cell('chilli-prawns', '(min-width: 1024px) min(28vw, 380px), (min-width: 700px) 35vw, 92vw', true),
+    cell('grill', '(min-width: 1024px) min(20vw, 260px), (min-width: 700px) 25vw, 46vw'),
+    cell('gold-dumplings', '(min-width: 1024px) min(27vw, 370px), (min-width: 700px) 35vw, 46vw'),
   ],
   [
-    cell('cocktails', 3, '(min-width: 1024px) min(15vw, 205px), (min-width: 700px) 30vw, 46vw'),
-    cell('dim-sum', 4, '(min-width: 1024px) min(22vw, 290px), (min-width: 700px) 42vw, 46vw'),
-    cell('cherry-lift', 6, '(min-width: 1024px) min(15vw, 205px), (min-width: 700px) 30vw, 92vw', { wide: true }),
-    cell('torch', 7, '(min-width: 1024px) min(22vw, 290px), (min-width: 700px) 48vw, 46vw'),
-    cell('frosting', 8, '(min-width: 1024px) min(22vw, 290px), (min-width: 700px) 48vw, 46vw'),
+    cell('cocktails', '(min-width: 1024px) min(15vw, 205px), (min-width: 700px) 30vw, 46vw'),
+    cell('dim-sum', '(min-width: 1024px) min(22vw, 290px), (min-width: 700px) 42vw, 46vw'),
+    cell('cherry-lift', '(min-width: 1024px) min(15vw, 205px), (min-width: 700px) 30vw, 92vw', true),
+    cell('torch', '(min-width: 1024px) min(22vw, 290px), (min-width: 700px) 48vw, 46vw'),
+    cell('frosting', '(min-width: 1024px) min(22vw, 290px), (min-width: 700px) 48vw, 46vw'),
   ],
 ];
 if (unplaced.size) throw new Error(`Films not placed: ${[...unplaced.keys()].join(', ')}`);
 
-const shape = ({ clip, order }: Cell) =>
-  `--ar: ${clip.width} / ${clip.height}; --g: ${(clip.width / clip.height).toFixed(4)}; --po: ${order}`;
+const shape = ({ clip }: Cell) =>
+  `--ar: ${clip.width} / ${clip.height}; --g: ${(clip.width / clip.height).toFixed(4)}`;
 const pad = (n: number) => String(n).padStart(2, '0');
 
 const termIcons = ['calendar', 'film', 'camera', 'share', 'pin'] as const;
@@ -50,7 +47,7 @@ const stepIcons = ['pin', 'video', 'download', 'send'] as const;
 
 <Base>
   <section class="work" id="work" aria-labelledby="work-title">
-    <div class="work-stage" data-work-stage>
+    <div class="work-stage">
       <div class="work-bento wrap">
         {bands.map((band, i) => (
           <div class:list={['work-band', `work-band-${i + 1}`]}>
@@ -62,7 +59,7 @@ const stepIcons = ['pin', 'video', 'download', 'send'] as const;
             )}
             <ul class="work-list" role="list">
               {band.map((c) => (
-                <li class:list={['work-cell', { 'work-wide': c.wide }]} style={shape(c)} data-work-lead={c.lead ? '' : undefined}>
+                <li class:list={['work-cell', { 'work-wide': c.wide }]} style={shape(c)}>
                   <figure>
                     <Film clip={c.clip} class="work-frame" sizes={c.sizes} opens />
                     <figcaption class="sr-only">{c.clip.caption}</figcaption>

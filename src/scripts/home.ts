@@ -15,28 +15,11 @@ const drawn = { attr: { 'stroke-dasharray': '1 2', 'stroke-dashoffset': 0 } };
 const one = (selector: string, root: ParentNode = document) => root.querySelector<HTMLElement>(selector);
 const all = (selector: string, root: ParentNode = document) => [...root.querySelectorAll<HTMLElement>(selector)];
 const paths = (root: ParentNode) => [...root.querySelectorAll('path')];
-const headerHeight = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header')) || 0;
 const toggle = (trigger: Element, start: Start = 'top 85%'): ScrollTrigger.Vars => ({
   trigger,
   start,
   toggleActions: 'play none none reverse',
 });
-
-// Centre of el inside root, from layout offsets so transforms and pins never skew it.
-function centre(el: HTMLElement, root: HTMLElement) {
-  const offset = (node: HTMLElement) => {
-    let x = 0;
-    let y = 0;
-    for (let n: HTMLElement | null = node; n; n = n.offsetParent as HTMLElement | null) {
-      x += n.offsetLeft;
-      y += n.offsetTop;
-    }
-    return { x, y };
-  };
-  const a = offset(el);
-  const b = offset(root);
-  return { x: a.x - b.x + el.offsetWidth / 2, y: a.y - b.y + el.offsetHeight / 2 };
-}
 
 // Lines or words rise out of masks. autoSplit re-splits on resize and rebuilds the tween.
 function reveal(targets: HTMLElement[], trigger: Element, start: Start = 'top 85%', type: 'lines' | 'words' = 'lines') {
@@ -74,102 +57,6 @@ function wipe(targets: Element[], from: string, trigger: Element, start: Start =
 // The line icons inside root draw in, at `at` on the timeline.
 function draw(tl: gsap.core.Timeline, root: ParentNode, at: gsap.Position, duration = 1.2) {
   return tl.fromTo(paths(root), undrawn, { ...drawn, duration, ease: 'power3.out' }, at);
-}
-
-// Focal moment: chilli prawns fill the screen height, then pull back into their slot
-// while the other films fly in from beyond the edges, nearest first.
-function workScene(phone: boolean) {
-  const section = one('#work');
-  const stage = one('[data-work-stage]');
-  const lead = one('[data-work-lead] .film');
-  if (!section || !stage || !lead) return;
-
-  const avail = () => innerHeight - headerHeight();
-  // The 4:5 film fills the height, but never wider than the screen or its 1080 px.
-  const span = () => Math.min(1080, stage.clientWidth, avail() * 0.8);
-  const distance = () => innerHeight * (phone ? 0.5 : 1.1);
-  const reach = () => Math.hypot(innerWidth, innerHeight) * 0.85;
-  const away = (el: HTMLElement) => {
-    const a = centre(el, stage);
-    const b = centre(lead, stage);
-    const dx = a.x - b.x;
-    const dy = a.y - b.y;
-    const d = Math.hypot(dx, dy) || 1;
-    return { dx: dx / d, dy: dy / d, d };
-  };
-
-  // Films visible in the pinned view fly in with the zoom; the rest arrive as they scroll in.
-  const films = all('.work-cell:not([data-work-lead]) .film', stage);
-  const inView = films.filter((f) => centre(f, stage).y - f.offsetHeight / 2 < avail());
-  const later = films.filter((f) => !inView.includes(f));
-  const far = Math.max(1, ...inView.map((f) => away(f).d));
-
-  // Off-stage cells stay out of the tab order (their open buttons) until their film arrives.
-  const cells = films.map((f) => f.closest('li')).filter((li): li is HTMLLIElement => li !== null);
-  const cellOf = (film: HTMLElement) => film.closest('li');
-  const arrive = (film: HTMLElement) => ({
-    onComplete: () => cellOf(film)?.removeAttribute('inert'),
-    onReverseComplete: () => cellOf(film)?.setAttribute('inert', ''),
-  });
-  cells.forEach((li) => li.setAttribute('inert', ''));
-
-  const tl = gsap.timeline({
-    scrollTrigger: {
-      trigger: stage,
-      start: () => `top ${headerHeight()}px`,
-      end: () => `+=${distance()}`,
-      pin: true,
-      scrub: 0.6,
-      invalidateOnRefresh: true,
-    },
-  });
-
-  tl.from(
-    lead,
-    {
-      x: () => stage.clientWidth / 2 - centre(lead, stage).x,
-      y: () => avail() / 2 - centre(lead, stage).y,
-      scale: () => span() / lead.offsetWidth,
-      duration: 1,
-      ease: 'power3.out',
-    },
-    0,
-  ).from(all('img, video', lead), { scale: () => Math.min(1.12, 1080 / span()), duration: 1, ease: 'power2.out' }, 0);
-
-  for (const film of inView) {
-    const { dx, d } = away(film);
-    tl.from(
-      film,
-      {
-        x: () => away(film).dx * reach(),
-        y: () => away(film).dy * reach(),
-        rotation: dx * 8,
-        duration: 0.8,
-        ease: 'expo.out',
-        ...arrive(film),
-      },
-      0.1 + 0.3 * (d / far),
-    );
-  }
-
-  reveal(all('.work-head h2, .work-head p', stage), section, () => `top+=${distance() * 0.55} ${headerHeight()}px`);
-
-  for (const film of later) {
-    const { dx } = away(film);
-    gsap.from(film, {
-      x: dx * 64,
-      y: 72,
-      rotation: dx * 4,
-      opacity: 0,
-      duration: 1.1,
-      ease,
-      ...arrive(film),
-      // Inside the pinned stage, so the start allows for the pin's scroll distance.
-      scrollTrigger: { ...toggle(cellOf(film) ?? film, 'top 92%'), pinnedContainer: stage },
-    });
-  }
-
-  return () => cells.forEach((li) => li.removeAttribute('inert'));
 }
 
 // The terms stay put while the photo columns pass at different speeds. Each term's rule draws
@@ -368,11 +255,12 @@ ready(() => {
       const { motion = false, phone = false, wide = false, desktop = false } = context.conditions ?? {};
       if (!motion) return;
       // Created in page order, so each pin's spacing is known to the triggers below it.
-      const undo = [workScene(phone), packageScene(desktop), monthScene(wide)];
+      packageScene(desktop);
+      const undoMonth = monthScene(wide);
       whyScene(phone);
       contactScene(desktop);
       footerScene();
-      return () => undo.forEach((fn) => fn?.());
+      return () => undoMonth?.();
     },
   );
 });

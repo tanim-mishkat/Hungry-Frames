@@ -41,7 +41,7 @@ The owner set these. They hold even when a task seems to need otherwise. If one 
 - **CircleMotion Studio** is a separate name, not part of Hungry Frames, and the owner allows its clips. Prefer moments without its mark. Never blur, clone or paint it out; framing a crop so the mark falls outside is the accepted method.
 - The original footage lives in `_clips/`. It is **never** committed or uploaded: `_clips/` is excluded by both `.gitignore` and `.vercelignore`. Never change that.
 - Web media is cut **only** by `scripts/cut.mjs`, whose recipes are the source of truth, and by `scripts/posters.mjs`. No hand-made exports.
-- Films play only while on screen. Respect `prefers-reduced-motion` and data saver. Keep tap-to-pause (except on the Work films, which open in the viewer, D-51), and the keyboard-only "Pause films" control working.
+- Ambient films play once while on screen and hold on their last frame. Work uses posters and plays on request in the viewer. Respect `prefers-reduced-motion` and data saver. Keep tap-to-pause (except on the Work films, which open in the viewer, D-51), and the keyboard-only "Pause films" control working.
 - **Sound:** films on the page are always muted and carry no visible controls (D-55). A Work film is heard only in the viewer, which opens with its sound on.
 
 ### Git, deploys and secrets

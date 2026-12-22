@@ -1,85 +1,93 @@
-// Plays only the films on screen, always muted, and none while the viewer is open.
-// Tapping a film pauses or plays it, except the Work films, which open in the viewer (viewer.ts);
-// a keyboard-only toggle does the same for every film. Reduced motion and data saver start with posters.
-const films = [...document.querySelectorAll<HTMLElement>('[data-film]')];
+// Ambient films are silent, play only on screen and hold their last frame when they finish.
+const films = [...document.querySelectorAll<HTMLVideoElement>('[data-film] video')];
 const toggle = document.querySelector<HTMLButtonElement>('[data-films-toggle]');
 const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
 const portrait = matchMedia('(orientation: portrait)');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-const onScreen = new Set<HTMLElement>();
-// A tap overrides the page default for that film: true plays, false holds.
-const choice = new Map<HTMLElement, boolean>();
-let paused = matchMedia('(prefers-reduced-motion: reduce)').matches || Boolean(connection?.saveData);
+const onScreen = new Set<HTMLVideoElement>();
+const choice = new Map<HTMLVideoElement, boolean>();
+let paused = reducedMotion.matches || Boolean(connection?.saveData);
 
-// The hero carries a second, tall film for portrait screens.
-const sourceFor = (video: HTMLVideoElement) =>
-  (portrait.matches && video.dataset.srcPortrait) || video.dataset.src || '';
-
-const wantsPlay = (film: HTMLElement) => choice.get(film) ?? !paused;
-
-function load(film: HTMLElement, video: HTMLVideoElement) {
-  const src = sourceFor(video);
-  if (video.getAttribute('src') === src) return;
-  film.classList.remove('is-playing');
-  video.src = src;
-  video.addEventListener('playing', () => film.classList.add('is-playing'), { once: true });
-}
-
-function sync(film: HTMLElement) {
-  const video = film.querySelector('video');
-  if (!video) return;
-
-  film.classList.toggle('is-held', choice.get(film) === false);
-  if (!wantsPlay(film) || !onScreen.has(film) || document.documentElement.classList.contains('viewer-open')) {
+function sync(video: HTMLVideoElement) {
+  const allowed = choice.get(video) ?? !paused;
+  const page = document.documentElement.classList;
+  if (!allowed || !onScreen.has(video) || document.hidden || page.contains('viewer-open') || page.contains('menu-open')) {
     video.pause();
     return;
   }
-  load(film, video);
-  // Rejected in low power mode: the poster is already showing.
-  video.play().catch(() => {});
+
+  const source = (portrait.matches && video.dataset.srcPortrait) || video.dataset.src;
+  if (source && video.getAttribute('src') !== source) {
+    video.closest('[data-film]')?.classList.remove('is-playing');
+    video.src = source;
+  }
+  // Re-entering the viewport resumes an unfinished film. A finished film needs an explicit replay.
+  if (!video.ended) video.play().catch(() => {});
 }
 
+const visibleFraction = 0.15;
 const observer = new IntersectionObserver(
   (entries) => {
-    for (const { target, isIntersecting } of entries) {
-      const film = target as HTMLElement;
-      if (isIntersecting) onScreen.add(film);
-      else onScreen.delete(film);
-      sync(film);
+    for (const { target, intersectionRatio } of entries) {
+      const video = target.querySelector('video')!;
+      if (intersectionRatio >= visibleFraction) onScreen.add(video);
+      else onScreen.delete(video);
+      sync(video);
     }
   },
-  { threshold: 0.15 },
+  { threshold: visibleFraction },
 );
 
-function label() {
-  if (!toggle) return;
-  toggle.textContent = paused ? 'Play films' : 'Pause films';
-  toggle.setAttribute('aria-pressed', String(paused));
+function setPaused(value: boolean) {
+  paused = value;
+  if (toggle) {
+    toggle.textContent = paused ? 'Play films' : 'Pause films';
+    toggle.setAttribute('aria-pressed', String(paused));
+  }
+}
+
+function clearChoices() {
+  choice.clear();
+  films.forEach((video) => video.closest('[data-film]')?.classList.remove('is-held'));
 }
 
 toggle?.addEventListener('click', () => {
-  paused = !paused;
-  choice.clear();
-  label();
+  setPaused(!paused);
+  clearChoices();
+  if (!paused) {
+    for (const video of onScreen) if (video.ended) video.currentTime = 0;
+  }
   films.forEach(sync);
 });
 
-for (const film of films) {
-  film.addEventListener('click', (event) => {
-    if ((event.target as Element).closest('[data-open]')) return;
-    // Judge by the video itself: when the browser has blocked autoplay, the first tap must start it.
-    choice.set(film, film.querySelector('video')?.paused ?? false);
-    sync(film);
+for (const video of films) {
+  const film = video.closest<HTMLElement>('[data-film]')!;
+  video.addEventListener('playing', () => film.classList.add('is-playing'));
+  video.addEventListener('error', () => film.classList.remove('is-playing'));
+  film.addEventListener('click', () => {
+    const play = video.paused || video.ended;
+    if (video.ended) video.currentTime = 0;
+    choice.set(video, play);
+    film.classList.toggle('is-held', !play);
+    sync(video);
   });
 }
 
 portrait.addEventListener('change', () => films.forEach(sync));
+reducedMotion.addEventListener('change', () => {
+  setPaused(reducedMotion.matches || Boolean(connection?.saveData));
+  clearChoices();
+  films.forEach(sync);
+});
 document.addEventListener('viewerchange', () => films.forEach(sync));
+document.addEventListener('menuchange', () => films.forEach(sync));
+document.addEventListener('visibilitychange', () => films.forEach(sync));
 
 function start() {
   if (toggle) toggle.hidden = false;
-  label();
-  films.forEach((film) => observer.observe(film));
+  setPaused(paused);
+  films.forEach((video) => observer.observe(video.closest('[data-film]')!));
 }
 
 // Let the first poster and the type paint before any video is requested.

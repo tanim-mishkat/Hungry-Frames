@@ -28,9 +28,6 @@
    cell's flex-grow is its film's width / height, so frames keep their film's shape. */
 
 .work-stage {
-  position: relative;
-  overflow: clip;
-  min-height: calc(100svh - var(--header));
   padding-block: clamp(20px, 2.5vw, 36px) clamp(64px, 8vw, 128px);
 }
 
@@ -45,7 +42,6 @@
 .work-list { display: contents; }
 
 .work-cell { flex: var(--g) 1 0px; min-width: 0; }
-.work-cell[data-work-lead] { position: relative; z-index: 2; }
 .work-frame { aspect-ratio: var(--ar); }
 
 /* The intro's last line sits on the films' bottom edge. */
@@ -89,8 +85,6 @@
     grid-template-columns: 1fr 1fr;
   }
   .work-band { display: contents; }
-  .work-head,
-  .work-cell { order: var(--po, 0); }
   .work-head,
   .work-wide { grid-column: 1 / -1; }
   .work-head { gap: 14px; padding-bottom: 20px; }

@@ -5,9 +5,13 @@ import Icon from './Icon.astro';
 
 <dialog class="viewer" data-viewer aria-label="Work films" data-lenis-prevent>
   <div class="viewer-stage" data-viewer-stage>
-    <video data-viewer-video loop playsinline disablepictureinpicture preload="auto"></video>
+    <video data-viewer-video playsinline disablepictureinpicture preload="auto"></video>
   </div>
   <div class="viewer-controls">
+    <div class="viewer-progress">
+      <input type="range" data-viewer-seek aria-label="Film position" min="0" max="100" step="0.1" value="0" disabled />
+      <span data-viewer-time aria-hidden="true">0:00 / 0:00</span>
+    </div>
     <p class="viewer-count" aria-live="polite" aria-atomic="true">
       <span data-viewer-count></span> <span class="sr-only" data-viewer-title></span>
     </p>

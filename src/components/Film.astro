@@ -35,18 +35,18 @@ const srcset = (c: Clip) =>
       decoding="async"
     />
   </picture>
-  <video
-    data-src={mediaUrl(`clips/${clip.file}.mp4`)}
-    data-src-portrait={portrait && mediaUrl(`clips/${portrait.file}.mp4`)}
-    muted
-    loop
-    playsinline
-    disablepictureinpicture
-    preload="none"
-    tabindex="-1"
-    aria-hidden="true"
-  ></video>
-  {opens && (
-    <button type="button" class="film-open" data-open={clip.caption} aria-label={`Open film: ${clip.caption}`} hidden></button>
+  {opens ? (
+    <a href={mediaUrl(`clips/${clip.file}.mp4`)} class="film-open" data-open={clip.caption} aria-label={`Watch film: ${clip.caption}`}></a>
+  ) : (
+    <video
+      data-src={mediaUrl(`clips/${clip.file}.mp4`)}
+      data-src-portrait={portrait && mediaUrl(`clips/${portrait.file}.mp4`)}
+      muted
+      playsinline
+      disablepictureinpicture
+      preload="none"
+      tabindex="-1"
+      aria-hidden="true"
+    ></video>
   )}
 </div>

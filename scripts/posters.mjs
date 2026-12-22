@@ -8,7 +8,10 @@ const target = new URL('posters/', source);
 const widths = [480, 720, 1080, 1920];
 
 await mkdir(target, { recursive: true });
-const posters = (await readdir(source)).filter((file) => file.endsWith('.jpg'));
+const only = new Set(process.argv.slice(2));
+const posters = (await readdir(source)).filter((file) =>
+  file.endsWith('.jpg') && (!only.size || only.has(file.slice(0, -4))),
+);
 
 for (const file of posters) {
   const image = sharp(fileURLToPath(new URL(file, source)));
