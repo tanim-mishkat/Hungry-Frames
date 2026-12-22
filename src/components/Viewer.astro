@@ -3,18 +3,26 @@
 import Icon from './Icon.astro';
 ---
 
-<dialog class="viewer" data-viewer aria-label="Work films" data-lenis-prevent>
+<dialog class="viewer" data-viewer aria-labelledby="viewer-heading" data-lenis-prevent>
+  <header class="viewer-header">
+    <div class="viewer-heading" aria-live="polite" aria-atomic="true">
+      <p class="viewer-count" data-viewer-count></p>
+      <h2 id="viewer-heading" data-viewer-title>Work films</h2>
+    </div>
+    <button type="button" class="viewer-button viewer-close" data-viewer-close aria-label="Close film"><Icon name="close" /></button>
+  </header>
   <div class="viewer-stage" data-viewer-stage>
-    <video data-viewer-video playsinline disablepictureinpicture preload="auto"></video>
+    <div class="viewer-media" data-viewer-media>
+      <img data-viewer-poster alt="" />
+      <video data-viewer-video playsinline disablepictureinpicture preload="auto"></video>
+    </div>
+    <p class="viewer-status" data-viewer-status role="status"></p>
   </div>
   <div class="viewer-controls">
     <div class="viewer-progress">
-      <input type="range" data-viewer-seek aria-label="Film position" min="0" max="100" step="0.1" value="0" disabled />
+      <input type="range" data-viewer-seek aria-label="Film position" min="0" max="0" step="0.01" value="0" disabled />
       <span data-viewer-time aria-hidden="true">0:00 / 0:00</span>
     </div>
-    <p class="viewer-count" aria-live="polite" aria-atomic="true">
-      <span data-viewer-count></span> <span class="sr-only" data-viewer-title></span>
-    </p>
     <button type="button" class="viewer-button" data-viewer-prev aria-label="Previous film"><Icon name="prev" /></button>
     <button type="button" class="viewer-button viewer-toggle" data-viewer-toggle aria-label="Pause">
       <Icon name="pause" /><Icon name="play" />
@@ -24,5 +32,4 @@ import Icon from './Icon.astro';
       <Icon name="sound" /><Icon name="sound-off" />
     </button>
   </div>
-  <button type="button" class="viewer-button viewer-close" data-viewer-close aria-label="Close"><Icon name="close" /></button>
 </dialog>

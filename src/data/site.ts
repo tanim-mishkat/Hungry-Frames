@@ -13,7 +13,7 @@ export const messages = {
 };
 
 // Raise this when a film, poster or photo changes under the same name: /clips/ is cached for a week.
-const mediaVersion = 6;
+const mediaVersion = 7;
 export const mediaUrl = (path: string) => `/${path}?v=${mediaVersion}`;
 
 export interface Clip {
@@ -35,15 +35,24 @@ export const hero = {
   tall: clip('hero-tall', 1080, 1920, 'Dishes being cooked, plated and finished by hand'),
 };
 
-export const work: Clip[] = [
-  clip('grill', 720, 1280, 'Salt on steaks, flames over skewers, lamb chops, and steak being finished at the table', 'Steak and lamb, from the grill to the plate'),
-  clip('cocktails', 720, 1280, 'A smoke-filled cloche lifted off a red cocktail, then a pour, a toast and the finished drinks', 'Cocktails, smoked and poured'),
-  clip('dim-sum', 864, 1080, 'Kitchen prep before a bamboo steamer is opened on bright dim sum', 'Dim sum from the steamer'),
-  clip('cherry-lift', 720, 1280, 'A gold spoon lifting a glossy red cherry and cutting into the cake', 'Cherry cake by the spoon'),
-  clip('chilli-prawns', 1080, 1350, 'Chilli prawns plated on lettuce, finished with coriander and served in a teal bowl', 'Chilli prawns with fresh coriander'),
-  clip('gold-dumplings', 720, 900, 'Gold dust settling on a black dumpling in a white spoon, then a row of them', 'Black dumplings, dusted with gold'),
-  clip('frosting', 576, 720, 'Dough rolled with cinnamon, baked, frosted and finished with chocolate', 'Cinnamon rolls, baked and frosted'),
-  clip('torch', 720, 900, "Steak grilled and plated before a chef torches the vine tomatoes", 'Vine tomatoes, finished with a torch'),
+export interface WorkClip extends Clip {
+  title: string;
+  duration: string;
+}
+
+const workClip = (file: string, width: number, height: number, title: string, duration: string, alt: string, caption: string): WorkClip => ({
+  ...clip(file, width, height, alt, caption), title, duration,
+});
+
+export const work: WorkClip[] = [
+  workClip('grill', 720, 1280, 'Grill to table', '0:10', 'Steaks and skewers over flames, followed by plated lamb and steak at the table', 'Steak and lamb, from the grill to the plate'),
+  workClip('cocktails', 720, 1280, 'Cocktails', '0:10', 'A smoke-filled cloche lifted off a red cocktail, then a pour, a toast and the finished drinks', 'Cocktails, smoked and poured'),
+  workClip('dim-sum', 864, 1080, 'Dim sum', '0:08', 'A table set for service, kitchen prep and a bamboo steamer opened on dim sum', 'Dim sum from the steamer'),
+  workClip('cherry-lift', 504, 896, 'Cherry cake', '0:08', 'A gold spoon lifting a glossy red cherry and cutting into the cake', 'Cherry cake by the spoon'),
+  workClip('chilli-prawns', 720, 900, 'Chilli prawns', '0:14', 'Chilli prawns plated on lettuce, finished with coriander and served in a teal bowl', 'Chilli prawns with fresh coriander'),
+  workClip('gold-dumplings', 720, 900, 'Gold dumplings', '0:14', 'Gold dust settling on black dumplings, revealed in a steamer and served on white spoons', 'Black dumplings, dusted with gold'),
+  workClip('frosting', 576, 720, 'Cinnamon rolls', '0:14', 'Dough rolled with cinnamon, baked, frosted and finished with chocolate', 'Cinnamon rolls, baked and frosted'),
+  workClip('torch', 720, 900, 'At the pass', '0:08', "Steak grilled and plated before a chef torches the vine tomatoes", 'Vine tomatoes, finished with a torch'),
 ];
 
 export const diningRoom = clip('dining-room', 1920, 1080, 'A restaurant dining room under warm pendant lights');

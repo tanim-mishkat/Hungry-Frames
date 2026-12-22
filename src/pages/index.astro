@@ -3,12 +3,12 @@ import Base from '../layouts/Base.astro';
 import '../styles/home.css';
 import Film from '../components/Film.astro';
 import Icon from '../components/Icon.astro';
-import { contact, contactFilm, copy, diningRoom, mediaUrl, messages, photos, stepFilms, whatsappLink, work, type Clip } from '../data/site';
+import { contact, contactFilm, copy, diningRoom, mediaUrl, messages, photos, stepFilms, whatsappLink, work, type WorkClip } from '../data/site';
 
 // Work bento. Cells in a band share one frame height, so each width follows its film's shape.
 // Wide cells span both columns on phones.
 interface Cell {
-  clip: Clip;
+  clip: WorkClip;
   sizes: string;
   wide?: boolean;
 }
@@ -38,7 +38,7 @@ const bands: Cell[][] = [
 if (unplaced.size) throw new Error(`Films not placed: ${[...unplaced.keys()].join(', ')}`);
 
 const shape = ({ clip }: Cell) =>
-  `--ar: ${clip.width} / ${clip.height}; --g: ${(clip.width / clip.height).toFixed(4)}`;
+  `--ar: ${clip.width} / ${clip.height}; --source-width: ${clip.width}px; --g: ${(clip.width / clip.height).toFixed(4)}`;
 const pad = (n: number) => String(n).padStart(2, '0');
 
 const termIcons = ['calendar', 'film', 'camera', 'share', 'pin'] as const;
@@ -60,10 +60,21 @@ const stepIcons = ['pin', 'video', 'download', 'send'] as const;
             <ul class="work-list" role="list">
               {band.map((c) => (
                 <li class:list={['work-cell', { 'work-wide': c.wide }]} style={shape(c)}>
-                  <figure>
-                    <Film clip={c.clip} class="work-frame" sizes={c.sizes} opens />
-                    <figcaption class="sr-only">{c.clip.caption}</figcaption>
-                  </figure>
+                  <a
+                    class="film-open"
+                    href={mediaUrl(`clips/${c.clip.file}.mp4`)}
+                    data-open={c.clip.caption}
+                    data-title={c.clip.title}
+                    data-duration={c.clip.duration}
+                    aria-label={`Watch ${c.clip.title} (${c.clip.duration}): ${c.clip.caption}`}
+                  >
+                    <Film clip={c.clip} class="work-frame" sizes={c.sizes} still />
+                    <div class="work-meta">
+                      <Icon name="play" class="work-play" />
+                      <span>{c.clip.title}</span>
+                      <span class="work-runtime">{c.clip.duration}</span>
+                    </div>
+                  </a>
                 </li>
               ))}
             </ul>

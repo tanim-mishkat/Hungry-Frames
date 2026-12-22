@@ -41,14 +41,14 @@ Times are seconds in the original. Crop is `[w, h, x, y]` in source pixels. Outp
 |---|---|---|---|---|---|---|
 | Hero, landscape screens | `hero-wide` | 01 | 37.97–39.5, 39.58–40.85, 52.1–53.55, 36.0–37.9 | — | 1920×1080, crf 27 | Wok in flames, vegetables tipped onto a plate, warm sauce poured over a chocolate dome, sauce piped onto a black plate |
 | Hero, portrait screens | `hero-tall` | stock | 0.1–1.75 (12171), 2.5–4.15 (3084), 0.25–1.9 (100348), 6.3–7.95 (4860) | 12171 whole; 1215×2160 at 1200,0; 1000,0; 620,0 | 1080×1920, crf 28, 24 fps | Parmesan falling on spaghetti and meatballs, a fork breaking an egg yolk beside pink onions, cheese falling on a salad, honey on pancakes with berries |
-| Work 1 | `chilli-prawns` | 02 | 0.95–2.7, 3.8–5.48, 5.82–7.65, 7.76–10.1 | — | 1080×1350, crf 27 | Prawns plated on lettuce, finished with coriander and served in a teal bowl |
-| Work 2 | `grill` | 06 | 18.64–19.2, 19.28–20.04, 22.2–23.04, 23.12–24.12, 24.2–25.24, 25.5–26.35, 26.55–27.78 | — | 720×1280 | Grill, lamb garnish, saucing and cutting at the table, then the first bite |
-| Work 3 | `gold-dumplings` | 03 | 0.68–3.0, 8.0–10.8, 12.0–16.2 | — | 720×900 | Gold dust on one dumpling, then two angles of the finished spoons |
-| Work 4 | `cocktails` | 06 | 1.0–2.08, 10.12–13.88, 2.16–2.8 | — | 720×1280 | Smoke reveal, martini pour, toast and tasting, then the finished drinks |
-| Work 5 | `dim-sum` | 01 | 47.94–48.86, 40.93–42.35, 42.42–44.1 | 864×1080 at 528,0 | 864×1080 | Kitchen prep, then a bamboo steamer set down and opened on dim sum |
-| Work 6 | `cherry-lift` | cherry | 10.03–13.26, 13.64–14.19, 14.38–15.14 at 0.8× speed | — | 720×1280 | Spoon lift, overhead cut, then a closer look at the cherries |
-| Work 7 | `torch` | 05 | 16.42–17.18, 20.38–21.6, 5.36–6.37, 6.43–7.78 at 0.85× speed | 720×900 at 0,140 | 720×900 | Steak over the grill, plated, then vine tomatoes finished with a torch |
-| Work 8 | `frosting` | 07 | 6.35–7.65, 9.5–10.75, 11.8–14.24, 14.44–15.11, 15.22–15.49, 16.17–17.37, 19.5–20.64, 22.25–23.62 | 576×720 at 352,0 | 576×720 | Cinnamon spread, rolls shaped and baked, then frosted and finished with chocolate. Skips the green frame at 15.16 and the visible knife engraving at 18.0–19.0. |
+| Work 1 | `chilli-prawns` | 02 | 0.72–5.64, 5.82–7.65, 7.76–10.10, 13.26–16.92 at 0.94× | Last shot 720×900 at 180,440 | 720×900 | Lettuce and prawn plating, coriander, finished bowl from the side, then overhead. The overhead crop excludes the bao basket. |
+| Work 2 | `grill` | 06 | 32.30–32.99, 18.64–20.04, 22.20–25.16, 25.50–27.96, 28.18–30.66 | — | 720×1280 | Table lamp, grill, lamb garnish, tableside saucing and cutting, dinner service. |
+| Work 3 | `gold-dumplings` | 03 | 0.62–6.72, 7.75–11.50, 11.95–16.46 | — | 720×900 | Gold dust, black dumplings revealed in a steamer, then two angles of the finished spoons. |
+| Work 4 | `cocktails` | 06 | 4.75–6.01, 6.21–7.38, 1.0–2.08, 10.12–13.90, 2.16–2.8, 33.36–34.06 at 0.91× | — | 720×1280 | Room details, smoke reveal, martini pour and toast, finished drinks, evening room. |
+| Work 5 | `dim-sum` | 01 | 17.18–17.69, 23.89–25.57, 26.91–27.58, 48.04–49.00, 40.93–44.08 at 0.85× | 864×1080 at 528,0 | 864×1080 | Table details, kitchen prep, then a bamboo steamer opened on dim sum. |
+| Work 6 | `cherry-lift` | cherry | 9.46–9.93, 10.03–15.18 at 0.68× | First shot 504×896 at 108,384 | 504×896 | Cake at the table, spoon lift, overhead cut and a close view of the cherries. |
+| Work 7 | `torch` | 05 | 1.69–2.91, 15.77–16.16, 16.32–16.66, 20.67–21.64, 21.76–22.19, 5.36–6.37, 6.43–7.78 at 0.73× | 720×900 at 0,140 | 720×900 | Pan flare, steak over the grill, plating, garnish and torch finish. |
+| Work 8 | `frosting` | 07 | 5.94–6.32, 6.35–7.65, 7.98–9.18, 9.50–11.72, 11.80–14.24, 14.44–15.11, 15.22–15.49, 15.66–16.10, 16.17–17.37, 19.50–20.86, 22.25–23.65 at 0.94× | 576×720 at 352,0 | 576×720 | Dough rolled, cinnamon spread, rolls shaped and baked, then frosting and chocolate. Skips the green frame at 15.16 and the visible knife engraving at 18.0–19.0. |
 | "Only restaurants…" section | `dining-room` | 01 | 18.6–20.74, 20.8–21.78, 21.84–22.83 | — | 1920×1080, crf 28 | Dining room under warm pendant lights |
 | Contact | `bao` | 02 | 10.36–12.88 | — | 1080×1350 | Bao in a bamboo basket with steam |
 | Month, We visit | `step-visit` | 01 | 27.8–30.4 | — | 1920×1080, crf 30, black and white | A set table by a round window, tracking past slatted screens. Our own footage. Another part of the restaurant in `dining-room` |
@@ -104,10 +104,10 @@ Sixteen stills beside the package terms, in page order. Every photo is 4:5 and i
 ### Sound
 
 - **Only the eight Work films carry sound** (`audio: true` in `scripts/cut.mjs`): grill, cocktails, dim-sum, cherry-lift, chilli-prawns, gold-dumplings, frosting and torch. Every other film is cut with `-an`.
-- The sound comes from the same original. It runs **unbroken from the first part's start** for the film's length, so it does not jump at the picture's cuts. It is slowed to match any speed change and faded for 80 ms at the ends.
+- The sound comes from the same original. It runs **unbroken from the first part's start** (from 18.64 s for the reordered grill edit) for the film's length, so it does not jump at the picture's cuts. It is slowed to match any speed change with a 100 ms fade in and a 180 ms fade out.
 - It is levelled to −18 LUFS, so the films play at about the same loudness (mean −19 to −22 dB). AAC at 128 kb/s, stereo.
 - **Music rights are settled (D-41).** If a film's sound names a business, re-cut that film without `audio: true`.
-- Work captions stay in `src/data/site.ts` as screen-reader text and link names. The gallery shows posters, and each link opens one film in the viewer.
+- Work uses posters. A play icon, short title and runtime sit below each image as part of its link. The longer caption stays in the link and video accessible names.
 
 ## Dishes already on the page
 
@@ -128,16 +128,7 @@ Do not add another moment of any of these: vegetables from the wok, chocolate do
 Anything outside the ranges above, as long as its **dish** is not already on the page. Check the frames themselves: neighbouring seconds often show the same dish.
 
 Rough free spans (unchecked for content):
-- **01:** 0–18.6, 22.83–27.8, 30.4–36.0, 44.1–47.94, 48.86–49.0, 55.5–71.1
-- **02:** 0–0.95, 2.7–3.8, 5.48–5.82, 12.88–35.1
-- **03:** 3.0–8.0, 10.8–12.0, 16.2–25.6. Mostly more gold dumplings: a repeat.
-- **04:** 0–8.5, 10.85–15.2 (the lamb shank, dark), 17.0–32.9. Text and a business name appear at 0–4 and from 24.5: keep them out.
-- **05:** 0.5–5.36, 7.78–11.0, 14.0–16.42, 17.18–20.38, 21.6–22.4. Mind the mark at the foot of the frame.
-- **06:** 2.8–10.12, 13.88–18.64, 27.78–40.7 (the wine still is at 0.92, the flower salad at 21.02)
-- **07:** 0–6.35, 7.65–9.5, 10.75–11.8, 17.37–19.5 (the knife's engraving is legible at 18.0–19.0), 23.62–80.8 except the frames at 45.32 and 52.61. **Business signage, a branded cup and branded plate rims** appear at 0–4, 21–23, 27–29 and 30–43 in the original. The tight crop of 22.25–23.62 shows only the roll.
-- **08:** everything except the frame at 9.91
-- **cherry:** 0–10.03, 13.26–13.64, 14.19–14.38, 15.14–16.4. Same cake: a repeat.
-- **hearts:** everything except the frame at 4.6. Mind the text and mark.
+Use the exact ranges in the recipes above. Check neighbouring frames for logos, duplicate dishes, fades and title cards. The lamb shank in 04 remains unused. Clip 05 carries a mark at the foot of the frame. Clip 07 carries brand names on signage, a cup, plate rims and a palette knife. Expanded cuts use reviewed crops or stay clear of those sections.
 
 ## Removed in the redesign (`2f43e65`)
 
@@ -157,7 +148,7 @@ These files are gone. Do not revive them without checking for overlap:
    ```
 4. Add or edit the recipe in `scripts/cut.mjs`. Keep `size` at or below the crop. Cut only that item: `node scripts/cut.mjs <name>`.
 5. Rebuild the WebP posters with `npm run posters -- <name>`, or omit the name to rebuild all posters. When you remove a film, delete its `.mp4`, `.jpg` and `posters/<name>-*.webp` yourself, and only those.
-6. Update `src/data/site.ts`: raise `mediaVersion` if a file changed under the same name, because browsers keep `/clips/` for a week. The alt text describes what is on screen, and the caption describes the food. No business names.
+6. Update the affected film dimensions and runtime in `src/data/site.ts`. Use the runtime rounded to the nearest second. Raise `mediaVersion` if a file changed under the same name, because browsers keep `/clips/` for a week. The alt text describes what is on screen, and the caption describes the food. No business names.
 7. Update this ledger in the same commit, then verify with [VERIFY.md](VERIFY.md).
 
 **ffmpeg on the owner's machine:** winget installed it, but it is not on PATH. In Git Bash:

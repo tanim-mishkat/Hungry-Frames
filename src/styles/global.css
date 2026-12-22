@@ -193,8 +193,8 @@ a { color: inherit; text-decoration: none; }
 .film video { opacity: 0; transition: opacity 0.6s; }
 .film.is-playing video { opacity: 1; }
 
-/* Tap a film to pause or play it. */
-.film { cursor: pointer; }
+/* Tap an ambient film to pause or play it. */
+.film:has(video) { cursor: pointer; }
 .film.is-held::before {
   content: 'Paused';
   position: absolute;
@@ -209,19 +209,6 @@ a { color: inherit; text-decoration: none; }
   line-height: 1;
   pointer-events: none;
 }
-
-/* Opens a Work film in the viewer. The link covers the film and shows only its focus ring. */
-.film-open {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 1;
-  border: 0;
-  background: none;
-  cursor: pointer;
-}
-.film-open:focus-visible { outline-offset: -4px; border-radius: 0; }
 
 /* Film viewer: one film on the ground colour, with its controls at the foot. */
 .viewer-open { overflow: hidden; scrollbar-gutter: stable; }
@@ -246,32 +233,94 @@ a { color: inherit; text-decoration: none; }
   }
 }
 
-/* --room: the height left for the film above the player controls. */
-.viewer-stage {
-  --room: calc(100dvh - 120px - env(safe-area-inset-bottom));
+/* Keep the title and controls outside the picture at every aspect ratio. */
+.viewer {
+  --viewer-top: calc(64px + env(safe-area-inset-top));
+  --viewer-bottom: calc(116px + env(safe-area-inset-bottom));
+}
+
+.viewer-header {
   position: absolute;
-  inset: 0 0 calc(120px + env(safe-area-inset-bottom));
+  z-index: 1;
+  inset: 0 0 auto;
+  min-height: var(--viewer-top);
+  padding: calc(8px + env(safe-area-inset-top)) clamp(12px, 3vw, 32px) 8px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.viewer-heading { min-width: 0; }
+.viewer-heading h2 {
+  font-size: clamp(1.0625rem, 2.1vw, 1.375rem);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  margin-top: 3px;
+}
+
+.viewer-count {
+  color: var(--soft);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.viewer-stage {
+  --room: calc(100dvh - var(--viewer-top) - var(--viewer-bottom));
+  position: absolute;
+  inset: var(--viewer-top) 0 var(--viewer-bottom);
   display: grid;
   place-items: center;
   touch-action: pan-y pinch-zoom;
   user-select: none;
 }
-/* Whole, and never larger than the film's own pixels. */
-.viewer-stage video {
-  width: min(100vw, var(--w) * 1px, var(--room) * var(--w) / var(--h));
-  aspect-ratio: var(--w) / var(--h);
-  cursor: pointer;
+
+.viewer-media {
+  position: relative;
+  width: min(100vw, var(--w, 720) * 1px, var(--room) * var(--w, 720) / var(--h, 900));
+  aspect-ratio: var(--w, 720) / var(--h, 900);
 }
+
+.viewer-media img,
+.viewer-media video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.viewer-media video { opacity: 0; cursor: pointer; }
+.viewer-media.has-frame video { opacity: 1; }
+
+.viewer-status {
+  position: absolute;
+  inset: auto auto 12px;
+  z-index: 1;
+  padding: 7px 11px;
+  background: rgb(11 11 12 / 0.88);
+  border-radius: 8px;
+  font-size: 0.8125rem;
+  text-align: center;
+  pointer-events: none;
+}
+.viewer-status:empty { visibility: hidden; }
 
 .viewer-controls {
   position: absolute;
   inset: auto 0 0;
-  padding: 12px 20px max(16px, env(safe-area-inset-bottom));
+  padding: 8px 20px max(16px, env(safe-area-inset-bottom));
   display: grid;
   grid-template-columns: 1fr auto auto auto 1fr;
   align-items: center;
-  gap: 14px;
-  background: linear-gradient(to top, rgb(8 8 10 / 0.7), transparent);
+  gap: 10px 14px;
+}
+
+.viewer-controls [data-viewer-prev] { grid-column: 2; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .viewer-media.has-frame video { transition: opacity 0.18s ease-out; }
 }
 
 .viewer-progress {
@@ -323,42 +372,37 @@ a { color: inherit; text-decoration: none; }
 .viewer-mute:not(.is-off) .icon-sound-off,
 .viewer-mute.is-off .icon-sound { display: none; }
 
-.viewer-count {
-  justify-self: start;
-  padding: 7px 12px;
-  border-radius: 999px;
-  background: rgb(8 8 10 / 0.6);
-  font-size: 0.875rem;
-  font-weight: 600;
-  line-height: 1;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
 .viewer-mute { justify-self: end; }
 
-.viewer-close {
-  position: absolute;
-  top: max(16px, env(safe-area-inset-top));
-  right: 16px;
-}
-
-/* Larger screens: the controls sit under the film, not on it. */
 @media (min-width: 700px) and (min-height: 560px) {
-  .viewer-stage { --room: calc(100dvh - 146px); bottom: 126px; }
+  .viewer { --viewer-bottom: 126px; }
   .viewer-controls {
     height: 126px;
-    padding-block: 0 16px;
+    padding-block: 6px 16px;
     grid-template-columns: 96px auto auto auto 96px;
     justify-content: center;
     gap: 8px 18px;
-    background: none;
   }
   .viewer-button:not(.viewer-toggle) { background: var(--band); }
 }
 
 @media (max-width: 359px) {
-  .viewer-controls { padding-inline: 12px; gap: 8px; }
+  .viewer-controls { padding-inline: 12px; column-gap: 8px; }
   .viewer-button:not(.viewer-toggle) { width: 44px; height: 44px; }
+}
+
+@media (orientation: landscape) and (max-height: 540px) and (min-width: 560px) {
+  .viewer { --viewer-bottom: 10px; --viewer-tools: clamp(225px, 31vw, 320px); }
+  .viewer-stage { right: var(--viewer-tools); }
+  .viewer-media { max-width: calc(100vw - var(--viewer-tools)); }
+  .viewer-controls {
+    width: var(--viewer-tools);
+    inset: var(--viewer-top) 0 0 auto;
+    align-content: center;
+    column-gap: 6px;
+  }
+  .viewer-button:not(.viewer-toggle) { width: 44px; height: 44px; }
+  .viewer-toggle { width: 52px; height: 52px; }
 }
 
 /* Touch screens keep a hover style after the tap, so only real pointers get one. */

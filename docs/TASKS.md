@@ -14,6 +14,7 @@ The work queue. **A claim is the lock.** Before you start, put your name or agen
 
 | ID | Task | Type | Status | Claimed by · date · branch | Notes |
 |---|---|---|---|---|---|
+| T-34 | Extend the portfolio edits and smooth film discovery, loading and seeking. | media | review | Codex · 2026-12-22 · codex/portfolio-playback | All eight longer edits and the player passed local checks. Production remains pending GitHub authentication. |
 | T-33 | Recut the Work films, stop the repeating playback, and make the gallery available on arrival. | media | review | Codex · 2026-12-22 · codex/portfolio-playback | Verified locally. GitHub authentication is needed to deploy and verify production. |
 | T-15 | **Motion review** of the scroll scenes (Work zoom, package, month, dining room, footer) with the `impeccable-motion-reviewer` agent. | ui | open | | Open again with D-47. Capture by scrolling (VERIFY.md §8). |
 | T-18 | **Owner: facts and footage the page still lacks** (D-34). <ul><li>Client names or logos we may show, and quotes with permission</li><li>One case study with real ad results</li><li>Instagram and TikTok handles</li><li>**Footage of you at work:** filming, editing, on your phones. It would replace the stock.</li></ul> | owner | open | — | Add each one only when the owner confirms it. Never invent them. |

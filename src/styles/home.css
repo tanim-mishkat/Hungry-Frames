@@ -44,6 +44,39 @@
 .work-cell { flex: var(--g) 1 0px; min-width: 0; }
 .work-frame { aspect-ratio: var(--ar); }
 
+.film-open {
+  display: block;
+  touch-action: manipulation;
+}
+
+.film-open:focus-visible { outline-offset: 4px; }
+
+.work-meta {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(5px, 1vw, 12px);
+  min-height: 44px;
+  padding-block: 8px;
+  border-bottom: 1px solid var(--rule);
+  font-size: clamp(0.8125rem, 1.3vw, 1rem);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.work-play { width: 16px; height: 16px; fill: currentColor; }
+.work-runtime { color: var(--soft); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+
+@media (hover: hover) {
+  .film-open:hover .work-meta { border-bottom-color: var(--soft); }
+  .film-open:hover .work-frame img { filter: brightness(1.07); }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .work-meta { transition: border-color 0.18s; }
+  .work-frame img { transition: filter 0.18s; }
+}
+
 /* The intro's last line sits on the films' bottom edge. */
 .work-head {
   flex: 0.62 1 0px;
@@ -87,6 +120,7 @@
   .work-band { display: contents; }
   .work-head,
   .work-wide { grid-column: 1 / -1; }
+  .work-wide { width: min(100%, var(--source-width)); justify-self: center; }
   .work-head { gap: 14px; padding-bottom: 20px; }
   .work-head h2 { font-size: clamp(3.25rem, 16vw, 4.5rem); }
 }

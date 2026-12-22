@@ -18,7 +18,7 @@ Where the project stands, what changed last and what to do next. Read [AGENTS.md
 | Header | **Logo** (`Mark.astro`) and the "Hungry Frames" wordmark. The nav (Work, Package, How it works, Contact) shows from 700 px. Under 700 px a menu button opens the phone menu. Clear over the hero; solid once "See the work" reaches it. | — |
 | Phone menu (< 700 px) | Full-screen sheet that opens as a circle growing from the button and closes in reverse. Links 01–04 on hairline rules with arrows, then WhatsApp, Call and the footer line. Escape, the X and any link close it; the page behind is `inert` and does not scroll. | — |
 | Hero | **"Salt, Camera, Action."** · "One shoot a month. A full month of content." · WhatsApp button · "See the work" cue. The owner's favourite; the owner asked for the lighter overlay and the new phone film. | `hero-wide` on landscape screens, `hero-tall` on portrait |
-| Work (`#work`) | "Work" plus one line. The eight posters appear on arrival in a two-band desktop gallery or two-column phone gallery. Pressing one opens a longer cut full screen with sound, seeking and replay (`Viewer.astro`, `viewer.ts`). | grill, cocktails, dim-sum, cherry-lift, chilli-prawns, gold-dumplings, frosting, torch |
+| Work (`#work`) | "Work" plus one line. The eight posters appear on arrival in a two-band desktop gallery or two-column phone gallery. The play icon, title and duration sit below each image. Pressing one opens an 8–14 second cut full screen with sound, seeking and replay (`Viewer.astro`, `viewer.ts`). | grill, cocktails, dim-sum, cherry-lift, chilli-prawns, gold-dumplings, frosting, torch |
 | Package (`#package`) | "The monthly package". Five terms with line icons, "Message us for pricing". The terms stick beside a wall of photos on wide screens. | 16 photos |
 | How a month works (`#month`) | We visit · We film · We deliver · We post, each with an icon. Each sits over its own black and white film. Wide screens show one step at a time, full screen and pinned; phones and short screens get four cards. Then "Then we do it again next month." | `step-visit` (ours); `step-film`, `step-deliver`, `step-post` (free stock) |
 | Only restaurants, cafes and hospitality | A card that opens to full bleed as you scroll | `dining-room` |
@@ -29,6 +29,12 @@ Where the project stands, what changed last and what to do next. Read [AGENTS.md
 Every film, photo and source moment is listed in [FOOTAGE.md](FOOTAGE.md). Its "Sound" section covers the audio.
 
 ## Last session
+
+**2026-12-22 · Codex · `codex/portfolio-playback`, longer edits**
+
+- All eight portfolio films now run 8.1–14.4 seconds. Recipes and source ranges are recorded in FOOTAGE.md. The home page shows film titles, runtimes and play icons below the posters. The full-screen player holds a poster while loading, previews a scrub before seeking, and exposes a retry if playback fails.
+- Verified on local Astro output in Chrome at 390, 768, 1024 and 1440 px and in 844 × 390 landscape. Checked all eight durations, focus, reduced motion, slow network, retry and all encoded frames for isolated flashes. Production and real-device testing still require GitHub access and the relevant devices.
+
 
 **2026-12-22 · Codex · `codex/portfolio-playback`**
 

@@ -1,63 +1,91 @@
-// The film viewer. Pressing a Work film opens it full screen, with its own sound on.
-// Buttons, arrow keys or a swipe change film; a press on the film pauses it; Escape, the X or a
-// press beside the film closes. Muting lasts from film to film until the viewer closes.
+// Work films open with sound when the browser allows it. The still stays in place
+// until the selected film has a frame ready to show.
 import { lenis } from './motion';
 
 const dialog = document.querySelector<HTMLDialogElement>('[data-viewer]');
 const openers = [...document.querySelectorAll<HTMLAnchorElement>('[data-open]')];
 
-if (dialog && typeof dialog.showModal === 'function') {
-  const part = <T extends HTMLElement>(name: string) => dialog.querySelector<T>(`[data-viewer-${name}]`)!;
+if (dialog && openers.length && typeof dialog.showModal === 'function') {
+  const part = <T extends HTMLElement>(name: string) => dialog.querySelector<T>('[data-viewer-' + name + ']')!;
   const video = part<HTMLVideoElement>('video');
+  const poster = part<HTMLImageElement>('poster');
   const stage = part('stage');
+  const media = part('media');
   const toggleButton = part('toggle');
   const muteButton = part('mute');
   const seek = part<HTMLInputElement>('seek');
   const time = part('time');
+  const status = part('status');
+  let index = 0;
+  let openedAt = 0;
+  let statusTimer = 0;
+  let resume = false;
+  let previewTime: number | null = null;
+
   const formatTime = (seconds: number) => {
     const whole = Math.floor(seconds);
     return Math.floor(whole / 60) + ':' + String(whole % 60).padStart(2, '0');
   };
+  const showStatus = (message = '', delay = 0) => {
+    clearTimeout(statusTimer);
+    status.textContent = delay ? '' : message;
+    if (delay) statusTimer = window.setTimeout(() => { status.textContent = message; }, delay);
+  };
   const updateProgress = () => {
     const duration = Number.isFinite(video.duration) ? video.duration : 0;
-    const position = duration ? video.currentTime : 0;
+    const position = duration ? previewTime ?? video.currentTime : 0;
     seek.disabled = duration <= 0;
-    seek.value = String(duration > 0 ? (100 * position) / duration : 0);
-    const current = formatTime(position);
-    const total = formatTime(duration);
+    seek.max = String(duration);
+    if (previewTime === null) seek.value = String(position);
+    const current = formatTime(video.ended && previewTime === null ? Math.round(duration) : position);
+    const total = duration > 0 ? formatTime(Math.round(duration)) : openers[index].dataset.duration ?? '0:00';
     time.textContent = current + ' / ' + total;
     seek.setAttribute('aria-valuetext', current + ' of ' + total);
   };
   seek.addEventListener('input', () => {
-    if (!seek.disabled) {
-      video.currentTime = (seek.valueAsNumber / 100) * video.duration;
-      updateProgress();
-    }
+    previewTime = seek.valueAsNumber;
+    updateProgress();
   });
-  let index = 0;
-  let openedAt = 0;
-  let resume = false;
+  seek.addEventListener('change', () => {
+    if (!seek.disabled) video.currentTime = seek.valueAsNumber;
+    previewTime = null;
+    updateProgress();
+  });
+  seek.addEventListener('pointercancel', () => {
+    previewTime = null;
+    updateProgress();
+  });
 
-  const play = () =>
+  const label = () => {
+    const action = video.error ? 'Retry film' : video.ended ? 'Replay film' : video.paused ? 'Play' : 'Pause';
+    toggleButton.setAttribute('aria-label', action);
+    toggleButton.classList.toggle('is-off', video.paused);
+    muteButton.setAttribute('aria-label', video.muted ? 'Unmute' : 'Mute');
+    muteButton.classList.toggle('is-off', video.muted);
+  };
+
+  const play = () => {
+    const source = video.src;
     video.play().catch((error: DOMException) => {
-      // Sound refused: play silently rather than not at all.
-      if (error.name !== 'NotAllowedError' || video.muted) return;
+      if (error.name !== 'NotAllowedError' || video.muted || !dialog.open || source !== video.src) return;
       video.muted = true;
       video.play().catch(() => {});
     });
-
+  };
   const show = (i: number) => {
     index = (i + openers.length) % openers.length;
     const opener = openers[index];
-    const image = opener.closest('[data-film]')!.querySelector('img')!;
-    const caption = opener.dataset.open ?? '';
-    // The attributes hold the film's true size; the element is only as large as its tile.
+    const image = opener.querySelector('img')!;
     stage.style.setProperty('--w', image.getAttribute('width'));
     stage.style.setProperty('--h', image.getAttribute('height'));
-    part('count').textContent = `${index + 1} / ${openers.length}`;
-    part('title').textContent = caption;
-    video.setAttribute('aria-label', caption);
-    video.poster = image.currentSrc || image.src;
+    part('count').textContent = (index + 1) + ' / ' + openers.length;
+    part('title').textContent = opener.dataset.title ?? '';
+    video.setAttribute('aria-label', opener.dataset.open ?? '');
+
+    previewTime = null;
+    media.classList.remove('has-frame');
+    poster.src = image.currentSrc || image.src;
+    showStatus('Loading film…', 300);
     video.src = opener.href;
     updateProgress();
     play();
@@ -67,37 +95,47 @@ if (dialog && typeof dialog.showModal === 'function') {
     document.documentElement.classList.toggle('viewer-open', open);
     if (open) lenis?.stop();
     else lenis?.start();
-    // films.ts stops every film on the page while the viewer is open.
     document.dispatchEvent(new Event('viewerchange'));
   };
-
   const open = (opener: HTMLAnchorElement) => {
     resume = false;
     openedAt = performance.now();
     changed(true);
     video.muted = false;
-    // Safari does not focus a pressed button, and the dialog returns focus to whatever had it.
+    // Safari does not consistently focus a pressed link.
     opener.focus({ preventScroll: true });
     dialog.showModal();
     toggleButton.focus();
     show(openers.indexOf(opener));
   };
-
   const toggle = () => {
+    if (video.error) {
+      show(index);
+      return;
+    }
     if (video.ended) video.currentTime = 0;
     if (video.paused) play();
     else video.pause();
   };
 
-  const label = () => {
-    toggleButton.setAttribute('aria-label', video.ended ? 'Replay film' : video.paused ? 'Play' : 'Pause');
-    toggleButton.classList.toggle('is-off', video.paused);
-    muteButton.setAttribute('aria-label', video.muted ? 'Unmute' : 'Mute');
-    muteButton.classList.toggle('is-off', video.muted);
-  };
-  for (const type of ['play', 'pause', 'ended', 'volumechange', 'emptied']) video.addEventListener(type, label);
-
+  for (const type of ['play', 'pause', 'ended', 'volumechange', 'emptied', 'error']) video.addEventListener(type, label);
   for (const type of ['durationchange', 'timeupdate', 'ended', 'emptied']) video.addEventListener(type, updateProgress);
+  video.addEventListener('loadeddata', () => {
+    if (dialog.open) media.classList.add('has-frame');
+  });
+  video.addEventListener('playing', () => {
+    media.classList.add('has-frame');
+    showStatus();
+  });
+  video.addEventListener('waiting', () => {
+    if (dialog.open && !video.paused && media.classList.contains('has-frame')) showStatus('Buffering…', 300);
+  });
+  video.addEventListener('pause', () => {
+    if (!video.error && video.readyState > 0) showStatus();
+  });
+  video.addEventListener('error', () => {
+    if (dialog.open) showStatus('Film unavailable. Press Play to retry.');
+  });
 
   toggleButton.addEventListener('click', toggle);
   muteButton.addEventListener('click', () => (video.muted = !video.muted));
@@ -119,15 +157,12 @@ if (dialog && typeof dialog.showModal === 'function') {
     swiped = Math.abs(moved) > 48;
     if (swiped) show(index + (moved < 0 ? 1 : -1));
   });
-  // On click, not pointerup: closing any sooner lets the same tap land on the page underneath.
   stage.addEventListener('click', (e) => {
-    // The second half of a double-click on a film lands here: it must not close what it opened.
     if (swiped || performance.now() - openedAt < 400) return;
-    if (e.target === video) toggle();
+    if (media.contains(e.target as Node)) toggle();
     else dialog.close();
   });
 
-  // On the document: a press on the film can leave focus outside the dialog.
   document.addEventListener('keydown', (e) => {
     if (!dialog.open || e.repeat) return;
     if (e.key === 'Escape') {
@@ -136,15 +171,16 @@ if (dialog && typeof dialog.showModal === 'function') {
       return;
     }
     if (e.target === seek) return;
-    if (e.key === 'ArrowRight') show(index + 1);
-    if (e.key === 'ArrowLeft') show(index - 1);
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      show(index + (e.key === 'ArrowRight' ? 1 : -1));
+    }
     if (e.key === ' ' && !(e.target as HTMLElement).closest('button')) {
       e.preventDefault();
       toggle();
     }
   });
 
-  // The film waits while the tab is hidden, and carries on after.
   document.addEventListener('visibilitychange', () => {
     if (!dialog.open) return;
     if (document.hidden) {
@@ -154,6 +190,7 @@ if (dialog && typeof dialog.showModal === 'function') {
   });
 
   dialog.addEventListener('close', () => {
+    showStatus();
     video.pause();
     video.removeAttribute('src');
     video.load();

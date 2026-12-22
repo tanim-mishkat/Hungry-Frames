@@ -45,26 +45,26 @@ const films = [
       [0.25, 1.9, 'salad', [1215, 2160, 1000, 0]],
       [6.3, 7.95, 'pancakes', [1215, 2160, 620, 0]],
     ] },
-  { name: 'grill', from: 'steakhouse', audio: true, size: [720, 1280], poster: 1.12,
-    parts: [[18.64, 19.2], [19.28, 20.04], [22.2, 23.04], [23.12, 24.12],
-      [24.2, 25.24], [25.5, 26.35], [26.55, 27.78]] },
-  { name: 'cocktails', from: 'steakhouse', audio: true, size: [720, 1280], poster: 0.76,
-    parts: [[1.0, 2.08], [10.12, 13.88], [2.16, 2.8]] },
-  { name: 'dim-sum', from: 'restaurant', audio: true, size: [864, 1080], crop: [864, 1080, 528, 0], poster: 3.34,
-    parts: [[47.94, 48.86], [40.93, 42.35], [42.42, 44.1]] },
-  { name: 'cherry-lift', from: 'cherry', audio: true, size: [720, 1280], speed: 0.8, poster: 2.85,
-    parts: [[10.03, 13.26], [13.64, 14.19], [14.38, 15.14]] },
-  { name: 'chilli-prawns', from: 'plates', audio: true, size: [1080, 1350], poster: 4.18, crf: 27,
-    parts: [[0.95, 2.7], [3.8, 5.48], [5.82, 7.65], [7.76, 10.1]] },
-  { name: 'gold-dumplings', from: 'dumplings', audio: true, size: [720, 900], poster: 0.85,
-    parts: [[0.68, 3.0], [8.0, 10.8], [12.0, 16.2]] },
-  // Keep the rolling, baking and finishing sequence. Skip the green frame at 15.16
-  // and the palette knife engraving at 18.0–19.0.
-  { name: 'frosting', from: 'bakery', audio: true, size: [576, 720], crop: [576, 720, 352, 0], poster: 7.72,
-    parts: [[6.35, 7.65], [9.5, 10.75], [11.8, 14.24], [14.44, 15.11], [15.22, 15.49],
-      [16.17, 17.37], [19.5, 20.64], [22.25, 23.62]] },
-  { name: 'torch', from: 'chef', audio: true, size: [720, 900], crop: [720, 900, 0, 140], speed: 0.85, poster: 4.4,
-    parts: [[16.42, 17.18], [20.38, 21.6], [5.36, 6.37], [6.43, 7.78]] },
+  { name: 'grill', from: 'steakhouse', audio: true, audioStart: 18.64, size: [720, 1280], poster: 1.93,
+    parts: [[32.30, 32.99], [18.64, 20.04], [22.20, 25.16], [25.50, 27.96], [28.18, 30.66]] },
+  { name: 'cocktails', from: 'steakhouse', audio: true, size: [720, 1280], speed: 0.91, poster: 3.52,
+    parts: [[4.75, 6.01], [6.21, 7.38], [1.0, 2.08], [10.12, 13.90], [2.16, 2.8], [33.36, 34.06]] },
+  { name: 'dim-sum', from: 'restaurant', audio: true, size: [864, 1080], crop: [864, 1080, 528, 0], speed: 0.85, poster: 7.15,
+    parts: [[17.18, 17.69], [23.89, 25.57], [26.91, 27.58], [48.04, 49.00], [40.93, 44.08]] },
+  { name: 'cherry-lift', from: 'cherry', audio: true, size: [504, 896], speed: 0.68, poster: 4.18,
+    // The first insert is framed low, clear of the boxes in the upper background.
+    parts: [[9.46, 9.93, 'cherry', [504, 896, 108, 384]], [10.03, 15.18]] },
+  { name: 'chilli-prawns', from: 'plates', audio: true, size: [720, 900], speed: 0.94, poster: 6.30,
+    // The tight final overhead excludes the bao basket used in Contact.
+    parts: [[0.72, 5.64], [5.82, 7.65], [7.76, 10.10], [13.26, 16.92, 'plates', [720, 900, 180, 440]]] },
+  { name: 'gold-dumplings', from: 'dumplings', audio: true, size: [720, 900], poster: 0.88,
+    parts: [[0.62, 6.72], [7.75, 11.50], [11.95, 16.46]] },
+  // Leave out the green frame at 15.16 and the palette knife engraving at 18.0–19.0.
+  { name: 'frosting', from: 'bakery', audio: true, size: [576, 720], crop: [576, 720, 352, 0], speed: 0.94, poster: 10.65,
+    parts: [[5.94, 6.32], [6.35, 7.65], [7.98, 9.18], [9.50, 11.72], [11.80, 14.24], [14.44, 15.11],
+      [15.22, 15.49], [15.66, 16.10], [16.17, 17.37], [19.50, 20.86], [22.25, 23.65]] },
+  { name: 'torch', from: 'chef', audio: true, size: [720, 900], crop: [720, 900, 0, 140], speed: 0.73, poster: 7.35,
+    parts: [[1.69, 2.91], [15.77, 16.16], [16.32, 16.66], [20.67, 21.64], [21.76, 22.19], [5.36, 6.37], [6.43, 7.78]] },
   { name: 'dining-room', from: 'restaurant', size: [1920, 1080], crf: 28, poster: 0.4,
     parts: [[18.6, 20.74], [20.8, 21.78], [21.84, 22.83]] },
   { name: 'bao', from: 'plates', size: [1080, 1350], poster: 1.0,
@@ -115,7 +115,7 @@ const out = (path) => `${root}public/${path}`;
 mkdirSync(out('clips'), { recursive: true });
 mkdirSync(out('photos'), { recursive: true });
 
-for (const { name, from, size: [w, h], crop, parts, speed = 1, fps, crf = 26, look, poster, audio = false } of films.filter(wanted)) {
+for (const { name, from, size: [w, h], crop, parts, speed = 1, fps, crf = 26, look, poster, audio = false, audioStart = parts[0][0] } of films.filter(wanted)) {
   const inputs = parts.flatMap(([a, b, clip = from]) => ['-ss', String(a), '-t', (b - a).toFixed(3), '-i', `${root}${src[clip]}`]);
   const chains = parts.map(([, , , box = crop], i) =>
     `[${i}:v]${cropFilter(box)}scale=${w}:${h}:flags=lanczos,${lookFilter(look)}setpts=PTS/${speed},setsar=1,format=yuv420p[v${i}]`);
@@ -123,10 +123,10 @@ for (const { name, from, size: [w, h], crop, parts, speed = 1, fps, crf = 26, lo
   // Sound runs on unbroken from the first part for the film's length, so music never jumps at the
   // picture's cuts; it is slowed to match, faded at the ends and levelled across the films.
   const total = parts.reduce((sum, [a, b]) => sum + b - a, 0);
-  if (audio) inputs.push('-ss', String(parts[0][0]), '-t', total.toFixed(3), '-i', `${root}${src[from]}`);
+  if (audio) inputs.push('-ss', String(audioStart), '-t', (total + 0.3).toFixed(3), '-i', `${root}${src[from]}`);
   const length = total / speed;
-  const sound = audio ? [`[${parts.length}:a]atempo=${speed},aformat=sample_rates=48000:channel_layouts=stereo,`
-    + `afade=t=in:d=0.08,afade=t=out:st=${(length - 0.08).toFixed(3)}:d=0.08,loudnorm=I=-18:TP=-1.5:LRA=11,aresample=48000[aout]`] : [];
+  const sound = audio ? [`[${parts.length}:a]atempo=${speed},aformat=sample_rates=48000:channel_layouts=stereo,atrim=duration=${length.toFixed(3)},`
+    + `loudnorm=I=-18:TP=-1.5:LRA=11,aresample=48000,afade=t=in:d=0.1,afade=t=out:st=${(length - 0.18).toFixed(3)}:d=0.18[aout]`] : [];
   const joined = `${parts.map((_, i) => `[v${i}]`).join('')}concat=n=${parts.length}:v=1:a=0${fps ? `,fps=${fps}` : ''}[out]`;
   const file = out(`clips/${name}.mp4`);
   ff([...inputs, '-filter_complex', [...chains, ...sound, joined].join(';'), '-map', '[out]',
