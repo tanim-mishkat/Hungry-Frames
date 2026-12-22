@@ -84,7 +84,7 @@ export const photos: Photo[] = [
 // Page copy, shared by every version of the page. Owner-approved wording: do not change it per version.
 export const copy = {
   heroTitle: ['Bring nearby diners', 'to your tables.'],
-  heroIntro: 'We film your food, run local ads and make booking easier through your website and Google listing.',
+  heroIntro: 'We film your food, run local ads and make booking easier through your website and Google listing. You don’t need to dance on TikTok and hope the views turn into bookings.',
   enquire: 'Get a campaign plan',
   journeyTitle: 'Make choosing you easy',
   journeyIntro: 'They’ve seen your food. Make the next step a booking.',

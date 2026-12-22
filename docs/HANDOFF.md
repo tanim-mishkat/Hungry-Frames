@@ -31,6 +31,13 @@ Every film, photo and source moment is listed in [FOOTAGE.md](FOOTAGE.md). Its "
 
 ## Last session
 
+**2026-12-22 · Codex · `codex/portfolio-playback`, TikTok hero line**
+
+- Added the owner’s TikTok positioning to the hero paragraph, connecting the chase for views with the goal of table bookings.
+- Build passed. Checked the hero paragraph and action sizing at six viewports, including 320px and short landscape. Production still requires GitHub authentication.
+
+## Concise booking copy
+
 **2026-12-22 · Codex · `codex/portfolio-playback`, concise booking copy**
 
 - The hero now names the booking goal and explains content, local ads, the website and Google in one short paragraph. Booking answers address quieter services, finding the menu and reserving on mobile.
