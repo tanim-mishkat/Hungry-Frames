@@ -324,7 +324,7 @@ The system is flat; depth comes from film, scrims and one tonal band, not from s
 - **Text over film** (`0 0 12px rgb(0 0 0 / 0.4), 0 2px 36px rgb(0 0 0 / 0.5)` on the hero headline, a tighter triple halo of 3px, 10px and 26px at 85 to 90% on the hero offer line, `0 2px 24px rgb(0 0 0 / 0.35)` on Why copy, `0 0 3px rgb(0 0 0 / 0.6), 0 1px 12px rgb(0 0 0 / 0.6)` on the transparent header, `0 1px 12px rgb(0 0 0 / 0.5)` on the scroll cue): Soft legibility halos for white type over moving footage. Removed once the header turns solid, and from buttons.
 - **Mark and menu halo** (`drop-shadow(0 1px 10px rgb(0 0 0 / 0.35))` on the header mark, `0 1px 10px rgb(0 0 0 / 0.35)` on the menu button's lines): The same halo for the non-text header pieces, only while the header is transparent.
 
-**The Scrim Not Shadow Rule.** Type over film reads because of a scrim or gradient and a soft halo, never because of a panel, card or blur behind it. Use the lightest scrim that keeps the type at 4.5:1, or 3:1 for large type; the hero's is the lightest. The only dark faces on film are the viewer's controls on phones and the "Paused" tag. Each Work portrait has a single dark play cue that opens the full film. The gallery-level pause control sits beside the Work introduction.
+**The Scrim Not Shadow Rule.** Type over film reads because of a scrim or gradient and a soft halo, never because of a panel, card or blur behind it. Use the lightest scrim that keeps the type at 4.5:1, or 3:1 for large type; the hero's is the lightest. Ambient films show a "Paused" tag when held. Each Work portrait has a single dark play cue that opens the full film. The gallery-level pause control sits beside the Work introduction.
 
 ## Shapes
 
@@ -365,7 +365,7 @@ A poster first, video second. Each ambient film is a Band-coloured frame holding
 ### Film viewer
 Pressing a Work preview opens its full-length film full screen in a `<dialog>` on the Ground colour, with sound on, elapsed time and a seek bar. The film stops at its end and the play button becomes Replay. The poster link shows a focus outline. In the viewer the poster holds until the video frame is ready, then the film fades in. Titles, controls and the WhatsApp enquiry sit outside the image.
 - **Film:** shown whole, as large as the screen allows but never above its own pixels on larger screens. The page's own films stop while it is open.
-- **Controls:** the count ("2 / 8"), Previous, a 64px white Play or Pause, Next, and Mute at the foot; Close at the top right. The rest are 52px circles, 44px under 360px wide. On phones and short screens they lie over the film on a soft gradient; from 700px wide and 560px tall they sit under it on Band.
+- **Controls:** the title, film count and Close sit above the image. The timeline, playback buttons and enquiry link sit below it. In short landscape layouts, the controls sit to the right of the frame. The player reserves space for each area and follows the browser viewport and device safe areas.
 - **Also:** a press on the film pauses it, a sideways swipe or the arrow keys change film (in the order shown on screen), and Escape or a press beside the film closes. Muting lasts until the viewer closes. Focus returns to the film that was pressed.
 - **Motion:** a 0.3s fade in; none under reduced motion.
 

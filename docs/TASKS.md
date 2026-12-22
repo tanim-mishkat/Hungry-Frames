@@ -14,6 +14,7 @@ The work queue. **A claim is the lock.** Before you start, put your name or agen
 
 | ID | Task | Type | Status | Claimed by · date · branch | Notes |
 |---|---|---|---|---|---|
+| T-37 | Remove full-film title cards and improve small-screen player fit. | media | review | Codex · 2026-12-22 · codex/portfolio-playback | All ten full films re-exported with the original running times. Production awaits GitHub access. |
 | T-36 | Loop all on-screen Work previews together. | ui | review | Codex · 2026-12-22 · codex/portfolio-playback | Keep the full-length player and pause controls. |
 | T-35 | Full films and muted previews with a mobile-first enquiry path. | media | review | Codex · 2026-12-22 · codex/portfolio-playback | Full running times, mobile playback, and WhatsApp enquiry. |
 | T-34 | Extend the portfolio edits and smooth film discovery, loading and seeking. | media | review | Codex · 2026-12-22 · codex/portfolio-playback | All eight longer edits and the player passed local checks. Production remains pending GitHub authentication. |

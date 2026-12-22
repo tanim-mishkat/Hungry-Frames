@@ -13,7 +13,7 @@ export const messages = {
 };
 
 // Raise this when a film, poster or photo changes under the same name: /clips/ is cached for a week.
-const mediaVersion = 8;
+const mediaVersion = 9;
 export const mediaUrl = (path: string) => `/${path}?v=${mediaVersion}`;
 
 export interface Clip {
@@ -54,12 +54,12 @@ export const work: WorkClip[] = [
   workClip('grill', 720, 1280, 540, 960, 'From grill to table', '0:41', 'Flames over the grill and steak being served'),
   workClip('gold-dumplings', 720, 900, 576, 720, 'Gold dumplings', '0:26', 'Black dumplings dusted with gold in white spoons'),
   workClip('dim-sum', 864, 1080, 960, 540, 'Dining room to kitchen', '1:11', 'A bamboo steamer opened on a selection of dim sum'),
-  workClip('frosting', 576, 720, 960, 540, 'Cinnamon rolls and coffee', '1:21', 'A tray of cinnamon rolls coming out of the oven'),
+  workClip('frosting', 576, 720, 768, 432, 'Cinnamon rolls and coffee', '1:21', 'A tray of cinnamon rolls coming out of the oven'),
   workClip('torch', 720, 900, 576, 720, 'At the pass', '0:22', 'A chef finishing vine tomatoes with a torch'),
   workClip('valentine-table', 720, 900, 540, 960, 'A Valentine’s dinner', '0:33', 'A plated lamb shank and two glasses raised at dinner'),
   workClip('cherry-lift', 432, 768, 432, 768, 'Cherry cake', '0:16', 'A gold spoon lifting a cherry from a glossy cake'),
   workClip('seasonal-cakes', 720, 900, 540, 960, 'Seasonal cakes', '0:20', 'Blueberry cheesecake and a red velvet cake'),
-  workClip('heart-cakes', 576, 720, 576, 720, 'Heart cakes', '0:15', 'A heart-shaped cake beside decorated desserts'),
+  workClip('heart-cakes', 576, 720, 432, 540, 'Heart cakes', '0:15', 'A heart-shaped cake beside decorated desserts'),
 ];
 
 export const diningRoom = clip('dining-room', 1920, 1080, 'A restaurant dining room under warm pendant lights');

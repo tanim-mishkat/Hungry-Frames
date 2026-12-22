@@ -18,7 +18,7 @@ Where the project stands, what changed last and what to do next. Read [AGENTS.md
 | Header | **Logo** (`Mark.astro`) and the "Hungry Frames" wordmark. The nav (Work, Package, How it works, Contact) shows from 700 px. Under 700 px a menu button opens the phone menu. Clear over the hero; solid once "See the work" reaches it. | — |
 | Phone menu (< 700 px) | Full-screen sheet that opens as a circle growing from the button and closes in reverse. Links 01–04 on hairline rules with arrows, then WhatsApp, Call and the footer line. Escape, the X and any link close it; the page behind is `inert` and does not scroll. | — |
 | Hero | **"Salt, Camera, Action."** · "One shoot a month. A full month of content." · WhatsApp button · "See the work" cue. The owner's favourite; the owner asked for the lighter overlay and the new phone film. | `hero-wide` on landscape screens, `hero-tall` on portrait |
-| Work (`#work`) | "Work" plus one line. The eight posters appear on arrival in a two-band desktop gallery or two-column phone gallery. The play icon, title and duration sit below each image. Pressing one opens an 8–14 second cut full screen with sound, seeking and replay (`Viewer.astro`, `viewer.ts`). | grill, cocktails, dim-sum, cherry-lift, chilli-prawns, gold-dumplings, frosting, torch |
+| Work (`#work`) | Ten gallery previews loop silently in view. Each tile shows a play cue, title and duration. Selecting one opens the original-length edit with sound, seeking, replay and a WhatsApp enquiry link (`Viewer.astro`, `viewer.ts`). | chilli-prawns, grill, gold-dumplings, dim-sum, frosting, torch, valentine-table, cherry-lift, seasonal-cakes, heart-cakes |
 | Package (`#package`) | "The monthly package". Five terms with line icons, "Message us for pricing". The terms stick beside a wall of photos on wide screens. | 16 photos |
 | How a month works (`#month`) | We visit · We film · We deliver · We post, each with an icon. Each sits over its own black and white film. Wide screens show one step at a time, full screen and pinned; phones and short screens get four cards. Then "Then we do it again next month." | `step-visit` (ours); `step-film`, `step-deliver`, `step-post` (free stock) |
 | Only restaurants, cafes and hospitality | A card that opens to full bleed as you scroll | `dining-room` |
@@ -30,6 +30,14 @@ Every film, photo and source moment is listed in [FOOTAGE.md](FOOTAGE.md). Its "
 
 ## Last session
 
+**2026-12-22 · Codex · `codex/portfolio-playback`, continuous footage and mobile player fit**
+
+- All ten full films were re-exported. Crops and moving inserts from each original cover the previous title cards while retaining the full runtime and original soundtrack. The seasonal cakes preview and poster use a tighter crop.
+- The picture, timeline, playback buttons and enquiry link fit independently. The controls move to the side in short landscape windows. Chrome checked phone portrait and landscape, tablet and desktop sizes and sought both reported moments.
+- GitHub authentication blocked deployment. Real iPhone and Android playback remains to be checked.
+
+## Simultaneous previews
+
 **2026-12-22 · Codex · `codex/portfolio-playback`, simultaneous previews**
 
 - Each visible Work tile now loops independently. Off-screen previews and previews behind the viewer or menu pause. The full-film viewer and reduced-motion and Data Saver defaults still apply. Chrome verified six previews playing together at 1440 px and both tiles in a phone row at 390 px.
@@ -38,7 +46,7 @@ Every film, photo and source moment is listed in [FOOTAGE.md](FOOTAGE.md). Its "
 
 **2026-12-22 · Codex · `codex/portfolio-playback`, full-film gallery**
 
-- The portfolio now has all ten films at the original running times, with silent 6–8 second previews and full playback on selection. The separately generated web MP4s use crops or equal-duration title cards for visible third-party marks. The original files remain local.
+- The portfolio now has all ten films at the original running times, with silent 6–8 second previews and full playback on selection. The full MP4s use the reframes and moving inserts in D-60. The original files remain local.
 - On phones, content is readable without scroll-timed reveals. The gallery gives each film a visible play cue and full duration. The picker, package pricing and end-of-page contact link to the existing WhatsApp number. The viewer also has a direct enquiry action.
 - Chrome checks covered 320, 390, 768, 1024 and 1440 px, the playback switch, preview pause, reduced motion, Data Saver, contact destinations, and full source durations. Production requires an authenticated GitHub push. Real iPhone and Android playback remains to be checked.
 

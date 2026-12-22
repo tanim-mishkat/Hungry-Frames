@@ -95,7 +95,7 @@ npm run cut            # re-cut ALL films, posters and photos (needs _clips/ and
 node scripts/cut.mjs torch scallops   # re-cut only the named films or photos
 npm run posters        # rebuild the WebP posters from public/clips/*.jpg
 npm run cut -- --previews   # build the ten silent portfolio previews
-npm run cut -- --full       # build the ten full timelines with the reviewed reframes and cards
+npm run cut -- --full       # build the ten full timelines with the reviewed reframes and moving inserts
 ```
 
 ## How to work here

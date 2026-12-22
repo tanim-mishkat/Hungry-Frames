@@ -31,7 +31,7 @@ CircleMotion Studio is a separate name, not part of Hungry Frames, and the owner
 
 ## Full films and previews
 
-The Work gallery presents all ten Drive originals at their original running times, from about 15 seconds to 1 minute 21 seconds. It uses H.264/AAC MP4 files in `public/clips/full/` and lightweight, silent 6–8 second loops in `public/clips/previews/`. The originals remain in the ignored `_clips/` directory. The exact cover windows, crops, preview windows and source mappings live in `scripts/portfolio.mjs`.
+The Work gallery presents all ten Drive originals at their original running times, from about 15 seconds to 1 minute 21 seconds. It uses H.264/AAC MP4 files in `public/clips/full/` and lightweight, silent 6–8 second loops in `public/clips/previews/`. The originals remain in the ignored `_clips/` directory. The exact insert timings, crops, preview windows and source mappings live in `scripts/portfolio.mjs`.
 
 | Film | Source | Running time |
 | --- | --- | ---: |
@@ -46,7 +46,7 @@ The Work gallery presents all ten Drive originals at their original running time
 | Seasonal cakes | 08 | 19.52 s |
 | Heart cakes | Hearts | 14.59 s |
 
-Reframing keeps third-party names outside the frame. Where that is impractical, the edit fills the same time with a Hungry Frames or film-title card over a safe frame from that film. The original soundtrack continues on its original timeline. The browser loads previews as they enter view and starts the full rendition after a selection. Data Saver and reduced motion show stills by default.
+Reframing keeps third-party names outside the frame. Moving inserts from the same source fill sections with title graphics, intrusive marks or intertitles. The crop fills the output frame. Each film keeps the original soundtrack on its original timeline. The browser plays muted previews as they enter view and starts the full rendition after a selection. Data Saver and reduced motion show stills by default.
 
 ## Placements on the page
 

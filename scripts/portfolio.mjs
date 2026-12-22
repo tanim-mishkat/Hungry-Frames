@@ -1,47 +1,87 @@
-// Two independent web renditions of the Work films. The full version retains the
-// source timeline. Reframes and replacement cards clear third-party names.
+// Two independent web renditions. Full films retain the source runtime and audio.
+// Reframes and moving inserts keep visible third-party marks outside the edit.
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, mkdirSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
-import sharp from 'sharp';
 
 const end = Infinity;
 
-// Covers: [in, out, safe photo timestamp, optional title]. Reframes: [in, out, [w,h,x,y]].
+// Inserts: [timeline in, timeline out, original in, original out, optional crop].
+// Reframes: [timeline in, timeline out, [width, height, x, y]].
 const full = [
-  { name: 'chilli-prawns', from: 'plates', size: [720, 900], covers: [[30.4, end, 8.65]] },
-  { name: 'grill', from: 'steakhouse', size: [540, 960], covers: [
-    [2.81, 3.40, 10.72, 'Cocktail service'], [4.10, 4.63, 12.54, 'Cocktail service'],
-    [7.70, 8.26, 18.97, 'From grill to table'], [14.84, 16.93, 23.60, 'From grill to table'], [36.73, end, 25.84],
+  { name: 'chilli-prawns', from: 'plates', size: [720, 900], inserts: [
+    [26.30, 29.50, 6.36, 9.68, [864, 1080, 108, 160]],
+    [29.50, 32.20, 10.52, 12.84, [864, 1080, 108, 150]],
+    [32.20, end, 13.5, 16.76, [720, 900, 180, 440]],
   ] },
-  { name: 'gold-dumplings', from: 'dumplings', size: [576, 720], covers: [[21.14, end, 14.20]] },
-  { name: 'dim-sum', from: 'restaurant', size: [960, 540], covers: [
-    [4.28, 8.25, 17.45, 'Dining room to kitchen'], [67.74, end, 43.16],
+  { name: 'grill', from: 'steakhouse', size: [540, 960], inserts: [
+    [2.81, 3.40, 12.27, 12.86, [630, 1120, 48, 90]],
+    [4.10, 4.63, 6.72, 7.24],
+    [7.70, 8.26, 10.34, 10.90],
+    [14.84, 15.77, 31.03, 31.96],
+    [15.77, 16.93, 13.02, 13.86, [630, 1120, 44, 136]],
+    [36.73, 38.76, 25.52, 27.72, [630, 1120, 40, 143]],
+    [38.76, end, 31.27, 33.00, [630, 1120, 42, 115]],
   ] },
-  { name: 'frosting', from: 'bakery', size: [960, 540], covers: [
-    [0, 5.74, 16.81, 'Cinnamon rolls and coffee'], [17.68, 19.32, 20.05, 'Finished by hand'],
-    [27.28, 29.13, 26.58, 'Fresh from the oven'], [38.64, 39.77, 37.95, 'Cinnamon rolls and coffee'],
-    [42.98, 44.43, 51.90, 'Coffee service'], [69.87, 71.05, 52.98, 'Coffee service'], [73.26, end, 72.18],
+  { name: 'gold-dumplings', from: 'dumplings', size: [576, 720], inserts: [
+    [16.80, 19.72, 1.05, 3.95, [640, 800, 40, 77]],
+    [19.72, 22.52, 5.02, 7.99, [640, 800, 40, 65]],
+    [22.52, end, 12.70, 16.13, [640, 800, 40, 50]],
+  ] },
+  { name: 'dim-sum', from: 'restaurant', size: [960, 540], inserts: [
+    [4.28, 8.25, 22.62, 26.60, [1600, 900, 160, 95]],
+    [12.02, 16.78, 18.92, 23.67, [1600, 900, 160, 100]],
+    [31.46, 35.80, 25.0, 29.20, [1600, 900, 160, 110]],
+    [44.46, 47.96, 39.63, 43.10, [1600, 900, 160, 112]],
+    [63.55, 67.25, 55.20, 58.95, [1600, 900, 160, 112]],
+    [67.25, end, 40.30, 44.03, [1600, 900, 160, 105]],
+  ] },
+  { name: 'frosting', from: 'bakery', size: [768, 432], inserts: [
+    [0, 2.38, 15.94, 17.58, [960, 540, 160, 150]],
+    [2.38, 4.04, 51.88, 53.54, [960, 540, 160, 145]],
+    [4.04, 5.74, 12.03, 13.73, [960, 540, 160, 145]],
+    [17.68, 19.32, 19.36, 20.60, [768, 432, 256, 200]],
+    [20.65, 23.22, 13.20, 15.77, [960, 540, 160, 155]],
+    [23.22, 25.54, 16.18, 17.65, [960, 540, 160, 175]],
+    [27.28, 29.13, 51.94, 53.65, [960, 540, 160, 143]],
+    [38.64, 39.77, 37.67, 38.80, [768, 432, 256, 284]],
+    [42.98, 44.43, 44.60, 46.06, [960, 540, 160, 165]],
+    [69.87, 71.05, 53.02, 54.20, [960, 540, 160, 155]],
+    [71.05, 73.26, 16.16, 17.61, [960, 540, 160, 145]],
+    [73.26, 76.17, 48.86, 51.79, [960, 540, 160, 145]],
+    [76.17, 78.60, 51.85, 54.13, [960, 540, 160, 145]],
+    [78.60, end, 15.19, 17.40, [960, 540, 160, 158]],
   ], reframes: [
-    [5.74, 6.46, [768, 432, 256, 280]], [20.65, 25.54, [576, 324, 352, 214]],
-    [29.13, 38.64, [768, 432, 256, 288]], [55.00, 63.63, [768, 432, 256, 0]],
-    [63.63, 69.87, [768, 432, 256, 288]], [71.05, 73.26, [576, 324, 352, 270]],
-  ], coverCrop: [576, 324, 352, 270] },
-  { name: 'torch', from: 'chef', size: [576, 720], crop: [720, 900, 0, 140], covers: [
-    [4.65, 5.34, 16.56, 'At the pass'], [7.78, 8.96, 7.20, 'At the pass'],
+    [5.74, 6.46, [768, 432, 256, 280]], [29.13, 38.64, [768, 432, 256, 288]],
+    [55.00, 63.63, [768, 432, 256, 0]], [63.63, 69.87, [768, 432, 256, 288]],
   ] },
-  { name: 'valentine-table', from: 'valentine', size: [540, 960], covers: [
-    [0, 6.54, 12.86, 'A Valentine’s dinner'], [24.40, end, 21.36],
+  { name: 'torch', from: 'chef', size: [576, 720], crop: [720, 900, 0, 140], inserts: [
+    [4.65, 5.34, 16.43, 17.12, [640, 800, 38, 170]],
+    [7.78, 8.96, 20.36, 21.54, [640, 800, 40, 194]],
   ] },
-  { name: 'cherry-lift', from: 'cherry', size: [432, 768], covers: [[7.10, 9.37, 11.65, 'Cherry cake'], [15.29, end, 14.97]],
-    reframes: [[0, 7.10, [432, 768, 144, 511]], [9.37, 10.01, [504, 896, 108, 384]],
-      [13.54, 14.35, [432, 768, 160, 40]]] },
-  { name: 'seasonal-cakes', from: 'cakes', size: [540, 960], covers: [
-    [0.50, 4.86, 10.62, 'Seasonal cakes'], [17.60, end, 14.15],
+  { name: 'valentine-table', from: 'valentine', size: [540, 960], inserts: [
+    [0, 3.05, 19.72, 22.77, [864, 1536, 108, 188]],
+    [3.05, 6.54, 15.22, 18.71, [864, 1536, 96, 260]],
+    [24.40, 27.32, 7.01, 9.95, [864, 1536, 105, 184]],
+    [27.32, 30.30, 11.25, 14.22, [864, 1536, 105, 260]],
+    [30.30, end, 20.30, 23.13, [864, 1536, 112, 145]],
   ] },
-  { name: 'heart-cakes', from: 'hearts', size: [576, 720], crop: [576, 720, 72, 420],
-    reframes: [[5.03, 8.14, [400, 500, 100, 410]]] },
+  { name: 'cherry-lift', from: 'cherry', size: [432, 768], inserts: [
+    [7.10, 9.37, 10.06, 12.27, [504, 896, 104, 175]],
+    [15.29, end, 12.29, 13.39, [504, 896, 111, 192]],
+  ], reframes: [
+    [0, 7.10, [432, 768, 144, 511]], [9.37, 10.01, [504, 896, 108, 384]],
+    [13.54, 14.35, [432, 768, 160, 40]],
+  ] },
+  { name: 'seasonal-cakes', from: 'cakes', size: [540, 960], inserts: [
+    [0.50, 2.64, 6.94, 7.76, [864, 1536, 106, 170]],
+    [2.64, 4.86, 9.64, 11.85, [864, 1536, 106, 224]],
+    [4.86, 6.94, 12.19, 14.35, [576, 1024, 244, 326]],
+    [7.78, 9.64, 14.35, 16.26, [576, 1024, 330, 326]],
+    [17.05, end, 9.70, 11.87, [864, 1536, 96, 190]],
+  ], reframes: [[12.04, 17.05, [576, 1024, 254, 326]]] },
+  { name: 'heart-cakes', from: 'hearts', size: [432, 540], crop: [576, 720, 72, 420],
+    reframes: [[5.03, 8.14, [448, 560, 54, 430]]] },
 ];
 
 const excerpts = [
@@ -56,7 +96,7 @@ const excerpts = [
 
 const newPreviews = [
   { name: 'valentine-table', from: 'valentine', crop: [1080, 1350, 0, 365], posterSize: [720, 900], parts: [[10.91, 15.1], [19.65, 22.55]], poster: 2.1 },
-  { name: 'seasonal-cakes', from: 'cakes', crop: [1080, 1350, 0, 350], posterSize: [720, 900], parts: [[9.85, 12.02], [12.23, 16.94]], poster: 1.45 },
+  { name: 'seasonal-cakes', from: 'cakes', crop: [864, 1080, 108, 335], posterSize: [720, 900], parts: [[9.85, 12.02], [12.23, 16.94]], poster: 1.45 },
   { name: 'heart-cakes', from: 'hearts', crop: [576, 720, 72, 420], posterSize: [576, 720], parts: [[0.52, 4.82], [8.39, 11.24]], poster: 2.75 },
 ];
 
@@ -70,69 +110,49 @@ function probe(input) {
   return JSON.parse(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration:stream=codec_type', '-of', 'json', input], { encoding: 'utf8' }));
 }
 
-function xml(text) {
-  return text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
-}
-
-async function makeCard(ff, input, stillAt, sourceCrop, size, title, path) {
-  const [w, h] = size;
-  const crop = sourceCrop ?? undefined;
-  // Small safety crops are padded instead of upscaled.
-  const vw = Math.min(w, crop?.[0] ?? w);
-  const vh = Math.min(h, crop?.[1] ?? h);
-  const scale = 'scale=' + vw + ':' + vh + ':force_original_aspect_ratio=decrease:force_divisible_by=2';
-  const frame = ff(['-ss', String(stillAt), '-i', input, '-frames:v', '1',
-    '-vf', cropFilter(crop) + scale + ',pad=' + w + ':' + h + ':(ow-iw)/2:(oh-ih)/2:color=0x0b0b0c',
-    '-f', 'image2pipe', '-vcodec', 'png', '-'], { maxBuffer: 12 * 1024 * 1024 });
-  const font = Math.max(24, Math.min(48, Math.round(w * 0.052)));
-  const language = '<svg width="' + w + '" height="' + h + '"><text x="50%" y="52%" fill="white" font-family="sans-serif" ' +
-    'font-weight="700" font-size="' + font + '" text-anchor="middle">' + xml(title || 'Hungry Frames') + '</text></svg>';
-  await sharp(frame).modulate({ brightness: 0.40 }).composite([{ input: Buffer.from(language) }]).png().toFile(path);
-}
-
-export async function buildFullFilms({ root, sources, ff, wanted }) {
+export function buildFullFilms({ root, sources, ff, wanted }) {
   const folder = join(root, 'public/clips/full');
   mkdirSync(folder, { recursive: true });
-  const temp = mkdtempSync(join(tmpdir(), 'hungry-frames-cards-'));
-  try {
-    for (const { name, from, size, crop, coverCrop, covers = [], reframes = [] } of full.filter(wanted)) {
-      const input = join(root, sources[from]);
-      const { format, streams } = probe(input);
-      const duration = Number(format.duration);
-      const [w, h] = size;
-      const args = ['-i', input];
-      for (const [i, [, , stillAt, title]] of covers.entries()) {
-        const card = join(temp, name + '-' + i + '.png');
-        await makeCard(ff, input, stillAt, coverCrop ?? crop, size, title, card);
-        args.push('-i', card);
-      }
-      const filters = [];
-      const inputNames = reframes.map((_, i) => '[reframe' + i + ']');
-      const base = '[base]';
-      if (inputNames.length) filters.push('[0:v]split=' + (1 + inputNames.length) + base + inputNames.join(''));
-      filters.push((inputNames.length ? base : '[0:v]') + cropFilter(crop) + filterSize(size) + ',setsar=1,fps=24,tpad=stop_mode=clone:stop_duration=0.25[full0]');
-      let layer = 0;
-      function overlay(source, start, finish) {
-        const range = 'gte(t,' + start + ')*lt(t,' + Math.min(duration + 0.05, finish) + ')';
-        filters.push('[full' + layer + ']' + source + "overlay=0:0:enable='" + range + "'[full" + (++layer) + ']');
-      }
-      for (const [i, [start, stop, window]] of reframes.entries()) {
-        const vw = Math.min(w, window[0]);
-        const vh = Math.min(h, window[1]);
-        const name = '[inset' + i + ']';
-        filters.push(inputNames[i] + cropFilter(window) + filterSize([vw, vh]) +
-          ',pad=' + w + ':' + h + ':(ow-iw)/2:(oh-ih)/2:color=0x0b0b0c,setsar=1,fps=24' + name);
-        overlay(name, start, stop);
-      }
-      for (const [i, [start, stop]] of covers.entries()) overlay('[' + (i + 1) + ':v]', start, stop);
-      const hasAudio = streams.some((stream) => stream.codec_type === 'audio');
-      ff([...args, '-filter_complex', filters.join(';'), '-map', '[full' + layer + ']',
-        ...(hasAudio ? ['-map', '0:a:0', '-af', 'apad=pad_dur=0.25', '-c:a', 'aac', '-b:a', '112k'] : ['-an']),
-        '-t', String(duration), ...encode('23', '3200k', '6400k'), join(folder, name + '.mp4')]);
-      console.log('Full film:', name, duration.toFixed(3) + ' s');
+  for (const { name, from, size, crop, inserts = [], reframes = [] } of full.filter(wanted)) {
+    const input = join(root, sources[from]);
+    const { format, streams } = probe(input);
+    const duration = Number(format.duration);
+    const filters = [];
+    const args = ['-i', input];
+    const splitNames = reframes.map((_, i) => '[reframe' + i + ']');
+    if (splitNames.length) filters.push('[0:v]split=' + (1 + splitNames.length) + '[base]' + splitNames.join(''));
+    const fill = (window) => cropFilter(window) + filterSize(size) + ',setsar=1';
+    filters.push((splitNames.length ? '[base]' : '[0:v]') + fill(crop) +
+      ',fps=24,tpad=stop_mode=clone:stop_duration=0.25[full0]');
+
+    let layer = 0;
+    function overlay(source, start, finish) {
+      const range = 'gte(t,' + start + ')*lt(t,' + finish + ')';
+      filters.push('[full' + layer + ']' + source + "overlay=0:0:enable='" + range + "'[full" + (++layer) + ']');
     }
-  } finally {
-    rmSync(temp, { recursive: true, force: true });
+
+    for (const [i, [start, finish, window]] of reframes.entries()) {
+      const label = '[inset' + i + ']';
+      filters.push(splitNames[i] + fill(window) + ',fps=24' + label);
+      overlay(label, Math.floor(start * 24) / 24, Math.ceil(finish * 24) / 24);
+    }
+    for (const [i, [start, finish, inPoint, outPoint, window = crop]] of inserts.entries()) {
+      const begin = Math.floor(start * 24) / 24;
+      const stop = Math.ceil(Math.min(duration + 0.05, finish) * 24) / 24;
+      const length = stop - begin;
+      const scaleTime = length / (outPoint - inPoint);
+      args.push('-ss', String(inPoint), '-t', String(outPoint - inPoint), '-i', input);
+      const label = '[insert' + i + ']';
+      filters.push('[' + (i + 1) + ':v]' + fill(window) + ',setpts=(PTS-STARTPTS)*' + scaleTime +
+        ',fps=24,tpad=stop_mode=clone:stop_duration=0.1,setpts=PTS-STARTPTS+' + begin + '/TB' + label);
+      overlay(label, begin, stop);
+    }
+
+    const hasAudio = streams.some((stream) => stream.codec_type === 'audio');
+    ff([...args, '-filter_complex', filters.join(';'), '-map', '[full' + layer + ']',
+      ...(hasAudio ? ['-map', '0:a:0', '-af', 'apad=pad_dur=0.25', '-c:a', 'aac', '-b:a', '112k'] : ['-an']),
+      '-t', String(duration), ...encode('23', '3200k', '6400k'), join(folder, name + '.mp4')]);
+    console.log('Full film:', name, duration.toFixed(3) + ' s');
   }
 }
 
