@@ -1,5 +1,8 @@
 // Keep the poster visible until a video has a frame, and play only what is on screen.
 const films = [...document.querySelectorAll<HTMLVideoElement>('[data-film] video')];
+const hero = films.find((video) => video.dataset.compactSrc);
+const heroPoster = hero?.closest('[data-film]')?.querySelector('img');
+const compactScreen = matchMedia('(max-width: 699px)');
 const toggle = document.querySelector<HTMLButtonElement>('[data-films-toggle]');
 const connection = (navigator as Navigator & {
   connection?: EventTarget & { saveData?: boolean; effectiveType?: string };
@@ -19,9 +22,12 @@ function sync(video: HTMLVideoElement) {
     !page.contains('viewer-open') && !page.contains('menu-open');
   const visible = onScreen.has(video);
 
-  if (allowed && (visible || nearby.has(video)) && !video.hasAttribute('src') && video.dataset.src) {
+  if (allowed && (visible || nearby.has(video)) && !video.hasAttribute('src')) {
+    if (video === hero && heroPoster && !heroPoster.complete) return;
+    const source = (compactScreen.matches && video.dataset.compactSrc) || video.dataset.src;
+    if (!source) return;
     if (video.hasAttribute('data-ambient-loop')) video.preload = 'auto';
-    video.src = video.dataset.src;
+    video.src = source;
   }
   if (!allowed || !visible) {
     if (!video.paused) video.pause();
@@ -31,10 +37,10 @@ function sync(video: HTMLVideoElement) {
 }
 
 const observer = new IntersectionObserver((entries) => {
-  for (const { target, intersectionRatio } of entries) {
+  for (const { target, intersectionRatio, boundingClientRect } of entries) {
     const video = target as HTMLVideoElement;
     const minimum = video.hasAttribute('data-preview') ? 0.01 : 0.15;
-    if (intersectionRatio >= minimum) onScreen.add(video);
+    if (boundingClientRect.width && boundingClientRect.height && intersectionRatio >= minimum) onScreen.add(video);
     else onScreen.delete(video);
     sync(video);
   }
@@ -60,6 +66,10 @@ function setPaused(value: boolean) {
 }
 
 const syncAll = () => films.forEach(sync);
+if (hero && heroPoster) {
+  heroPoster.addEventListener('load', () => sync(hero), { once: true });
+  heroPoster.addEventListener('error', () => sync(hero), { once: true });
+}
 const preferenceChanged = () => {
   setPaused(preferStills());
   syncAll();

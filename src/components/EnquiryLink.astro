@@ -1,0 +1,26 @@
+---
+import Icon from './Icon.astro';
+import { copy, messages, whatsappLink } from '../data/site';
+
+interface Props {
+  label?: string;
+  message?: string;
+  outline?: boolean;
+  dock?: boolean;
+  class?: string;
+}
+
+const { label = copy.enquire, message = messages.general, outline, dock, class: className } = Astro.props;
+---
+
+<a
+  class:list={['button', 'enquiry', outline ? 'outline' : 'primary', className]}
+  href={whatsappLink(message)}
+  aria-label={`${label} on WhatsApp`}
+  data-enquiry
+  data-dock={dock ? '' : undefined}
+  inert={dock}
+>
+  <span>{label}</span>
+  <span class="enquiry-arrow" aria-hidden="true"><Icon name="arrow" /></span>
+</a>

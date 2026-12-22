@@ -74,25 +74,17 @@ export interface Photo {
 export const photos: Photo[] = [
   { file: 'smoke', width: 864, alt: 'Smoke rolling off a golden cocktail in a margarita glass' },
   { file: 'dumplings', width: 960, alt: 'Four pink dumplings in a bamboo steamer on red rose petals' },
-  { file: 'wings', width: 720, alt: 'Glazed chicken wings with red chilli and a dark drizzle' },
-  { file: 'latte', width: 576, alt: 'Milk being poured into a latte' },
-  { file: 'salmon', width: 720, alt: 'Crisp salmon with vine tomatoes, broccoli and lime' },
-  { file: 'glasses', width: 960, alt: 'Two tall glasses of a deep red drink raised together' },
   { file: 'cocoa', width: 864, alt: 'Chocolate sauce piped over a cocoa-dusted dessert' },
-  { file: 'salt', width: 720, alt: 'A gloved hand scattering salt over a hot pan' },
   { file: 'wine', width: 720, alt: 'Red wine being poured into a glass' },
   { file: 'scallops', width: 720, alt: 'Tweezers placing a red flower on seared scallops with micro herbs' },
-  { file: 'burgers', width: 720, alt: 'Two small burgers in lettuce, held with bamboo picks' },
-  { file: 'espresso', width: 576, alt: 'Freshly ground coffee falling into an espresso basket' },
-  { file: 'beef', width: 720, alt: 'Glazed beef with red and green peppers' },
   { file: 'flowers', width: 720, alt: 'A plate of bright leaves and edible flowers being served' },
 ];
 
 // Page copy, shared by every version of the page. Owner-approved wording: do not change it per version.
 export const copy = {
   heroTitle: ['Saturday’s busy.', 'How’s Tuesday?'],
-  heroIntro: 'We help London restaurants fill quieter services with food content, local ads and a simpler way to book.',
-  enquire: 'Talk to us on WhatsApp',
+  heroIntro: 'We help London restaurants fill quieter tables. We film the food, run local ads and make it easier to book.',
+  enquire: 'Talk about your restaurant',
   journeyTitle: 'Where bookings get lost',
   journeyIntro: 'When someone nearby wants dinner, how easy is it to choose you?',
   journey: [
@@ -119,6 +111,6 @@ export const copy = {
   ],
   whyTitle: 'For established London restaurants.',
   contactTitle: 'Which service could be busier?',
-  contactText: 'Send us your restaurant name and the service you’d like to fill.',
+  contactText: 'Send us your restaurant name and the service you’d like to fill. We’ll talk through what to promote first.',
   footerLine: 'Restaurant marketing in London',
 };

@@ -31,10 +31,10 @@ For each width:
 
 | Area | What to check |
 |---|---|
-| Hero | The main copy and enquiry sit above the film on phones and beside it at 850 px and above. The image fits without sideways overflow. The same food film plays at every width. |
-| Header | The logo and wordmark stay readable on Ground. The bottom rule appears after the hero, including after a direct jump to Work. Under 700 px the compact menu button replaces the desktop navigation. Section links land below the fixed header. |
-| Phone menu (< 700 px) | The button opens the sheet with a growing circle; focus moves to "Work"; the page behind does not scroll. Escape, the X, a link, or the logo close it, and focus returns to the button. Widening to 700 px or more closes it. Nothing overflows at 320 px. |
-| Work | “Work we are proud of” shows ten links. All visible previews play silently, and off-screen previews pause. Tab to the keyboard-only Pause films control to test pausing. |
+| Hero | The main copy and enquiry precede the film on phones and sit beside it on desktop. Check that the Work link jumps to the second section. Below 700 px the video request uses `hero-mobile.mp4`. |
+| Header | The desktop header has a visible enquiry link. Under 700 px the menu button replaces the desktop navigation. Section links clear the fixed header. |
+| Phone menu (< 700 px) | The CSS sheet opens and moves focus to Work. The page behind stays inert. Escape, the close button and links close the sheet and release scroll lock. Widening to 700 px or more closes it. |
+| Work | “Work we are proud of” follows the hero. Three featured previews play silently in view. “See 7 more films” reveals the rest, whose sources stay unloaded until visible. The viewer includes all ten films. |
 | Film viewer | Tapping a Work preview opens its independently loaded full-length film with sound on; it does not pause it. Pause, Seek, Replay, Next, Previous, Mute and Close all work, and so do a tap on the film, a swipe, the arrow keys, Space and Escape. The poster stays visible while a film loads. Scrubbing previews the time and seeks when released. A film stops on its last frame and can be replayed. The films on the page stop behind it. After closing, the page has not moved and no film is heard. A tap beside the film only closes it; it never presses the page underneath. |
 | Sound | No film on the page has a button on it or is ever heard. A Work film opens in the viewer with its sound on. Test with real clicks, not script clicks. |
 | Booking journey | Expand each of the three answers by touch, click and keyboard. One opens at a time in browsers that support grouped `details`. |

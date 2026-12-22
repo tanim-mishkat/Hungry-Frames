@@ -1,86 +1,40 @@
-// Phone menu: a full-screen sheet that opens as a circle from the button, links rising from masks.
-// Closing plays the same timeline backwards, faster. Reduced motion gets a short fade.
-import gsap from 'gsap';
-
+// The browser animates the menu. This script manages scroll and focus.
 const root = document.documentElement;
 const button = document.querySelector<HTMLButtonElement>('[data-menu-button]');
 const sheet = document.querySelector<HTMLElement>('[data-menu]');
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 if (button && sheet) {
   const page = [...document.querySelectorAll<HTMLElement>('main, [data-footer]')];
-  const words = [...sheet.querySelectorAll<HTMLElement>('.menu-nav .mask > span')];
-  const marks = [...sheet.querySelectorAll<HTMLElement>('.menu-index, .menu-arrow')];
-  const actions = [...sheet.querySelectorAll<HTMLElement>('.menu-actions > *, .menu-line')];
-  const first = sheet.querySelector<HTMLElement>('a');
+  const firstLink = sheet.querySelector('a');
   let open = false;
-  let tl: gsap.core.Timeline | null = null;
 
-  const finish = () => {
-    tl?.revert();
-    tl = null;
-    sheet.hidden = true;
-  };
-
-  const build = () => {
-    const timeline = gsap.timeline({ onReverseComplete: finish });
-    if (reducedMotion.matches) return timeline.fromTo(sheet, { opacity: 0 }, { opacity: 1, duration: 0.12, ease: 'none' });
-
-    const r = button.getBoundingClientRect();
-    const x = r.left + r.width / 2;
-    const y = r.top + r.height / 2;
-    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-    return timeline
-      .fromTo(
-        sheet,
-        { clipPath: `circle(0px at ${x}px ${y}px)` },
-        { clipPath: `circle(${radius}px at ${x}px ${y}px)`, duration: 0.38, ease: 'power3.inOut' },
-      )
-      .fromTo(words, { yPercent: 110 }, { yPercent: 0, duration: 0.36, ease: 'power3.out', stagger: 0.035 }, 0.1)
-      .fromTo(marks, { opacity: 0 }, { opacity: 1, duration: 0.2, ease: 'power2.out', stagger: 0.02 }, 0.18)
-      .fromTo(actions, { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: 'power3.out', stagger: 0.03 }, 0.19);
-  };
-
-  // instant: close without animation or moving focus, as when the screen grows past the phone layout.
-  const setOpen = (next: boolean, instant = false) => {
-    if (next === open) return;
+  const setOpen = (next: boolean) => {
     open = next;
     button.setAttribute('aria-expanded', String(next));
-    page.forEach((el) => (el.inert = next));
-    root.style.overflow = next ? 'hidden' : '';
-    sheet.inert = !next;
+    page.forEach((element) => { element.inert = next; });
     root.classList.toggle('menu-open', next);
+    sheet.inert = !next;
+    sheet.hidden = !next;
+    if (next) firstLink?.focus({ preventScroll: true });
+    else button.focus({ preventScroll: true });
     document.dispatchEvent(new Event('menuchange'));
-
-    if (next) {
-      sheet.hidden = false;
-      if (tl) tl.timeScale(1).play();
-      else tl = build();
-      first?.focus({ preventScroll: true });
-    } else if (instant || !tl) {
-      finish();
-    } else {
-      tl.timeScale(reducedMotion.matches ? 1 : 1.8).reverse();
-      button.focus({ preventScroll: true });
-    }
   };
 
   button.hidden = false;
   button.addEventListener('click', () => setOpen(!open));
-
-  // Release scroll lock before the browser follows a same-page link.
-  document.addEventListener('click', (e) => {
-    if (open && (e.target as Element).closest('a[href^="#"]')) setOpen(false);
+  document.addEventListener('click', (event) => {
+    if (!open || !(event.target instanceof Element)) return;
+    const link = event.target.closest('a');
+    if (link && (sheet.contains(link) || link.matches('[href^="#"]'))) setOpen(false);
   });
-
-  document.addEventListener('keydown', (e) => {
-    if (open && e.key === 'Escape') setOpen(false);
+  document.addEventListener('keydown', (event) => {
+    if (open && event.key === 'Escape') setOpen(false);
   });
-
-  matchMedia('(min-width: 700px)').addEventListener('change', (e) => {
-    if (!e.matches || !open) return;
-    const focused = sheet.contains(document.activeElement);
-    setOpen(false, true);
-    if (focused) document.querySelector<HTMLElement>('.header nav a')?.focus();
+  matchMedia('(min-width: 700px)').addEventListener('change', (event) => {
+    if (!event.matches || !open) return;
+    setOpen(false);
+    document.querySelector<HTMLElement>('.header nav a')?.focus({ preventScroll: true });
   });
 }
+
+export {};

@@ -2,26 +2,22 @@
 import Base from '../layouts/Base.astro';
 import '../styles/home.css';
 import Film from '../components/Film.astro';
+import EnquiryLink from '../components/EnquiryLink.astro';
+import WorkBand from '../components/WorkBand.astro';
 import Icon from '../components/Icon.astro';
-import { contact, contactFilm, copy, diningRoom, mediaUrl, messages, photos, stepFilms, whatsappLink, work, type WorkClip } from '../data/site';
+import { contact, contactFilm, copy, diningRoom, mediaUrl, messages, photos, stepFilms, work } from '../data/site';
 
 // Work bento. Cells in a band share one frame height, so each width follows its film's shape.
 // Wide cells span both columns on phones.
-interface Cell {
-  clip: WorkClip;
-  sizes: string;
-  wide?: boolean;
-}
-
 const unplaced = new Map(work.map((clip) => [clip.file, clip]));
-const cell = (file: string, sizes: string, wide = false): Cell => {
+const cell = (file: string, sizes: string, wide = false) => {
   const clip = unplaced.get(file);
   if (!clip) throw new Error(`Film missing or placed twice: ${file}`);
   unplaced.delete(file);
   return { clip, sizes, wide };
 };
 
-const bands: Cell[][] = [
+const [featured, ...moreBands] = [
   [
     cell('dim-sum', '(min-width: 700px) 35vw, 92vw', true),
     cell('grill', '(min-width: 700px) 25vw, 46vw'),
@@ -41,17 +37,32 @@ const bands: Cell[][] = [
 ];
 if (unplaced.size) throw new Error(`Films not placed: ${[...unplaced.keys()].join(', ')}`);
 
-const shape = ({ clip }: Cell) =>
-  `--ar: ${clip.width} / ${clip.height}; --source-width: ${clip.width}px; --g: ${(clip.width / clip.height).toFixed(4)}`;
+const moreFilms = moreBands.flat().length;
 const termIcons = ['camera', 'share', 'film', 'calendar', 'pin'] as const;
 const stepIcons = ['calendar', 'video', 'send', 'pin'] as const;
 ---
 
 <Base>
+  <section class="work wrap" id="work" aria-labelledby="work-title">
+    <h2 class="work-title" id="work-title">{copy.workTitle}</h2>
+    <WorkBand cells={featured} />
+    <details class="more-work">
+      <summary>
+        <span class="more-work-show">See {moreFilms} more films</span>
+        <span class="more-work-hide">Show fewer films</span>
+        <Icon name="down" />
+      </summary>
+      <div class="work-bento">
+        {moreBands.map((band) => <WorkBand cells={band} />)}
+      </div>
+    </details>
+  </section>
+
   <section class="booking-path wrap" id="booking" aria-labelledby="booking-title">
     <div class="booking-intro">
       <h2 id="booking-title">{copy.journeyTitle}</h2>
       <p>{copy.journeyIntro}</p>
+      <EnquiryLink label="Talk through your bookings" outline />
     </div>
     <div class="booking-answers">
       {copy.journey.map(({ title, text }, i) => (
@@ -60,45 +71,6 @@ const stepIcons = ['calendar', 'video', 'send', 'pin'] as const;
           <p>{text}</p>
         </details>
       ))}
-    </div>
-  </section>
-
-  <section class="work" id="work" aria-labelledby="work-title">
-    <div class="work-stage">
-      <div class="work-bento wrap">
-        <h2 class="work-title" id="work-title">{copy.workTitle}</h2>
-        {bands.map((band) => (
-          <div class="work-band">
-            <ul class="work-list" role="list">
-              {band.map((c) => (
-                <li class:list={['work-cell', { 'work-wide': c.wide }]} style={shape(c)}>
-                  <a
-                    class="film-open"
-                    href={mediaUrl(`clips/full/${c.clip.file}.mp4`)}
-                    data-open={c.clip.alt}
-                    data-width={c.clip.fullWidth}
-                    data-height={c.clip.fullHeight}
-                    data-title={c.clip.title}
-                    data-duration={c.clip.duration}
-                    aria-label={`Watch ${c.clip.title}, full film ${c.clip.duration}`}
-                  >
-                    <Film clip={c.clip} class="work-frame" sizes={c.sizes} preview>
-                      <span class="work-play" aria-hidden="true"><Icon name="play" /></span>
-                    </Film>
-                    <div class="work-meta">
-                      <span>{c.clip.title}</span>
-                      <span class="work-runtime">{c.clip.duration}</span>
-                    </div>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
-      <div class="work-package wrap">
-        <a class="button outline" href="#package">Explore our services <Icon name="down" /></a>
-      </div>
     </div>
   </section>
 
@@ -120,7 +92,7 @@ const stepIcons = ['calendar', 'video', 'send', 'pin'] as const;
           ))}
         </ul>
         <div class="pkg-more">
-          <a class="button primary" href={whatsappLink(messages.pricing)} data-package-action><Icon name="whatsapp" />{copy.pricing}</a>
+          <EnquiryLink label={copy.pricing} message={messages.pricing} outline />
         </div>
       </div>
       <ul class="pkg-photos" role="list" aria-label="Photos">
@@ -147,7 +119,7 @@ const stepIcons = ['calendar', 'video', 'send', 'pin'] as const;
       <ol class="month-steps" role="list">
         {copy.steps.map(({ title, text }, i) => (
           <li class="month-step">
-            <Film clip={stepFilms[i]} class="month-film" sizes="(min-width: 700px) min(100vw, 1920px), 92vw" />
+            <Film clip={stepFilms[i]} class="month-film" sizes="(min-width: 1400px) 652px, (min-width: 700px) 46vw, 92vw" />
             <div class="month-label wrap">
               <Icon name={stepIcons[i]} class="month-icon" />
               <h3 class="month-word">{title}</h3>
@@ -172,8 +144,11 @@ const stepIcons = ['calendar', 'video', 'send', 'pin'] as const;
     <div class="contact-copy">
       <h2 id="contact-title">{copy.contactTitle}</h2>
       <p class="contact-note">{copy.contactText}</p>
-      <div class="contact-actions" data-contact-actions>
-        <a class="button primary" href={whatsappLink(messages.general)}><Icon name="whatsapp" />{copy.enquire}</a>
+      <div class="contact-actions">
+        <div class="contact-primary">
+          <EnquiryLink />
+          <p class="contact-channel"><Icon name="whatsapp" /> Opens WhatsApp</p>
+        </div>
         <a class="button outline" href={`tel:${contact.phone.number}`}><Icon name="phone" />Call {contact.phone.label}</a>
       </div>
     </div>

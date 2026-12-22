@@ -5,6 +5,7 @@ interface Props {
   clip: Clip;
   sizes: string;
   priority?: boolean;
+  compactFile?: string;
   // Work tiles use an independent, muted preview file.
   preview?: boolean;
   // The lower-page films warm up near the viewport and loop while visible.
@@ -12,7 +13,7 @@ interface Props {
   class?: string;
 }
 
-const { clip, sizes, priority = false, preview = false, ambientLoop = false, class: className } = Astro.props;
+const { clip, sizes, priority = false, compactFile, preview = false, ambientLoop = false, class: className } = Astro.props;
 const srcset = (c: Clip) =>
   [480, 720, 1080, 1920]
     .filter((w) => w <= c.width)
@@ -34,6 +35,7 @@ const srcset = (c: Clip) =>
   />
   <video
       data-src={mediaUrl(preview ? `clips/previews/${clip.file}.mp4` : `clips/${clip.file}.mp4`)}
+      data-compact-src={compactFile && mediaUrl(`clips/${compactFile}.mp4`)}
       data-preview={preview ? '' : undefined}
       data-ambient-loop={ambientLoop ? '' : undefined}
       loop={preview || ambientLoop}

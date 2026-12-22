@@ -1,0 +1,38 @@
+---
+import Film from './Film.astro';
+import Icon from './Icon.astro';
+import { mediaUrl, type WorkClip } from '../data/site';
+
+interface Props {
+  cells: { clip: WorkClip; sizes: string; wide?: boolean }[];
+}
+
+const { cells } = Astro.props;
+const shape = (clip: WorkClip) =>
+  `--ar: ${clip.width} / ${clip.height}; --source-width: ${clip.width}px; --g: ${clip.width / clip.height}`;
+---
+
+<ul class="work-band" role="list">
+  {cells.map(({ clip, sizes, wide }) => (
+    <li class:list={['work-cell', { 'work-wide': wide }]} style={shape(clip)}>
+      <a
+        class="film-open"
+        href={mediaUrl(`clips/full/${clip.file}.mp4`)}
+        data-open={clip.alt}
+        data-width={clip.fullWidth}
+        data-height={clip.fullHeight}
+        data-title={clip.title}
+        data-duration={clip.duration}
+        aria-label={`Watch ${clip.title}, full film ${clip.duration}`}
+      >
+        <Film clip={clip} class="work-frame" sizes={sizes} preview>
+          <span class="work-play" aria-hidden="true"><Icon name="play" /></span>
+        </Film>
+        <div class="work-meta">
+          <span>{clip.title}</span>
+          <span class="work-runtime">{clip.duration}</span>
+        </div>
+      </a>
+    </li>
+  ))}
+</ul>

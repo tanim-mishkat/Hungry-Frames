@@ -5,7 +5,7 @@ Where the project stands, what changed last and what to do next. Read [AGENTS.md
 ## State
 
 - **Live:** https://hungry-frames.vercel.app serves the previous version on `main`. The 22 December playback update is built and checked locally. GitHub authentication was unavailable in this workspace. No custom domain yet.
-- **Current local page:** split hero, tap-to-open booking problems, ten portfolio films, the five services and a lighter route to enquiry (D-62).
+- **Current local page:** split hero and enquiry action, immediately followed by Work, the booking disclosures and the services (D-63).
 - **The undone work is safe** in Git: `6399489` to `d1ad3b2` on `main`.
 - **Waiting on the owner:** T-13 (real phones), T-14 (logo), and decisions T-07, T-09 and T-16.
 
@@ -16,11 +16,11 @@ Where the project stands, what changed last and what to do next. Read [AGENTS.md
 | Section | Content | Media |
 |---|---|---|
 | Header | Mark and wordmark, with Work, Services, How it works and Contact. On phones the menu opens from the right-hand button. | — |
-| Phone menu (< 700 px) | Full-screen sheet that opens as a circle growing from the button and closes in reverse. Links 01–04 on hairline rules with arrows, then WhatsApp, Call and the footer line. Escape, the X and any link close it; the page behind is `inert` and does not scroll. | — |
-| Hero | “Saturday’s busy. How’s Tuesday?” with a WhatsApp enquiry beside or above the film. | `hero-wide` |
+| Phone menu (< 700 px) | Full-screen sheet with a short CSS transition. The page behind is inert while it is open. Escape and links close it. | — |
+| Hero | “Saturday’s busy. How’s Tuesday?” with the principal enquiry and a direct Work link. | `hero-mobile` on phones, `hero-wide` on other screens |
+| Work (`#work`) | Three featured 6–8 second previews followed by a “See 7 more films” disclosure. The viewer can play all ten films with sound. | dim-sum, grill, valentine-table, chilli-prawns, gold-dumplings, torch, frosting, cherry-lift, seasonal-cakes, heart-cakes |
 | Booking journey (`#booking`) | Three native disclosures pair familiar booking problems with ways to fix them. | — |
-| Work (`#work`) | Ten silent 6–8 second previews, with a play cue, title and duration. Selecting one opens the 14–31 second edit with sound, seeking, replay and a WhatsApp enquiry. | dim-sum, grill, valentine-table, chilli-prawns, gold-dumplings, torch, frosting, cherry-lift, seasonal-cakes, heart-cakes |
-| Services (`#package`) | Five service descriptions cover photography and film, social management, local Meta campaigns, website and Google Business Profile work. | Portfolio stills |
+| Services (`#package`) | Five service descriptions cover photography and film, social management, local Meta campaigns, website and Google Business Profile work. | Six portfolio stills |
 | How we work (`#month`) | Plan, Shoot, Launch and Review sit in a grid with the process films. | `step-visit`, `step-film`, `step-deliver`, `step-post` |
 | Audience | “For established London restaurants.” The film loops while in view. | `dining-room` |
 | Contact (`#contact`) | “Which service could be busier?” with a WhatsApp enquiry and a phone link. | `bao` |
@@ -30,6 +30,14 @@ Where the project stands, what changed last and what to do next. Read [AGENTS.md
 Every film, photo and source moment is listed in [FOOTAGE.md](FOOTAGE.md). Its "Sound" section covers the audio.
 
 ## Last session
+
+**2026-12-22 · Codex · `codex/portfolio-playback`, enquiry actions and initial loading**
+
+- Work is the second section. Three featured clips autoplay in view and seven more sit behind a native disclosure. The viewer still includes all ten. The new enquiry links lead to the existing WhatsApp number.
+- The phone hero video dropped from 911 KB to 328 KB. The menu now uses CSS and the shipped JavaScript dropped from about 79 KB to 8 KB. No gallery video is requested from a closed disclosure.
+- Chrome checks covered six viewports, pricing and enquiry destinations, expanded previews and full films, mobile navigation, direct Contact on a throttled connection, reduced motion and script-disabled links. Production requires GitHub authentication.
+
+## Homepage and playback refinement
 
 **2026-12-22 · Codex · `codex/portfolio-playback`, homepage and playback refinement**
 

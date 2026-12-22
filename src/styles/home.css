@@ -24,6 +24,7 @@
 .booking-intro { align-self: start; }
 .booking-intro h2 { max-width: 12ch; }
 .booking-intro p { max-width: 33ch; margin-top: 14px; color: var(--soft); }
+.booking-intro .enquiry { margin-top: 22px; }
 .booking-answers { border-bottom: 1px solid var(--rule); }
 .booking-answers details { border-top: 1px solid var(--rule); }
 .booking-answers summary {
@@ -84,19 +85,35 @@
 /* Work: bands of poster-led film links. Every frame in a band is the same height, and each
    cell's flex-grow is its film's width / height, so frames keep their film's shape. */
 
-.work-stage {
-  padding-block: clamp(20px, 2.5vw, 36px) clamp(64px, 8vw, 128px);
-}
-
-.work-bento {
+.work {
   --gap: clamp(10px, 1.2vw, 16px);
-  display: flex;
-  flex-direction: column;
-  gap: var(--gap);
+  padding-block: clamp(18px, 2.5vw, 36px) clamp(44px, 6vw, 86px);
+  border-top: 1px solid var(--rule);
 }
 
+.work-bento { display: grid; gap: var(--gap); }
 .work-band { display: flex; gap: var(--gap); }
-.work-list { display: contents; }
+.more-work { margin-top: 18px; }
+.more-work summary {
+  display: flex;
+  width: fit-content;
+  min-height: 48px;
+  align-items: center;
+  gap: 12px;
+  padding-inline: 15px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  font-size: 0.9375rem;
+  font-weight: 650;
+  cursor: pointer;
+  list-style: none;
+}
+.more-work summary:hover { border-color: var(--soft); }
+.more-work summary::-webkit-details-marker { display: none; }
+.more-work summary .icon { width: 17px; height: 17px; }
+.more-work[open] summary { margin-bottom: 16px; }
+.more-work[open] summary .icon { rotate: 180deg; }
+.more-work[open] .more-work-show, .more-work:not([open]) .more-work-hide { display: none; }
 
 .work-cell { flex: var(--g) 1 0px; min-width: 0; }
 .work-frame { aspect-ratio: var(--ar); }
@@ -138,18 +155,6 @@
 }
 .work-play .icon { width: 22px; height: 22px; fill: currentColor; }
 
-.work-package {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 16px;
-  border-top: 1px solid var(--rule);
-  margin-top: clamp(36px, 6vw, 72px);
-  padding-top: 20px;
-}
-.work-package .button { min-height: 48px; height: auto; padding: 0 16px; font-size: 0.9375rem; }
-
 .contact-note { color: var(--soft); margin-top: 16px; max-width: 33ch; }
 .work-runtime { color: var(--soft); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
 
@@ -172,19 +177,13 @@
 
 /* Phones: one two-column grid, the lead film full width. */
 @media (max-width: 699px) {
-  .work-bento {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-  .work-band { display: contents; }
-  .work-title,
+  .work-band { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .work-wide { grid-column: 1 / -1; }
   .work-wide { width: min(100%, 480px, var(--source-width)); justify-self: center; }
   .work-play { inset: 8px 8px auto auto; }
-  .work-package .button { width: 100%; }
 }
 
-/* Package: sticky terms beside a staggered wall of sixteen photos. */
+/* Services and a small selection of food photography. */
 
 .pkg {
   padding-block: var(--space);
@@ -221,8 +220,6 @@
 .pkg-detail h3 { font-size: 1em; line-height: 1.14; }
 .pkg-detail p { margin-top: 6px; font: 400 1rem/1.5 Inter, system-ui, sans-serif; letter-spacing: normal; }
 
-/* Phones: two columns, the second dropped. Above: three laid like bricks, 5-6-5, the outer two
-   half a photo lower. A percentage top is a share of the photo's own row. */
 .pkg-photos {
   --gap: clamp(10px, 1.4vw, 18px);
   display: grid;
@@ -246,14 +243,10 @@
 @media (max-width: 699px) {
   .pkg-copy { gap: 26px; }
   .pkg-more .button { width: 100%; }
-  .pkg-photos { padding-bottom: 48px; }
-  .pkg-photos li:nth-child(even) { top: 48px; }
 }
 
 @media (min-width: 700px) {
   .pkg-photos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .pkg-photos li:not(:nth-child(3n + 2)) { top: calc(50% + var(--gap) / 2); }
-  .pkg-photos li:last-child { grid-column: 2; top: 0; }
 }
 
 @media (min-width: 1024px) {
@@ -264,11 +257,6 @@
   }
   .pkg-copy { grid-column: 1 / span 5; padding-right: clamp(0px, 2vw, 32px); }
   .pkg-photos { grid-column: 6 / span 7; }
-}
-
-/* The terms stay in view while the photos pass, when the screen is tall enough to hold them. */
-@media (min-width: 1024px) and (min-height: 1080px) {
-  .pkg-copy { position: sticky; top: calc(var(--header) + 48px); }
 }
 
 /* How a month works. Each step is a large word over its own black and white film.
@@ -383,15 +371,26 @@
 }
 
 .contact-actions {
-  margin-top: 40px;
+  margin-top: 24px;
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
 }
 
 @media (max-width: 479px) {
+  .contact-primary,
   .contact-actions .button { width: 100%; }
 }
+
+.contact-channel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  color: var(--soft);
+  font-size: 0.83rem;
+}
+.contact-channel .icon { width: 15px; height: 15px; }
 
 .contact-media {
   width: min(100%, 480px);

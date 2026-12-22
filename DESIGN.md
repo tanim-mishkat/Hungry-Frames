@@ -9,6 +9,7 @@ colors:
   rule: "rgb(255 255 255 / 0.12)"
   rose: "#e11d48"
   paper: "#f1ebdf"
+  action: "#ff7965"
   scrim: "rgb(8 8 10 / 0.52)"
   tag: "rgb(11 11 12 / 0.72)"
   thumb: "#3a3a3e"
@@ -175,14 +176,14 @@ spacing:
   footer-top: "clamp(64px, 9vw, 128px)"
 components:
   button-primary:
-    backgroundColor: "{colors.paper}"
+    backgroundColor: "{colors.action}"
     textColor: "{colors.ground}"
     typography: "{typography.button}"
     rounded: "{rounded.control}"
     padding: "0 28px"
     height: "56px"
   button-primary-hover:
-    backgroundColor: "{colors.ink}"
+    backgroundColor: "#ff907f"
   button-outline:
     backgroundColor: "transparent"
     textColor: "{colors.ink}"
@@ -234,13 +235,13 @@ components:
 
 **Creative North Star: "The Screening Room"**
 
-Charcoal surfaces frame warm food and dining footage. Inter gives the short copy a clear hierarchy. The paper-coloured actions use the original WhatsApp mark where they lead to chat.
+Charcoal surfaces frame warm food and dining footage. Inter gives the short copy a clear hierarchy. Coral enquiry actions use a dark arrow tile, and the contact caption identifies WhatsApp.
 
-The page opens with a split hero, followed by three booking disclosures, the film portfolio, services, the four process films, the dining room and contact.
+The page opens with a split hero and the proof gallery. It then follows with booking disclosures, services, the process, the dining room and contact.
 
 
 **Key Characteristics:**
-- Near-black ground, warm paper actions and a rose recording light.
+- Near-black ground, coral enquiry actions and a rose recording light.
 - One typeface (Inter) at three weights: 400, 600, 800.
 - A code-drawn viewfinder mark with a rose recording light.
 - A framed hero, square portfolio tiles and softly rounded lower films.
@@ -249,11 +250,11 @@ The page opens with a split hero, followed by three booking disclosures, the fil
 
 ## Colors
 
-Two near-blacks, white text and paper-coloured primary actions.
+Two near-blacks, white text and coral enquiry actions.
 
 ### Primary
 - **Rose** (#e11d48): The recording light and text selection.
-- **Paper** (#f1ebdf): The primary button fill. The WhatsApp mark uses its green on a dark circular background.
+- **Coral** (#ff7965): The primary enquiry action, with a dark arrow tile. Paper (#f1ebdf) highlights the open booking answers.
 
 ### Neutral
 - **Ground** (#0b0b0c): Page background, the solid header, the menu sheet, the favicon tile, behind each package photo, the text on the keyboard controls, and the browser `theme-color`.
@@ -294,7 +295,6 @@ Two near-blacks, white text and paper-coloured primary actions.
 - **Control** (600, 16px, line-height 1.2): The skip link and the keyboard-only films control.
 - **Label** (600, 15px): Header nav, footer nav and the scroll cue.
 - **Small** (400, 14px): The footer line.
-- **Index** (600, 13px, tabular figures, no tracking): The menu's 01 to 04, in Ink Soft. The menu line under the buttons uses 400 at 13px.
 - **Tag** (600, 12px, line-height 1): The "Paused" tag.
 
 ## Layout
@@ -303,8 +303,8 @@ A single scroll in one centred container (`min(100% - 2 × gutter, 1320px)`), wi
 
 - **Hero:** copy and enquiry above the film on smaller screens. At 850px they sit beside the warm, cropped film. The text link below leads to the booking section.
 - **Booking journey:** three rule-separated native disclosures show one answer at a time. At 740px the intro sits beside the answers.
-- **Work:** ten previews in three bands. The opening band contains Dining room to kitchen, From grill to table and A Valentine’s dinner. Frames in each band share a height. Phones use two columns with Dining room to kitchen and Chilli prawns and bao full width. Each tile has a play button, title and edit duration.
-- **Services:** five descriptions on Band with a staggered wall of portrait stills. From 1024px the descriptions and photos sit side by side. From 1080px high the service copy is sticky.
+- **Work:** an immediately visible band of three featured films. “See 7 more films” opens two more bands. Phones use two columns with the lead film full width.
+- **Services:** five descriptions and six selected photos sit side by side from 1024px.
 - **How we work:** four film cards in normal page flow, arranged in two columns from 700px.
 - **Audience:** a framed dining-room film with a heading at bottom left. The frame caps at 1280px.
 - **Contact:** heading, WhatsApp and Call above the bao film on phones. From 1024px the image sits to the right and caps at 480px.
@@ -321,7 +321,6 @@ The system is flat; depth comes from film, scrims and one tonal band, not from s
 **Shadow Vocabulary:**
 - **Dock lift** (`0 8px 28px rgb(0 0 0 / 0.45)`): The phone WhatsApp dock only, so it separates from footage scrolling beneath it.
 - **Text over film**: the process and dining-room headings sit on a dark gradient. Hero copy sits on Ground.
-- **Mark and menu halo** (`drop-shadow(0 1px 10px rgb(0 0 0 / 0.35))` on the header mark, `0 1px 10px rgb(0 0 0 / 0.35)` on the menu button's lines): The same halo for the non-text header pieces, only while the header is transparent.
 
 Use a dark gradient behind white text placed on moving footage. The gallery play cue opens the portfolio film. The keyboard control pauses on-page motion.
 
@@ -347,14 +346,10 @@ Large, plain and certain. 56px tall, 0 28px padding, 8px radius, Inter 600 at 17
 - **States:** colour transitions at 0.2s; active nudges down 1px; focus shows the global 2px white outline at 3px offset.
 
 ### Header and navigation
-The fixed header uses Ground with a hairline after the hero. Mark and wordmark sit left. Navigation shows from 700px.
+The fixed header uses Ground with a fine border. Navigation and the outlined Enquire action show from 700px.
 
 ### Phone menu (signature component)
-Under 700px a 44px menu button shows two 22px lines, 6px apart, that turn into an X (0.5s). It opens a full-screen Ground sheet under the header.
-- **Links:** numbered 01 to 04 in Index type, each Menu Link word on its own Rule hairline (14px top and bottom, a closing rule under the last) with a 24px arrow in Ink Soft that turns white and moves 5px on hover or press.
-- **Foot:** WhatsApp and Call as full-width buttons 12px apart, then the footer line in 13px Ink Soft, centred.
-- **Open:** a circle grows from the button (0.75s, `expo.inOut`), the words rise from masks (0.9s, 0.06s stagger), the numbers and arrows fade in, the buttons lift 24px. Close plays the same timeline backwards at 1.8× speed. Reduced motion gets a 0.15s fade.
-- **Behaviour:** focus moves to the first link; Escape or any same-page link closes it and focus returns to the button; the page behind is inert and does not scroll; it closes at once if the screen grows past 700px.
+Under 700px the 44px menu control opens a full-screen Ground sheet. The panel fades in with a short CSS slide, and Escape and the close button return focus.
 
 ### Film (signature component)
 Posters paint before the films. Visible gallery previews loop silently and pause off screen. The hero and process films play once. The dining room and contact films start loading near the viewport and loop while visible. Motion and Data Saver settings control autoplay.
@@ -375,7 +370,7 @@ Five service headings and short descriptions are led by line icons and separated
 Four step headings and descriptions sit over black-and-white films under a scrim. Each card stays in normal document flow.
 
 ### Phone dock
-A full-width primary button fixed 12px from the sides and the safe-area bottom, under 700px only. It is inert, faded and moved off-screen whenever the hero, contact or footer WhatsApp buttons are visible or the menu is open, and slides back in (0.45s) otherwise. No transition under reduced motion.
+A compact coral Enquire button sits above the phone’s right safe area. It only shows when a main enquiry action is out of view and the menu and viewer are closed.
 
 ### Motion
 Native scrolling keeps every section readable on arrival. The hero copy settles in over 0.42 seconds, the booking answers expand with a short transition in supporting browsers, and playing videos fade in after the first decoded frame. Reduced motion starts with posters and disables those effects.
@@ -384,7 +379,7 @@ Native scrolling keeps every section readable on arrival. The hero copy settles 
 
 ### Do:
 - **Do** keep the interface to Ground (#0b0b0c), Band (#151517), white, white at 72% and white-at-12% rules, and let the footage bring every other colour.
-- **Do** use Paper for the primary action and Rose for the recording light and text selection.
+- **Do** use Coral for the primary enquiry and Rose for the recording light and text selection.
 - **Do** set everything in Inter at 400, 600 or 800, with 800 headlines tracked to -0.035em.
 - **Do** keep portfolio tiles square-cornered, text buttons 56px high and icon-only buttons 44px across.
 - **Do** show a poster first and play a film only while it is on screen; respect reduced motion, data saver, tap-to-pause and the keyboard "Pause films" control.

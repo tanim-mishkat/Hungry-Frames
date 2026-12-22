@@ -35,9 +35,11 @@ const src = {
 // Crops on 'chef' stop above the logo at the foot of its frames; on 'hearts' they sit between its text and logo.
 // The step films are black and white, so colour on the page comes only from the food.
 const mono = 'hue=s=0';
+const heroParts = [[39.58, 40.85], [37.97, 39.5], [36.0, 37.9], [52.1, 53.55]];
 const films = [
   { name: 'hero-wide', from: 'restaurant', size: [1440, 810], crf: 28, fps: 24, poster: 0.72,
-    parts: [[39.58, 40.85], [37.97, 39.5], [36.0, 37.9], [52.1, 53.55]] },
+    parts: heroParts },
+  { name: 'hero-mobile', from: 'restaurant', size: [768, 432], crf: 29, fps: 24, parts: heroParts },
   // Bright food in the lower half, below the words.
   { name: 'hero-tall', size: [1080, 1920], fps: 24, crf: 28, poster: 0.6,
     parts: [
@@ -159,7 +161,7 @@ for (const { name, from, size: [w, h], crop, parts, speed = 1, fps, crf = 26, lo
     '-maxrate', '6M', '-bufsize', '12M',
     '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709',
     '-movflags', '+faststart', '-metadata', `comment=Cut from ${origins}`, file]);
-  ff(['-ss', String(poster), '-i', file, '-frames:v', '1', '-q:v', '2', out(`clips/${name}.jpg`)]);
+  if (poster !== undefined) ff(['-ss', String(poster), '-i', file, '-frames:v', '1', '-q:v', '2', out(`clips/${name}.jpg`)]);
   console.log(`clips/${name}.mp4`);
 }
 
