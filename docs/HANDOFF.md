@@ -31,6 +31,13 @@ Every film, photo and source moment is listed in [FOOTAGE.md](FOOTAGE.md). Its "
 
 ## Last session
 
+**2026-12-22 · Codex · `codex/portfolio-playback`, desktop CTA alignment**
+
+- The desktop hero CTA and package shortcut now sit below the supporting paragraph on its left edge.
+- Build passed. Browser checks at 390, 768, 1024 and 1440px verified that the button sits below the paragraph on the same left edge, with no horizontal overflow. Production still requires GitHub authentication.
+
+## Headline over the hero video
+
 **2026-12-22 · Codex · `codex/portfolio-playback`, headline over the hero video**
 
 - The audience label and headline now sit over the lower part of the playing hero. Supporting copy and the WhatsApp enquiry sit below the stage.

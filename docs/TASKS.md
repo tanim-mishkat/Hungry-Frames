@@ -14,6 +14,7 @@ The work queue. **A claim is the lock.** Before you start, put your name or agen
 
 | ID | Task | Type | Status | Claimed by · date · branch | Notes |
 |---|---|---|---|---|---|
+| T-50 | Align the desktop hero CTA under the supporting paragraph. | ui | review | Codex · 2026-12-22 · codex/portfolio-playback | Verified alignment at four viewport sizes. Production requires GitHub authentication. |
 | T-49 | Place the audience and headline over the playing hero, with the paragraph and CTA below. | ui | review | Codex · 2026-12-22 · codex/portfolio-playback | Verified six layouts, muted autoplay and contrast across four shots per viewport. Production requires GitHub authentication. |
 | T-48 | Put the hero video before its headline and enquiry copy. | ui | review | Codex · 2026-12-22 · codex/portfolio-playback | Verified order at six viewports, silent playback and navigation. Production requires GitHub authentication. |
 | T-47 | Put the WhatsApp mark in the hero CTA and give the desktop film a wider presentation. | ui | review | Codex · 2026-12-22 · codex/portfolio-playback | Verified six layouts, four widescreen shots, muted playback and navigation. Production requires GitHub authentication. |

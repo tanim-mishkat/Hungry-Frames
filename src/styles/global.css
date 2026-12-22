@@ -559,15 +559,8 @@ a { color: inherit; text-decoration: none; }
 @media (min-width: 850px) {
   .hero { grid-template-columns: minmax(0, 1fr); gap: clamp(28px, 3vw, 40px); }
   .hero-stage::after { mask-image: linear-gradient(to right, #000 50%, transparent); }
-  .hero-copy {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: clamp(32px, 5vw, 72px);
-    align-items: center;
-  }
   .hero h1 { font-size: clamp(2.25rem, 4.15vw, 4rem); }
   .hero-intro { max-width: 64ch; }
-  .hero-actions { margin-top: 0; }
   .hero-film { aspect-ratio: 21 / 9; }
   .hero-film img, .hero-film video { object-position: center 53%; }
 }

@@ -301,7 +301,7 @@ The rose recording light remains part of the mark. The main enquiry uses Ivory.
 
 A single scroll in one centred container (`min(100% - 2 × gutter, 1320px)`), with a fluid gutter (20px to 56px) and fluid section padding (88px to 168px). The header is fixed, 72px tall (88px from 1024px), and the page scroll-pads by the same height. Package and contact use a 12-column grid with 24px column gaps from 1024px.
 
-- **Hero:** the audience and heading sit over the bottom-left of the playing film, above a lower gradient. The paragraph, enquiry with the green WhatsApp mark and “What’s included” link sit below the stage. The phone stage is square, tablets use 16:10, and desktop and short phone landscape use 21:9. From 850px the lower copy and actions share a row, and the contrast gradient fades towards the right.
+- **Hero:** the audience and heading sit over the bottom-left of the playing film, above a lower gradient. The paragraph, enquiry with the green WhatsApp mark and “What’s included” link sit below the stage. The phone stage is square, tablets use 16:10, and desktop and short phone landscape use 21:9. The actions sit beneath the supporting paragraph on its left edge at every width. From 850px the contrast gradient fades towards the right.
 - **Booking journey:** three rule-separated native disclosures show one answer at a time. At 740px the intro sits beside the answers.
 - **Work:** all ten films are visible in three bands immediately below the hero. No extra gallery disclosure is used.
 - **Services:** five descriptions and six selected photos sit side by side from 1024px.
