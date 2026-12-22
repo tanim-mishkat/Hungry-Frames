@@ -2,7 +2,7 @@
 
 Every original clip, every placement on the page, and what is still free to use. **Read this before you touch any film, poster or photo.** The rules are in [AGENTS.md](../AGENTS.md#footage-and-images). In short:
 
-- **No repetitions.** Each moment of footage and each **dish** appears once on the page. A different moment of a dish already on the page still counts as a repeat.
+- **Previews and full films.** Keep the short browsing previews varied. Each has a matching full film opened on request, as approved in D-58.
 - **Stills come only from moments that are not used as video.**
 - **Never upscale.** The output size must not exceed the crop, or the source frame if there is no crop.
 - **No business names here or anywhere beside footage.** Describe the food. The originals are referred to by number.
@@ -29,6 +29,25 @@ They live in `_clips/` on the owner's machine only. They are never committed or 
 
 CircleMotion Studio is a separate name, not part of Hungry Frames, and the owner allows its clips. Prefer moments without its mark. Never blur, clone or paint a mark out: frame the crop so it falls outside.
 
+## Full films and previews
+
+The Work gallery presents all ten Drive originals at their original running times, from about 15 seconds to 1 minute 21 seconds. It uses H.264/AAC MP4 files in `public/clips/full/` and lightweight, silent 6–8 second loops in `public/clips/previews/`. The originals remain in the ignored `_clips/` directory. The exact cover windows, crops, preview windows and source mappings live in `scripts/portfolio.mjs`.
+
+| Film | Source | Running time |
+| --- | --- | ---: |
+| Chilli prawns and bao | 02 | 35.08 s |
+| From grill to table | 06 | 40.72 s |
+| Gold dumplings | 03 | 25.63 s |
+| Dining room to kitchen | 01 | 71.07 s |
+| Cinnamon rolls and coffee | 07 | 80.84 s |
+| At the pass | 05 | 22.40 s |
+| A Valentine’s dinner | 04 | 32.93 s |
+| Cherry cake | Cherry | 16.38 s |
+| Seasonal cakes | 08 | 19.52 s |
+| Heart cakes | Hearts | 14.59 s |
+
+Reframing keeps third-party names outside the frame. Where that is impractical, the edit fills the same time with a Hungry Frames or film-title card over a safe frame from that film. The original soundtrack continues on its original timeline. The browser loads only one preview at a time and starts the full rendition after a selection. Data Saver and reduced motion show stills by default.
+
 ## Placements on the page
 
 Times are seconds in the original. Crop is `[w, h, x, y]` in source pixels. Output sizes are never larger than the crop or source.
@@ -46,7 +65,7 @@ Times are seconds in the original. Crop is `[w, h, x, y]` in source pixels. Outp
 | Work 3 | `gold-dumplings` | 03 | 0.62–6.72, 7.75–11.50, 11.95–16.46 | — | 720×900 | Gold dust, black dumplings revealed in a steamer, then two angles of the finished spoons. |
 | Work 4 | `cocktails` | 06 | 4.75–6.01, 6.21–7.38, 1.0–2.08, 10.12–13.90, 2.16–2.8, 33.36–34.06 at 0.91× | — | 720×1280 | Room details, smoke reveal, martini pour and toast, finished drinks, evening room. |
 | Work 5 | `dim-sum` | 01 | 17.18–17.69, 23.89–25.57, 26.91–27.58, 48.04–49.00, 40.93–44.08 at 0.85× | 864×1080 at 528,0 | 864×1080 | Table details, kitchen prep, then a bamboo steamer opened on dim sum. |
-| Work 6 | `cherry-lift` | cherry | 9.46–9.93, 10.03–15.18 at 0.68× | First shot 504×896 at 108,384 | 504×896 | Cake at the table, spoon lift, overhead cut and a close view of the cherries. |
+| Work 6 | `cherry-lift` | cherry | 9.46–9.93, 10.03–13.54, 13.56–14.33, 14.36–15.18 at 0.68× | First shot 504×896 at 108,384 and the cutaway 432×768 at 160,40 | 432×768 | Cake at the table, spoon lift, overhead cut and a close view of the cherries. |
 | Work 7 | `torch` | 05 | 1.69–2.91, 15.77–16.16, 16.32–16.66, 20.67–21.64, 21.76–22.19, 5.36–6.37, 6.43–7.78 at 0.73× | 720×900 at 0,140 | 720×900 | Pan flare, steak over the grill, plating, garnish and torch finish. |
 | Work 8 | `frosting` | 07 | 5.94–6.32, 6.35–7.65, 7.98–9.18, 9.50–11.72, 11.80–14.24, 14.44–15.11, 15.22–15.49, 15.66–16.10, 16.17–17.37, 19.50–20.86, 22.25–23.65 at 0.94× | 576×720 at 352,0 | 576×720 | Dough rolled, cinnamon spread, rolls shaped and baked, then frosting and chocolate. Skips the green frame at 15.16 and the visible knife engraving at 18.0–19.0. |
 | "Only restaurants…" section | `dining-room` | 01 | 18.6–20.74, 20.8–21.78, 21.84–22.83 | — | 1920×1080, crf 28 | Dining room under warm pendant lights |
@@ -78,7 +97,7 @@ Free stock sits behind the month steps (D-49) and in the phone hero (D-53). It i
 
 ### Photos (`public/photos/<name>-480.webp` and `-<full>.webp`)
 
-Sixteen stills beside the package terms, in page order. Every photo is 4:5 and is a single frame of our own footage. Full width is `min(960, crop width)`. Each is lightly sharpened; `beef` is also graded.
+Fourteen stills beside the package terms, in page order. The heart cake and blueberry cheesecake moved into Work as films. Every photo is 4:5 and is a single frame of our own footage. Full width is `min(960, crop width)`. Each is lightly sharpened; `beef` is also graded.
 
 | File | From | At (s) | Crop | Full width | Subject |
 |---|---|---|---|---|---|
@@ -90,24 +109,22 @@ Sixteen stills beside the package terms, in page order. Every photo is 4:5 and i
 | `glasses` | 04 | 16.8 | 1080×1350 at 0,400 | 960 | Two tall glasses of a deep red drink raised together |
 | `cocoa` | 01 | 49.3 | 864×1080 at 560,0 | 864 | Chocolate sauce piped over a cocoa-dusted dessert |
 | `salt` | 05 | 0.2 | 720×900 at 0,140 | 720 | A gloved hand scattering salt over a hot pan |
-| `hearts` | hearts | 4.6 | 576×720 at 72,420 | 576 | A purple beaded cake topped with hearts |
 | `wine` | 06 | 0.92 | 720×900 at 0,370 | 720 | Red wine being poured into a glass |
 | `scallops` | 05 | 12.117 | 720×900 at 0,140 | 720 | Tweezers placing a red flower on seared scallops with micro herbs |
 | `burgers` | 05 | 11.25 | 720×900 at 0,140 | 720 | Two small burgers in lettuce, held with bamboo picks |
 | `espresso` | 07 | 45.32 | 576×720 at 400,0 | 576 | Freshly ground coffee falling into an espresso basket |
 | `beef` | 01 | 51.892 | 720×900 at 690,180 | 720 | Glazed beef with red and green peppers |
-| `blueberry` | 08 | 9.91 | 1080×1350 at 0,570 | 960 | Glossy blue pearls covering a blueberry cheesecake |
 | `flowers` | 06 | 21.02 | 720×900 at 0,300 | 720 | A plate of bright leaves and edible flowers being served |
 
 `wine` starts below the crest on the bottle's neck. The `chef` crops stop above the CircleMotion mark.
 
 ### Sound
 
-- **Only the eight Work films carry sound** (`audio: true` in `scripts/cut.mjs`): grill, cocktails, dim-sum, cherry-lift, chilli-prawns, gold-dumplings, frosting and torch. Every other film is cut with `-an`.
+- **The eight earlier portfolio cuts carry sound** (`audio: true` in `scripts/cut.mjs`): grill, cocktails, dim-sum, cherry-lift, chilli-prawns, gold-dumplings, frosting and torch. Every other film is cut with `-an`.
 - The sound comes from the same original. It runs **unbroken from the first part's start** (from 18.64 s for the reordered grill edit) for the film's length, so it does not jump at the picture's cuts. It is slowed to match any speed change with a 100 ms fade in and a 180 ms fade out.
 - It is levelled to −18 LUFS, so the films play at about the same loudness (mean −19 to −22 dB). AAC at 128 kb/s, stereo.
 - **Music rights are settled (D-41).** If a film's sound names a business, re-cut that film without `audio: true`.
-- Work uses posters. A play icon, short title and runtime sit below each image as part of its link. The longer caption stays in the link and video accessible names.
+- Work shows a poster until the visible preview plays. Its play icon, film title and full runtime identify the same link. The selected film opens separately with sound.
 
 ## Dishes already on the page
 

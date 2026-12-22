@@ -1,5 +1,5 @@
 // Ambient films are silent, play only on screen and hold their last frame when they finish.
-const films = [...document.querySelectorAll<HTMLVideoElement>('[data-film] video')];
+const films = [...document.querySelectorAll<HTMLVideoElement>('[data-film] video:not([data-preview])')];
 const toggle = document.querySelector<HTMLButtonElement>('[data-films-toggle]');
 const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
 const portrait = matchMedia('(orientation: portrait)');

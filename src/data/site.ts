@@ -13,7 +13,7 @@ export const messages = {
 };
 
 // Raise this when a film, poster or photo changes under the same name: /clips/ is cached for a week.
-const mediaVersion = 7;
+const mediaVersion = 8;
 export const mediaUrl = (path: string) => `/${path}?v=${mediaVersion}`;
 
 export interface Clip {
@@ -38,21 +38,28 @@ export const hero = {
 export interface WorkClip extends Clip {
   title: string;
   duration: string;
+  fullWidth: number;
+  fullHeight: number;
 }
 
-const workClip = (file: string, width: number, height: number, title: string, duration: string, alt: string, caption: string): WorkClip => ({
-  ...clip(file, width, height, alt, caption), title, duration,
+const workClip = (
+  file: string, width: number, height: number, fullWidth: number, fullHeight: number,
+  title: string, duration: string, alt: string,
+): WorkClip => ({
+  ...clip(file, width, height, alt), title, duration, fullWidth, fullHeight,
 });
 
 export const work: WorkClip[] = [
-  workClip('grill', 720, 1280, 'Grill to table', '0:10', 'Steaks and skewers over flames, followed by plated lamb and steak at the table', 'Steak and lamb, from the grill to the plate'),
-  workClip('cocktails', 720, 1280, 'Cocktails', '0:10', 'A smoke-filled cloche lifted off a red cocktail, then a pour, a toast and the finished drinks', 'Cocktails, smoked and poured'),
-  workClip('dim-sum', 864, 1080, 'Dim sum', '0:08', 'A table set for service, kitchen prep and a bamboo steamer opened on dim sum', 'Dim sum from the steamer'),
-  workClip('cherry-lift', 504, 896, 'Cherry cake', '0:08', 'A gold spoon lifting a glossy red cherry and cutting into the cake', 'Cherry cake by the spoon'),
-  workClip('chilli-prawns', 720, 900, 'Chilli prawns', '0:14', 'Chilli prawns plated on lettuce, finished with coriander and served in a teal bowl', 'Chilli prawns with fresh coriander'),
-  workClip('gold-dumplings', 720, 900, 'Gold dumplings', '0:14', 'Gold dust settling on black dumplings, revealed in a steamer and served on white spoons', 'Black dumplings, dusted with gold'),
-  workClip('frosting', 576, 720, 'Cinnamon rolls', '0:14', 'Dough rolled with cinnamon, baked, frosted and finished with chocolate', 'Cinnamon rolls, baked and frosted'),
-  workClip('torch', 720, 900, 'At the pass', '0:08', "Steak grilled and plated before a chef torches the vine tomatoes", 'Vine tomatoes, finished with a torch'),
+  workClip('chilli-prawns', 720, 900, 720, 900, 'Chilli prawns and bao', '0:35', 'Coriander over glazed prawns in a teal bowl'),
+  workClip('grill', 720, 1280, 540, 960, 'From grill to table', '0:41', 'Flames over the grill and steak being served'),
+  workClip('gold-dumplings', 720, 900, 576, 720, 'Gold dumplings', '0:26', 'Black dumplings dusted with gold in white spoons'),
+  workClip('dim-sum', 864, 1080, 960, 540, 'Dining room to kitchen', '1:11', 'A bamboo steamer opened on a selection of dim sum'),
+  workClip('frosting', 576, 720, 960, 540, 'Cinnamon rolls and coffee', '1:21', 'A tray of cinnamon rolls coming out of the oven'),
+  workClip('torch', 720, 900, 576, 720, 'At the pass', '0:22', 'A chef finishing vine tomatoes with a torch'),
+  workClip('valentine-table', 720, 900, 540, 960, 'A Valentine’s dinner', '0:33', 'A plated lamb shank and two glasses raised at dinner'),
+  workClip('cherry-lift', 432, 768, 432, 768, 'Cherry cake', '0:16', 'A gold spoon lifting a cherry from a glossy cake'),
+  workClip('seasonal-cakes', 720, 900, 540, 960, 'Seasonal cakes', '0:20', 'Blueberry cheesecake and a red velvet cake'),
+  workClip('heart-cakes', 576, 720, 576, 720, 'Heart cakes', '0:15', 'A heart-shaped cake beside decorated desserts'),
 ];
 
 export const diningRoom = clip('dining-room', 1920, 1080, 'A restaurant dining room under warm pendant lights');
@@ -77,20 +84,19 @@ export const photos: Photo[] = [
   { file: 'glasses', width: 960, alt: 'Two tall glasses of a deep red drink raised together' },
   { file: 'cocoa', width: 864, alt: 'Chocolate sauce piped over a cocoa-dusted dessert' },
   { file: 'salt', width: 720, alt: 'A gloved hand scattering salt over a hot pan' },
-  { file: 'hearts', width: 576, alt: 'A purple beaded cake topped with hearts' },
   { file: 'wine', width: 720, alt: 'Red wine being poured into a glass' },
   { file: 'scallops', width: 720, alt: 'Tweezers placing a red flower on seared scallops with micro herbs' },
   { file: 'burgers', width: 720, alt: 'Two small burgers in lettuce, held with bamboo picks' },
   { file: 'espresso', width: 576, alt: 'Freshly ground coffee falling into an espresso basket' },
   { file: 'beef', width: 720, alt: 'Glazed beef with red and green peppers' },
-  { file: 'blueberry', width: 960, alt: 'Glossy blue pearls covering a blueberry cheesecake' },
   { file: 'flowers', width: 720, alt: 'A plate of bright leaves and edible flowers being served' },
 ];
 
 // Page copy, shared by every version of the page. Owner-approved wording: do not change it per version.
 export const copy = {
   workTitle: 'Work',
-  workIntro: 'Short films for restaurant social media. We filmed every one.',
+  workIntro: 'Ten films from our restaurant shoots.',
+  workHint: 'Tap a preview to watch the full film.',
   packageTitle: 'The monthly package',
   packageTerms: ['One visit to your restaurant', '10 videos', '10 photos', 'Social media management', 'Meta ads in your 20-mile radius'],
   pricing: 'Message us for pricing',
@@ -99,7 +105,7 @@ export const copy = {
   monthNote: 'Then we do it again next month.',
   whyTitle: 'Only restaurants, cafes and hospitality.',
   whyText: 'Nothing else. Every visit, every film and every photo is about food and the places that serve it.',
-  contactTitle: 'Start with one shoot.',
-  contactText: `Message us on WhatsApp or call. One number for both: ${contact.phone.label}.`,
+  contactTitle: 'Plan your first shoot.',
+  contactText: 'Tell us about your restaurant and we’ll walk you through the monthly package.',
   footerLine: 'Food video and photos for London restaurants',
 };

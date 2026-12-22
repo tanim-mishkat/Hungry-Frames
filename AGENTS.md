@@ -35,14 +35,14 @@ The owner set these. They hold even when a task seems to need otherwise. If one 
 - **Never mention ad spend on the site** (D-45).
 
 ### Footage and images
-- **No repetitions (binding).** Each moment of footage and each dish appears **once** on the page. Stills come only from moments that are not used as video. Check the ledger in docs/FOOTAGE.md before adding or moving any media.
+- **No repetitions (binding).** Each dish appears once in the browsing experience wherever practical. D-58 pairs a short preview with its full, separately opened film. The full timelines may contain dishes seen elsewhere. Check the ledger in docs/FOOTAGE.md before adding or moving any media.
 - **Never upscale.** Never encode a film, poster or photo larger than its source crop.
 - The food on the page is our own footage, with one exception: the phone hero film is free food stock, at the owner's ask (D-53). Other free stock shows only the process (cameras, screens, phones; D-49). Never use stock in Work or the photos, and never present it as our work. No AI-generated imagery.
 - **CircleMotion Studio** is a separate name, not part of Hungry Frames, and the owner allows its clips. Prefer moments without its mark. Never blur, clone or paint it out; framing a crop so the mark falls outside is the accepted method.
 - The original footage lives in `_clips/`. It is **never** committed or uploaded: `_clips/` is excluded by both `.gitignore` and `.vercelignore`. Never change that.
 - Web media is cut **only** by `scripts/cut.mjs`, whose recipes are the source of truth, and by `scripts/posters.mjs`. No hand-made exports.
-- Ambient films play once while on screen and hold on their last frame. Work uses posters and plays on request in the viewer. Respect `prefers-reduced-motion` and data saver. Keep tap-to-pause (except on the Work films, which open in the viewer, D-51), and the keyboard-only "Pause films" control working.
-- **Sound:** films on the page are always muted and carry no visible controls (D-55). A Work film is heard only in the viewer, which opens with its sound on.
+- Ambient films play once while on screen and hold on their last frame. Work plays one visible muted preview on a six-to-eight-second loop. Selecting a preview opens a separate full-length film. Respect `prefers-reduced-motion` and data saver. Keep tap-to-pause (except on the Work films, which open in the viewer, D-51), and the keyboard-only "Pause films" control working.
+- **Sound:** films on the page are always muted. The Work play cue opens the full-screen viewer, and the gallery has a pause control for previews (D-58). A Work film is heard only in the viewer, which opens with its sound on.
 
 ### Git, deploys and secrets
 - **Push finished work the owner asked for to `main` without asking again** (D-54, a standing go-ahead). A push to `main` deploys to production, so first meet the definition of done below, and check the live site afterwards. Ask first only about work the owner did not ask for, or when a rule here would be broken.
@@ -94,6 +94,8 @@ npm run preview        # serve dist/ at http://localhost:4321
 npm run cut            # re-cut ALL films, posters and photos (needs _clips/ and ffmpeg)
 node scripts/cut.mjs torch scallops   # re-cut only the named films or photos
 npm run posters        # rebuild the WebP posters from public/clips/*.jpg
+npm run cut -- --previews   # build the ten silent portfolio previews
+npm run cut -- --full       # build the ten full timelines with the reviewed reframes and cards
 ```
 
 ## How to work here

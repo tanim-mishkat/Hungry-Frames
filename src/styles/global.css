@@ -194,7 +194,7 @@ a { color: inherit; text-decoration: none; }
 .film.is-playing video { opacity: 1; }
 
 /* Tap an ambient film to pause or play it. */
-.film:has(video) { cursor: pointer; }
+.film:has(video:not([data-preview])) { cursor: pointer; }
 .film.is-held::before {
   content: 'Paused';
   position: absolute;
@@ -236,7 +236,7 @@ a { color: inherit; text-decoration: none; }
 /* Keep the title and controls outside the picture at every aspect ratio. */
 .viewer {
   --viewer-top: calc(64px + env(safe-area-inset-top));
-  --viewer-bottom: calc(116px + env(safe-area-inset-bottom));
+  --viewer-bottom: calc(162px + env(safe-area-inset-bottom));
 }
 
 .viewer-header {
@@ -319,6 +319,22 @@ a { color: inherit; text-decoration: none; }
 
 .viewer-controls [data-viewer-prev] { grid-column: 2; }
 
+.viewer-enquire {
+  grid-column: 1 / -1;
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding-inline: 6px;
+  color: var(--soft);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+.viewer-enquire .icon { width: 16px; height: 16px; }
+.viewer-enquire:hover { color: #fff; }
+
+
 @media (prefers-reduced-motion: no-preference) {
   .viewer-media.has-frame video { transition: opacity 0.18s ease-out; }
 }
@@ -375,9 +391,9 @@ a { color: inherit; text-decoration: none; }
 .viewer-mute { justify-self: end; }
 
 @media (min-width: 700px) and (min-height: 560px) {
-  .viewer { --viewer-bottom: 126px; }
+  .viewer { --viewer-bottom: 168px; }
   .viewer-controls {
-    height: 126px;
+    height: 168px;
     padding-block: 6px 16px;
     grid-template-columns: 96px auto auto auto 96px;
     justify-content: center;
@@ -751,4 +767,11 @@ a { color: inherit; text-decoration: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .dock { transition: none; }
+}
+
+@media (max-width: 699px) {
+  :root { --space: clamp(60px, 14vw, 88px); }
+  html { scroll-padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .hero-copy p span { display: block; }
+  .hero-copy p span + span { margin-top: 4px; font-size: 0.9em; }
 }

@@ -76,8 +76,8 @@ if (dialog && openers.length && typeof dialog.showModal === 'function') {
     index = (i + openers.length) % openers.length;
     const opener = openers[index];
     const image = opener.querySelector('img')!;
-    stage.style.setProperty('--w', image.getAttribute('width'));
-    stage.style.setProperty('--h', image.getAttribute('height'));
+    stage.style.setProperty('--w', opener.dataset.width ?? '');
+    stage.style.setProperty('--h', opener.dataset.height ?? '');
     part('count').textContent = (index + 1) + ' / ' + openers.length;
     part('title').textContent = opener.dataset.title ?? '';
     video.setAttribute('aria-label', opener.dataset.open ?? '');
@@ -175,7 +175,7 @@ if (dialog && openers.length && typeof dialog.showModal === 'function') {
       e.preventDefault();
       show(index + (e.key === 'ArrowRight' ? 1 : -1));
     }
-    if (e.key === ' ' && !(e.target as HTMLElement).closest('button')) {
+    if (e.key === ' ' && !(e.target as HTMLElement).closest('button, a, input')) {
       e.preventDefault();
       toggle();
     }

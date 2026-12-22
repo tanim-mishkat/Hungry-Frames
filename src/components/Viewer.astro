@@ -1,6 +1,7 @@
 ---
 // The film viewer: one Work film, full screen, with player controls. viewer.ts fills and drives it.
 import Icon from './Icon.astro';
+import { messages, whatsappLink } from '../data/site';
 ---
 
 <dialog class="viewer" data-viewer aria-labelledby="viewer-heading" data-lenis-prevent>
@@ -31,5 +32,6 @@ import Icon from './Icon.astro';
     <button type="button" class="viewer-button viewer-mute" data-viewer-mute aria-label="Mute">
       <Icon name="sound" /><Icon name="sound-off" />
     </button>
+    <a class="viewer-enquire" href={whatsappLink(messages.general)}><Icon name="whatsapp" />Enquire about a shoot</a>
   </div>
 </dialog>

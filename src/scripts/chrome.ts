@@ -1,4 +1,4 @@
-// The header takes a solid ground as the hero's last line, "See the work", reaches it, so nothing
+// The header takes a solid ground as the hero's last line, "Watch the work", reaches it, so nothing
 // from the hero slides under the clear header's wordmark.
 const header = document.querySelector<HTMLElement>('[data-header]');
 const cue = document.querySelector('.scroll-cue');
@@ -16,12 +16,13 @@ if (header && cue) {
 
 // Phones: the WhatsApp button follows along whenever no other one is in view and the menu is shut.
 const dock = document.querySelector<HTMLElement>('[data-dock]');
-const others = document.querySelectorAll('[data-hero-action], [data-contact-actions], [data-footer-actions]');
+const others = document.querySelectorAll('[data-hero-action], [data-package-action], [data-contact-actions], [data-footer-actions]');
 
 if (dock) {
   const visible = new Set<Element>();
   const update = () => {
-    dock.inert = visible.size > 0 || document.documentElement.classList.contains('menu-open');
+    const page = document.documentElement.classList;
+    dock.inert = visible.size > 0 || page.contains('menu-open') || page.contains('viewer-open');
   };
   const observer = new IntersectionObserver((entries) => {
     for (const { target, isIntersecting } of entries) {
@@ -32,4 +33,5 @@ if (dock) {
   });
   others.forEach((element) => observer.observe(element));
   document.addEventListener('menuchange', update);
+  document.addEventListener('viewerchange', update);
 }

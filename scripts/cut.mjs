@@ -4,6 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
+import { buildFullFilms, buildPreviews } from './portfolio.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const src = {
@@ -51,9 +52,10 @@ const films = [
     parts: [[4.75, 6.01], [6.21, 7.38], [1.0, 2.08], [10.12, 13.90], [2.16, 2.8], [33.36, 34.06]] },
   { name: 'dim-sum', from: 'restaurant', audio: true, size: [864, 1080], crop: [864, 1080, 528, 0], speed: 0.85, poster: 7.15,
     parts: [[17.18, 17.69], [23.89, 25.57], [26.91, 27.58], [48.04, 49.00], [40.93, 44.08]] },
-  { name: 'cherry-lift', from: 'cherry', audio: true, size: [504, 896], speed: 0.68, poster: 4.18,
+  { name: 'cherry-lift', from: 'cherry', audio: true, size: [432, 768], speed: 0.68, poster: 4.18,
     // The first insert is framed low, clear of the boxes in the upper background.
-    parts: [[9.46, 9.93, 'cherry', [504, 896, 108, 384]], [10.03, 15.18]] },
+    parts: [[9.46, 9.93, 'cherry', [504, 896, 108, 384]], [10.03, 13.54],
+      [13.56, 14.33, 'cherry', [432, 768, 160, 40]], [14.36, 15.18]] },
   { name: 'chilli-prawns', from: 'plates', audio: true, size: [720, 900], speed: 0.94, poster: 6.30,
     // The tight final overhead excludes the bao basket used in Contact.
     parts: [[0.72, 5.64], [5.82, 7.65], [7.76, 10.10], [13.26, 16.92, 'plates', [720, 900, 180, 440]]] },
@@ -104,7 +106,9 @@ const photos = [
 ];
 
 // Pass names to cut only those, e.g. `node scripts/cut.mjs torch scallops`.
-const only = new Set(process.argv.slice(2));
+const [mode, ...names] = process.argv.slice(2);
+const portfolioMode = mode === '--full' || mode === '--previews';
+const only = new Set(portfolioMode ? names : process.argv.slice(2));
 const wanted = ({ name }) => !only.size || only.has(name);
 
 const ff = (args, opts) => execFileSync('ffmpeg', ['-nostdin', '-v', 'error', '-y', ...args], opts);
@@ -115,7 +119,13 @@ const out = (path) => `${root}public/${path}`;
 mkdirSync(out('clips'), { recursive: true });
 mkdirSync(out('photos'), { recursive: true });
 
-for (const { name, from, size: [w, h], crop, parts, speed = 1, fps, crf = 26, look, poster, audio = false, audioStart = parts[0][0] } of films.filter(wanted)) {
+if (portfolioMode) {
+  const options = { root, sources: src, ff, wanted };
+  if (mode === '--full') await buildFullFilms(options);
+  else buildPreviews(options);
+}
+
+for (const { name, from, size: [w, h], crop, parts, speed = 1, fps, crf = 26, look, poster, audio = false, audioStart = parts[0][0] } of films.filter((film) => !portfolioMode && wanted(film))) {
   const inputs = parts.flatMap(([a, b, clip = from]) => ['-ss', String(a), '-t', (b - a).toFixed(3), '-i', `${root}${src[clip]}`]);
   const chains = parts.map(([, , , box = crop], i) =>
     `[${i}:v]${cropFilter(box)}scale=${w}:${h}:flags=lanczos,${lookFilter(look)}setpts=PTS/${speed},setsar=1,format=yuv420p[v${i}]`);
@@ -140,7 +150,7 @@ for (const { name, from, size: [w, h], crop, parts, speed = 1, fps, crf = 26, lo
   console.log(`clips/${name}.mp4`);
 }
 
-for (const { name, from, at, crop, look } of photos.filter(wanted)) {
+for (const { name, from, at, crop, look } of photos.filter((photo) => !portfolioMode && wanted(photo))) {
   const frame = ff(['-ss', String(at), '-i', `${root}${src[from]}`, '-frames:v', '1',
     '-vf', `${cropFilter(crop)}${lookFilter(look)}format=rgb24`, '-c:v', 'png', '-f', 'image2pipe', '-'], { maxBuffer: 64 * 1024 * 1024 });
   const exif = { IFD0: { ImageDescription: `Frame from ${src[from].slice(7)} at ${at}s, filmed by Hungry Frames` } };

@@ -30,6 +30,14 @@ Every film, photo and source moment is listed in [FOOTAGE.md](FOOTAGE.md). Its "
 
 ## Last session
 
+**2026-12-22 · Codex · `codex/portfolio-playback`, full-film gallery**
+
+- The portfolio now has all ten films at the original running times, with silent 6–8 second previews and full playback on selection. The separately generated web MP4s use crops or equal-duration title cards for visible third-party marks. The original files remain local.
+- On phones, content is readable without scroll-timed reveals. The gallery gives each film a visible play cue and full duration. The picker, package pricing and end-of-page contact link to the existing WhatsApp number. The viewer also has a direct enquiry action.
+- Chrome checks covered 320, 390, 768, 1024 and 1440 px, the playback switch, preview pause, reduced motion, Data Saver, contact destinations, and full source durations. Production requires an authenticated GitHub push. Real iPhone and Android playback remains to be checked.
+
+## Earlier playback work
+
 **2026-12-22 · Codex · `codex/portfolio-playback`, longer edits**
 
 - All eight portfolio films now run 8.1–14.4 seconds. Recipes and source ranges are recorded in FOOTAGE.md. The home page shows film titles, runtimes and play icons below the posters. The full-screen player holds a poster while loading, previews a scrub before seeking, and exposes a retry if playback fails.

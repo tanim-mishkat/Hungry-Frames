@@ -7,12 +7,12 @@ interface Props {
   // Shown instead of clip on portrait screens.
   portrait?: Clip;
   priority?: boolean;
-  // Work links show an image until the viewer opens.
-  still?: boolean;
+  // Work tiles use an independent, muted preview file.
+  preview?: boolean;
   class?: string;
 }
 
-const { clip, sizes, portrait, priority = false, still = false, class: className } = Astro.props;
+const { clip, sizes, portrait, priority = false, preview = false, class: className } = Astro.props;
 const srcset = (c: Clip) =>
   [480, 720, 1080, 1920]
     .filter((w) => w <= c.width)
@@ -35,9 +35,10 @@ const srcset = (c: Clip) =>
       decoding="async"
     />
   </picture>
-  {!still && (
-    <video
-      data-src={mediaUrl(`clips/${clip.file}.mp4`)}
+  <video
+      data-src={mediaUrl(preview ? `clips/previews/${clip.file}.mp4` : `clips/${clip.file}.mp4`)}
+      data-preview={preview ? '' : undefined}
+      loop={preview}
       data-src-portrait={portrait && mediaUrl(`clips/${portrait.file}.mp4`)}
       muted
       playsinline
@@ -45,6 +46,6 @@ const srcset = (c: Clip) =>
       preload="none"
       tabindex="-1"
       aria-hidden="true"
-    ></video>
-  )}
+  ></video>
+  <slot />
 </div>

@@ -35,8 +35,8 @@ For each width:
 | Hero | The film plays. On portrait screens it is `hero-tall`: pasta, egg, salad, pancakes. The headline and offer line are readable on every frame. The WhatsApp button and the "See the work" cue sit inside the first screen. |
 | Header | The logo and wordmark. It is clear over the hero, and solid (`.is-solid`) once the hero has passed, including right after a jump to `#work`. Under 700 px it shows the logo, the wordmark and the menu button. A nav link lands its section right under the header, not one header-height lower. |
 | Phone menu (< 700 px) | The button opens the sheet with a growing circle; focus moves to "Work"; the page behind does not scroll. Escape, the X, a link, or the logo close it, and focus returns to the button. Widening to 700 px or more closes it. Nothing overflows at 320 px. |
-| Work | The eight Work links are available on a direct jump to the section. The gallery loads posters only. Each poster link shows a title, duration and play icon below the image. The visual order and keyboard order agree at all widths. |
-| Film viewer | Tapping a Work film opens it full screen with its sound on; it does not pause it. Pause, Seek, Replay, Next, Previous, Mute and Close all work, and so do a tap on the film, a swipe, the arrow keys, Space and Escape. The poster stays visible while a film loads. Scrubbing previews the time and seeks when released. A film stops on its last frame and can be replayed. The films on the page stop behind it. After closing, the page has not moved and no film is heard. A tap beside the film only closes it; it never presses the page underneath. |
+| Work | All ten Work links are available on direct entry. At most one muted 6–8 second preview plays. The rest show stills. Each has a play icon, full duration and title. Pause previews stops the loop. The visual order and keyboard order agree at all widths. |
+| Film viewer | Tapping a Work preview opens its independently loaded full-length film with sound on; it does not pause it. Pause, Seek, Replay, Next, Previous, Mute and Close all work, and so do a tap on the film, a swipe, the arrow keys, Space and Escape. The poster stays visible while a film loads. Scrubbing previews the time and seeks when released. A film stops on its last frame and can be replayed. The films on the page stop behind it. After closing, the page has not moved and no film is heard. A tap beside the film only closes it; it never presses the page underneath. |
 | Sound | No film on the page has a button on it or is ever heard. A Work film opens in the viewer with its sound on. Test with real clicks, not script clicks. |
 | Package | At 1024 px and wider, with a window at least 800 px tall, the copy sticks while the 16 photos scroll. From 700 px the photos sit in 3 columns of 5, 6 and 5, laid like bricks; on phones, in 2 columns of 8. |
 | How a month works | 4 steps, each over its own black and white film, then "Then we do it again next month." In the pinned scene only the visible step's film plays. On wide screens the pinned scene must rest on **one whole step** wherever you stop, after a fast fling, and after a nav jump. Read each `.month-step`'s computed `clip-path`: exactly one is `inset(0%)`. |
@@ -53,7 +53,7 @@ No sideways scroll at any width: `document.documentElement.scrollWidth > innerWi
 
 - **Reduced motion** (DevTools > Rendering > `prefers-reduced-motion: reduce`): nothing autoplays and posters show. The hero copy does not animate. There are no pins and no reveals: the whole page is laid out and visible, and a full-page screenshot shows every section complete.
 - **Data saver** (`navigator.connection.saveData`): same as reduced motion.
-- **No JavaScript:** posters show and links work. Work links open their MP4 directly.
+- **No JavaScript:** posters show and links work. Work links open their full MP4 directly.
 - **Console:** no errors in any of the states above.
 
 ## 4. Contrast over film
@@ -107,7 +107,7 @@ await sweep('.why', [['heading', '.why h2', 1, 3], ['body', '.why p', 0.9, 4.5]]
 ## 5. Footage
 
 - Every film, poster and photo you added or moved is in [FOOTAGE.md](FOOTAGE.md).
-- No moment and no dish appears twice.
+- The gallery previews stay varied. Any overlap with the selected full films belongs to the original, separately opened timelines.
 - No output is larger than its crop.
 
 ## 6. Design detector
@@ -160,7 +160,7 @@ Exactly one value should be `inset(0%)` (fully shown). Every other value should 
 
 **Only restaurants:** at 1440 and 1024, scroll through the pin. The heading and its line appear only as the frame finishes opening, and are complete at the end of the pin and after it.
 
-**Sound (real clicks only):** press a Work film. The viewer's video has `muted === false` and every film on the page is paused and muted. Close it: unfinished, visible page films resume muted.
+**Sound (real clicks only):** press a Work film. The viewer's video has `muted === false` and every film on the page is paused and muted. Close it: visible previews and unfinished ambient films resume muted.
 
 **Console:** collect `console` errors and `pageerror` events in every context. Expect none.
 

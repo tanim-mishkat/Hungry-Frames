@@ -169,7 +169,7 @@ function monthScene(wide: boolean) {
 
 // The dining room opens from a small centred card to full bleed. The heading rises word by word and
 // its line settles as the frame finishes opening, on the same scroll, so the text never shows early or late.
-function whyScene(phone: boolean) {
+function whyScene() {
   const section = one('.why');
   const media = one('.why-media');
   if (!section || !media) return;
@@ -178,7 +178,7 @@ function whyScene(phone: boolean) {
     scrollTrigger: {
       trigger: section,
       start: 'top top',
-      end: () => `+=${innerHeight * (phone ? 0.6 : 1)}`,
+      end: () => `+=${innerHeight}`,
       pin: true,
       scrub: 0.6,
       invalidateOnRefresh: true,
@@ -186,7 +186,7 @@ function whyScene(phone: boolean) {
   });
   tl.fromTo(
     media,
-    { clipPath: phone ? 'inset(24% 8% 24% 8%)' : 'inset(24% 30% 24% 30%)' },
+    { clipPath: 'inset(24% 30% 24% 30%)' },
     { clipPath: shown, duration: 1, ease: 'power2.inOut' },
   );
   const title = one('h2', section);
@@ -253,11 +253,11 @@ ready(() => {
     },
     (context) => {
       const { motion = false, phone = false, wide = false, desktop = false } = context.conditions ?? {};
-      if (!motion) return;
+      if (!motion || phone) return;
       // Created in page order, so each pin's spacing is known to the triggers below it.
       packageScene(desktop);
       const undoMonth = monthScene(wide);
-      whyScene(phone);
+      whyScene();
       contactScene(desktop);
       footerScene();
       return () => undoMonth?.();
