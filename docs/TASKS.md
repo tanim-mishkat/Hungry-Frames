@@ -14,6 +14,7 @@ The work queue. **A claim is the lock.** Before you start, put your name or agen
 
 | ID | Task | Type | Status | Claimed by · date · branch | Notes |
 |---|---|---|---|---|---|
+| T-48 | Put the hero video before its headline and enquiry copy. | ui | review | Codex · 2026-12-22 · codex/portfolio-playback | Verified order at six viewports, silent playback and navigation. Production requires GitHub authentication. |
 | T-47 | Put the WhatsApp mark in the hero CTA and give the desktop film a wider presentation. | ui | review | Codex · 2026-12-22 · codex/portfolio-playback | Verified six layouts, four widescreen shots, muted playback and navigation. Production requires GitHub authentication. |
 | T-46 | Add the five mobile clarity improvements and reduce gallery play cues. | ui | review | Codex · 2026-12-22 · codex/portfolio-playback | Verified six viewports, package navigation, smaller play cues, menu/viewer and a mobile dock overlap sweep. Production requires GitHub authentication. |
 | T-45 | Add the owner’s TikTok positioning line to the hero. | ui | review | Codex · 2026-12-22 · codex/portfolio-playback | Hero point edit built and checked at six viewports. Production requires GitHub authentication. |

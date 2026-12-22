@@ -79,6 +79,7 @@ const tel = `tel:${contact.phone.number}`;
 
     <main id="main">
       <section class="hero wrap" aria-labelledby="tagline">
+        <Film clip={hero} compactFile="hero-mobile" revision={12} class="hero-film" sizes="(min-width: 1440px) 1320px, 92vw" priority ambientLoop />
         <div class="hero-copy" data-dock-clear>
           <div>
             <p class="hero-audience">{copy.whyTitle}</p>
@@ -92,7 +93,6 @@ const tel = `tel:${contact.phone.number}`;
             </div>
           </div>
         </div>
-        <Film clip={hero} compactFile="hero-mobile" revision={12} class="hero-film" sizes="(min-width: 1440px) 1320px, 92vw" priority ambientLoop />
       </section>
 
       <slot />

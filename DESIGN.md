@@ -235,7 +235,7 @@ components:
 
 **Creative North Star: "The Screening Room"**
 
-The interface uses near-black surfaces, Inter typography and ivory enquiry buttons. The hero uses an open layout, with a widescreen film below the copy on desktop.
+The interface uses near-black surfaces, Inter typography and ivory enquiry buttons. The hero opens with the film, followed by the heading, copy and enquiry.
 
 The page opens with the hero and the proof gallery. It then follows with booking disclosures, services, the process, the dining room and contact.
 
@@ -301,7 +301,7 @@ The rose recording light remains part of the mark. The main enquiry uses Ivory.
 
 A single scroll in one centred container (`min(100% - 2 × gutter, 1320px)`), with a fluid gutter (20px to 56px) and fluid section padding (88px to 168px). The header is fixed, 72px tall (88px from 1024px), and the page scroll-pads by the same height. Package and contact use a 12-column grid with 24px column gaps from 1024px.
 
-- **Hero:** a short audience label, the heading, one paragraph, an enquiry with the green WhatsApp mark and a “What’s included” link sit above a square-cornered food film on phones. From 850px the heading and enquiry copy sit side by side above a full-width 21:9 film, centred at 53% vertically. Short phone landscape viewports use the compact split layout.
+- **Hero:** the square-cornered food film comes first. A short audience label, heading, paragraph, enquiry with the green WhatsApp mark and a “What’s included” link sit below it. From 850px the copy forms two columns beneath the full-width 21:9 film, centred at 53% vertically. Short phone landscape viewports also use a wide film above the copy.
 - **Booking journey:** three rule-separated native disclosures show one answer at a time. At 740px the intro sits beside the answers.
 - **Work:** all ten films are visible in three bands immediately below the hero. No extra gallery disclosure is used.
 - **Services:** five descriptions and six selected photos sit side by side from 1024px.
