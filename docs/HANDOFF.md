@@ -30,6 +30,12 @@ Every film, photo and source moment is listed in [FOOTAGE.md](FOOTAGE.md). Its "
 
 ## Last session
 
+**2026-12-22 · Codex · `codex/portfolio-playback`, simultaneous previews**
+
+- Each visible Work tile now loops independently. Off-screen previews and previews behind the viewer or menu pause. The full-film viewer and reduced-motion and Data Saver defaults still apply. Chrome verified six previews playing together at 1440 px and both tiles in a phone row at 390 px.
+
+## Full-film gallery update
+
 **2026-12-22 · Codex · `codex/portfolio-playback`, full-film gallery**
 
 - The portfolio now has all ten films at the original running times, with silent 6–8 second previews and full playback on selection. The separately generated web MP4s use crops or equal-duration title cards for visible third-party marks. The original files remain local.

@@ -46,7 +46,7 @@ The Work gallery presents all ten Drive originals at their original running time
 | Seasonal cakes | 08 | 19.52 s |
 | Heart cakes | Hearts | 14.59 s |
 
-Reframing keeps third-party names outside the frame. Where that is impractical, the edit fills the same time with a Hungry Frames or film-title card over a safe frame from that film. The original soundtrack continues on its original timeline. The browser loads only one preview at a time and starts the full rendition after a selection. Data Saver and reduced motion show stills by default.
+Reframing keeps third-party names outside the frame. Where that is impractical, the edit fills the same time with a Hungry Frames or film-title card over a safe frame from that film. The original soundtrack continues on its original timeline. The browser loads previews as they enter view and starts the full rendition after a selection. Data Saver and reduced motion show stills by default.
 
 ## Placements on the page
 
