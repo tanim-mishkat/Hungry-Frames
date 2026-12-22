@@ -16,7 +16,7 @@ colors:
 typography:
   display:
     fontFamily: "Inter, system-ui, sans-serif"
-    fontSize: "clamp(2rem, 9.4vw, 4rem)"
+    fontSize: "clamp(1.7rem, 8.2vw, 4rem)"
     fontWeight: 800
     lineHeight: 1.04
     letterSpacing: "-0.045em"
@@ -235,7 +235,7 @@ components:
 
 **Creative North Star: "The Screening Room"**
 
-The interface uses near-black surfaces, Inter typography and ivory enquiry buttons. The hero opens with the film, followed by the heading, copy and enquiry.
+The interface uses near-black surfaces, Inter typography and ivory enquiry buttons. The hero places its heading over the playing film, with supporting copy and an enquiry below.
 
 The page opens with the hero and the proof gallery. It then follows with booking disclosures, services, the process, the dining room and contact.
 
@@ -277,7 +277,7 @@ The rose recording light remains part of the mark. The main enquiry uses Ivory.
 **Display, Body and Label Font:** Inter variable (self-hosted from `src/assets/fonts/inter-latin.woff2`, preloaded, `font-display: swap`), falling back to `system-ui, sans-serif`. Stylistic sets `cv11` and `ss01` are on throughout. One family carries everything; hierarchy comes from weight and size, never from a second face. The detector's overused-font warning for Inter is an intentional, recorded suppression in `.impeccable/config.json`.
 
 ### Hierarchy
-- **Display**: Inter 800, line-height 1.04 and tracking -0.045em. Both headline lines sit on Ground. The question uses Ink Soft.
+- **Display**: Inter 800, line-height 1.04 and tracking -0.045em. Both hero headline lines use white over the film’s lower contrast gradient.
 - **Headline Work** (800, 52px to 96px, line-height 0.9): The Work title. On phones it runs 52px to 72px (Headline Work Phone).
 - **Headline Contact** (800, 48px to 96px, line-height 0.95, -0.04em): The contact heading, held to 9ch.
 - **Headline Why** (800, 40px to 88px, line-height 0.98): The Only restaurants heading over film, held to 13ch.
@@ -301,7 +301,7 @@ The rose recording light remains part of the mark. The main enquiry uses Ivory.
 
 A single scroll in one centred container (`min(100% - 2 × gutter, 1320px)`), with a fluid gutter (20px to 56px) and fluid section padding (88px to 168px). The header is fixed, 72px tall (88px from 1024px), and the page scroll-pads by the same height. Package and contact use a 12-column grid with 24px column gaps from 1024px.
 
-- **Hero:** the square-cornered food film comes first. A short audience label, heading, paragraph, enquiry with the green WhatsApp mark and a “What’s included” link sit below it. From 850px the copy forms two columns beneath the full-width 21:9 film, centred at 53% vertically. Short phone landscape viewports also use a wide film above the copy.
+- **Hero:** the audience and heading sit over the bottom-left of the playing film, above a lower gradient. The paragraph, enquiry with the green WhatsApp mark and “What’s included” link sit below the stage. The phone stage is square, tablets use 16:10, and desktop and short phone landscape use 21:9. From 850px the lower copy and actions share a row, and the contrast gradient fades towards the right.
 - **Booking journey:** three rule-separated native disclosures show one answer at a time. At 740px the intro sits beside the answers.
 - **Work:** all ten films are visible in three bands immediately below the hero. No extra gallery disclosure is used.
 - **Services:** five descriptions and six selected photos sit side by side from 1024px.
@@ -320,7 +320,7 @@ The system is flat; depth comes from film, scrims and one tonal band, not from s
 
 **Shadow Vocabulary:**
 - **Dock lift** (`0 8px 28px rgb(0 0 0 / 0.45)`): The phone WhatsApp dock only, so it separates from footage scrolling beneath it.
-- **Text over film**: the process and dining-room headings sit on a dark gradient. Hero copy sits on Ground.
+- **Text over film**: the process and dining-room headings sit on a dark gradient. The hero headline uses its own lower gradient, and its supporting paragraph sits on Ground.
 
 Use a dark gradient behind white text placed on moving footage. The 40px gallery play cue uses an 18px glyph and opens the portfolio film through the full tile link. The keyboard control pauses on-page motion.
 

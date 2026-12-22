@@ -31,7 +31,7 @@ For each width:
 
 | Area | What to check |
 |---|---|
-| Hero | The hero video comes first, followed by “Bring nearby diners to your tables.”, a short paragraph and one ivory enquiry. From 850px, copy forms a two-column row below a full-width 21:9 film. Short phone landscape keeps the same stacked order. Copy uses Inter on the solid page background. The audience appears above the heading. “Get a campaign plan” includes the original green WhatsApp mark and opens a draft for the venue and a concrete campaign goal. “What’s included” jumps directly to Services below the fixed header. Below 700 px the video request uses `hero-mobile.mp4`. With normal motion settings the hero autoplays muted, loops past its ending and resumes on returning to view. |
+| Hero | The audience and “Bring nearby diners to your tables.” sit over the lower part of the playing film. The paragraph and ivory enquiry sit beneath the stage. From 850px, the supporting copy and actions share a row below the full-width 21:9 film. Phone stages are square and short landscape is wide. “Get a campaign plan” includes the original green WhatsApp mark and opens a draft for the venue and a concrete campaign goal. “What’s included” jumps directly to Services below the fixed header. Below 700 px the video request uses `hero-mobile.mp4`. With normal motion settings the hero autoplays muted, loops past its ending and resumes on returning to view. |
 | Header | The desktop header has a visible enquiry link. Under 700 px the menu button replaces the desktop navigation. Section links clear the fixed header. |
 | Phone menu (< 700 px) | The CSS sheet opens and moves focus to Work. The page behind stays inert. Escape, the close button and links close the sheet and release scroll lock. Widening to 700 px or more closes it. |
 | Work | “Work we are proud of” follows the hero with all ten films visible in the gallery. Each preview starts muted as it enters the viewport. The viewer and the direct links include all ten films. Play circles are 40px with an 18px glyph, while the full tile remains interactive. |
@@ -101,7 +101,7 @@ await sweep('.why', [['heading', '.why h2', 1, 3]]);
 ```
 
 - **Audience heading:** for a precise check, sample the composite background including the actual bottom gradient. The canvas helper uses a uniform approximation.
-- **The hero:** copy sits on the solid page background, so test its colours directly.
+- **The hero:** sample the audience and heading against all four moving shots, including bright plates and flames. The small audience line needs 4.5:1 and the large headline needs 3:1. The supporting paragraph sits on Ground.
 - **Results:** see [AUDIT.md](AUDIT.md).
 
 ## 5. Footage

@@ -58,7 +58,7 @@ Times are seconds in the original. Crop is `[w, h, x, y]` in source pixels. Outp
 
 ### Films (`public/clips/<name>.mp4`, poster `<name>.jpg`, WebP posters in `public/clips/posters/`)
 
-The hero displays at 21:9 from 850px, with the frame centred at 53% vertically. Short phone landscape also uses 21:9. Its maximum display width is 1320px, within the 1440px export. The four source shots were checked in this presentation.
+The hero displays at 21:9 from 850px, with the frame centred at 53% vertically. Short phone landscape also uses 21:9. Upright phones use a square display crop at 62% horizontal position, with the audience and headline above a contrast gradient. Its maximum display width is 1320px, within the 1440px export. The four source shots were checked in this presentation.
 
 | Where | File | From | Parts (s) | Crop | Output | Dishes and moments |
 |---|---|---|---|---|---|---|
