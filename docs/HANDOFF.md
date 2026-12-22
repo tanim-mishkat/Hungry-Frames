@@ -4,9 +4,9 @@ Where the project stands, what changed last and what to do next. Read [AGENTS.md
 
 ## State
 
-- **Live:** https://hungry-frames.vercel.app now serves the checked December 22 release `d3a7547`. GitHub CLI is authenticated through the macOS keyring as `sakib-ui` with repository write access. Vercel deployed successfully through the existing Git integration. A follow-up fixes a responsive poster-loading race found during production verification. No custom domain yet.
+- **Live:** https://hungry-frames.vercel.app now serves the checked December 22 release `d3a7547`. GitHub CLI is authenticated through the macOS keyring as `sakib-ui` with repository write access. Vercel deployed successfully through the existing Git integration. Follow-up `c96292f` fixes a responsive poster-loading race found during production verification and is also deployed. No custom domain yet.
 - **Current local page:** playing hero with the audience and headline over the film, explaining nearby diners and table bookings, with an ivory campaign-plan enquiry, a package shortcut and WhatsApp mark inside the hero action, an open gallery of ten films, booking disclosures and services (D-65, D-67, D-69, D-70, D-72).
-- **Source:** the December 22 release is published on GitHub `main`. The follow-up branch is `codex/hero-poster-resize`.
+- **Source:** the December 22 release and follow-up are published on GitHub `main`; the working tree is on `main`.
 - **Waiting on the owner:** T-13 (real phones), T-14 (logo), and decisions T-07, T-09 and T-16.
 
 ### The page, top to bottom
@@ -35,7 +35,7 @@ Every film, photo and source moment is listed in [FOOTAGE.md](FOOTAGE.md). Its "
 
 - Connected GitHub CLI through the browser after the owner approved its permissions. Confirmed `sakib-ui` has WRITE access. Fast-forwarded main and published `d3a7547`. GitHub reports Vercel deployment success through the existing project integration.
 - Verified the live site at 390 and 1440px: mobile menu, previews, full-film playback, mute/next/close, background pause, Contact playback, enquiry destinations and hero action alignment.
-- Production resizing exposed a poster-loading race. The hero could defer source switching while a new srcset poster loaded; its one-shot load listener had already been consumed. Keep those listeners active for every poster load. Build and strict script checks pass. Verify the follow-up deployment before marking T-51/T-52 done.
+- Production resizing exposed a poster-loading race. The hero could defer source switching while a new srcset poster loaded; its one-shot load listener had already been consumed. Keep those listeners active for every poster load. Build and strict script checks pass. The follow-up is deployed successfully. Local resizing switches from the phone to the wide film; all 134 deployed assets match the checked build and video range requests return HTTP 206. T-51/T-52 are complete.
 - Detailed QA evidence and remaining upstream dependency entries are in [AUDIT.md](AUDIT.md). Physical-phone verification remains T-13. No secrets or `.env.local` were read.
 
 ## Headline over the hero video

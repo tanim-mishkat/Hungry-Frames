@@ -2,7 +2,7 @@
 
 ## Release status
 
-The approved minimal website has completed local release QA on `codex/portfolio-playback`. Publication remains pending GitHub authentication. This report describes the local release candidate, not a verified Vercel deployment. The public site still serves the previous version.
+The approved minimal website passed local release QA and is published on GitHub `main` and https://hungry-frames.vercel.app. The checked release `d3a7547` deployed successfully, followed by application fix `c96292f`. GitHub reports successful Vercel deployments for both. Production verification is recorded below.
 
 ## Bugs fixed in this pass
 
@@ -61,10 +61,14 @@ Text was hidden without removing its gradients, then background pixels were meas
 
 The design detector reports one empty-source image warning for the initially closed viewer poster. It is deliberately populated synchronously when a film is selected, before display. All ten loading paths, stalled loads and retries display a valid poster. The warning was manually reviewed; it was not hidden by moving the markup into JavaScript.
 
-## Publication and remaining verification
+## Production verification and remaining checks
 
-- The owner has authorised publishing. HTTPS Git push fails because no GitHub credentials are available. SSH also has no authorised identity. A GitHub connection with write access to `tanim-mishkat/Hungry-Frames` is required. No secrets or `.env.local` were read.
-- After authenticated publication to `main`, wait for Vercel to finish and verify the actual deployment, responsive hero, media requests and enquiry links. This step is outstanding.
+- Connected the official GitHub CLI through the browser after the owner approved the requested permissions. Credentials are held in the macOS keyring. Confirmed `sakib-ui` has WRITE access to `tanim-mishkat/Hungry-Frames`. No secrets or `.env.local` were read.
+- Fast-forwarded `main` and pushed the release. The existing Vercel Git integration deployed successfully. No new Vercel account or project was created and no hosting settings were changed.
+- Browser checks on the public site covered 390px and 1440px layouts, hero action alignment, mobile menu, silent previews, full-film playback, mute/next/close, background pausing, Contact video and WhatsApp/phone destinations. Requests to WhatsApp and phone calls were not initiated.
+- Production resizing exposed an additional race: the breakpoint callback deferred hero source selection while a new poster loaded, but its load listener had already been consumed. Fix `c96292f` keeps the load/error listeners active for subsequent responsive image loads. Build and strict TypeScript checks pass; a local browser resize from 390px to 1440px switches to the wide film and continues muted playback. The deployed script is byte-identical to that checked fix.
+- Downloaded all 134 referenced static assets from the public Vercel hostname and compared SHA-256 digests with the checked build. All match, with zero missing or altered assets (35,069,661 bytes checked). A 1,024-byte full-film range request returns HTTP 206 and the correct Content-Range, confirming seeking support.
+- Application deployment: [Vercel deployment for c96292f](https://vercel.com/mishkatworkmail-4852s-projects/hungry-frames/8z7Xk3Qxgt8vCPPcGEQMEQU52m3H). The earlier release deployment is [d3a7547](https://vercel.com/mishkatworkmail-4852s-projects/hungry-frames/8YSt2rmjMYv2a3TWHsSyFN8j3D3K).
 - Physical iPhone Safari and Android Chrome checks remain T-13. In particular, check low-power autoplay, device audio, safe areas, native WhatsApp handoff and phone handoff.
 - A custom domain and its social-sharing metadata remain the existing owner decision T-07. No testimonials, case studies or results were fabricated.
 
