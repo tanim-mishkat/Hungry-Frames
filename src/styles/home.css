@@ -93,28 +93,6 @@
 
 .work-bento { display: grid; gap: var(--gap); }
 .work-band { display: flex; gap: var(--gap); }
-.more-work { margin-top: 18px; }
-.more-work summary {
-  display: flex;
-  width: fit-content;
-  min-height: 48px;
-  align-items: center;
-  gap: 12px;
-  padding-inline: 15px;
-  border: 1px solid var(--rule);
-  border-radius: 8px;
-  font-size: 0.9375rem;
-  font-weight: 650;
-  cursor: pointer;
-  list-style: none;
-}
-.more-work summary:hover { border-color: var(--soft); }
-.more-work summary::-webkit-details-marker { display: none; }
-.more-work summary .icon { width: 17px; height: 17px; }
-.more-work[open] summary { margin-bottom: 16px; }
-.more-work[open] summary .icon { rotate: 180deg; }
-.more-work[open] .more-work-show, .more-work:not([open]) .more-work-hide { display: none; }
-
 .work-cell { flex: var(--g) 1 0px; min-width: 0; }
 .work-frame { aspect-ratio: var(--ar); }
 

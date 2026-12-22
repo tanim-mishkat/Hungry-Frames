@@ -35,9 +35,9 @@ const src = {
 // Crops on 'chef' stop above the logo at the foot of its frames; on 'hearts' they sit between its text and logo.
 // The step films are black and white, so colour on the page comes only from the food.
 const mono = 'hue=s=0';
-const heroParts = [[39.58, 40.85], [37.97, 39.5], [36.0, 37.9], [52.1, 53.55]];
+const heroParts = [[52.1, 53.55], [37.97, 39.5], [36.0, 37.9], [39.58, 40.85]];
 const films = [
-  { name: 'hero-wide', from: 'restaurant', size: [1440, 810], crf: 28, fps: 24, poster: 0.72,
+  { name: 'hero-wide', from: 'restaurant', size: [1440, 810], crf: 28, fps: 24, poster: 0.58,
     parts: heroParts },
   { name: 'hero-mobile', from: 'restaurant', size: [768, 432], crf: 29, fps: 24, parts: heroParts },
   // Bright food in the lower half, below the words.

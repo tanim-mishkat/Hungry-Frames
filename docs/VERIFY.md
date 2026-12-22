@@ -31,10 +31,10 @@ For each width:
 
 | Area | What to check |
 |---|---|
-| Hero | The main copy and enquiry precede the film on phones and sit beside it on desktop. Check that the Work link jumps to the second section. Below 700 px the video request uses `hero-mobile.mp4`. |
+| Hero | The dessert film sits above the heading on upright phones and behind the gradient on desktop. “Get a campaign plan” opens a WhatsApp draft for the venue and service. “Watch our work” jumps to the second section. Below 700 px the video request uses `hero-mobile.mp4`. |
 | Header | The desktop header has a visible enquiry link. Under 700 px the menu button replaces the desktop navigation. Section links clear the fixed header. |
 | Phone menu (< 700 px) | The CSS sheet opens and moves focus to Work. The page behind stays inert. Escape, the close button and links close the sheet and release scroll lock. Widening to 700 px or more closes it. |
-| Work | “Work we are proud of” follows the hero. Three featured previews play silently in view. “See 7 more films” reveals the rest, whose sources stay unloaded until visible. The viewer includes all ten films. |
+| Work | “Work we are proud of” follows the hero with all ten films visible in the gallery. Each preview starts muted as it enters the viewport. The viewer and the direct links include all ten films. |
 | Film viewer | Tapping a Work preview opens its independently loaded full-length film with sound on; it does not pause it. Pause, Seek, Replay, Next, Previous, Mute and Close all work, and so do a tap on the film, a swipe, the arrow keys, Space and Escape. The poster stays visible while a film loads. Scrubbing previews the time and seeks when released. A film stops on its last frame and can be replayed. The films on the page stop behind it. After closing, the page has not moved and no film is heard. A tap beside the film only closes it; it never presses the page underneath. |
 | Sound | No film on the page has a button on it or is ever heard. A Work film opens in the viewer with its sound on. Test with real clicks, not script clicks. |
 | Booking journey | Expand each of the three answers by touch, click and keyboard. One opens at a time in browsers that support grouped `details`. |

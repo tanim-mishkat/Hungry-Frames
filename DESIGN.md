@@ -9,7 +9,7 @@ colors:
   rule: "rgb(255 255 255 / 0.12)"
   rose: "#e11d48"
   paper: "#f1ebdf"
-  action: "#ff7965"
+  action: "#e8c68f"
   scrim: "rgb(8 8 10 / 0.52)"
   tag: "rgb(11 11 12 / 0.72)"
   thumb: "#3a3a3e"
@@ -183,7 +183,7 @@ components:
     padding: "0 28px"
     height: "56px"
   button-primary-hover:
-    backgroundColor: "#ff907f"
+    backgroundColor: "#f6dbae"
   button-outline:
     backgroundColor: "transparent"
     textColor: "{colors.ink}"
@@ -235,13 +235,13 @@ components:
 
 **Creative North Star: "The Screening Room"**
 
-Charcoal surfaces frame warm food and dining footage. Inter gives the short copy a clear hierarchy. Coral enquiry actions use a dark arrow tile, and the contact caption identifies WhatsApp.
+Charcoal surfaces surround warm restaurant footage. The hero uses a brown-black frame and a serif accent for Tuesday. Champagne buttons lead to a campaign-plan enquiry.
 
 The page opens with a split hero and the proof gallery. It then follows with booking disclosures, services, the process, the dining room and contact.
 
 
 **Key Characteristics:**
-- Near-black ground, coral enquiry actions and a rose recording light.
+- Near-black ground, champagne enquiry actions and a rose recording light.
 - One typeface (Inter) at three weights: 400, 600, 800.
 - A code-drawn viewfinder mark with a rose recording light.
 - A framed hero, square portfolio tiles and softly rounded lower films.
@@ -250,11 +250,11 @@ The page opens with a split hero and the proof gallery. It then follows with boo
 
 ## Colors
 
-Two near-blacks, white text and coral enquiry actions.
+Near-black surfaces, white text and champagne enquiry actions.
 
 ### Primary
 - **Rose** (#e11d48): The recording light and text selection.
-- **Coral** (#ff7965): The primary enquiry action, with a dark arrow tile. Paper (#f1ebdf) highlights the open booking answers.
+- **Champagne** (#e8c68f): The primary enquiry button. Hover uses #f6dbae. The hero frame uses #221a13.
 
 ### Neutral
 - **Ground** (#0b0b0c): Page background, the solid header, the menu sheet, the favicon tile, behind each package photo, the text on the keyboard controls, and the browser `theme-color`.
@@ -270,14 +270,14 @@ Two near-blacks, white text and coral enquiry actions.
 ### Named Rules
 **The Food Brings the Colour Rule.** The interface is ground, band, white and one rose-red. Any other colour on the page must come from the footage or photos.
 
-**The One Red Rule.** Rose is spent on the WhatsApp action and the mark's recording light, and nothing else: no red headings, links, icons or rules.
+The rose recording light remains part of the mark. The main enquiry uses Champagne.
 
 ## Typography
 
 **Display, Body and Label Font:** Inter variable (self-hosted from `src/assets/fonts/inter-latin.woff2`, preloaded, `font-display: swap`), falling back to `system-ui, sans-serif`. Stylistic sets `cv11` and `ss01` are on throughout. One family carries everything; hierarchy comes from weight and size, never from a second face. The detector's overused-font warning for Inter is an intentional, recorded suppression in `.impeccable/config.json`.
 
 ### Hierarchy
-- **Display**: A left-aligned, tightly tracked hero headline with balanced scale across phone and desktop.
+- **Display**: Inter for the hero’s opening line and a Georgia italic accent for its question. Contrast comes from the left-side gradient on wide screens.
 - **Headline Work** (800, 52px to 96px, line-height 0.9): The Work title. On phones it runs 52px to 72px (Headline Work Phone).
 - **Headline Contact** (800, 48px to 96px, line-height 0.95, -0.04em): The contact heading, held to 9ch.
 - **Headline Why** (800, 40px to 88px, line-height 0.98): The Only restaurants heading over film, held to 13ch.
@@ -301,9 +301,9 @@ Two near-blacks, white text and coral enquiry actions.
 
 A single scroll in one centred container (`min(100% - 2 × gutter, 1320px)`), with a fluid gutter (20px to 56px) and fluid section padding (88px to 168px). The header is fixed, 72px tall (88px from 1024px), and the page scroll-pads by the same height. Package and contact use a 12-column grid with 24px column gaps from 1024px.
 
-- **Hero:** copy and enquiry above the film on smaller screens. At 850px they sit beside the warm, cropped film. The text link below leads to the booking section.
+- **Hero:** a dessert-led frame sits above the copy on upright phones. On desktop the film fills the frame behind a controlled left gradient. The headline mixes Inter and a Georgia italic accent.
 - **Booking journey:** three rule-separated native disclosures show one answer at a time. At 740px the intro sits beside the answers.
-- **Work:** an immediately visible band of three featured films. “See 7 more films” opens two more bands. Phones use two columns with the lead film full width.
+- **Work:** all ten films are visible in three bands immediately below the hero. No extra gallery disclosure is used.
 - **Services:** five descriptions and six selected photos sit side by side from 1024px.
 - **How we work:** four film cards in normal page flow, arranged in two columns from 700px.
 - **Audience:** a framed dining-room film with a heading at bottom left. The frame caps at 1280px.
@@ -342,7 +342,7 @@ A viewfinder, drawn in code (`Mark.astro`): brackets in `currentColor`, the dot 
 Large, plain and certain. 56px tall, 0 28px padding, 8px radius, Inter 600 at 17px, an optional 20px stroke icon with a 10px gap, no wrapping.
 - **Primary:** Rose fill, white text; hover Rose Deep. Used for "Message us on WhatsApp" only.
 - **Outline:** transparent with a 1px border at 40% white; hover fills white with Ground text. Used for pricing and the call button.
-- **Round:** a 44px circle with the same outline and hover, for icon-only footer actions (Call, Back to top). The primary round button is Rose with a Rose border, hovering to Rose Deep.
+- **Round:** a 44px outlined circle for the footer’s WhatsApp, phone and back-to-top actions.
 - **States:** colour transitions at 0.2s; active nudges down 1px; focus shows the global 2px white outline at 3px offset.
 
 ### Header and navigation
@@ -370,7 +370,7 @@ Five service headings and short descriptions are led by line icons and separated
 Four step headings and descriptions sit over black-and-white films under a scrim. Each card stays in normal document flow.
 
 ### Phone dock
-A compact coral Enquire button sits above the phone’s right safe area. It only shows when a main enquiry action is out of view and the menu and viewer are closed.
+A compact champagne Get a plan button sits above the phone’s right safe area. It only shows when a main enquiry action is out of view and the menu and viewer are closed.
 
 ### Motion
 Native scrolling keeps every section readable on arrival. The hero copy settles in over 0.42 seconds, the booking answers expand with a short transition in supporting browsers, and playing videos fade in after the first decoded frame. Reduced motion starts with posters and disables those effects.
@@ -379,7 +379,7 @@ Native scrolling keeps every section readable on arrival. The hero copy settles 
 
 ### Do:
 - **Do** keep the interface to Ground (#0b0b0c), Band (#151517), white, white at 72% and white-at-12% rules, and let the footage bring every other colour.
-- **Do** use Coral for the primary enquiry and Rose for the recording light and text selection.
+- **Do** use Champagne for the primary enquiry and Rose for the recording light and text selection.
 - **Do** set everything in Inter at 400, 600 or 800, with 800 headlines tracked to -0.035em.
 - **Do** keep portfolio tiles square-cornered, text buttons 56px high and icon-only buttons 44px across.
 - **Do** show a poster first and play a film only while it is on screen; respect reduced motion, data saver, tap-to-pause and the keyboard "Pause films" control.

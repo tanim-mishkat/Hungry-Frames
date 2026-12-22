@@ -17,7 +17,7 @@ const cell = (file: string, sizes: string, wide = false) => {
   return { clip, sizes, wide };
 };
 
-const [featured, ...moreBands] = [
+const bands = [
   [
     cell('dim-sum', '(min-width: 700px) 35vw, 92vw', true),
     cell('grill', '(min-width: 700px) 25vw, 46vw'),
@@ -37,7 +37,6 @@ const [featured, ...moreBands] = [
 ];
 if (unplaced.size) throw new Error(`Films not placed: ${[...unplaced.keys()].join(', ')}`);
 
-const moreFilms = moreBands.flat().length;
 const termIcons = ['camera', 'share', 'film', 'calendar', 'pin'] as const;
 const stepIcons = ['calendar', 'video', 'send', 'pin'] as const;
 ---
@@ -45,24 +44,16 @@ const stepIcons = ['calendar', 'video', 'send', 'pin'] as const;
 <Base>
   <section class="work wrap" id="work" aria-labelledby="work-title">
     <h2 class="work-title" id="work-title">{copy.workTitle}</h2>
-    <WorkBand cells={featured} />
-    <details class="more-work">
-      <summary>
-        <span class="more-work-show">See {moreFilms} more films</span>
-        <span class="more-work-hide">Show fewer films</span>
-        <Icon name="down" />
-      </summary>
-      <div class="work-bento">
-        {moreBands.map((band) => <WorkBand cells={band} />)}
-      </div>
-    </details>
+    <div class="work-bento">
+      {bands.map((band) => <WorkBand cells={band} />)}
+    </div>
   </section>
 
   <section class="booking-path wrap" id="booking" aria-labelledby="booking-title">
     <div class="booking-intro">
       <h2 id="booking-title">{copy.journeyTitle}</h2>
       <p>{copy.journeyIntro}</p>
-      <EnquiryLink label="Talk through your bookings" outline />
+      <EnquiryLink outline />
     </div>
     <div class="booking-answers">
       {copy.journey.map(({ title, text }, i) => (

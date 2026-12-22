@@ -60,7 +60,7 @@ Times are seconds in the original. Crop is `[w, h, x, y]` in source pixels. Outp
 
 | Where | File | From | Parts (s) | Crop | Output | Dishes and moments |
 |---|---|---|---|---|---|---|
-| Hero | `hero-wide` | 01 | 39.58–40.85, 37.97–39.5, 36.0–37.9, 52.1–53.55 | — | 1440×810, crf 28, 24 fps | Vegetables plated, wok in flames, sauce piped onto a plate, chocolate dessert finished |
+| Hero | `hero-wide` | 01 | 52.1–53.55, 37.97–39.5, 36.0–37.9, 39.58–40.85 | — | 1440×810, crf 28, 24 fps | Chocolate dessert finished, wok in flames, sauce piped onto a plate, vegetables plated |
 | Hero, phones | `hero-mobile` | 01 | Same ranges as `hero-wide` | — | 768×432, crf 29, 24 fps | Mobile encoding of the same cut, using the same responsive poster |
 | Work 1 | `chilli-prawns` | 02 | 0.72–5.64, 5.82–7.65, 7.76–10.10, 13.26–16.92 at 0.94× | Last shot 720×900 at 180,440 | 720×900 | Lettuce and prawn plating, coriander, finished bowl from the side, then overhead. The overhead crop excludes the bao basket. |
 | Work 2 | `grill` | 06 | 32.30–32.99, 18.64–20.04, 22.20–25.16, 25.50–27.96, 28.18–30.66 | — | 720×1280 | Table lamp, grill, lamb garnish, tableside saucing and cutting, dinner service. |

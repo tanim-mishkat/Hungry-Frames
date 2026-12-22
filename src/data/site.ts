@@ -8,13 +8,14 @@ export const whatsappLink = (message: string) =>
   `https://wa.me/${contact.whatsapp.number}?text=${encodeURIComponent(message)}`;
 
 export const messages = {
-  general: 'Hello Hungry Frames, I’d like to discuss marketing for my restaurant.\nRestaurant and location: \nService or booking goal: ',
+  general: 'Hello Hungry Frames, I’d like a campaign plan for my restaurant.\nRestaurant and area: \nService I’d like to fill: ',
+  shoot: 'Hello Hungry Frames, I’d like to discuss a shoot for my restaurant.\nRestaurant and area: ',
   pricing: 'Hello Hungry Frames, I’d like to ask about pricing.\nRestaurant and location: ',
 };
 
 // Raise this when a film, poster or photo changes under the same name: /clips/ is cached for a week.
 const mediaVersion = 11;
-export const mediaUrl = (path: string) => `/${path}?v=${mediaVersion}`;
+export const mediaUrl = (path: string, revision = mediaVersion) => `/${path}?v=${revision}`;
 
 export interface Clip {
   file: string;
@@ -83,8 +84,9 @@ export const photos: Photo[] = [
 // Page copy, shared by every version of the page. Owner-approved wording: do not change it per version.
 export const copy = {
   heroTitle: ['Saturday’s busy.', 'How’s Tuesday?'],
-  heroIntro: 'We help London restaurants fill quieter tables. We film the food, run local ads and make it easier to book.',
-  enquire: 'Talk about your restaurant',
+  heroCategory: 'London restaurant marketing',
+  heroIntro: 'We film your food and run Facebook and Instagram ads to bring nearby diners to your booking page.',
+  enquire: 'Get a campaign plan',
   journeyTitle: 'Where bookings get lost',
   journeyIntro: 'When someone nearby wants dinner, how easy is it to choose you?',
   journey: [
@@ -111,6 +113,6 @@ export const copy = {
   ],
   whyTitle: 'For established London restaurants.',
   contactTitle: 'Which service could be busier?',
-  contactText: 'Send us your restaurant name and the service you’d like to fill. We’ll talk through what to promote first.',
+  contactText: 'Tell us which service you want to fill. We’ll suggest what to promote first based on your menu and where you’re based.',
   footerLine: 'Restaurant marketing in London',
 };
