@@ -8,7 +8,7 @@ export const whatsappLink = (message: string) =>
   `https://wa.me/${contact.whatsapp.number}?text=${encodeURIComponent(message)}`;
 
 export const messages = {
-  general: 'Hello Hungry Frames, I’d like a campaign plan for my restaurant.\nRestaurant and area: \nService I’d like to fill: ',
+  general: 'Hello Hungry Frames, I’d like a campaign plan for my restaurant.\nRestaurant and area: \nWhat I’d like to promote (e.g. weekday lunch or a seasonal menu): ',
   shoot: 'Hello Hungry Frames, I’d like to discuss a shoot for my restaurant.\nRestaurant and area: ',
   pricing: 'Hello Hungry Frames, I’d like to ask about pricing.\nRestaurant and location: ',
 };
@@ -112,6 +112,6 @@ export const copy = {
   ],
   whyTitle: 'For established London restaurants.',
   contactTitle: 'Let’s plan your next campaign.',
-  contactText: 'Send your restaurant name and the service you want to fill. We’ll suggest what to promote and how we’d run the campaign.',
+  contactText: 'Send your restaurant name and a goal, such as filling Tuesday dinner. We’ll suggest a campaign and how we’d run it.',
   footerLine: 'Restaurant marketing in London',
 };

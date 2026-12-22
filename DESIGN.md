@@ -301,7 +301,7 @@ The rose recording light remains part of the mark. The main enquiry uses Ivory.
 
 A single scroll in one centred container (`min(100% - 2 × gutter, 1320px)`), with a fluid gutter (20px to 56px) and fluid section padding (88px to 168px). The header is fixed, 72px tall (88px from 1024px), and the page scroll-pads by the same height. Package and contact use a 12-column grid with 24px column gaps from 1024px.
 
-- **Hero:** the heading, one short paragraph and one enquiry sit above a square-cornered food film on phones. At 850px, or in short landscape viewports, the copy and film sit side by side. The film stays clear of the text.
+- **Hero:** a short audience label, the heading, one paragraph, an enquiry with a WhatsApp cue and a “What’s included” link sit above a square-cornered food film on phones. At 850px, or in short landscape viewports, the copy and film sit side by side. The film stays clear of the text.
 - **Booking journey:** three rule-separated native disclosures show one answer at a time. At 740px the intro sits beside the answers.
 - **Work:** all ten films are visible in three bands immediately below the hero. No extra gallery disclosure is used.
 - **Services:** five descriptions and six selected photos sit side by side from 1024px.
@@ -322,7 +322,7 @@ The system is flat; depth comes from film, scrims and one tonal band, not from s
 - **Dock lift** (`0 8px 28px rgb(0 0 0 / 0.45)`): The phone WhatsApp dock only, so it separates from footage scrolling beneath it.
 - **Text over film**: the process and dining-room headings sit on a dark gradient. Hero copy sits on Ground.
 
-Use a dark gradient behind white text placed on moving footage. The gallery play cue opens the portfolio film. The keyboard control pauses on-page motion.
+Use a dark gradient behind white text placed on moving footage. The 40px gallery play cue uses an 18px glyph and opens the portfolio film through the full tile link. The keyboard control pauses on-page motion.
 
 ## Shapes
 
@@ -370,7 +370,7 @@ Five service headings and short descriptions are led by line icons and separated
 Four step headings and descriptions sit over black-and-white films under a scrim. Each card stays in normal document flow.
 
 ### Phone dock
-A compact ivory Get a plan button sits above the phone’s right safe area. It only shows when a main enquiry action is out of view and the menu and viewer are closed.
+A compact ivory Get a plan button sits above the phone’s right safe area. It shows when a main enquiry action is out of view, the bottom 120px reading strip is clear of protected text and the menu and viewer are closed. The strip is recalculated when the viewport changes size.
 
 ### Motion
 Native scrolling keeps every section readable on arrival. The hero copy appears immediately, booking answers expand with a short transition in supporting browsers, and playing videos fade in after the first decoded frame. Reduced motion starts with posters and disables those effects.

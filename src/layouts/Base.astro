@@ -79,11 +79,16 @@ const tel = `tel:${contact.phone.number}`;
 
     <main id="main">
       <section class="hero wrap" aria-labelledby="tagline">
-        <div class="hero-copy">
+        <div class="hero-copy" data-dock-clear>
+          <p class="hero-audience">{copy.whyTitle}</p>
           <h1 id="tagline"><span>{copy.heroTitle[0]}</span>{' '}<span>{copy.heroTitle[1]}</span></h1>
           <p class="hero-intro">{copy.heroIntro}</p>
           <div class="hero-actions">
-            <EnquiryLink />
+            <div>
+              <EnquiryLink />
+              <p class="contact-channel"><Icon name="whatsapp" /> Opens WhatsApp</p>
+            </div>
+            <a class="hero-package" href="#package">What’s included <Icon name="down" /></a>
           </div>
         </div>
         <Film clip={hero} compactFile="hero-mobile" revision={12} class="hero-film" sizes="(min-width: 1400px) 656px, (min-width: 850px) 48vw, 92vw" priority ambientLoop />
@@ -92,7 +97,7 @@ const tel = `tel:${contact.phone.number}`;
       <slot />
     </main>
 
-    <footer class="footer" data-footer>
+    <footer class="footer" data-footer data-dock-clear>
       <div class="wrap">
         <div class="footer-mark">
           <Mark class="footer-logo" />

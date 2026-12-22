@@ -28,7 +28,7 @@ const shape = (clip: WorkClip) =>
         <Film clip={clip} class="work-frame" sizes={sizes} preview>
           <span class="work-play" aria-hidden="true"><Icon name="play" /></span>
         </Film>
-        <div class="work-meta">
+        <div class="work-meta" data-dock-clear>
           <span>{clip.title}</span>
           <span class="work-runtime">{clip.duration}</span>
         </div>

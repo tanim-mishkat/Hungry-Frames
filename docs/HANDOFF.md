@@ -5,7 +5,7 @@ Where the project stands, what changed last and what to do next. Read [AGENTS.md
 ## State
 
 - **Live:** https://hungry-frames.vercel.app serves the previous version on `main`. The 22 December playback update is built and checked locally. GitHub authentication was unavailable in this workspace. No custom domain yet.
-- **Current local page:** minimal split hero explaining nearby diners and table bookings, with an ivory campaign-plan enquiry, an open gallery of ten films, booking disclosures and services (D-65, D-67).
+- **Current local page:** minimal split hero explaining nearby diners and table bookings, with an ivory campaign-plan enquiry, a package shortcut and WhatsApp cue, an open gallery of ten films, booking disclosures and services (D-65, D-67, D-69).
 - **The undone work is safe** in Git: `6399489` to `d1ad3b2` on `main`.
 - **Waiting on the owner:** T-13 (real phones), T-14 (logo), and decisions T-07, T-09 and T-16.
 
@@ -17,7 +17,7 @@ Where the project stands, what changed last and what to do next. Read [AGENTS.md
 |---|---|---|
 | Header | Mark and wordmark, with Work, Services, How it works and Contact. On phones the menu opens from the right-hand button. | — |
 | Phone menu (< 700 px) | Full-screen sheet with a short CSS transition. The page behind is inert while it is open. Escape and links close it. | — |
-| Hero | “Bring nearby diners to your tables.” on Ground with one campaign-plan enquiry and a separate film looping silently in view. | `hero-mobile` on phones, `hero-wide` on other screens |
+| Hero | “Bring nearby diners to your tables.” on Ground, with the audience label, a campaign-plan enquiry, WhatsApp cue, package shortcut and a separate film looping silently in view. | `hero-mobile` on phones, `hero-wide` on other screens |
 | Work (`#work`) | All ten 6–8 second previews are visible in three bands. Each starts when in view and opens a film with sound when pressed. | dim-sum, grill, valentine-table, chilli-prawns, gold-dumplings, torch, frosting, cherry-lift, seasonal-cakes, heart-cakes |
 | Booking journey (`#booking`) | Three native disclosures pair familiar booking problems with ways to fix them. | — |
 | Services (`#package`) | Five service descriptions cover photography and film, social management, local Meta campaigns, website and Google Business Profile work. | Six portfolio stills |
@@ -25,11 +25,21 @@ Where the project stands, what changed last and what to do next. Read [AGENTS.md
 | Audience | “For established London restaurants.” The film loops while in view. | `dining-room` |
 | Contact (`#contact`) | “Let’s plan your next campaign.” with a WhatsApp enquiry and a phone link. | `bao` |
 | Footer | Mark, wordmark, four section links, WhatsApp, Call and Back to top. | — |
-| Phone dock | A fixed WhatsApp button under 700 px, shown only when no other WhatsApp button is on screen and the menu is closed | — |
+| Phone dock | A fixed WhatsApp button under 700 px, shown when no main enquiry is on screen, reading areas clear the bottom strip and the menu and viewer are closed | — |
 
 Every film, photo and source moment is listed in [FOOTAGE.md](FOOTAGE.md). Its "Sound" section covers the audio.
 
 ## Last session
+
+**2026-12-22 · Codex · `codex/portfolio-playback`, mobile clarity and smaller play cues**
+
+- Added the audience above the hero heading, “What’s included” linking directly to Services and the existing WhatsApp cue under the first CTA.
+- Contact now uses Tuesday dinner as a concrete goal. The WhatsApp draft prompts for weekday lunch or a seasonal menu.
+- Gallery play circles are 40px with 18px glyphs. The whole film tile remains the link.
+- The dock watches a bottom reading strip and hides before it can cover protected text, gallery captions or the footer. It also responds to viewport resizing.
+- Build and strict TypeScript checks passed. Chrome checked all additions at six viewports, followed the package shortcut, swept the mobile page for dock overlap and verified viewer and menu behaviour. Production still requires GitHub authentication.
+
+## TikTok hero line
 
 **2026-12-22 · Codex · `codex/portfolio-playback`, TikTok hero line**
 
