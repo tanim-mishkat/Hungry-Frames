@@ -4,9 +4,9 @@ Where the project stands, what changed last and what to do next. Read [AGENTS.md
 
 ## State
 
-- **Live:** https://hungry-frames.vercel.app serves the previous version on `main`. The 22 December playback update is built and checked locally. GitHub authentication was unavailable in this workspace. No custom domain yet.
+- **Live:** https://hungry-frames.vercel.app now serves the checked December 22 release `d3a7547`. GitHub CLI is authenticated through the macOS keyring as `sakib-ui` with repository write access. Vercel deployed successfully through the existing Git integration. A follow-up fixes a responsive poster-loading race found during production verification. No custom domain yet.
 - **Current local page:** playing hero with the audience and headline over the film, explaining nearby diners and table bookings, with an ivory campaign-plan enquiry, a package shortcut and WhatsApp mark inside the hero action, an open gallery of ten films, booking disclosures and services (D-65, D-67, D-69, D-70, D-72).
-- **The checked release is local** on `codex/portfolio-playback`; the December 22 work is committed there. It has not been published.
+- **Source:** the December 22 release is published on GitHub `main`. The follow-up branch is `codex/hero-poster-resize`.
 - **Waiting on the owner:** T-13 (real phones), T-14 (logo), and decisions T-07, T-09 and T-16.
 
 ### The page, top to bottom
@@ -31,12 +31,12 @@ Every film, photo and source moment is listed in [FOOTAGE.md](FOOTAGE.md). Its "
 
 ## Last session
 
-**2026-12-22 · Codex · `codex/portfolio-playback`, release QA (T-51)**
+**2026-12-22 · Codex · `codex/hero-poster-resize`, publishing and production verification (T-51/T-52)**
 
-- Fixed accessible film labels, keyboard-control font/target size, responsive hero rendition switching and narrow-phone dining-room caption contrast. Added smaller responsive posters and service thumbnails without changing approved source moments or video edits. Updated Astro to 7.5.3.
-- Passed 42 functional and 13 failure/recovery checks across Chrome, WebKit and Firefox. All 37 videos decode. Final mobile and desktop Lighthouse each scored 100 in all four categories. Build and strict TypeScript checks pass. Detailed evidence and limitations are in [AUDIT.md](AUDIT.md).
-- Five transitive SVG build-tool dependency advisories remain upstream. Real-device verification remains T-13.
-- The owner authorised publishing, but HTTPS and SSH authentication are unavailable. Connect GitHub with write access to `tanim-mishkat/Hungry-Frames`, push the checked release to `main`, wait for Vercel and verify production. The current public site is still the previous release. No secrets were read.
+- Connected GitHub CLI through the browser after the owner approved its permissions. Confirmed `sakib-ui` has WRITE access. Fast-forwarded main and published `d3a7547`. GitHub reports Vercel deployment success through the existing project integration.
+- Verified the live site at 390 and 1440px: mobile menu, previews, full-film playback, mute/next/close, background pause, Contact playback, enquiry destinations and hero action alignment.
+- Production resizing exposed a poster-loading race. The hero could defer source switching while a new srcset poster loaded; its one-shot load listener had already been consumed. Keep those listeners active for every poster load. Build and strict script checks pass. Verify the follow-up deployment before marking T-51/T-52 done.
+- Detailed QA evidence and remaining upstream dependency entries are in [AUDIT.md](AUDIT.md). Physical-phone verification remains T-13. No secrets or `.env.local` were read.
 
 ## Headline over the hero video
 

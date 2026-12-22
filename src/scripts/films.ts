@@ -71,8 +71,8 @@ function setPaused(value: boolean) {
 
 const syncAll = () => films.forEach(sync);
 if (hero && heroPoster) {
-  heroPoster.addEventListener('load', () => sync(hero), { once: true });
-  heroPoster.addEventListener('error', () => sync(hero), { once: true });
+  heroPoster.addEventListener('load', () => sync(hero));
+  heroPoster.addEventListener('error', () => sync(hero));
 }
 const preferenceChanged = () => {
   setPaused(preferStills());

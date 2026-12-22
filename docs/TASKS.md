@@ -14,6 +14,7 @@ The work queue. **A claim is the lock.** Before you start, put your name or agen
 
 | ID | Task | Type | Status | Claimed by · date · branch | Notes |
 |---|---|---|---|---|---|
+| T-52 | Recheck hero source after a responsive poster finishes loading. | ui | claimed | Codex · 2026-12-22 · codex/hero-poster-resize | Production resize exposed a poster-loading race. Keep poster load/error listeners active for later srcset selections. |
 | T-51 | Complete release QA, fix verified bugs and publish to GitHub and Vercel. | media | review | Codex · 2026-12-22 · codex/portfolio-playback | Local QA passes: 42 functional + 13 recovery checks, 37 video decodes, mobile/desktop Lighthouse 100 in all categories. Fixes and remaining upstream dependency entries are in AUDIT.md. GitHub authentication blocks push and production verification. |
 | T-50 | Align the desktop hero CTA under the supporting paragraph. | ui | review | Codex · 2026-12-22 · codex/portfolio-playback | Verified alignment at four viewport sizes. Production requires GitHub authentication. |
 | T-49 | Place the audience and headline over the playing hero, with the paragraph and CTA below. | ui | review | Codex · 2026-12-22 · codex/portfolio-playback | Verified six layouts, muted autoplay and contrast across four shots per viewport. Production requires GitHub authentication. |
