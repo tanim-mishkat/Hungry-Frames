@@ -12,44 +12,43 @@ Astro, hosted on Vercel and deployed from GitHub.
 
 ## Users
 
-Primary: owners of restaurants and cafes in London, UK, who want more customers through better content and local ads. They visit the site to judge whether Hungry Frames is right for their business and to get in touch.
-
-Also served: other hospitality businesses.
+Primary: owners and operators of established London restaurants who can invest in ongoing marketing. They have an experience worth travelling for and a specific reason to grow demand, such as a quieter service or a seasonal menu.
 
 ## Product Purpose
 
-Hungry Frames is a social media and content agency for restaurants. It makes the videos and photos, posts them, and runs the Meta ads. **It is not a cafe or a food business, and the site must never look like one.** The site exists to show what a month includes and what the work looks like.
+Hungry Frames manages the route from local discovery to a table booking. The website explains that route, shows the quality of the creative work and invites owners to discuss their restaurant on WhatsApp or by phone.
 
-Success: a restaurant or cafe owner gets in touch by phone or WhatsApp.
+Success: a qualified restaurant owner starts a conversation about a specific booking goal.
 
 ## Positioning
 
-Content and ads from one team, every month. Hungry Frames works only with restaurants, cafes and hospitality businesses.
+One team joins up the restaurant’s creative, Facebook and Instagram ads, website and Google Business Profile. The site leads with table bookings and uses the neighbourhood as the measure of audience relevance.
 
 ## Operating Context
 
 The service runs on a monthly cycle:
 
-1. Hungry Frames visits the restaurant once a month.
-2. The team films and photographs on site.
-3. It edits the month's videos and photos.
-4. It posts them on the restaurant's social media.
-5. It runs Meta ads in the restaurant's 20-mile radius to drive traffic.
+1. Agree on a booking goal and check the menu, site, Google listing and reservation path. Qualify the prospective restaurant's investment in the direct conversation.
+2. Shoot and edit food, room and service for the offer or occasion worth promoting.
+3. Publish the content and run geographically targeted Facebook and Instagram campaigns. Link to the restaurant's menu or reservation flow. Build or improve the mobile website and Google listing as needed.
+4. Review campaign activity and completed reservations where measurement is available. Track booking link clicks separately from completed bookings and adjust the next month's campaign.
 
 ## Capabilities and Constraints
 
-**The offer:** one monthly package, not one-off shoots. Everything below is included:
+The ongoing service includes:
 
 - 10 videos
 - 10 photos
 - Social media management
-- Meta ads in the restaurant's 20-mile radius, to drive traffic
+- Local Facebook and Instagram ads
+- Website builds and improvements around the menu and mobile reservations
+- Google Business Profile setup and improvements for Google Search and Maps
 
 The content comes from one on-site visit a month, and Hungry Frames posts it.
 
 **Constraints**
 
-- Keep the videos, the photos and the ads prominent on the site. Social media management shows there as "We post."
+- Use plain English for the buying journey. Show how ads create discovery, the website and Google listing answer practical questions and the booking link leads to reservations.
 - The restaurant pays its own ad spend. **Never mention ad spend on the site.**
 - The counts are 10 and 10. Earlier figures (around 20 and around 12) are out of date.
 - Never promise results from the ads: no figures for traffic, reach or sales until the owner confirms them.
@@ -75,8 +74,8 @@ These are the only confirmed brand assets. A logo is in use on the site and wait
 **Look (owner's choice, December 2026):** editorial and cinematic, from the owner's design audit, then cut back hard.
 
 - Read as an agency: show the making, the phone, the screen and the ads, as well as the food.
-- Minimal text. No captions, no guiding text, no visual or textual clutter. Do not assume the visitor needs help.
-- Sound is on by default, with one button to mute it. The hero is silent and has no sound button. A clicked video always opens with its sound on, and can be muted there. No pause control.
+- Keep copy short and specific. Use functional labels for playback, services and enquiries.
+- The hero and on-page loops are silent. A selected film opens with sound and offers pause and mute.
 - Copyright-free stock is allowed where it is relevant, such as cameras, screens and phones. The portfolio shows only our own work, in two sections: one for videos and one for photos.
 - No repetitions: each moment of footage appears once on the page. Stills come from moments that are not used as video.
 
@@ -101,8 +100,8 @@ These are the only confirmed brand assets. A logo is in use on the site and wait
 
 ## Product Principles
 
-1. **Lead with the month.** The value is steady content and local ads, not a single photo session.
-2. **Make the cycle concrete.** An owner should quickly understand what happens, how often, and what they receive.
-3. **Let real work carry the proof.** The finished clips are the only evidence available today, so claims stay within what they show.
-4. **Say exactly what a month includes.** 10 videos, 10 photos, social media management, and Meta ads in a 20-mile radius.
-5. **Speak only to hospitality.** The exclusive focus is part of the offer, so do not dilute it for other industries.
+1. Lead with the bookings a restaurant wants to earn locally.
+2. Show the five services and how each contributes to the booking journey.
+3. Let the real portfolio show creative quality. Use verified case studies to substantiate performance claims when available.
+4. Make the monthly creative and campaign cadence concrete.
+5. Use WhatsApp or phone to qualify the restaurant, its goals and its marketing investment.

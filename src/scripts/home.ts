@@ -109,13 +109,11 @@ function monthScene(wide: boolean) {
   if (!section) return;
   const items = all('.month-step', section);
   const ticks = all('.month-tick', section);
-  const note = one('.month-note', section);
 
   reveal(all('h2', section), section, 'top 80%');
 
   if (!wide) {
     items.forEach((item) => draw(wipe([item], fromLeft, item, 'top 90%'), item, 0.15));
-    if (note) lift([note], note);
     return;
   }
 
@@ -124,7 +122,6 @@ function monthScene(wide: boolean) {
   gsap.set(ticks.slice(1), { scaleX: 0 });
 
   const wipedOut = 'inset(0% 0% 0% 100%)';
-  const noteIn = note ? gsap.from(note, { y: 32, opacity: 0, duration: 0.8, ease, paused: true }) : null;
 
   // Every step heads straight for its place: earlier ones wiped out to the right, later ones hidden
   // to the left, the target shown. overwrite stops an unfinished change fighting the new one, and a
@@ -136,14 +133,10 @@ function monthScene(wide: boolean) {
     ticks.forEach((tick, i) => i && gsap.to(tick, { ...vars, scaleX: i <= target ? 1 : 0 }));
     gsap.fromTo(paths(items[target]), undrawn, { ...drawn, duration: 1, ease: 'power3.out', overwrite: true });
   };
-  // The pin splits into equal shares per step, with a little extra on the last for the note.
+  // Each step occupies an equal share of the pin.
   const sync = (progress: number) => {
-    const target = Math.min(items.length - 1, Math.floor(progress * (items.length + 0.4)));
+    const target = Math.min(items.length - 1, Math.floor(progress * items.length));
     if (target !== current) show((current = target));
-    if (noteIn) {
-      if (progress > 0.86) noteIn.play();
-      else noteIn.reverse();
-    }
   };
   ScrollTrigger.create({
     trigger: section,

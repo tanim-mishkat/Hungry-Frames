@@ -13,13 +13,13 @@ interface Props {
 }
 
 const {
-  title = 'Hungry Frames | Food video and photos for London restaurants',
-  description = 'One shoot a month. 10 videos, 10 photos, social media management and Meta ads in your 20-mile radius, for London restaurants, cafes and hospitality.',
+  title = 'Hungry Frames | Restaurant Marketing in London',
+  description = 'Hungry Frames helps established London restaurants attract nearby diners with food content, Facebook and Instagram ads, booking-ready websites and Google Business Profiles.',
 } = Astro.props;
 
 const links = [
   ['#work', 'Work'],
-  ['#package', 'Package'],
+  ['#package', 'Services'],
   ['#month', 'How it works'],
   ['#contact', 'Contact'],
 ] as const;
@@ -70,7 +70,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
       </nav>
       <div class="menu-foot">
         <div class="menu-actions">
-          <a class="button primary" href={whatsapp}><Icon name="whatsapp" />Message us on WhatsApp</a>
+          <a class="button primary" href={whatsapp}><Icon name="whatsapp" />{copy.enquire}</a>
           <a class="button outline" href={tel}><Icon name="phone" />Call {contact.phone.label}</a>
         </div>
         <p class="menu-line">{copy.footerLine}</p>
@@ -81,13 +81,13 @@ const pad = (n: number) => String(n).padStart(2, '0');
       <section class="hero" aria-labelledby="tagline" data-hero>
         <Film clip={hero.wide} portrait={hero.tall} class="hero-film" sizes="100vw" priority />
         <div class="hero-copy">
-          <h1 id="tagline">Salt, Camera, Action.</h1>
-          <p><span>A month of content from one shoot.</span> <span>For London restaurants and cafés.</span></p>
+          <h1 id="tagline">{copy.heroTitle}</h1>
+          <p>{copy.heroIntro}</p>
           <a class="button primary" href={whatsapp} data-hero-action>
-            <Icon name="whatsapp" />Message us on WhatsApp
+            <Icon name="whatsapp" />{copy.enquire}
           </a>
         </div>
-        <a class="scroll-cue" href="#work"><Icon name="down" />Watch the work</a>
+        <a class="scroll-cue" href="#booking"><Icon name="down" />See how it works</a>
       </section>
 
       <slot />
@@ -118,7 +118,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     <Viewer />
 
     <a class="button primary dock" href={whatsapp} data-dock inert>
-      <Icon name="whatsapp" />Message us on WhatsApp
+      <Icon name="whatsapp" />{copy.enquire}
     </a>
 
     <script>

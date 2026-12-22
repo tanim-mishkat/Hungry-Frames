@@ -31,22 +31,22 @@ CircleMotion Studio is a separate name, not part of Hungry Frames, and the owner
 
 ## Full films and previews
 
-The Work gallery presents all ten Drive originals at their original running times, from about 15 seconds to 1 minute 21 seconds. It uses H.264/AAC MP4 files in `public/clips/full/` and lightweight, silent 6–8 second loops in `public/clips/previews/`. The originals remain in the ignored `_clips/` directory. The exact insert timings, crops, preview windows and source mappings live in `scripts/portfolio.mjs`.
+The Work gallery presents portfolio edits of all ten Drive originals, from about 14 to 31 seconds as requested in D-61. It uses H.264/AAC MP4 files in `public/clips/full/` and lightweight, silent 6–8 second loops in `public/clips/previews/`. The originals remain in the ignored `_clips/` directory. The exact cuts, crops and preview windows live in `scripts/portfolio.mjs`.
 
-| Film | Source | Running time |
-| --- | --- | ---: |
-| Chilli prawns and bao | 02 | 35.08 s |
-| From grill to table | 06 | 40.72 s |
-| Gold dumplings | 03 | 25.63 s |
-| Dining room to kitchen | 01 | 71.07 s |
-| Cinnamon rolls and coffee | 07 | 80.84 s |
-| At the pass | 05 | 22.40 s |
-| A Valentine’s dinner | 04 | 32.93 s |
-| Cherry cake | Cherry | 16.38 s |
-| Seasonal cakes | 08 | 19.52 s |
-| Heart cakes | Hearts | 14.59 s |
+| Film | Source | Running time | Closing shot |
+| --- | --- | ---: | --- |
+| Dining room to kitchen | 01 | 30.96 s | Plated dim sum |
+| From grill to table | 06 | 21.88 s | Dining room and set tables |
+| A Valentine’s dinner | 04 | 17.79 s | Camera withdraws from the table |
+| Chilli prawns and bao | 02 | 18.88 s | Finished prawns from overhead |
+| Gold dumplings | 03 | 16.17 s | The row of finished spoons |
+| At the pass | 05 | 15.67 s | Final garnish over the plate |
+| Cinnamon rolls and coffee | 07 | 25.42 s | Cinnamon rolls served at the table |
+| Cherry cake | Cherry | 13.71 s | Cut edge and cherries |
+| Seasonal cakes | 08 | 14.50 s | Blueberry cheesecake detail |
+| Heart cakes | Hearts | 14.25 s | The pink heart cake |
 
-Reframing keeps third-party names outside the frame. Moving inserts from the same source fill sections with title graphics, intrusive marks or intertitles. The crop fills the output frame. Each film keeps the original soundtrack on its original timeline. The browser plays muted previews as they enter view and starts the full rendition after a selection. Data Saver and reduced motion show stills by default.
+Reframes and moving inserts from the same source avoid visible branding and title graphics. A separate set of edit ranges removes repeated or slow sections. The original soundtrack excerpt plays continuously and each closing shot fades with the audio. The browser plays muted previews as they enter view and starts the portfolio edit after a selection. Data Saver and reduced motion show stills by default.
 
 ## Placements on the page
 

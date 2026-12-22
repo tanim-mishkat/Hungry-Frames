@@ -1,4 +1,4 @@
-// The header takes a solid ground as the hero's last line, "Watch the work", reaches it, so nothing
+// The header takes a solid ground as the hero's scroll cue reaches it, so nothing
 // from the hero slides under the clear header's wordmark.
 const header = document.querySelector<HTMLElement>('[data-header]');
 const cue = document.querySelector('.scroll-cue');

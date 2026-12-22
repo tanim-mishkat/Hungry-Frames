@@ -32,14 +32,15 @@ For each width:
 
 | Area | What to check |
 |---|---|
-| Hero | The film plays. On portrait screens it is `hero-tall`: pasta, egg, salad, pancakes. The headline and offer line are readable on every frame. The WhatsApp button and the "See the work" cue sit inside the first screen. |
+| Hero | The film plays. On portrait screens it is `hero-tall`, with pasta, egg, salad and pancakes. The booking headline and offer line stay readable over the picture. The WhatsApp button comes before the link to the booking journey. |
 | Header | The logo and wordmark. It is clear over the hero, and solid (`.is-solid`) once the hero has passed, including right after a jump to `#work`. Under 700 px it shows the logo, the wordmark and the menu button. A nav link lands its section right under the header, not one header-height lower. |
 | Phone menu (< 700 px) | The button opens the sheet with a growing circle; focus moves to "Work"; the page behind does not scroll. Escape, the X, a link, or the logo close it, and focus returns to the button. Widening to 700 px or more closes it. Nothing overflows at 320 px. |
 | Work | All ten Work links are available on direct entry. Every visible muted 6–8 second preview plays together. Off-screen previews pause. Each has a play icon, full duration and title. Pause previews stops the loop. The visual order and keyboard order agree at all widths. |
 | Film viewer | Tapping a Work preview opens its independently loaded full-length film with sound on; it does not pause it. Pause, Seek, Replay, Next, Previous, Mute and Close all work, and so do a tap on the film, a swipe, the arrow keys, Space and Escape. The poster stays visible while a film loads. Scrubbing previews the time and seeks when released. A film stops on its last frame and can be replayed. The films on the page stop behind it. After closing, the page has not moved and no film is heard. A tap beside the film only closes it; it never presses the page underneath. |
 | Sound | No film on the page has a button on it or is ever heard. A Work film opens in the viewer with its sound on. Test with real clicks, not script clicks. |
-| Package | At 1024 px and wider, with a window at least 800 px tall, the copy sticks while the 16 photos scroll. From 700 px the photos sit in 3 columns of 5, 6 and 5, laid like bricks; on phones, in 2 columns of 8. |
-| How a month works | 4 steps, each over its own black and white film, then "Then we do it again next month." In the pinned scene only the visible step's film plays. On wide screens the pinned scene must rest on **one whole step** wherever you stop, after a fast fling, and after a nav jump. Read each `.month-step`'s computed `clip-path`: exactly one is `inset(0%)`. |
+| Booking journey | The three stages appear after the hero and explain how diners discover the restaurant, check the details and book. |
+| Services | All five descriptions are visible in their rows. From 1024 px wide and 1080 px tall the service copy sticks beside the photo grid. |
+| How we work | Plan, Shoot, Launch and Refine each have a heading and a short description. In the pinned scene only the visible step's film plays. After an animation settles exactly one `.month-step` has a computed clip-path of `inset(0%)`. |
 | Only restaurants… | The dining-room film plays behind the text, and the text is readable. |
 | Contact | The WhatsApp and Call buttons, and the bao film. |
 | Footer | The logo and wordmark lockup fits at 320 px. The links are a 2×2 grid on phones. The year never sits alone after a separator dot. |

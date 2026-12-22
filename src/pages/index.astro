@@ -23,17 +23,17 @@ const cell = (file: string, sizes: string, wide = false): Cell => {
 
 const bands: Cell[][] = [
   [
-    cell('chilli-prawns', '(min-width: 1024px) 28vw, (min-width: 700px) 35vw, 92vw', true),
+    cell('dim-sum', '(min-width: 1024px) 28vw, (min-width: 700px) 35vw, 92vw', true),
     cell('grill', '(min-width: 1024px) 20vw, (min-width: 700px) 25vw, 46vw'),
-    cell('gold-dumplings', '(min-width: 1024px) 27vw, (min-width: 700px) 35vw, 46vw'),
+    cell('valentine-table', '(min-width: 1024px) 27vw, (min-width: 700px) 35vw, 46vw'),
   ],
   [
-    cell('dim-sum', '(min-width: 700px) 25vw, 92vw', true),
-    cell('frosting', '(min-width: 700px) 25vw, 46vw'),
+    cell('chilli-prawns', '(min-width: 700px) 25vw, 92vw', true),
+    cell('gold-dumplings', '(min-width: 700px) 25vw, 46vw'),
     cell('torch', '(min-width: 700px) 25vw, 46vw'),
   ],
   [
-    cell('valentine-table', '(min-width: 700px) 24vw, 46vw'),
+    cell('frosting', '(min-width: 700px) 24vw, 46vw'),
     cell('cherry-lift', '(min-width: 700px) 19vw, 46vw'),
     cell('seasonal-cakes', '(min-width: 700px) 25vw, 46vw'),
     cell('heart-cakes', '(min-width: 700px) 25vw, 46vw'),
@@ -43,13 +43,23 @@ if (unplaced.size) throw new Error(`Films not placed: ${[...unplaced.keys()].joi
 
 const shape = ({ clip }: Cell) =>
   `--ar: ${clip.width} / ${clip.height}; --source-width: ${clip.width}px; --g: ${(clip.width / clip.height).toFixed(4)}`;
-const pad = (n: number) => String(n).padStart(2, '0');
-
-const termIcons = ['calendar', 'film', 'camera', 'share', 'pin'] as const;
-const stepIcons = ['pin', 'video', 'download', 'send'] as const;
+const termIcons = ['camera', 'share', 'film', 'calendar', 'pin'] as const;
+const stepIcons = ['calendar', 'video', 'send', 'pin'] as const;
 ---
 
 <Base>
+  <section class="booking-path wrap" id="booking" aria-labelledby="booking-title">
+    <h2 id="booking-title">{copy.journeyTitle}</h2>
+    <ol role="list">
+      {copy.journey.map(({ title, text }) => (
+        <li>
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
   <section class="work" id="work" aria-labelledby="work-title">
     <div class="work-stage">
       <div class="work-bento wrap">
@@ -93,8 +103,7 @@ const stepIcons = ['pin', 'video', 'download', 'send'] as const;
         ))}
       </div>
       <div class="work-package wrap">
-        <p>One visit. A month of content.</p>
-        <a class="button outline" href="#package">See what’s included <Icon name="down" /></a>
+        <a class="button outline" href="#package">Explore our services <Icon name="down" /></a>
       </div>
     </div>
   </section>
@@ -102,14 +111,20 @@ const stepIcons = ['pin', 'video', 'download', 'send'] as const;
   <section class="pkg" id="package" aria-labelledby="package-title">
     <div class="pkg-grid wrap">
       <div class="pkg-copy">
-        <h2 id="package-title">{copy.packageTitle}</h2>
+        <div class="pkg-heading">
+          <h2 id="package-title">{copy.packageTitle}</h2>
+          <p>{copy.packageIntro}</p>
+        </div>
         <ul class="pkg-terms" role="list">
-          {copy.packageTerms.map((line, i) => (
+          {copy.packageTerms.map(({ title, text }, i) => (
             <li>
               <span class="rule" aria-hidden="true"></span>
               {i === copy.packageTerms.length - 1 && <span class="rule rule-end" aria-hidden="true"></span>}
               <Icon name={termIcons[i]} draw class="pkg-icon" />
-              <span class="mask"><span>{line}</span></span>
+              <div class="pkg-detail">
+                <h3 class="mask"><span>{title}</span></h3>
+                <p>{text}</p>
+              </div>
             </li>
           ))}
         </ul>
@@ -139,13 +154,13 @@ const stepIcons = ['pin', 'video', 'download', 'send'] as const;
     <div class="month-stage wrap">
       <h2 id="month-title">{copy.monthTitle}</h2>
       <ol class="month-steps" role="list">
-        {copy.steps.map((step, i) => (
+        {copy.steps.map(({ title, text }, i) => (
           <li class="month-step">
             <Film clip={stepFilms[i]} class="month-film" sizes="(min-width: 700px) min(100vw, 1920px), 92vw" />
             <div class="month-label wrap">
-              <span class="month-num" aria-hidden="true">{pad(i + 1)}</span>
               <Icon name={stepIcons[i]} draw class="month-icon" />
-              <span class="month-word">{step}</span>
+              <h3 class="month-word">{title}</h3>
+              <p class="month-description">{text}</p>
             </div>
           </li>
         ))}
@@ -154,7 +169,6 @@ const stepIcons = ['pin', 'video', 'download', 'send'] as const;
         <div class="month-ticks" aria-hidden="true">
           {copy.steps.map(() => <span><span class="month-tick" /></span>)}
         </div>
-        <p class="month-note">{copy.monthNote}</p>
       </div>
     </div>
   </section>
@@ -174,7 +188,7 @@ const stepIcons = ['pin', 'video', 'download', 'send'] as const;
       <h2 id="contact-title">{copy.contactTitle}</h2>
       <p class="contact-note">{copy.contactText}</p>
       <div class="contact-actions" data-contact-actions>
-        <a class="button primary" href={whatsappLink(messages.general)}><Icon name="whatsapp" />Message us on WhatsApp</a>
+        <a class="button primary" href={whatsappLink(messages.general)}><Icon name="whatsapp" />{copy.enquire}</a>
         <a class="button outline" href={`tel:${contact.phone.number}`}><Icon name="phone" />Call {contact.phone.label}</a>
       </div>
     </div>

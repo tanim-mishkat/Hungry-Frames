@@ -2,7 +2,7 @@
 
 This is the entry point for every AI agent and every person working on this repo. It holds the rules. The other documents hold the state, the history and the detail, and they link back here.
 
-**Hungry Frames** is a social media and content agency for London restaurants, cafes and hospitality businesses. It makes the videos and photos, posts them, and runs the Meta ads. This repo is its one-page marketing site. The page has its 2026-12-18 design from before the ChatGPT audit (D-47), with the current offer (D-48).
+**Hungry Frames** is a marketing agency for established London restaurants. Its ongoing service connects content, local advertising, the restaurant website and Google Business Profile to reservations. This repo is its one-page marketing site.
 - Live: https://hungry-frames.vercel.app (no custom domain yet)
 - Source: https://github.com/tanim-mishkat/Hungry-Frames (**public**)
 - Stack: Astro 7 (static output), vanilla TypeScript, plain CSS, `sharp`.
@@ -31,7 +31,7 @@ The owner set these. They hold even when a task seems to need otherwise. If one 
 - **Never call anyone a client** until the owner confirms it in PRODUCT.md.
 - **Pricing is never shown.** The only route to pricing is the "Message us for pricing" WhatsApp link.
 - Enquiries go by **WhatsApp or phone only**: one number for both, 07305 769100 (+44 7305 769100). No forms and no email route.
-- **The offer, every month** (D-45): 10 videos, 10 photos, social media management, and Meta ads in the restaurant's 20-mile radius to drive traffic, all in one package.
+- **The offer** (D-61): one shoot each month, 10 videos, 10 photos, social media management, local Facebook and Instagram campaigns, restaurant website work and Google Business Profile setup or improvements.
 - **Never mention ad spend on the site** (D-45).
 
 ### Footage and images
@@ -95,7 +95,7 @@ npm run cut            # re-cut ALL films, posters and photos (needs _clips/ and
 node scripts/cut.mjs torch scallops   # re-cut only the named films or photos
 npm run posters        # rebuild the WebP posters from public/clips/*.jpg
 npm run cut -- --previews   # build the ten silent portfolio previews
-npm run cut -- --full       # build the ten full timelines with the reviewed reframes and moving inserts
+npm run cut -- --full       # build the ten portfolio films with the reviewed cuts and fade-outs
 ```
 
 ## How to work here

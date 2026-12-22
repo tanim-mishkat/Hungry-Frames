@@ -5,7 +5,7 @@ Where the project stands, what changed last and what to do next. Read [AGENTS.md
 ## State
 
 - **Live:** https://hungry-frames.vercel.app serves the previous version on `main`. The 22 December playback update is built and checked locally. GitHub authentication was unavailable in this workspace. No custom domain yet.
-- **The page** is the one from `c5a5cd3` (D-47) with the current offer (D-48), sixteen better stills beside the package (D-50) and a film behind each month step (D-49). Pressing a Work film opens it full screen with player controls (D-51), and the hero film is brighter (D-52). On phones the hero is four short shots of free food stock (D-53). `revert/pre-chatgpt-review`, `feat/stills-and-step-films` and `feat/film-viewer` are merged and finished.
+- **Current local page:** leads with local table bookings for established London restaurants (D-61). Explains the booking journey, shows the portfolio, lists the five services and finishes with WhatsApp and phone enquiries.
 - **The undone work is safe** in Git: `6399489` to `d1ad3b2` on `main`.
 - **Waiting on the owner:** T-13 (real phones), T-14 (logo), and decisions T-07, T-09 and T-16.
 
@@ -17,18 +17,27 @@ Where the project stands, what changed last and what to do next. Read [AGENTS.md
 |---|---|---|
 | Header | **Logo** (`Mark.astro`) and the "Hungry Frames" wordmark. The nav (Work, Package, How it works, Contact) shows from 700 px. Under 700 px a menu button opens the phone menu. Clear over the hero; solid once "See the work" reaches it. | — |
 | Phone menu (< 700 px) | Full-screen sheet that opens as a circle growing from the button and closes in reverse. Links 01–04 on hairline rules with arrows, then WhatsApp, Call and the footer line. Escape, the X and any link close it; the page behind is `inert` and does not scroll. | — |
-| Hero | **"Salt, Camera, Action."** · "One shoot a month. A full month of content." · WhatsApp button · "See the work" cue. The owner's favourite; the owner asked for the lighter overlay and the new phone film. | `hero-wide` on landscape screens, `hero-tall` on portrait |
-| Work (`#work`) | Ten gallery previews loop silently in view. Each tile shows a play cue, title and duration. Selecting one opens the original-length edit with sound, seeking, replay and a WhatsApp enquiry link (`Viewer.astro`, `viewer.ts`). | chilli-prawns, grill, gold-dumplings, dim-sum, frosting, torch, valentine-table, cherry-lift, seasonal-cakes, heart-cakes |
-| Package (`#package`) | "The monthly package". Five terms with line icons, "Message us for pricing". The terms stick beside a wall of photos on wide screens. | 16 photos |
-| How a month works (`#month`) | We visit · We film · We deliver · We post, each with an icon. Each sits over its own black and white film. Wide screens show one step at a time, full screen and pinned; phones and short screens get four cards. Then "Then we do it again next month." | `step-visit` (ours); `step-film`, `step-deliver`, `step-post` (free stock) |
-| Only restaurants, cafes and hospitality | A card that opens to full bleed as you scroll | `dining-room` |
-| Contact (`#contact`) | "Start with one shoot." WhatsApp and Call (07305 769100) | `bao` |
+| Hero | **"Turn local attention into table bookings."** · WhatsApp enquiry and link to the booking journey. | `hero-wide` on landscape screens, `hero-tall` on portrait |
+| Booking journey (`#booking`) | Three steps show how a nearby diner sees the restaurant, checks the details and books. | — |
+| Work (`#work`) | Ten silent 6–8 second previews, with a play cue, title and duration. Selecting one opens the 14–31 second edit with sound, seeking, replay and a WhatsApp enquiry. | dim-sum, grill, valentine-table, chilli-prawns, gold-dumplings, torch, frosting, cherry-lift, seasonal-cakes, heart-cakes |
+| Services (`#package`) | Five service descriptions cover photography and film, social management, local Meta campaigns, website and Google Business Profile work. | Portfolio stills |
+| How we work (`#month`) | Plan, Shoot, Launch and Refine. Wide screens show one step at a time in a pinned scene. Phones and short screens get four cards. | `step-visit` (ours); `step-film`, `step-deliver`, `step-post` (free stock) |
+| Audience | "For established London restaurants." | `dining-room` |
+| Contact (`#contact`) | "Let’s talk about your tables." The enquiry prompts for the restaurant, its location and a booking goal. | `bao` |
 | Footer | Logo and wordmark lockup, the four links (2×2 on phones), round WhatsApp, Call and Back to top buttons, "Food video and photos for London restaurants · © year" | — |
 | Phone dock | A fixed WhatsApp button under 700 px, shown only when no other WhatsApp button is on screen and the menu is closed | — |
 
 Every film, photo and source moment is listed in [FOOTAGE.md](FOOTAGE.md). Its "Sound" section covers the audio.
 
 ## Last session
+
+**2026-12-22 · Codex · `codex/portfolio-playback`, restaurant positioning and portfolio edits**
+
+- The homepage now targets established London restaurant operators. `PRODUCT.md` records the booking journey, the service scope and the distinction between booking clicks and completed reservations.
+- Reviewed all ten films. Valentine now goes from the steamer reveal through dinner to a single pullback. Cinnamon rolls now move from preparation to baking and coffee before closing on service. The ten exports run 14–31 seconds with sound and a gentle close.
+- Production still requires GitHub authentication. Test the funnel and playback on real phones after deploying.
+
+## Continuous footage and mobile player fit
 
 **2026-12-22 · Codex · `codex/portfolio-playback`, continuous footage and mobile player fit**
 

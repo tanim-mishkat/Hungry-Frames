@@ -1,6 +1,6 @@
 ---
 name: Hungry Frames
-description: Food video and photos for London restaurants, with the footage filling a dark screen.
+description: Restaurant marketing for established London venues, with an editorial food portfolio.
 colors:
   ground: "#0b0b0c"
   band: "#151517"
@@ -15,21 +15,21 @@ colors:
 typography:
   display:
     fontFamily: "Inter, system-ui, sans-serif"
-    fontSize: "clamp(3.25rem, 7.4vw, 6rem)"
+    fontSize: "clamp(2.65rem, 7.4vw, 6.75rem)"
     fontWeight: 800
-    lineHeight: 0.96
+    lineHeight: 0.98
     letterSpacing: "-0.035em"
   headline-work:
     fontFamily: "Inter, system-ui, sans-serif"
-    fontSize: "clamp(3.25rem, 6.4vw, 6rem)"
+    fontSize: "clamp(2.6rem, 4.1vw, 4.7rem)"
     fontWeight: 800
-    lineHeight: 0.9
+    lineHeight: 0.94
     letterSpacing: "-0.035em"
   headline-work-phone:
     fontFamily: "Inter, system-ui, sans-serif"
-    fontSize: "clamp(3.25rem, 16vw, 4.5rem)"
+    fontSize: "clamp(2.6rem, 11vw, 4.5rem)"
     fontWeight: 800
-    lineHeight: 0.9
+    lineHeight: 0.94
     letterSpacing: "-0.035em"
   headline-contact:
     fontFamily: "Inter, system-ui, sans-serif"
@@ -69,7 +69,7 @@ typography:
     letterSpacing: "-0.035em"
   step-scene:
     fontFamily: "Inter, system-ui, sans-serif"
-    fontSize: "min(16.5vw, 26svh, 15rem)"
+    fontSize: "min(13vw, 22svh, 12rem)"
     fontWeight: 800
     lineHeight: 0.92
     letterSpacing: "-0.035em"
@@ -277,7 +277,7 @@ A screening-room palette: two near-blacks, white type at full and reduced streng
 **Display, Body and Label Font:** Inter variable (self-hosted from `src/assets/fonts/inter-latin.woff2`, preloaded, `font-display: swap`), falling back to `system-ui, sans-serif`. Stylistic sets `cv11` and `ss01` are on throughout. One family carries everything; hierarchy comes from weight and size, never from a second face. The detector's overused-font warning for Inter is an intentional, recorded suppression in `.impeccable/config.json`.
 
 ### Hierarchy
-- **Display** (800, 52px to 96px, line-height 0.96, -0.035em): The hero tagline only.
+- **Display** (800, 42px to 108px, line-height 0.98, -0.035em): The main booking headline, with a smaller range on short screens.
 - **Headline Work** (800, 52px to 96px, line-height 0.9): The Work title. On phones it runs 52px to 72px (Headline Work Phone).
 - **Headline Contact** (800, 48px to 96px, line-height 0.95, -0.04em): The contact heading, held to 9ch.
 - **Headline Why** (800, 40px to 88px, line-height 0.98): The Only restaurants heading over film, held to 13ch.
@@ -294,7 +294,6 @@ A screening-room palette: two near-blacks, white type at full and reduced streng
 - **Body** (400, 17px, line-height 1.55): Running copy, such as the Work intro. Buttons use 600 at the same size.
 - **Control** (600, 16px, line-height 1.2): The skip link and the keyboard-only films control.
 - **Label** (600, 15px): Header nav, footer nav and the scroll cue.
-- **Step Number** (600, 14px to 18px, tabular figures): The 01 to 04 beside each step, in Ink Soft.
 - **Small** (400, 14px): The footer line.
 - **Index** (600, 13px, tabular figures, no tracking): The menu's 01 to 04, in Ink Soft. The menu line under the buttons uses 400 at 13px.
 - **Tag** (600, 12px, line-height 1): The "Paused" tag.
@@ -303,10 +302,11 @@ A screening-room palette: two near-blacks, white type at full and reduced streng
 
 A single scroll in one centred container (`min(100% - 2 × gutter, 1320px)`), with a fluid gutter (20px to 56px) and fluid section padding (88px to 168px). The header is fixed, 72px tall (88px from 1024px), and the page scroll-pads by the same height. Package and contact use a 12-column grid with 24px column gaps from 1024px.
 
-- **Hero:** 100svh (min 560px), content centred in a grid; the scroll cue sits 28px from the foot.
-- **Work:** a stage at least the screen height below the header. A gallery of bands with gaps of 10px to 16px: band one holds the heading and intro, the lead chilli prawns film, grill and gold dumplings. Lower bands hold the remaining films. Every frame in a band shares one height, and each cell grows by its film's width over height, so every film keeps its own shape. Each preview has a circular play icon. The short title and full runtime sit below the image. The icon sits at the top-right on phones. The detailed caption stays in the accessible name. Tablets (700px to 1023px) give the heading its own row and wrap band two after three films. Phones make one two-column grid, with the lead film and cherry lift full width.
-- **Package:** on the band. From 1024px, copy spans 5 columns and photos 7, with 56px to 96px between them when stacked. The photos are sixteen 4:5 stills (gaps 10px to 18px). From 700px they sit in three columns of 5, 6 and 5, laid like bricks: the outer two drop by half a photo. On phones, two columns of eight, the second dropped 48px. From 1024px wide and 800px tall the copy is sticky (header + 48px).
-- **How a month works:** four 16:9 film cards (two by two from 700px), each with its number, line icon and word at the foot. With motion on a screen at least 700px wide and 560px tall it becomes a pinned scene, `min(100svh, 1080px)` tall: one step at a time fills the screen, never larger than its film's 1920×1080 (on taller windows the scene is 1080px tall), with the title, four progress ticks (2px, 8px apart) and the note on top.
+- **Hero:** centred heading, lead and primary action over food footage. The section uses at least the viewport height and grows with the copy on short screens. The scroll cue leads to the booking journey.
+- **Booking journey:** three rule-separated steps in one column on phones and three columns from 700px.
+- **Work:** ten previews in three bands. The opening band contains Dining room to kitchen, From grill to table and A Valentine’s dinner. Frames in each band share a height. Phones use two columns with Dining room to kitchen and Chilli prawns and bao full width. Each tile has a play button, title and edit duration.
+- **Services:** five descriptions on Band with a staggered wall of portrait stills. From 1024px the descriptions and photos sit side by side. From 1080px high the service copy is sticky.
+- **How we work:** four film cards with a step heading, short description and line icon. With motion at 700px wide and 560px tall or above, a pinned scene displays one step at a time. The heading and four progress ticks stay above the image.
 - **Only restaurants:** full-bleed film, `min(100svh, 1080px)` tall, min 560px, the media never wider than 1920px. Copy is anchored bottom-left in the container.
 - **Contact:** heading and buttons stack above the bao film; from 1024px the copy takes columns 1 to 6 and the film columns 8 to 12, right-aligned. The film is never wider than its own pixels at the 1.15 reveal scale, and never taller than the screen.
 - **Footer:** the mark and wordmark, then a wrapping row (nav left; WhatsApp, Call and Back to top right), then the footer line above a rule. Top padding 64px to 128px; the bottom clears the safe area.
@@ -369,11 +369,11 @@ Pressing a Work preview opens its full-length film full screen in a `<dialog>` o
 - **Also:** a press on the film pauses it, a sideways swipe or the arrow keys change film (in the order shown on screen), and Escape or a press beside the film closes. Muting lasts until the viewer closes. Focus returns to the film that was pressed.
 - **Motion:** a 0.3s fade in; none under reduced motion.
 
-### Package terms
-Five Title-size lines, each led by a 1.1em line icon (calendar, film, camera, share, pin), 20px top and bottom, between Rule hairlines with a closing rule. With motion, each rule draws across from the left, its icon draws in and its line rises.
+### Service descriptions
+Five service headings and short descriptions are led by line icons and separated by Rule hairlines. With motion, each rule draws across from the left, its icon draws in and the heading rises.
 
 ### Steps
-Four 800-weight verbs, each over a black and white film of that step, with its number and a line icon (pin, video, download, send) at 0.5em. The films sit under the scrim plus a gradient that deepens towards the foot; everything on them is full white. In the pinned scene (2.8 screen heights), the pin is split into equal shares, one per step. Crossing a share plays the change in full, 0.9s: one wipe edge sweeps left to right, revealing the next step (film, number, icon and word) behind it as the last one leaves, the icon draws and the tick fills white. Crossing back plays it the other way. Any scroll stop rests on one whole step, never mid-wipe. "Then we do it again next month." rises on the last step. Only the visible step's film plays. On phones, each card wipes in from the left as it arrives.
+Four step headings and descriptions sit over black and white films under a scrim. The pinned scene gives each step an equal share of its 2.8 screen heights. Crossing a share wipes the next film and its copy into view. Only the visible step plays. Phone cards sit in normal document flow.
 
 ### Phone dock
 A full-width primary button fixed 12px from the sides and the safe-area bottom, under 700px only. It is inert, faded and moved off-screen whenever the hero, contact or footer WhatsApp buttons are visible or the menu is open, and slides back in (0.45s) otherwise. No transition under reduced motion.

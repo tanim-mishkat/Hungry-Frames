@@ -1,4 +1,4 @@
-// Two independent web renditions. Full films retain the source runtime and audio.
+// Two independent web renditions. The longer films use curated cuts and the original soundtrack.
 // Reframes and moving inserts keep visible third-party marks outside the edit.
 import { execFileSync } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
@@ -66,11 +66,11 @@ const full = [
     [27.32, 30.30, 11.25, 14.22, [864, 1536, 105, 260]],
     [30.30, end, 20.30, 23.13, [864, 1536, 112, 145]],
   ] },
-  { name: 'cherry-lift', from: 'cherry', size: [432, 768], inserts: [
+  { name: 'cherry-lift', from: 'cherry', size: [396, 704], inserts: [
     [7.10, 9.37, 10.06, 12.27, [504, 896, 104, 175]],
     [15.29, end, 12.29, 13.39, [504, 896, 111, 192]],
   ], reframes: [
-    [0, 7.10, [432, 768, 144, 511]], [9.37, 10.01, [504, 896, 108, 384]],
+    [0, 7.10, [396, 704, 162, 552]], [9.37, 10.01, [504, 896, 108, 384]],
     [13.54, 14.35, [432, 768, 160, 40]],
   ] },
   { name: 'seasonal-cakes', from: 'cakes', size: [540, 960], inserts: [
@@ -83,6 +83,22 @@ const full = [
   { name: 'heart-cakes', from: 'hearts', size: [432, 540], crop: [576, 720, 72, 420],
     reframes: [[5.03, 8.14, [448, 560, 54, 430]]] },
 ];
+
+// Retained ranges in seconds on each reframed timeline above, in viewing order.
+const edits = {
+  'chilli-prawns': [[0.72, 16.90], [32.30, 34.95]],
+  // The single-frame flash at 25.25 is omitted from the sauce pour.
+  'grill': [[0.28, 2.80], [3.70, 6.78], [9.96, 11.12], [18.64, 25.25], [25.292, 27.18], [28.18, 30.75], [32.60, 36.64]],
+  'gold-dumplings': [[0.28, 16.45]],
+  'dim-sum': [[8.42, 11.93], [17.14, 21.95], [26.80, 29.13], [35.84, 44.38], [48.04, 54.70], [57.77, 62.82]],
+  'frosting': [[6.50, 9.18], [10.14, 11.31], [11.76, 17.61], [19.34, 20.59], [29.14, 30.90],
+    [44.48, 51.76], [52.75, 54.42], [65.01, 68.76]],
+  'torch': [[0.48, 4.55], [5.38, 7.85], [11.40, 18.86], [20.38, 22.10]],
+  'valentine-table': [[6.55, 24.34]],
+  'cherry-lift': [[0.24, 7.09], [9.42, 16.30]],
+  'seasonal-cakes': [[0.16, 4.85], [6.96, 7.76], [9.68, 11.77], [12.15, 16.80], [17.10, 19.42]],
+  'heart-cakes': [[0.18, 14.43]],
+};
 
 const excerpts = [
   ['chilli-prawns', 4.85, 7.2, [480, 600]],
@@ -148,11 +164,27 @@ export function buildFullFilms({ root, sources, ff, wanted }) {
       overlay(label, begin, stop);
     }
 
+    const ranges = edits[name].map(([start, finish]) => [Math.round(start * 24), Math.round(finish * 24)]);
+    const cutDuration = ranges.reduce((total, [start, finish]) => total + finish - start, 0) / 24;
+    const inputs = ranges.map((_, i) => '[edit' + i + ']');
+    if (inputs.length > 1) filters.push('[full' + layer + ']split=' + inputs.length + inputs.join(''));
+    else inputs[0] = '[full' + layer + ']';
+
+    const shots = ranges.map(([start, finish], i) => {
+      const label = '[shot' + i + ']';
+      filters.push(inputs[i] + 'trim=start_frame=' + start + ':end_frame=' + finish + ',setpts=PTS-STARTPTS' + label);
+      return label;
+    });
+    if (shots.length > 1) filters.push(shots.join('') + 'concat=n=' + shots.length + ':v=1:a=0[sequence]');
+    const sequence = shots.length > 1 ? '[sequence]' : shots[0];
+    filters.push(sequence + 'fps=24,fade=t=out:st=' + (cutDuration - 0.54) + ':d=0.50:color=0x0b0b0c[film]');
+
     const hasAudio = streams.some((stream) => stream.codec_type === 'audio');
-    ff([...args, '-filter_complex', filters.join(';'), '-map', '[full' + layer + ']',
-      ...(hasAudio ? ['-map', '0:a:0', '-af', 'apad=pad_dur=0.25', '-c:a', 'aac', '-b:a', '112k'] : ['-an']),
-      '-t', String(duration), ...encode('23', '3200k', '6400k'), join(folder, name + '.mp4')]);
-    console.log('Full film:', name, duration.toFixed(3) + ' s');
+    const audio = 'apad,afade=t=in:d=0.16,afade=t=out:st=' + (cutDuration - 0.9) + ':d=0.9';
+    ff([...args, '-filter_complex', filters.join(';'), '-map', '[film]',
+      ...(hasAudio ? ['-map', '0:a:0', '-af', audio, '-c:a', 'aac', '-b:a', '112k'] : ['-an']),
+      '-t', String(cutDuration), ...encode('23', '3200k', '6400k'), join(folder, name + '.mp4')]);
+    console.log('Portfolio film:', name, cutDuration.toFixed(3) + ' s');
   }
 }
 

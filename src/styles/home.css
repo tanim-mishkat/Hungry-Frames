@@ -24,6 +24,22 @@
 }
 .rule-end { inset: auto 0 0; }
 
+.booking-path {
+  padding-block: var(--space) clamp(44px, 7vw, 96px);
+}
+.booking-path h2 { text-wrap: balance; }
+.booking-path ol {
+  display: grid;
+  gap: 0 clamp(24px, 4vw, 52px);
+  margin-top: clamp(24px, 4vw, 44px);
+}
+.booking-path li { border-top: 1px solid var(--rule); padding-block: 18px; }
+.booking-path h3 { margin-bottom: 8px; font-size: clamp(1.25rem, 2.25vw, 1.7rem); }
+.booking-path p { max-width: 38ch; color: var(--soft); }
+@media (min-width: 700px) {
+  .booking-path ol { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
 /* Work: bands of poster-led film links. Every frame in a band is the same height, and each
    cell's flex-grow is its film's width / height, so frames keep their film's shape. */
 
@@ -109,7 +125,6 @@
   margin-top: clamp(36px, 6vw, 72px);
   padding-top: 20px;
 }
-.work-package p { color: var(--soft); font-weight: 600; }
 .work-package .button { min-height: 48px; height: auto; padding: 0 16px; font-size: 0.9375rem; }
 
 .contact-note { color: var(--soft); margin-top: 16px; max-width: 33ch; }
@@ -137,8 +152,8 @@
 }
 
 .work-head h2 {
-  font-size: clamp(3.25rem, 6.4vw, 6rem);
-  line-height: 0.9;
+  font-size: clamp(2.6rem, 4.1vw, 4.7rem);
+  line-height: 0.94;
 }
 
 .work-head p {
@@ -173,7 +188,7 @@
   .work-head { gap: 12px; padding-bottom: 12px; }
   .work-play { inset: 8px 8px auto auto; }
   .work-package .button { width: 100%; }
-  .work-head h2 { font-size: clamp(3.25rem, 16vw, 4.5rem); }
+  .work-head h2 { font-size: clamp(2.6rem, 11vw, 4.5rem); }
 }
 
 /* Package: sticky terms beside a staggered wall of sixteen photos. */
@@ -191,15 +206,18 @@
 .pkg-copy {
   display: grid;
   align-content: start;
-  gap: 40px;
+  gap: 26px;
 }
+
+.pkg-heading p, .pkg-detail p { color: var(--soft); }
+.pkg-heading p { margin-top: 16px; max-width: 39ch; }
 
 .pkg-terms li {
   position: relative;
   padding-block: 20px;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
+  align-items: start;
   gap: clamp(14px, 1.6vw, 20px);
   font-weight: 600;
   font-size: clamp(1.375rem, 2.2vw, 1.875rem);
@@ -207,7 +225,9 @@
   letter-spacing: -0.02em;
 }
 
-.pkg-icon { width: 1.1em; height: 1.1em; }
+.pkg-icon { width: 1.05em; height: 1.05em; margin-top: 2px; }
+.pkg-detail h3 { font-size: 1em; line-height: 1.14; }
+.pkg-detail p { margin-top: 6px; font: 400 1rem/1.5 Inter, system-ui, sans-serif; letter-spacing: normal; }
 
 /* Phones: two columns, the second dropped. Above: three laid like bricks, 5-6-5, the outer two
    half a photo lower. A percentage top is a share of the photo's own row. */
@@ -255,7 +275,7 @@
 }
 
 /* The terms stay in view while the photos pass, when the screen is tall enough to hold them. */
-@media (min-width: 1024px) and (min-height: 800px) {
+@media (min-width: 1024px) and (min-height: 1080px) {
   .pkg-copy { position: sticky; top: calc(var(--header) + 48px); }
 }
 
@@ -278,6 +298,7 @@
   position: relative;
   overflow: clip;
   aspect-ratio: 16 / 9;
+  min-height: 192px;
   font-size: clamp(2.5rem, 12vw, 4rem);
 }
 
@@ -286,7 +307,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgb(8 8 10 / 0.6), transparent 70%), var(--scrim);
+  background: linear-gradient(to top, rgb(8 8 10 / 0.7), transparent 90%), var(--scrim);
 }
 
 /* Taps pass through the words to the film, which pauses on tap. */
@@ -294,32 +315,35 @@
   position: absolute;
   inset: auto 0 0;
   padding-bottom: 16px;
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: 'icon word' 'description description';
+  justify-content: start;
   align-items: center;
-  gap: 12px;
+  gap: 10px 12px;
   text-shadow: 0 2px 24px rgb(0 0 0 / 0.35);
   pointer-events: none;
 }
 
-.month-num {
-  flex: none;
-  font-weight: 600;
-  font-size: clamp(0.875rem, 1.2vw, 1.125rem);
-  font-variant-numeric: tabular-nums;
-}
-
-/* Sized from the word: about 0.7 of its cap height. */
 .month-icon {
-  flex: none;
+  grid-area: icon;
   width: 0.5em;
   height: 0.5em;
 }
 
 .month-word {
+  grid-area: word;
+  font-size: 1em;
   font-weight: 800;
   line-height: 0.92;
   letter-spacing: -0.035em;
-  white-space: nowrap;
+}
+
+.month-description {
+  grid-area: description;
+  max-width: 49ch;
+  font-size: clamp(1rem, 1.8vw, 1.25rem);
+  line-height: 1.4;
 }
 
 .month-ticks { display: none; }
@@ -334,21 +358,13 @@
   transform-origin: left;
 }
 
-.month-note {
-  margin-top: clamp(28px, 4vw, 48px);
-  font-weight: 600;
-  font-size: clamp(1.25rem, 2vw, 1.75rem);
-  letter-spacing: -0.015em;
-  color: var(--soft);
-}
-
 @media (min-width: 700px) {
   .month-steps { grid-template-columns: 1fr 1fr; }
   .month-step { font-size: clamp(2.5rem, 5.4vw, 4.75rem); }
 }
 
 /* Scene: every step fills the screen and wipes over the last, film and word together.
-   The heading, ticks and note stay on top. */
+   The heading and ticks stay on top. */
 .month.is-scene {
   /* Never larger than the films' 1920 x 1080 px. */
   height: min(100svh, 1080px);
@@ -374,23 +390,18 @@
   max-width: 1920px;
   margin-inline: auto;
   aspect-ratio: auto;
-  /* 15rem keeps "We deliver" inside the 1320 px column on wide screens; 26svh keeps it clear of
-     the heading and the ticks on short ones. */
-  font-size: min(16.5vw, 26svh, 15rem);
+  font-size: min(13vw, 22svh, 12rem);
 }
 .month.is-scene .month-label {
   inset: 0;
   padding: 0;
   display: grid;
   grid-template-columns: auto 1fr;
-  grid-template-areas: 'icon num' 'word word';
+  grid-template-areas: 'icon icon' 'word word' 'description description';
   align-content: center;
   align-items: end;
   gap: 0.08em 0.12em;
 }
-.month.is-scene .month-icon { grid-area: icon; }
-.month.is-scene .month-num { grid-area: num; padding-bottom: 0.4em; }
-.month.is-scene .month-word { grid-area: word; }
 .month.is-scene .month-ticks {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -398,7 +409,6 @@
   margin-bottom: 20px;
 }
 .month.is-scene .month-ticks > span { background: rgb(255 255 255 / 0.3); }
-.month.is-scene .month-note { margin: 0; color: var(--ink); }
 
 /* Only restaurants: the dining room opens from a card to full bleed. Never wider than 1920 px. */
 
